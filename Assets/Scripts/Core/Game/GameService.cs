@@ -2,7 +2,7 @@ using UnityEngine;
 
 public abstract class GameService<T> : MonoBehaviour where T : GameService<T>
 {
-    public static bool IsNull => instance == null || isQuitting;
+    public static bool IsNull => Instance == null;
 
     private static bool isQuitting = false;
 

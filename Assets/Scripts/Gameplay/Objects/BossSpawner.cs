@@ -41,7 +41,7 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
 
     private void OnBossDeath(Damageable _)
     {
-        if (!Application.isPlaying) return;
+        if (!Application.isPlaying || Run.IsNull) return;
         Instantiate(portalPrefab, portalSpawn.position, Quaternion.identity);
         GlobalEventBus.Invoke(new RunLevelHandler.LevelEndEvent());
     }
