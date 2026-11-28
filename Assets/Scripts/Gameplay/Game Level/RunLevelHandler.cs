@@ -112,14 +112,6 @@ public class RunLevelHandler : GameService<RunLevelHandler>
         }
 
         entitiesInLevelCopy.Clear();
-
-        for (int i = 0; i < entitiesInLevel.Count; i++)
-        {
-            if (!entitiesInLevel[i].TryGetComponent(out Player _))
-            {
-                Debug.LogWarning($"{entitiesInLevel[i].name} failed to be cleared after level end.", entitiesInLevel[i]);
-            }
-        }
     }
 
     private void OnSpawnableSpawned(SpawnableSpawnedEvent @event)
