@@ -1,5 +1,4 @@
 using UnityEngine;
-using Zeke.GlobalEventsBus;
 
 public class Portal : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
@@ -17,7 +16,7 @@ public class Portal : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 
     public bool Interact(GameObject source)
     {
-        GlobalEventBus.Invoke(new RunLevelHandler.LoadNextLevelEvent());
+        RunLevelHandler.Instance.LoadNextLevel();
 
         Destroy(gameObject);
         activated = true;

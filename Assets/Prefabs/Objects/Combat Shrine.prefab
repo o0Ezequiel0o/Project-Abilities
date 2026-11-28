@@ -159,6 +159,6 @@ MonoBehaviour:
   maxSpawnables: 10
   combatPoints: 20
   blacklist: []
-  minSpawnRadius: 0.5
-  maxSpawnRadius: 1.5
+  minSpawnRadius: 2.5
+  maxSpawnRadius: 4
   useSpawnableWeight: 0

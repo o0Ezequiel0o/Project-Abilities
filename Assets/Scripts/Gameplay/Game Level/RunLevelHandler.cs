@@ -32,13 +32,20 @@ public class RunLevelHandler : GameService<RunLevelHandler>
         return gameLevels.GetValueOrDefault(id);
     }
 
+    public void LoadNextLevel()
+    {
+        LoadNewLevel(CurrentLevel.GetNextLevel());
+    }
+
+    public void LoadNewLevel(GameLevel level)
+    {
+        LoadNewLevel(level.ID);
+    }
+
     private void Awake()
     {
         GlobalEventBus.Subscribe<SpawnableSpawnedEvent>(OnSpawnableSpawned);
         GlobalEventBus.Subscribe<SpawnableDestroyEvent>(OnSpawnableDestroyed);
-
-        GlobalEventBus.Subscribe<LoadLevelEvent>(OnLoadLevelEvent);
-        GlobalEventBus.Subscribe<LoadNextLevelEvent>(LoadNextLevel);
     }
 
     private void Start()
@@ -54,21 +61,8 @@ public class RunLevelHandler : GameService<RunLevelHandler>
 
     private void OnDestroy()
     {
-        GlobalEventBus.Unsubscribe<LoadLevelEvent>(OnLoadLevelEvent);
-        GlobalEventBus.Unsubscribe<LoadNextLevelEvent>(LoadNextLevel);
-
         CurrentLevel = null;
         CurrentLevelInstance = null;
-    }
-
-    private void OnLoadLevelEvent(LoadLevelEvent @event)
-    {
-        LoadNewLevel(@event.Level.ID);
-    }
-
-    private void LoadNextLevel(LoadNextLevelEvent @event)
-    {
-        LoadNewLevel(CurrentLevel.GetNextLevel());
     }
 
     private void LoadNewLevel(string levelID)
@@ -96,6 +90,8 @@ public class RunLevelHandler : GameService<RunLevelHandler>
 
     private void LoadLevel(GameLevel level)
     {
+        GlobalEventBus.Invoke(new LevelLoadEvent(level));
+
         CurrentLevelInstance = level.CreateInstance();
         CurrentLevel = level;
 
@@ -136,21 +132,19 @@ public class RunLevelHandler : GameService<RunLevelHandler>
         entitiesInLevel.Remove(@event.spawnable);
     }
 
-    public struct LoadNextLevelEvent : IGlobalEvent { }
+    public readonly struct LevelEndEvent : IGlobalEvent { }
 
-    public struct LoadLevelEvent : IGlobalEvent
+    public readonly struct LevelStartEvent : IGlobalEvent { }
+
+    public struct LevelLoadEvent : IGlobalEvent
     {
         public GameLevel Level { get; private set; }
 
-        public LoadLevelEvent(GameLevel level)
+        public LevelLoadEvent(GameLevel level)
         {
             Level = level;
         }
     }
-
-    public readonly struct LevelEndEvent : IGlobalEvent { }
-
-    public readonly struct LevelStartEvent : IGlobalEvent { }
 
     public readonly struct LevelLoadedEvent : IGlobalEvent
     {

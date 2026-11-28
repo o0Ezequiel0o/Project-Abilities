@@ -32,6 +32,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     public string Cost => "Free";
 
     private bool used = false;
+    private bool ignoreSpawnedDeaths = false;
 
     private List<Character> enemies;
     private Coroutine spawnCoroutine;
@@ -66,7 +67,11 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
         {
             throw new System.Exception($"{nameof(maxSpawnRadius)} can't be smaller than {nameof(minSpawnRadius)}.");
         }
+
+        GlobalEventBus.Subscribe<RunLevelHandler.LevelLoadEvent>(OnLoadLevel);
     }
+
+    private void OnLoadLevel(RunLevelHandler.LevelLoadEvent _) => ignoreSpawnedDeaths = true;
 
     private List<Character> CreateEnemySpawnList(List<Character> available)
     {
@@ -174,6 +179,8 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private void OnSpawnedEntityDeath(Damageable damageable)
     {
+        if (Run.IsNull || ignoreSpawnedDeaths) return;
+
         spawnedCharacters.Remove(damageable);
 
         if (spawnedCharacters.Count == 0)
@@ -193,8 +200,12 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private void OnDestroy()
     {
-        if (spawnCoroutine == null) return;
-        StopCoroutine(spawnCoroutine);
+        GlobalEventBus.Unsubscribe<RunLevelHandler.LevelLoadEvent>(OnLoadLevel);
+
+        if (spawnCoroutine != null)
+        {
+            StopCoroutine(spawnCoroutine);
+        }
     }
 
     private void Disappear()
