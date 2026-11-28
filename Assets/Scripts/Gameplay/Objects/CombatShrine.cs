@@ -37,6 +37,8 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     private List<Character> enemies;
     private Coroutine spawnCoroutine;
 
+    private GameObject spawnedItem;
+
     private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
 
     public bool CanInteract(GameObject source) => !used;
@@ -195,7 +197,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
         ItemRarity rarity = WeightedSelect.SelectElement(drops.RaritySlots).rarity;
         ItemData randomItem = ItemRegistry.Instance.GetRandomItem(rarity, drops.Blacklist);
 
-        randomItem.CreateInWorld(transform.position, Quaternion.identity);
+        spawnedItem = randomItem.CreateInWorld(transform.position, Quaternion.identity);
     }
 
     private void OnDestroy()
@@ -205,6 +207,11 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
         if (spawnCoroutine != null)
         {
             StopCoroutine(spawnCoroutine);
+        }
+
+        if (spawnedItem != null)
+        {
+            Destroy(spawnedItem);
         }
     }
 
