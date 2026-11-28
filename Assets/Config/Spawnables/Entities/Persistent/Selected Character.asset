@@ -9,12 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77f7f6eb3c69c5d44aa5fc6af4598fd6, type: 3}
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
   m_Name: Selected Character
-  m_EditorClassIdentifier: Assembly-CSharp::Spawnable
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Prefab>k__BackingField: {fileID: 3025409579336626117, guid: 11e5a1ed8f215244889b12c10b7a320c, type: 3}
+  <Name>k__BackingField: Engineer
+  <Description>k__BackingField: A defensive specialist, the <b>Engineer</b> establishes territory with <b>automated turrets</b> that scale with his level and inherit his items. He keeps nearby Mechanical allies battle-ready with <b>repairs</b> and <b>stat boosts</b>, and his Ultimate deploys a pilotable <b>Mech</b> that grants an entirely new kit of abilities with it's own health bar.
+  <Prefab>k__BackingField: {fileID: 7694738635700263166, guid: 9ff5bd381da7cdb40b9d95a6bcf02658, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
   <Weight>k__BackingField: 1
   <Cost>k__BackingField: 1
+  <DurabilityRating>k__BackingField: 43
+  <OffensiveRating>k__BackingField: 50
+  <DefensiveRating>k__BackingField: 80
+  <MobilityRating>k__BackingField: 10
+  <AoeRating>k__BackingField: 1
+  <EffectRating>k__BackingField: 75

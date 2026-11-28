@@ -2299,8 +2299,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c77cfccc1dcc1594c8ee463d412284bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnableSpawner
-  spawnables:
-  - {fileID: 11400000, guid: b6121ee73774aef41b2473614d9edabf, type: 2}
+  characters:
+  - {fileID: 11400000, guid: 18762cb48796da0469080de7cfbdad04, type: 2}
   spawnpoint: {fileID: 1287713667}
   ignoreBlocked: 1
 --- !u!1 &1330147968

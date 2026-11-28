@@ -15,7 +15,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     [Header("Settings")]
     [SerializeField] private int maxSpawnables = 10;
     [SerializeField] private int combatPoints = 50;
-    [SerializeField] private List<Spawnable> blacklist;
+    [SerializeField] private List<Character> blacklist;
 
     [Header("Spawning")]
     [SerializeField] private float minSpawnRadius;
@@ -29,7 +29,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private bool used = false;
 
-    private List<Spawnable> enemies;
+    private List<Character> enemies;
     private Coroutine spawnCoroutine;
 
     public bool CanInteract(GameObject source) => !used;
@@ -40,7 +40,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     {
         used = true;
 
-        enemies = EnemyRegistry.Instance.FilterSpawnables(blacklist, EnemyRegistry.Filter.Blacklist);
+        enemies = EnemyRegistry.Instance.FilterCharacters(blacklist, EnemyRegistry.Filter.Blacklist);
 
         if (enemies.Count == 0)
         {
@@ -62,23 +62,23 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
         }
     }
 
-    private List<Spawnable> CreateEnemySpawnList(List<Spawnable> available)
+    private List<Character> CreateEnemySpawnList(List<Character> available)
     {
         int spawned = 0;
         RandomMode randomMode = useSpawnableWeight ? RandomMode.Weighted : RandomMode.Normal;
         int points = Mathf.CeilToInt(combatPoints * (1f + Run.Instance.Difficulty));
 
-        List<Spawnable> spawnList = new List<Spawnable>();
+        List<Character> spawnList = new List<Character>();
         FilterUnaffordableSpawnables(available, points);
 
         while (available.Count > 0 && spawned < maxSpawnables)
         {
             int spawnAmountCap = maxSpawnables - spawned;
 
-            Spawnable highestCostSpawnable = GetHighestCostSpawnable(available);
+            Character highestCostSpawnable = GetHighestCostCharacter(available);
             bool mustUseHighestCost = points > highestCostSpawnable.Cost * spawnAmountCap;
 
-            Spawnable spawnable = mustUseHighestCost ? highestCostSpawnable : GetRandomSpawnable(available, randomMode);
+            Character spawnable = mustUseHighestCost ? highestCostSpawnable : GetRandomCharacter(available, randomMode);
 
             spawnList.Add(spawnable);
             points -= spawnable.Cost;
@@ -95,53 +95,53 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
         Weighted
     }
 
-    private Spawnable GetRandomSpawnable(List<Spawnable> spawnables, RandomMode randomMode)
+    private Character GetRandomCharacter(List<Character> characters, RandomMode randomMode)
     {
         return randomMode switch
         {
-            RandomMode.Normal => spawnables[Random.Range(0, spawnables.Count - 1)],
-            RandomMode.Weighted => WeightedSelect.SelectElement(spawnables),
+            RandomMode.Normal => characters[Random.Range(0, characters.Count - 1)],
+            RandomMode.Weighted => WeightedSelect.SelectElement(characters),
             _ => null,
         };
     }
 
-    private void FilterUnaffordableSpawnables(List<Spawnable> spawnables, int points)
+    private void FilterUnaffordableSpawnables(List<Character> characters, int points)
     {
-        for (int i = spawnables.Count - 1; i >= 0; i--)
+        for (int i = characters.Count - 1; i >= 0; i--)
         {
-            if (spawnables[i].Cost > points)
+            if (characters[i].Cost > points)
             {
-                spawnables.RemoveAt(i);
+                characters.RemoveAt(i);
             }
         }
     }
 
-    private Spawnable GetHighestCostSpawnable(List<Spawnable> spawnables)
+    private Character GetHighestCostCharacter(List<Character> characters)
     {
-        Spawnable highestCostSpawnable = null;
+        Character highestCostSpawnable = null;
         int cost = int.MinValue;
 
-        for (int i = 0; i < spawnables.Count; i++)
+        for (int i = 0; i < characters.Count; i++)
         {
-            if (spawnables[i].Cost > cost)
+            if (characters[i].Cost > cost)
             {
-                highestCostSpawnable = spawnables[i];
+                highestCostSpawnable = characters[i];
             }
         }
 
         return highestCostSpawnable;
     }
 
-    private IEnumerator Spawning(List<Spawnable> spawnables)
+    private IEnumerator Spawning(List<Character> characters)
     {
-        for (int i = 0; i < spawnables.Count; i++)
+        for (int i = 0; i < characters.Count; i++)
         {
             Vector2 spawnPosition = new Vector2(
                 transform.position.x + Random.Range(minSpawnRadius, maxSpawnRadius),
                 transform.position.y + Random.Range(minSpawnRadius, maxSpawnRadius)
                 );
 
-            GameObject enemy = Instantiate(spawnables[i].Prefab, spawnPosition, Quaternion.identity);
+            GameObject enemy = Instantiate(characters[i].Prefab, spawnPosition, Quaternion.identity);
 
             if (!enemy.TryGetComponent(out DestroyEventTracker destroyEventTracker))
             {

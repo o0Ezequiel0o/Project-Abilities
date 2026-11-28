@@ -9,20 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77f7f6eb3c69c5d44aa5fc6af4598fd6, type: 3}
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
   m_Name: Hunter
-  m_EditorClassIdentifier: Assembly-CSharp::Spawnable
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Hunter
-  <Description>k__BackingField: 'A heavily augmented cybernetic assassin, the <b>Hunter</b> wields a <b>high-caliber sniper rifle</b>. He relies on deadly long-range <b>sniper shots</b> with his <b>ambush</b> passive to instantly kill enemies or close the distance to finish them off with his <b>plasma sword</b>. Becoming more robot than human came at a cost: he doesn''t naturally regenerate health, instead healing from damage taken using the <b>Feast</b> skill to consume the biomass and fluids of dead enemies. '
+  <Description>k__BackingField: 'A heavily augmented cybernetic assassin, the <b>Hunter</b> wields a <b>high-caliber sniper rifle</b>. He relies on deadly long-range <b>sniper shots</b> with his <b>ambush</b> passive to instantly kill enemies or close the distance to finish them off with his <b>plasma sword</b>. Becoming more robot than human came at a cost: he doesn''t naturally regenerate health, instead healing from damage taken using the <b>Feast</b> skill to consume the biomass and fluids of dead enemies.'
+  <Prefab>k__BackingField: {fileID: 3497793791732653242, guid: ca115c90a6dd5bc4aaf2c83fe46ef586, type: 3}
+  <MinDifficulty>k__BackingField: 0
+  <MaxDifficulty>k__BackingField: Infinity
+  <Weight>k__BackingField: 1
+  <Cost>k__BackingField: 1
   <DurabilityRating>k__BackingField: 15
   <OffensiveRating>k__BackingField: 80
   <DefensiveRating>k__BackingField: 40
   <MobilityRating>k__BackingField: 30
   <AoeRating>k__BackingField: 50
   <EffectRating>k__BackingField: 30
-  <Prefab>k__BackingField: {fileID: 3497793791732653242, guid: ca115c90a6dd5bc4aaf2c83fe46ef586, type: 3}
-  <MinDifficulty>k__BackingField: 0
-  <MaxDifficulty>k__BackingField: Infinity
-  <Weight>k__BackingField: 1
-  <Cost>k__BackingField: 1

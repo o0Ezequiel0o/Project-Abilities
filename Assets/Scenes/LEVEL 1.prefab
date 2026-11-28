@@ -95,29 +95,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridCreator
   spawnCredits: 120
-  spawnables:
-  - spawnable: {fileID: 11400000, guid: 108fa9b1ae5571744a1d46fc3e47ab9b, type: 2}
-    area: {x: 3, y: 3}
-  - spawnable: {fileID: 11400000, guid: f7e104c6eeae0f54199cd1511fda290f, type: 2}
-    area: {x: 3, y: 3}
-  - spawnable: {fileID: 11400000, guid: 7c76f446933f7cf438676c390adc195e, type: 2}
-    area: {x: 3, y: 3}
-  - spawnable: {fileID: 11400000, guid: fc1702ca1c586dc42829f97902a7818d, type: 2}
-    area: {x: 1, y: 1}
-  - spawnable: {fileID: 11400000, guid: 107600e7fb8006749a9bc05900aed2a0, type: 2}
-    area: {x: 4, y: 3}
-  - spawnable: {fileID: 11400000, guid: 4315db3164c56dc46ac4278588fcd981, type: 2}
-    area: {x: 5, y: 4}
-  - spawnable: {fileID: 11400000, guid: 17ffba2969ad495498d59fdba42d3891, type: 2}
-    area: {x: 3, y: 3}
-  requiredSpawnables:
-  - mapSpawnable:
-      spawnable: {fileID: 11400000, guid: a7f16595c57a4e54ca04752f871bc18e, type: 2}
-      area: {x: 5, y: 5}
+  mapObjects:
+  - {fileID: 11400000, guid: 354e48aa91a5c2242a70b9a88ddf1d1f, type: 2}
+  - {fileID: 11400000, guid: 105cff4d04f5e8847abe9c45436f10b7, type: 2}
+  - {fileID: 11400000, guid: 87667e3422374244b899e3d30fc492b0, type: 2}
+  - {fileID: 11400000, guid: 0f17495339e6e4d4c985d9660deab4f4, type: 2}
+  - {fileID: 11400000, guid: 1f3712b5381072345ba4830ff874088d, type: 2}
+  - {fileID: 11400000, guid: 9fdf7f05f2e84234baa6b6661d136110, type: 2}
+  - {fileID: 11400000, guid: 1dfce78d8f7e3e24893ec2d8f85c3c1d, type: 2}
+  requiredMapObjects:
+  - mapSpawnable: {fileID: 11400000, guid: 040c7c59d17bb5746a52d713849c58d1, type: 2}
     amount: 1
-  - mapSpawnable:
-      spawnable: {fileID: 11400000, guid: bfc21c729f57014449f4d2b25865b10c, type: 2}
-      area: {x: 2, y: 2}
+  - mapSpawnable: {fileID: 11400000, guid: 94528fcb98fc9be448a5fd4f986fd8a3, type: 2}
     amount: 1
   gridWorldSize: {x: 95, y: 56}
   nodeDiameter: 1
@@ -181,11 +170,11 @@ MonoBehaviour:
   spawnpoints:
   - {fileID: 1734067508805335781}
   whitelist:
-  - {fileID: 11400000, guid: 0130a2bd164b1ac46a027e08fb0449b1, type: 2}
-  - {fileID: 11400000, guid: cac596071c18b9341ad19f552f10f929, type: 2}
-  - {fileID: 11400000, guid: fdf7f94413dd14c42adafaeb0205fc27, type: 2}
-  - {fileID: 11400000, guid: bc88a756af04f3540b838903d3e092ec, type: 2}
-  - {fileID: 11400000, guid: 3338b2e8a0a6e8d43b433a4d67347372, type: 2}
+  - {fileID: 11400000, guid: fa3852c4fe243bb469d69fd771adec38, type: 2}
+  - {fileID: 11400000, guid: 9a75e6230f821894db61bb1f0a9028eb, type: 2}
+  - {fileID: 11400000, guid: 89a68d08392e1c144a1a684dbb86a06e, type: 2}
+  - {fileID: 11400000, guid: 19e0e50a8dcb6e2489d300ed1f1246e1, type: 2}
+  - {fileID: 11400000, guid: 5ab543b31e912e545b05dfed3b2b3047, type: 2}
 --- !u!114 &5493016601663801215
 MonoBehaviour:
   m_ObjectHideFlags: 0

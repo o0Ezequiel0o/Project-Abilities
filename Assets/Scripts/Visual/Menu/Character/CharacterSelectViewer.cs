@@ -30,33 +30,33 @@ public class CharacterSelectViewer : MonoBehaviour
 
     private void Awake()
     {
-        characterSelector.onSpawnableSelected += UpdateDisplay;
+        characterSelector.onCharacterSelected += UpdateDisplay;
     }
 
-    private void UpdateDisplay(Spawnable spawnable)
+    private void UpdateDisplay(Character character)
     {
         ClearRootElements();
 
-        nameText.SetText(spawnable.Name);
-        descriptionText.SetText(spawnable.Description);
+        nameText.SetText(character.Name);
+        descriptionText.SetText(character.Description);
 
-        icon.sprite = spawnable.Icon;
+        icon.sprite = character.Icon;
 
-        durabilityBar.UpdateBar(spawnable.DurabilityRating, 100f);
-        offensiveBar.UpdateBar(spawnable.OffensiveRating, 100f);
-        defensiveBar.UpdateBar(spawnable.DefensiveRating, 100f);
-        mobilityBar.UpdateBar(spawnable.MobilityRating, 100f);
-        aoeBar.UpdateBar(spawnable.AoeRating, 100f);
-        effectBar.UpdateBar(spawnable.EffectRating, 100f);
+        durabilityBar.UpdateBar(character.DurabilityRating, 100f);
+        offensiveBar.UpdateBar(character.OffensiveRating, 100f);
+        defensiveBar.UpdateBar(character.DefensiveRating, 100f);
+        mobilityBar.UpdateBar(character.MobilityRating, 100f);
+        aoeBar.UpdateBar(character.AoeRating, 100f);
+        effectBar.UpdateBar(character.EffectRating, 100f);
 
-        if (spawnable.Prefab.TryGetComponent(out AbilityController abilityController))
+        if (character.Prefab.TryGetComponent(out AbilityController abilityController))
         {
             foreach (AbilityType abilityType in abilityController.StartAbilities.Keys)
             {
                 CreateAbilityWindow(abilityController.StartAbilities[abilityType], abilityType);
             }
         }
-        if (spawnable.Prefab.TryGetComponent(out PassiveController passiveController))
+        if (character.Prefab.TryGetComponent(out PassiveController passiveController))
         {
             for (int i = 0; i < passiveController.DefaultPassives.Count; i++)
             {

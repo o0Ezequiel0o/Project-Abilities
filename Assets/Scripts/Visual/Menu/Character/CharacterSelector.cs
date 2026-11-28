@@ -6,8 +6,8 @@ using System;
 
 public class CharacterSelector : MonoBehaviour
 {
-    [Tooltip("Where the selected spawnable will be saved (for persistent data)")]
-    [SerializeField] private Spawnable selectedSave;
+    [Tooltip("Where the selected character will be saved (for persistent data)")]
+    [SerializeField] private Character selectedSave;
 
     [Space]
 
@@ -16,35 +16,35 @@ public class CharacterSelector : MonoBehaviour
 
     [Space]
 
-    [SerializeField] private List<Spawnable> spawnables;
+    [SerializeField] private List<Character> characters;
 
-    public Spawnable SelectedSpawnable { get; private set; }
+    public Character SelectedCharacter { get; private set; }
 
-    public Action<Spawnable> onSpawnableSelected;
+    public Action<Character> onCharacterSelected;
 
     private void Awake()
     {
-        for (int i = 0; i < spawnables.Count; i++)
+        for (int i = 0; i < characters.Count; i++)
         {
             UIWindow window = Instantiate(optionPrefab, root);
 
-            Spawnable spawnable = spawnables[i];
-            window.TryGetElement<Button>("Button").onClick.AddListener(() => OnSpawnableSelected(spawnable));
+            Character character = characters[i];
+            window.TryGetElement<Button>("Button").onClick.AddListener(() => OnCharacterSelected(character));
         }
     }
 
     private void Start()
     {
-        if (SelectedSpawnable == null && spawnables.Count > 0)
+        if (SelectedCharacter == null && characters.Count > 0)
         {
-            OnSpawnableSelected(spawnables[0]);
+            OnCharacterSelected(characters[0]);
         }
     }
 
-    private void OnSpawnableSelected(Spawnable spawnable)
+    private void OnCharacterSelected(Character character)
     {
-        SelectedSpawnable = spawnable;
-        selectedSave.LoadSpawnable(spawnable);
-        onSpawnableSelected?.Invoke(spawnable);
+        SelectedCharacter = character;
+        selectedSave.LoadSpawnable(character);
+        onCharacterSelected?.Invoke(character);
     }
 }

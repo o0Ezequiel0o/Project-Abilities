@@ -9,20 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77f7f6eb3c69c5d44aa5fc6af4598fd6, type: 3}
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
   m_Name: Golem
-  m_EditorClassIdentifier: Assembly-CSharp::Spawnable
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Golem
-  <Description>k__BackingField: 'The <b>Golem</b> is a masive heavy and durable armor driven by an elite pilot. He dominates the battlefield with devastating area damage from his <b>Titan Slam</b> and draws enemies into his kill zone with <b>Stomp</b>. Packing built-in synergy, his maximum health directly scales both his <b>Titan Slam</b> skill and healing capabilities. '
+  <Description>k__BackingField: The <b>Golem</b> is a masive heavy and durable armor driven by an elite pilot. He dominates the battlefield with devastating area damage from his <b>Titan Slam</b> and draws enemies into his kill zone with <b>Stomp</b>. Packing built-in synergy, his maximum health directly scales both his <b>Titan Slam</b> skill and healing capabilities.
+  <Prefab>k__BackingField: {fileID: 1598369190796950191, guid: facd893b9fabb9a4d958db2fd152ffdd, type: 3}
+  <MinDifficulty>k__BackingField: 0
+  <MaxDifficulty>k__BackingField: Infinity
+  <Weight>k__BackingField: 1
+  <Cost>k__BackingField: 1
   <DurabilityRating>k__BackingField: 90
   <OffensiveRating>k__BackingField: 30
   <DefensiveRating>k__BackingField: 35
   <MobilityRating>k__BackingField: 3
   <AoeRating>k__BackingField: 50
   <EffectRating>k__BackingField: 30
-  <Prefab>k__BackingField: {fileID: 1598369190796950191, guid: facd893b9fabb9a4d958db2fd152ffdd, type: 3}
-  <MinDifficulty>k__BackingField: 0
-  <MaxDifficulty>k__BackingField: Infinity
-  <Weight>k__BackingField: 1
-  <Cost>k__BackingField: 1

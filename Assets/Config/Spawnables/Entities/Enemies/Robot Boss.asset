@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
+  m_Name: Robot Boss
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
+  <Icon>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
+  <Name>k__BackingField: Robot Boss
+  <Description>k__BackingField: 
+  <Prefab>k__BackingField: {fileID: 2035406437750988939, guid: f6a5c32cc6cbdab4090f30cd147952a4, type: 3}
+  <MinDifficulty>k__BackingField: 0
+  <MaxDifficulty>k__BackingField: Infinity
+  <Weight>k__BackingField: 1
+  <Cost>k__BackingField: 4
+  <DurabilityRating>k__BackingField: 0
+  <OffensiveRating>k__BackingField: 0
+  <DefensiveRating>k__BackingField: 0
+  <MobilityRating>k__BackingField: 0
+  <AoeRating>k__BackingField: 0
+  <EffectRating>k__BackingField: 0

@@ -8,7 +8,7 @@ namespace Zeke.Modding
     public class Core : Mod
     {
         [SerializeField] private List<ItemData> items;
-        [SerializeField] private List<Spawnable> enemies;
+        [SerializeField] private List<Character> enemies;
         [SerializeField] private List<GameLevel> levels;
 
         public override void OnRunStart()

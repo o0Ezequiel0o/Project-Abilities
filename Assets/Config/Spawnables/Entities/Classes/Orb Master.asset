@@ -9,20 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77f7f6eb3c69c5d44aa5fc6af4598fd6, type: 3}
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
   m_Name: Orb Master
-  m_EditorClassIdentifier: Assembly-CSharp::Spawnable
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 21300000, guid: da67f43eb370b6a409bee45bdeda3d39, type: 3}
   <Name>k__BackingField: Orb Master
   <Description>k__BackingField: 
+  <Prefab>k__BackingField: {fileID: 3025409579336626117, guid: 11e5a1ed8f215244889b12c10b7a320c, type: 3}
+  <MinDifficulty>k__BackingField: 0
+  <MaxDifficulty>k__BackingField: Infinity
+  <Weight>k__BackingField: 1
+  <Cost>k__BackingField: 1
   <DurabilityRating>k__BackingField: 30
   <OffensiveRating>k__BackingField: 65
   <DefensiveRating>k__BackingField: 20
   <MobilityRating>k__BackingField: 10
   <AoeRating>k__BackingField: 40
   <EffectRating>k__BackingField: 80
-  <Prefab>k__BackingField: {fileID: 3025409579336626117, guid: 11e5a1ed8f215244889b12c10b7a320c, type: 3}
-  <MinDifficulty>k__BackingField: 0
-  <MaxDifficulty>k__BackingField: Infinity
-  <Weight>k__BackingField: 1
-  <Cost>k__BackingField: 1

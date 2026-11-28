@@ -1834,17 +1834,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6e1eacd2f30af44d9ccb93da0be6752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterSelector
-  selectedSave: {fileID: 11400000, guid: b6121ee73774aef41b2473614d9edabf, type: 2}
+  selectedSave: {fileID: 11400000, guid: 18762cb48796da0469080de7cfbdad04, type: 2}
   optionPrefab: {fileID: 5255960016588262450, guid: 9502cdf81d58e24459d8a65afcae2a62, type: 3}
   root: {fileID: 895908187}
-  spawnables:
-  - {fileID: 11400000, guid: 6a06e640983b0ca4a82b4190c604e152, type: 2}
-  - {fileID: 11400000, guid: adf9e4bf3ce8bca47a22b4f027ff9de0, type: 2}
-  - {fileID: 11400000, guid: 835ff2e9e52b4d94791a671f1e94187b, type: 2}
-  - {fileID: 11400000, guid: 5f565ccf826e60b45917abd3775cb69f, type: 2}
-  - {fileID: 11400000, guid: 9e659fe10e2ea0342ab4f608422ccf81, type: 2}
-  - {fileID: 11400000, guid: d5353a0f7d3cda2479027fc971b68f64, type: 2}
-  - {fileID: 11400000, guid: 226e3cfa1fbbee34392cc913906b6352, type: 2}
+  characters:
+  - {fileID: 11400000, guid: 29f8da30a45501142bdd57782bd44173, type: 2}
+  - {fileID: 11400000, guid: 4cce5cd0de3fc7a48b0073aa24f8d8dc, type: 2}
+  - {fileID: 11400000, guid: 2b1501d18f65c8d42a476fa07196279d, type: 2}
+  - {fileID: 11400000, guid: 1116103928e692840ba6453e80ee30fd, type: 2}
+  - {fileID: 11400000, guid: 18b76c292c7035f47a60ecf7a76999cf, type: 2}
+  - {fileID: 11400000, guid: 75aa3cd8013f9d54bacd748b2450e095, type: 2}
 --- !u!1 &1054413718
 GameObject:
   m_ObjectHideFlags: 0

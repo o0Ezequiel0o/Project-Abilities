@@ -9,20 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77f7f6eb3c69c5d44aa5fc6af4598fd6, type: 3}
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
   m_Name: Test
-  m_EditorClassIdentifier: Assembly-CSharp::Spawnable
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Test
   <Description>k__BackingField: 
+  <Prefab>k__BackingField: {fileID: 6408410254461780945, guid: b5f7255a8eaeee341a82547e16e0671d, type: 3}
+  <MinDifficulty>k__BackingField: 0
+  <MaxDifficulty>k__BackingField: Infinity
+  <Weight>k__BackingField: 1
+  <Cost>k__BackingField: 1
   <DurabilityRating>k__BackingField: 100
   <OffensiveRating>k__BackingField: 100
   <DefensiveRating>k__BackingField: 100
   <MobilityRating>k__BackingField: 100
   <AoeRating>k__BackingField: 100
   <EffectRating>k__BackingField: 100
-  <Prefab>k__BackingField: {fileID: 6408410254461780945, guid: b5f7255a8eaeee341a82547e16e0671d, type: 3}
-  <MinDifficulty>k__BackingField: 0
-  <MaxDifficulty>k__BackingField: Infinity
-  <Weight>k__BackingField: 1
-  <Cost>k__BackingField: 1

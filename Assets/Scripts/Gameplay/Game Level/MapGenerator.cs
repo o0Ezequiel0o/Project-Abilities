@@ -7,8 +7,8 @@ public class MapGenerator : MonoBehaviour
 {
     [Header("Generation")]
     [SerializeField] private int spawnCredits;
-    [SerializeField] private List<MapSpawnable> spawnables;
-    [SerializeField] private List<RequiredSpawnable> requiredSpawnables;
+    [SerializeField] private List<MapObject> mapObjects;
+    [SerializeField] private List<RequiredMapObjects> requiredMapObjects;
 
     [Header("Grid Dimentions")]
     public Vector2 gridWorldSize;
@@ -32,78 +32,78 @@ public class MapGenerator : MonoBehaviour
 
     private int currentSpawnCredits = 0;
 
-    private readonly List<MapSpawnable> affordableSpawnables = new List<MapSpawnable>();
+    private readonly List<MapObject> affordableMapObjects = new List<MapObject>();
 
     private void Awake()
     {
         currentSpawnCredits = spawnCredits;
 
         CreateGraph();
-        GenerateLoot();
+        GenerateMapObjects();
     }
 
-    private void GenerateLoot()
+    private void GenerateMapObjects()
     {
-        affordableSpawnables.AddRange(spawnables);
+        affordableMapObjects.AddRange(mapObjects);
 
-        SpawnRequiredSpawnables();
+        SpawnRequiredMapObjects();
 
-        while (affordableSpawnables.Count > 0)
+        while (affordableMapObjects.Count > 0)
         {
-            SpawnRandomSpawnable();
+            SpawnRandomMapObject();
         }
 
         generated = true;
         onLootGenerated?.Invoke();
     }
 
-    private void SpawnRandomSpawnable()
+    private void SpawnRandomMapObject()
     {
-        MapSpawnable mapSpawnable = WeightedSelect.SelectElement(affordableSpawnables);
+        MapObject mapObject = WeightedSelect.SelectElement(affordableMapObjects);
 
-        if (mapSpawnable.spawnable.Cost > currentSpawnCredits)
+        if (mapObject.Cost > currentSpawnCredits)
         {
-            affordableSpawnables.Remove(mapSpawnable);
+            affordableMapObjects.Remove(mapObject);
             return;
         }
 
-        List<Graph.Area> areas = graph.GetValidAreas(mapSpawnable.area);
+        List<Graph.Area> areas = graph.GetValidAreas(mapObject.Area);
         
         if (areas.Count <= 0)
         {
-            affordableSpawnables.Remove(mapSpawnable);
+            affordableMapObjects.Remove(mapObject);
             return;
         }
 
         Graph.Area area = areas[UnityEngine.Random.Range(0, areas.Count)];
-        SpawnSpawnable(area, mapSpawnable);
+        SpawnMapObject(area, mapObject);
     }
 
-    private void SpawnRequiredSpawnables()
+    private void SpawnRequiredMapObjects()
     {
-        for (int i = 0; i < requiredSpawnables.Count; i++)
+        for (int i = 0; i < requiredMapObjects.Count; i++)
         {
-            for (int j = 0; j < requiredSpawnables[i].amount; j++)
+            for (int j = 0; j < requiredMapObjects[i].amount; j++)
             {
-                MapSpawnable mapSpawnable = requiredSpawnables[i].mapSpawnable;
-                List<Graph.Area> areas = graph.GetValidAreas(mapSpawnable.area);
+                MapObject mapObject = requiredMapObjects[i].mapSpawnable;
+                List<Graph.Area> areas = graph.GetValidAreas(mapObject.Area);
 
                 if (areas.Count <= 0)
                 {
-                    Debug.LogWarning($"Can't spawn required spawnable {mapSpawnable.spawnable.name}", mapSpawnable.spawnable);
+                    Debug.LogWarning($"Can't spawn required spawnable {mapObject.name}", mapObject);
                     return;
                 }
 
                 Graph.Area area = areas[UnityEngine.Random.Range(0, areas.Count)];
-                SpawnSpawnable(area, mapSpawnable);
+                SpawnMapObject(area, mapObject);
             }
         }
     }
 
-    private void SpawnSpawnable(Graph.Area area, MapSpawnable mapSpawnable)
+    private void SpawnMapObject(Graph.Area area, MapObject mapObject)
     {
-        Instantiate(mapSpawnable.spawnable.Prefab, area.center, Quaternion.identity, transform);
-        currentSpawnCredits -= mapSpawnable.spawnable.Cost;
+        Instantiate(mapObject.Prefab, area.center, Quaternion.identity, transform);
+        currentSpawnCredits -= mapObject.Cost;
         graph.BlockArea(area);
     }
 
@@ -114,23 +114,14 @@ public class MapGenerator : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        if (!drawGizmos || !Application.isPlaying && graph != null) return;
+        if (!drawGizmos || !Application.isPlaying || graph == null) return;
         graph.DrawGizmos();
     }
 
     [Serializable]
-    private struct MapSpawnable : IWeighted
+    private struct RequiredMapObjects
     {
-        public Spawnable spawnable;
-        public Vector2 area;
-
-        public int Weight => spawnable.Weight;
-    }
-
-    [Serializable]
-    private struct RequiredSpawnable
-    {
-        public MapSpawnable mapSpawnable;
+        public MapObject mapSpawnable;
         public int amount;
     }
 }

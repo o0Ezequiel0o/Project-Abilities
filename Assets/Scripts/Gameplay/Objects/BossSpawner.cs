@@ -10,7 +10,7 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
 
     [Space]
 
-    [field: SerializeField] private List<Spawnable> pool = new List<Spawnable>();
+    [field: SerializeField] private List<Character> pool = new List<Character>();
 
     [Header("Visual")]
     [field: SerializeField] public Sprite InteractOverlay { get; private set; }
@@ -26,8 +26,8 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
 
     public bool Interact(GameObject source)
     {
-        Spawnable spawnable = pool[Random.Range(0, pool.Count)];
-        GameObject boss = Instantiate(spawnable.Prefab, transform.position, Quaternion.identity);
+        Character character = pool[Random.Range(0, pool.Count)];
+        GameObject boss = Instantiate(character.Prefab, transform.position, Quaternion.identity);
 
         if (boss.TryGetComponent(out Damageable damageable))
         {
