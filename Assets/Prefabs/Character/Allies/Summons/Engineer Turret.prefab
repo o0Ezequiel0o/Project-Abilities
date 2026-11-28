@@ -36,6 +36,10 @@ PrefabInstance:
       propertyPath: <HealthRegen>k__BackingField.increase
       value: 0.2
       objectReference: {fileID: 0}
+    - target: {fileID: 3685242802834864705, guid: 15c47a48665e8314d8a017ae4beab109, type: 3}
+      propertyPath: healthBarPrefab
+      value: 
+      objectReference: {fileID: -5166309099191704705, guid: 7388052792a6cbc4dabd9a5403378c29, type: 3}
     - target: {fileID: 4448657880497516374, guid: 15c47a48665e8314d8a017ae4beab109, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
