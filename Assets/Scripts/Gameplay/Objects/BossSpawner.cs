@@ -8,10 +8,6 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
     [SerializeField] private Transform portalSpawn;
     [SerializeField] private GameObject portalPrefab;
 
-    [Space]
-
-    [field: SerializeField] private List<Character> pool = new List<Character>();
-
     [Header("Visual")]
     [field: SerializeField] public Sprite InteractOverlay { get; private set; }
     [field: SerializeField] public string Name { get; private set; }
@@ -26,7 +22,34 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
 
     public bool Interact(GameObject source)
     {
-        Character character = pool[Random.Range(0, pool.Count)];
+        activated = true;
+
+        GameLevel level = RunLevelHandler.Instance.CurrentLevel;
+        GameLevelInstance levelInstance = RunLevelHandler.Instance.CurrentLevelInstance;
+
+        List<Character> filter = new List<Character>(level.BossWhitelist);
+        List<Character> whitelist = new List<Character>(level.BossWhitelist);
+
+        if (level.BossWhitelist.Count == 0)
+        {
+            throw new System.Exception($"Can't spawn boss, {nameof(level.BossWhitelist)} is empty.");
+        }
+
+        EnemyRegistry.Instance.FilterCharacters(whitelist, filter, EnemyRegistry.Filter.Whitelist);
+
+        if (whitelist.Count == 0)
+        {
+            throw new System.Exception($"Can't spawn boss, {nameof(whitelist)} is empty (before filter: {level.BossWhitelist.Count}).");
+        }
+
+        GlobalEventBus.Invoke(new SpawnBossEvent(level, levelInstance, whitelist));
+
+        if (whitelist.Count == 0)
+        {
+            throw new System.Exception($"Can't spawn boss, {nameof(whitelist)} was emptied after {nameof(SpawnBossEvent)} event.");
+        }
+
+        Character character = whitelist[Random.Range(0, whitelist.Count)];
         GameObject boss = Instantiate(character.Prefab, transform.position, Quaternion.identity);
 
         if (boss.TryGetComponent(out Damageable damageable))
@@ -34,15 +57,49 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
             damageable.onDespawn += OnBossDeath;
         }
 
-        activated = true;
+        GlobalEventBus.Invoke(new SpawnedBossEvent(level, levelInstance, character, boss));
 
         return true;
     }
 
-    private void OnBossDeath(Damageable _)
+    private void OnBossDeath(Damageable damageable)
     {
         if (!Application.isPlaying || Run.IsNull) return;
+
         Instantiate(portalPrefab, portalSpawn.position, Quaternion.identity);
         GlobalEventBus.Invoke(new RunLevelHandler.LevelEndEvent());
+
+        damageable.onDespawn -= OnBossDeath;
+    }
+
+    public readonly struct SpawnBossEvent : IGlobalEvent
+    {
+        public readonly GameLevel level;
+        public readonly GameLevelInstance levelInstance;
+        public readonly List<Character> whitelistedBosses;
+
+        public SpawnBossEvent(GameLevel level, GameLevelInstance levelInstance, List<Character> whitelistedBosses)
+        {
+            this.level = level;
+            this.levelInstance = levelInstance;
+            this.whitelistedBosses = whitelistedBosses;
+        }
+    }
+
+    public readonly struct SpawnedBossEvent : IGlobalEvent
+    {
+        public readonly GameLevel level;
+        public readonly GameLevelInstance levelInstance;
+
+        public readonly Character character;
+        public readonly GameObject characterInstance;
+
+        public SpawnedBossEvent(GameLevel level, GameLevelInstance levelInstance, Character character, GameObject characterInstance)
+        {
+            this.level = level;
+            this.levelInstance = levelInstance;
+            this.character = character;
+            this.characterInstance = characterInstance;
+        }
     }
 }

@@ -19,10 +19,11 @@ MonoBehaviour:
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
   <Weight>k__BackingField: 1
-  <Cost>k__BackingField: 4
+  <Cost>k__BackingField: 50
   <DurabilityRating>k__BackingField: 0
   <OffensiveRating>k__BackingField: 0
   <DefensiveRating>k__BackingField: 0
   <MobilityRating>k__BackingField: 0
   <AoeRating>k__BackingField: 0
   <EffectRating>k__BackingField: 0
+  <IsBoss>k__BackingField: 0

@@ -9,6 +9,7 @@ public class GameLevel : ScriptableObject
 
     [Header("Progression")]
     [SerializeField] private List<GameLevel> nextLevelPool = new List<GameLevel>();
+    [SerializeField] private List<Character> bossWhitelist = new List<Character>();
     [field: SerializeField] public bool StartLevel { get; private set; } = false;
 
     [field: Space]
@@ -16,6 +17,7 @@ public class GameLevel : ScriptableObject
     [field: SerializeField] public string ID { get; private set; }
 
     public IReadOnlyList<GameLevel> NextLevelPool => nextLevelPool;
+    public IReadOnlyList<Character> BossWhitelist => bossWhitelist;
 
     public string GetNextLevel()
     {

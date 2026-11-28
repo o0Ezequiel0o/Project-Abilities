@@ -10,4 +10,7 @@ public class Character : Spawnable
     [field: SerializeField, Range(0, 100)] public int MobilityRating { get; private set; }
     [field: SerializeField, Range(0, 100)] public int AoeRating { get; private set; }
     [field: SerializeField, Range(0, 100)] public int EffectRating { get; private set; }
+
+    [field: Header("Character Settings")]
+    [field: SerializeField] public bool IsBoss { get; private set; } = false;
 }
