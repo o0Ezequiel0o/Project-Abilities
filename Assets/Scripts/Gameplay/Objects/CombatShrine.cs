@@ -1,10 +1,14 @@
+using PrimeTween;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.GlobalEventsBus;
+using Zeke.Items;
 
 public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
+    [SerializeField] protected ItemGeneratorDrops drops;
+
     [Header("Visual - Object")]
     [field: SerializeField] public Sprite InteractOverlay { get; private set; }
 
@@ -31,6 +35,8 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private List<Character> enemies;
     private Coroutine spawnCoroutine;
+
+    private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
 
     public bool CanInteract(GameObject source) => !used;
 
@@ -151,12 +157,72 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
             GlobalEventBus.Invoke(new SpawnableSpawnedEvent(enemy));
             destroyEventTracker.onDestroy += (_) => GlobalEventBus.Invoke(new SpawnableDestroyEvent(enemy));
 
+            if (enemy.TryGetComponent(out Damageable damageable))
+            {
+                spawnedCharacters.Add(damageable);
+                damageable.onDespawn += OnSpawnedEntityDeath;
+            }
+
             yield return null;
         }
+
+        if (spawnedCharacters.Count == 0)
+        {
+            Disappear();
+        }
+    }
+
+    private void OnSpawnedEntityDeath(Damageable damageable)
+    {
+        spawnedCharacters.Remove(damageable);
+
+        if (spawnedCharacters.Count == 0)
+        {
+            DropItem();
+            Disappear();
+        }
+    }
+
+    private void DropItem()
+    {
+        ItemRarity rarity = WeightedSelect.SelectElement(drops.RaritySlots).rarity;
+        ItemData randomItem = ItemRegistry.Instance.GetRandomItem(rarity, drops.Blacklist);
+
+        randomItem.CreateInWorld(transform.position, Quaternion.identity);
     }
 
     private void OnDestroy()
     {
+        if (spawnCoroutine == null) return;
         StopCoroutine(spawnCoroutine);
+    }
+
+    private void Disappear()
+    {
+        SpriteRenderer[] spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
+
+        Sequence sequence = Sequence.Create();
+
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            sequence.Insert(0f, Tween.Alpha(spriteRenderers[i], endValue: 0f, duration: 1f));
+        }
+
+        DisableColliders();
+    }
+
+    protected void DisableColliders()
+    {
+        Collider2D[] colliders = GetComponentsInChildren<Collider2D>();
+
+        for (int i = 0; i < colliders.Length; i++)
+        {
+            colliders[i].enabled = false;
+        }
+    }
+
+    protected void DestroyObject()
+    {
+        Destroy(gameObject);
     }
 }

@@ -152,12 +152,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d09b247f9ec9c9d46bac8d9c67d35a84, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zeke.Gameplay::CombatShrine
+  drops: {fileID: 11400000, guid: 32cd9b39d09399d41ad3d44ae2beeccc, type: 2}
   <InteractOverlay>k__BackingField: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   <Name>k__BackingField: Combat Shrine
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   maxSpawnables: 10
-  combatPoints: 50
-  whitelist: []
+  combatPoints: 20
+  blacklist: []
   minSpawnRadius: 0.5
   maxSpawnRadius: 1.5
   useSpawnableWeight: 0
