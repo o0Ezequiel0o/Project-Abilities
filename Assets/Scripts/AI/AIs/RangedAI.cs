@@ -3,7 +3,7 @@ using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
 using Zeke.TeamSystem;
 
-public class RangedAI : MonoBehaviour
+public class RangedAI : MonoBehaviour, IEntityController
 {
     [Header("Dependency")]
     [SerializeField] private RangedAISettings settings;
@@ -66,6 +66,11 @@ public class RangedAI : MonoBehaviour
         WindUp,
         Attack,
         Recover
+    }
+
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
     }
 
     private void Reset()

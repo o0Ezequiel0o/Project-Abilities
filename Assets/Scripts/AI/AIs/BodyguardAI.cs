@@ -4,7 +4,7 @@ using System;
 using Zeke.Abilities;
 using Zeke.TeamSystem;
 
-public class BodyguardAI : MonoBehaviour
+public class BodyguardAI : MonoBehaviour, IEntityController
 {
     [Header("Settings")]
     [SerializeField] private BodyguardAISettings settings;
@@ -15,6 +15,11 @@ public class BodyguardAI : MonoBehaviour
     public void SetProtectTarget(Transform target)
     {
         context.ProtectTarget = target;
+    }
+
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
     }
 
     private void Awake()

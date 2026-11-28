@@ -3,7 +3,7 @@ using System;
 using Zeke.Abilities;
 using Zeke.TeamSystem;
 
-public class TurretAI : MonoBehaviour
+public class TurretAI : MonoBehaviour, IEntityController
 {
     private enum TurretState
     {
@@ -44,6 +44,11 @@ public class TurretAI : MonoBehaviour
     private TurretState currentState = TurretState.Idle;
 
     private Predicate<GameObject> targetFilter;
+
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
+    }
 
     private void Reset()
     {

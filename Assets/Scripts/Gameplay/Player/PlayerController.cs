@@ -4,7 +4,7 @@ using System;
 using Zeke.Abilities;
 using System.Collections.Generic;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IEntityController
 {
     [Header("Dependencies")]
     [SerializeField] private EntityMove entityMove;
@@ -41,6 +41,11 @@ public class PlayerController : MonoBehaviour
     private readonly Dictionary<AbilityType, AbilityInput> abilityInputs = new Dictionary<AbilityType, AbilityInput>();
 
     private bool gameInputEnabled = false;
+
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
+    }
 
     private void Reset()
     {

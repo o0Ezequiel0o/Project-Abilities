@@ -4,7 +4,7 @@ using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
 using Zeke.TeamSystem;
 
-public class RobotBossAI : MonoBehaviour
+public class RobotBossAI : MonoBehaviour, IEntityController
 {
     [Header("Dependency")]
     [SerializeField] private RobotBossAISettings settings;
@@ -71,6 +71,11 @@ public class RobotBossAI : MonoBehaviour
         Attack,
         Recover,
         Track
+    }
+
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
     }
 
     public void SetTarget(Transform newTarget)

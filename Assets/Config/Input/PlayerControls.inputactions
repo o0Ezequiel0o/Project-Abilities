@@ -546,7 +546,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Open Items Menu",
+                    "name": "Toggle Items Menu",
                     "type": "Button",
                     "id": "7c5c1897-93da-43f7-b394-153e4f474991",
                     "expectedControlType": "",
@@ -1002,7 +1002,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
-                    "action": "Open Items Menu",
+                    "action": "Toggle Items Menu",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

@@ -3,7 +3,7 @@ using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
 using Zeke.TeamSystem;
 
-public class ZombieAI : MonoBehaviour
+public class ZombieAI : MonoBehaviour, IEntityController
 {
     [Header("Dependency")]
     [SerializeField] private ZombieAISettings settings;
@@ -65,6 +65,11 @@ public class ZombieAI : MonoBehaviour
         WindUp,
         Attack,
         Recover
+    }
+
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
     }
 
     private void Reset()

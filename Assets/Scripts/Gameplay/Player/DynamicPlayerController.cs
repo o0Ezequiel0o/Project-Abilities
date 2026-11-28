@@ -1,9 +1,8 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
 using Zeke.Abilities;
-using Zeke.Items;
 
-public class DynamicPlayerController : MonoBehaviour
+public class DynamicPlayerController : MonoBehaviour, IEntityController
 {
     [Header("Settings")]
     [SerializeField] private Transform center;
@@ -21,9 +20,6 @@ public class DynamicPlayerController : MonoBehaviour
     [SerializeField] private InputActionReference interactInput;
     [SerializeField] private InputActionReference exitVehicleInput;
 
-    [Header("Controls / UI")]
-    [SerializeField] private InputActionReference toggleItemsMenuInput;
-
     private EntityMove entityMove;
     private EntityAim entityAim;
 
@@ -31,7 +27,6 @@ public class DynamicPlayerController : MonoBehaviour
     private InteractionHandler interactionHandler;
 
     private VehicleHandler vehicleHandler;
-    private ItemsScreenLoader itemsRenderer;
 
     private AbilityInput primaryAbilityInput;
     private AbilityInput secondaryAbilityInput;
@@ -40,6 +35,11 @@ public class DynamicPlayerController : MonoBehaviour
 
     private bool inputEnabled = false;
 
+    public void SetActiveState(bool state)
+    {
+        enabled = state;
+    }
+
     private void Reset()
     {
         center = GetComponentInChildren<Transform>();
@@ -47,12 +47,12 @@ public class DynamicPlayerController : MonoBehaviour
 
     private void OnEnable()
     {
-        EnableInput();
+        UpdateInputState();
     }
 
     private void OnDisable()
     {
-        DisableInput();
+        UpdateInputState();
     }
 
     private void Awake()
@@ -64,15 +64,14 @@ public class DynamicPlayerController : MonoBehaviour
         interactionHandler = GetComponentInChildren<InteractionHandler>();
 
         vehicleHandler = GetComponentInChildren<VehicleHandler>();
-        itemsRenderer = GetComponentInChildren<ItemsScreenLoader>();
 
         primaryAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Primary);
         secondaryAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Secondary);
         utilityAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Utility);
         ultimateAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Ultimate);
 
-        Run.Instance.onPause += OnPaused;
-        Run.Instance.onResume += OnResumed;
+        Run.Instance.onPause += UpdateInputState;
+        Run.Instance.onResume += UpdateInputState;
     }
 
     private void Update()
@@ -90,19 +89,20 @@ public class DynamicPlayerController : MonoBehaviour
         }
     }
 
-    private void OnPaused()
+    private void UpdateInputState()
     {
-        if (enabled)
-        {
-            DisableInput();
-        }
-    }
+        bool newInputState = !Run.Instance.IsPaused && enabled;
 
-    private void OnResumed()
-    {
-        if (enabled)
+        if (inputEnabled != newInputState)
         {
-            EnableInput();
+            if (inputEnabled)
+            {
+                EnableInput();
+            }
+            else
+            {
+                DisableInput();
+            }
         }
     }
 
@@ -135,11 +135,6 @@ public class DynamicPlayerController : MonoBehaviour
         if (vehicleHandler != null)
         {
             exitVehicleInput.action.performed += OnExitVehicleInputPerformed;
-        }
-
-        if (itemsRenderer != null)
-        {
-            toggleItemsMenuInput.action.performed += OnToggleItemsMenuInputPerformed;
         }
 
         inputEnabled = true;
@@ -178,11 +173,6 @@ public class DynamicPlayerController : MonoBehaviour
             exitVehicleInput.action.performed -= OnExitVehicleInputPerformed;
         }
 
-        if (itemsRenderer != null)
-        {
-            toggleItemsMenuInput.action.performed -= OnToggleItemsMenuInputPerformed;
-        }
-
         inputEnabled = false;
     }
 
@@ -217,10 +207,5 @@ public class DynamicPlayerController : MonoBehaviour
     private void OnExitVehicleInputPerformed(InputAction.CallbackContext context)
     {
         vehicleHandler.ExitVehicle();
-    }
-
-    private void OnToggleItemsMenuInputPerformed(InputAction.CallbackContext context)
-    {
-        itemsRenderer.ToggleGraphicVisibility();
     }
 }
