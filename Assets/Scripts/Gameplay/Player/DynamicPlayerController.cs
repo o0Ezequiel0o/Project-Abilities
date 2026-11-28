@@ -91,11 +91,13 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void UpdateInputState()
     {
+        if (Run.IsNull) return;
+
         bool newInputState = !Run.Instance.IsPaused && enabled;
 
         if (inputEnabled != newInputState)
         {
-            if (inputEnabled)
+            if (newInputState)
             {
                 EnableInput();
             }
