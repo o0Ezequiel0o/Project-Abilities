@@ -36,6 +36,12 @@ public abstract class Laser : MonoBehaviour
         this.damageCooldown = damageCooldown;
     }
 
+    public void UpdateRenderingOnly(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
+    {
+        float distance = GetLaserDistance(position, direction, radius, maxRange);
+        UpdateLaserRendering(position, rotation, direction, radius, distance);
+    }
+
     public void UpdateLaser(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
     {
         if (source == null) throw new System.Exception($"Laser source is null, perhaps you forgot to call {nameof(SetLaserValues)}?");
@@ -102,6 +108,40 @@ public abstract class Laser : MonoBehaviour
 
         impactInstance.transform.position = position + (distance * direction);
         impactInstance.transform.localScale = 2.5f * radius * Vector2.one;
+    }
+
+    private float GetLaserDistance(Vector3 position, Vector3 direction, float radius, float maxRange)
+    {
+        hits.Clear();
+
+        int targetsPierced = 0;
+
+        ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = hitLayers | blockLayers, useLayerMask = true };
+        Physics2D.CircleCast(position, radius, direction, contactFilter, hits, maxRange);
+
+        for (int i = 0; i < hits.Count; i++)
+        {
+            GameObject hitObject = hits[i].collider.gameObject;
+
+            if (hitObject == source) continue;
+
+            if (InLayerMask(hitObject, blockLayers))
+            {
+                return Vector2.Distance(position, hits[i].point);
+            }
+
+            if (InLayerMask(hitObject, hitLayers))
+            {
+                targetsPierced += 1;
+
+                if (targetsPierced > maxPierce)
+                {
+                    return Vector2.Distance(position, hits[i].point);
+                }
+            }
+        }
+
+        return maxRange;
     }
 
     private void Awake()
