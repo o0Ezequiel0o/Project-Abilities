@@ -1,18 +1,21 @@
 using UnityEngine;
 using System;
 
-public class GraphicVisibilityTracker : MonoBehaviour
+namespace Zeke.UI
 {
-    public event Action OnEnabled;
-    public event Action OnDisabled;
-
-    private void OnEnable()
+    public class GraphicVisibilityTracker : MonoBehaviour
     {
-        OnEnabled?.Invoke();
-    }
+        public event Action OnEnabled;
+        public event Action OnDisabled;
 
-    private void OnDisable()
-    {
-        OnDisabled?.Invoke();
+        private void OnEnable()
+        {
+            OnEnabled?.Invoke();
+        }
+
+        private void OnDisable()
+        {
+            OnDisabled?.Invoke();
+        }
     }
 }

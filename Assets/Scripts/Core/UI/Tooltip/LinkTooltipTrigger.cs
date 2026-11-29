@@ -1,7 +1,6 @@
 using UnityEngine;
-using Zeke.Tooltips;
 
-namespace Zeke.Abilities
+namespace Zeke.Tooltips
 {
     [RequireComponent(typeof(ILinkHoverHandler))]
     public class LinkTooltipTrigger : MonoBehaviour
