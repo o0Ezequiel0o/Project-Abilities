@@ -12,7 +12,5 @@ namespace Zeke.Abilities
         {
             this.abilityType = abilityType;
         }
-
-        public AbilityLock() { }
     }
 }

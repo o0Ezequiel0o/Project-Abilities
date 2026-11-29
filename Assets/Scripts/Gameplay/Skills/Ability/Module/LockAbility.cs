@@ -8,11 +8,12 @@ namespace Zeke.Abilities.Modules
 
         private AbilityController controller;
 
-        private readonly AbilityLock abilityLock = new AbilityLock();
+        private readonly AbilityLock abilityLock;
 
         public LockAbility(LockAbilityData data)
         {
             this.data = data;
+            abilityLock = new AbilityLock(data.AbilityType);
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
