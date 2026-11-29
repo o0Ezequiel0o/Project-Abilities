@@ -7,12 +7,9 @@ using Zeke.Stats;
 
 public class EngineerExosuit : Exosuit
 {
-    [Header("Engineer Exosuit Dependency")]
-    [SerializeField] private ItemHandler itemHandler;
-
     [Header("Abilities")]
     [SerializeField] private Dictionary<AbilityType, AbilityData> suitAbilities;
-    [SerializeField] private List<AbilityLock> abilityLocks;
+    [SerializeField] private AbilityLock abilityLock;
 
     [Header("Stats")]
     [SerializeField] private float flatMoveSpeedBoost = 0f;
@@ -89,10 +86,7 @@ public class EngineerExosuit : Exosuit
     {
         if (source.TryGetComponent(out AbilityController abilityController))
         {
-            for (int i = 0; i < abilityLocks.Count; i++)
-            {
-                abilityController.AddAbilityLock(abilityLocks[i]);
-            }
+            abilityController.AddAbilityLock(abilityLock);
         }
     }
 
@@ -100,10 +94,7 @@ public class EngineerExosuit : Exosuit
     {
         if (source.TryGetComponent(out AbilityController abilityController))
         {
-            for (int i = 0; i < abilityLocks.Count; i++)
-            {
-                abilityController.RemoveAbilityLock(abilityLocks[i]);
-            }
+            abilityController.RemoveAbilityLock(abilityLock);
         }
     }
 }

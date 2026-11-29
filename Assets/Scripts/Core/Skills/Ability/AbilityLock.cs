@@ -1,16 +1,27 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 namespace Zeke.Abilities
 {
     [Serializable]
     public class AbilityLock
     {
-        [SerializeField] public AbilityType abilityType;
+        [SerializeField] private List<AbilityType> abilityTypes = new List<AbilityType>();
 
-        public AbilityLock(AbilityType abilityType)
+        public IReadOnlyList<AbilityType> AbilityTypes => abilityTypes;
+
+        public AbilityLock(params AbilityType[] abilityTypes)
         {
-            this.abilityType = abilityType;
+            if (abilityTypes == null) return;
+
+            for (int i = 0; i < abilityTypes.Length; i++)
+            {
+                if (!this.abilityTypes.Contains(abilityTypes[i]))
+                {
+                    this.abilityTypes.Add(abilityTypes[i]);
+                }      
+            }
         }
     }
 }

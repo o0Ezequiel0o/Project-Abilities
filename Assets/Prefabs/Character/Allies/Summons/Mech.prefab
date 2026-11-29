@@ -187,10 +187,8 @@ MonoBehaviour:
   suitAbilities:
   - key: 0
     value: {fileID: 11400000, guid: 58a2ac7f0276c654085da7e59258168e, type: 2}
-  abilityLocks:
-  - abilityType: 1
-  - abilityType: 2
-  - abilityType: 3
+  abilityLock:
+    abilityTypes: 0200000003000000i
   flatMoveSpeedBoost: 2
   moveSpeedMultiplier: 1
 --- !u!114 &1735273188120366476
