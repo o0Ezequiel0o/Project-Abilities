@@ -143,7 +143,7 @@ public class LevelSpawnableSpawner : MonoBehaviour
             destroyEventTracker = characterInstance.AddComponent<DestroyEventTracker>();
         }
 
-        destroyEventTracker.onDestroy += OnSpawnableDeath;
+        destroyEventTracker.OnDestroyed += OnSpawnableDeath;
         aliveCharacters.Add(characterInstance);
         currentPoints -= cachedCharacter.Cost;
 

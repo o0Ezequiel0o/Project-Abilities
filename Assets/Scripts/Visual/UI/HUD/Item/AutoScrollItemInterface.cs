@@ -35,12 +35,12 @@ namespace Zeke.Items
 
         private void OnEnable()
         {
-            itemsInterface.onItemModified += OnItemModified;
+            itemsInterface.OnItemModified += OnItemModified;
         }
 
         private void OnDisable()
         {
-            itemsInterface.onItemModified -= OnItemModified;
+            itemsInterface.OnItemModified -= OnItemModified;
         }
 
         protected override void Update()

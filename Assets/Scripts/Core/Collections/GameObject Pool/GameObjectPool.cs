@@ -45,8 +45,8 @@ namespace Zeke.PoolableGameObjects
                 {
                     busy.RemoveAt(i);
 
-                    poolable.onRelease -= Release;
-                    poolable.onDestroy -= Remove;
+                    poolable.OnRelease -= Release;
+                    poolable.OnDestroyed -= Remove;
 
                     break;
                 }
@@ -127,8 +127,8 @@ namespace Zeke.PoolableGameObjects
             {
                 free.Push(new ComponentGameObjectLink(component, poolableGameObject));
 
-                poolableGameObject.onRelease += Release;
-                poolableGameObject.onDestroy += Remove;
+                poolableGameObject.OnRelease += Release;
+                poolableGameObject.OnDestroyed += Remove;
 
                 return true;
             }
@@ -143,8 +143,8 @@ namespace Zeke.PoolableGameObjects
                 ComponentGameObjectLink linkedGO = free.Pop();
                 if (linkedGO.poolableGameObject == null) continue;
 
-                linkedGO.poolableGameObject.onDestroy -= Remove;
-                linkedGO.poolableGameObject.onRelease -= Release;
+                linkedGO.poolableGameObject.OnDestroyed -= Remove;
+                linkedGO.poolableGameObject.OnRelease -= Release;
 
                 linkedGO.poolableGameObject.OnPoolDestroyed();
             }
@@ -153,8 +153,8 @@ namespace Zeke.PoolableGameObjects
             {
                 if (busy[i].poolableGameObject == null) continue;
 
-                busy[i].poolableGameObject.onDestroy -= Remove;
-                busy[i].poolableGameObject.onRelease -= Release;
+                busy[i].poolableGameObject.OnDestroyed -= Remove;
+                busy[i].poolableGameObject.OnRelease -= Release;
 
                 busy[i].poolableGameObject.OnPoolDestroyed();
             }

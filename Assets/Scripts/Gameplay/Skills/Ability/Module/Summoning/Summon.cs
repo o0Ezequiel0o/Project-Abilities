@@ -84,7 +84,7 @@ namespace Zeke.Abilities.Modules.Summoning
                 trackSummonDestruction = summonInstance.AddComponent<DestroyEventTracker>();
             }
 
-            trackSummonDestruction.onDestroy += OnSummonDestroyed;
+            trackSummonDestruction.OnDestroyed += OnSummonDestroyed;
         }
 
         protected bool IsBlocked(Vector3 position, float radius, LayerMask layers)

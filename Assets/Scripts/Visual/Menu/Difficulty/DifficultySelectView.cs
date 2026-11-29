@@ -11,7 +11,7 @@ public class DifficultySelectView : MonoBehaviour
 
     private void Awake()
     {
-        difficultySelector.onDifficultySelected += UpdateDisplay;
+        difficultySelector.OnDifficultySelected += UpdateDisplay;
     }
 
     private void UpdateDisplay(GameDifficulty gameDifficulty)

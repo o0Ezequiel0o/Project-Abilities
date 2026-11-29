@@ -8,9 +8,9 @@ namespace Zeke.Tooltips
     [RequireComponent(typeof(TMP_Text))]
     public class HoverLinkHandlerTMPro : MonoBehaviour, ILinkHoverHandler
     {
-        public Action<LinkHoverEventInfo> OnHoverEnterLink { get; set; }
-        public Action<LinkHoverEventInfo> OnHoverStayLink { get; set; }
-        public Action<LinkHoverEventInfo> OnHoverExitLink { get; set; }
+        public event Action<LinkHoverEventInfo> OnHoverEnterLink;
+        public event Action<LinkHoverEventInfo> OnHoverStayLink;
+        public event Action<LinkHoverEventInfo> OnHoverExitLink;
 
         private RectTransform rectTransform;
         private TMP_Text tmpText;

@@ -12,12 +12,12 @@ public class AbilityScreenLoader : MonoBehaviour
 
     private void Awake()
     {
-        Run.Instance.onPlayerAdded += OnPlayerAdded;
+        Run.Instance.OnPlayerAdded += OnPlayerAdded;
     }
 
     private void OnPlayerAdded(Player newPlayer)
     {
-        Run.Instance.onPlayerAdded -= OnPlayerAdded;
+        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
 
         playerHasRequiredComponents = newPlayer.TryGetComponent(out abilityController);
 
@@ -37,10 +37,10 @@ public class AbilityScreenLoader : MonoBehaviour
 
     private void SubscribeToEvents()
     {
-        abilityController.onAbilityAdded += window.AddAbilitySlot;
-        abilityController.onAbilityRemoved += window.RemoveAbilitySlot;
+        abilityController.OnAbilityAdded += window.AddAbilitySlot;
+        abilityController.OnAbilityRemoved += window.RemoveAbilitySlot;
 
-        abilityController.onAbilityOverriden += OnAbilityOverriden;
+        abilityController.OnAbilityOverriden += OnAbilityOverriden;
     }
 
     private void UpdateSkillsInterface()

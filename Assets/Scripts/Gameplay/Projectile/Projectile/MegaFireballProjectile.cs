@@ -128,7 +128,7 @@ public class MegaFireballProjectile : DamageProjectileBase
 
         if (activeFireballs.Count <= 0)
         {
-            PoolableReady?.Invoke(this);
+            InvokePoolableReady();
         }
     }
 }

@@ -33,8 +33,8 @@ public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolab
 
     public virtual Vector3 Direction { get; protected set; }
 
-    public Action<IPoolableGameObjectConfirmator> PoolableReady { get; set; }
-    public Action<IPoolableGameObjectConfirmator> PoolableBusy { get; set; }
+    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
+    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
 
     protected readonly QuickLookupList<GameObject, IProjectileTrigger> objectsNotExited = new QuickLookupList<GameObject, IProjectileTrigger>();
     protected readonly HashSet<GameObject> objectsHit = new HashSet<GameObject>();
@@ -65,6 +65,9 @@ public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolab
             return hitLayer | blockLayer;
         }
     }
+
+    protected void InvokePoolableReady() => PoolableReady?.Invoke(this);
+    protected void InvokePoolableBusy() => PoolableBusy?.Invoke(this);
 
     public virtual void OnSentToPool() { }
 
@@ -245,7 +248,7 @@ public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolab
         {
             if (objectsNotExited.TryGetValueByIndex(i, out IProjectileTrigger projectileDetector))
             {
-                projectileDetector?.OnProjectileExit(this);
+                projectileDetector?.Exit(this);
             }
         }
     }
@@ -258,7 +261,7 @@ public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolab
             {
                 if (objectsNotExited.TryGetValueByIndex(i, out IProjectileTrigger projectileTrigger))
                 {
-                    projectileTrigger?.OnProjectileExit(this);
+                    projectileTrigger?.Exit(this);
                 }
 
                 objectsNotExited.RemoveAt(i);
@@ -293,7 +296,7 @@ public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolab
             {
                 if (objectHit.TryGetComponent(out IProjectileTrigger projectileTrigger))
                 {
-                    projectileTrigger.OnProjectileEnter(this);
+                    projectileTrigger.Enter(this);
                 }
 
                 objectsNotExited.Add(objectHit, projectileTrigger);

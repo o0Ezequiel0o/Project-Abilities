@@ -19,8 +19,8 @@ namespace Zeke.UI
         public Func<bool> canOpen;
         public Func<bool> canClose;
 
-        public Action<UIWindow> onWindowOpened;
-        public Action<UIWindow> onWindowClosed;
+        public event Action<UIWindow> OnWindowOpened;
+        public event Action<UIWindow> OnWindowClosed;
 
         private GraphicVisibilityTracker graphicVisibilityTracker;
 
@@ -124,26 +124,26 @@ namespace Zeke.UI
         {
             if (graphicVisibilityTracker == null) return;
 
-            graphicVisibilityTracker.onEnable += TriggerGraphicEnabledEvents;
-            graphicVisibilityTracker.onDisable += TriggerGraphicDisabledEvents;
+            graphicVisibilityTracker.OnEnabled += TriggerGraphicEnabledEvents;
+            graphicVisibilityTracker.OnDisabled += TriggerGraphicDisabledEvents;
         }
 
         private void OnDisable()
         {
             if (graphicVisibilityTracker == null) return;
 
-            graphicVisibilityTracker.onEnable -= TriggerGraphicEnabledEvents;
-            graphicVisibilityTracker.onDisable -= TriggerGraphicDisabledEvents;
+            graphicVisibilityTracker.OnEnabled -= TriggerGraphicEnabledEvents;
+            graphicVisibilityTracker.OnDisabled -= TriggerGraphicDisabledEvents;
         }
 
         private void TriggerGraphicEnabledEvents()
         {
-            onWindowOpened?.Invoke(this);
+            OnWindowOpened?.Invoke(this);
         }
 
         private void TriggerGraphicDisabledEvents()
         {
-            onWindowClosed?.Invoke(this);
+            OnWindowClosed?.Invoke(this);
         }
 
         private enum VisibilityState

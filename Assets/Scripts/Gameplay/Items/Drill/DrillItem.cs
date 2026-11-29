@@ -52,7 +52,7 @@ namespace Zeke.Items
             else
             {
                 increasedDamage.Add(damageEvent.Receiver, data.FlatMultDamage.GetValue(stacks));
-                damageEvent.Receiver.onDespawn += OnDamageableDeath;
+                damageEvent.Receiver.OnDespawn += OnDamageableDeath;
             }
 
             damageEvent.Multiplier.ApplyFlatModifier(increasedDamage[damageEvent.Receiver]);

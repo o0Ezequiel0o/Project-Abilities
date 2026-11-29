@@ -20,7 +20,7 @@ public class CharacterSelector : MonoBehaviour
 
     public Character SelectedCharacter { get; private set; }
 
-    public Action<Character> onCharacterSelected;
+    public event Action<Character> OnCharacterSelected;
 
     private void Awake()
     {
@@ -29,7 +29,7 @@ public class CharacterSelector : MonoBehaviour
             UIWindow window = Instantiate(optionPrefab, root);
 
             Character character = characters[i];
-            window.TryGetElement<Button>("Button").onClick.AddListener(() => OnCharacterSelected(character));
+            window.TryGetElement<Button>("Button").onClick.AddListener(() => SelectCharacter(character));
         }
     }
 
@@ -37,14 +37,14 @@ public class CharacterSelector : MonoBehaviour
     {
         if (SelectedCharacter == null && characters.Count > 0)
         {
-            OnCharacterSelected(characters[0]);
+            SelectCharacter(characters[0]);
         }
     }
 
-    private void OnCharacterSelected(Character character)
+    private void SelectCharacter(Character character)
     {
         SelectedCharacter = character;
         selectedSave.LoadSpawnable(character);
-        onCharacterSelected?.Invoke(character);
+        OnCharacterSelected?.Invoke(character);
     }
 }

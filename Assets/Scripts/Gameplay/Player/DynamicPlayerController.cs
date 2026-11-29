@@ -70,8 +70,8 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
         utilityAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Utility);
         ultimateAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Ultimate);
 
-        Run.Instance.onPause += UpdateInputState;
-        Run.Instance.onResume += UpdateInputState;
+        Run.Instance.OnPause += UpdateInputState;
+        Run.Instance.OnResume += UpdateInputState;
     }
 
     private void Update()

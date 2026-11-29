@@ -27,7 +27,7 @@ namespace Zeke.Abilities.Modules.Stats
 
             if (statReference != null)
             {
-                statReference.onValueChanged += UpdateMultiplier;
+                statReference.OnValueChanged += UpdateMultiplier;
             }
         }
 

@@ -29,7 +29,7 @@ public class MapSpawnpoint : Spawnpoint
         }
         else
         {
-            mapGenerator.onLootGenerated += OnLootGenerated;
+            mapGenerator.OnLootGenerated += OnLootGenerated;
         }
     }
 

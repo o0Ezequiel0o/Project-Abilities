@@ -28,18 +28,18 @@ namespace Zeke.Abilities.Ascendancy
 
         private void Awake()
         {
-            Run.Instance.onPlayerAdded += OnPlayerAdded;
+            Run.Instance.OnPlayerAdded += OnPlayerAdded;
         }
 
         private void OnPlayerAdded(Player newPlayer)
         {
-            Run.Instance.onPlayerAdded -= OnPlayerAdded;
+            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
 
             bool playerHasRequiredComponents = newPlayer.TryGetComponent(out ascendancyHandler);
 
             if (!playerHasRequiredComponents) return;
 
-            ascendancyHandler.onAscendancyReady += OnAscendancyReady;
+            ascendancyHandler.OnAscendancyReady += OnAscendancyReady;
         }
 
         private void CreateOptionsWindow()

@@ -4,7 +4,7 @@ namespace Zeke.PoolableGameObjects
 {
     public interface IPoolableGameObjectConfirmator
     {
-        public Action<IPoolableGameObjectConfirmator> PoolableReady { get; set; }
-        public Action<IPoolableGameObjectConfirmator> PoolableBusy { get; set; }
+        public event Action<IPoolableGameObjectConfirmator> PoolableReady;
+        public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
     }
 }

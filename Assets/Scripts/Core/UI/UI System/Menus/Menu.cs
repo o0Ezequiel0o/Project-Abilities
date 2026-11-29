@@ -9,8 +9,8 @@ namespace Zeke.UI.MenuManagment
         [field: SerializeField] public MenuIdentifier Identifier { get; private set; }
         [field: SerializeField] public UIWindow Window { get; private set; }
 
-        public Action<Menu> onMenuOpened;
-        public Action<Menu> onMenuClosed;
+        public event Action<Menu> OnMenuOpened;
+        public event Action<Menu> OnMenuClosed;
 
         private void Reset()
         {
@@ -19,8 +19,8 @@ namespace Zeke.UI.MenuManagment
 
         private void Awake()
         {
-            Window.onWindowOpened += OnWindowOpened;
-            Window.onWindowClosed += OnWindowClosed;
+            Window.OnWindowOpened += OnWindowOpened;
+            Window.OnWindowClosed += OnWindowClosed;
 
             Window.canOpen += CanOpen;
             Window.canClose += CanClose;
@@ -37,8 +37,8 @@ namespace Zeke.UI.MenuManagment
             MenuManager.Instance.UnregisterMenu(this);
         }
 
-        private void OnWindowOpened(UIWindow window) => onMenuOpened.Invoke(this);
-        private void OnWindowClosed(UIWindow window) => onMenuClosed.Invoke(this);
+        private void OnWindowOpened(UIWindow window) => OnMenuOpened.Invoke(this);
+        private void OnWindowClosed(UIWindow window) => OnMenuClosed.Invoke(this);
 
         private bool CanOpen() => MenuManager.Instance.CanOpen(this);
         private bool CanClose() => MenuManager.Instance.CanClose(this);

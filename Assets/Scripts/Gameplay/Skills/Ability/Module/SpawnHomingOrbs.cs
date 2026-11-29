@@ -46,7 +46,7 @@ namespace Zeke.Abilities.Modules
             this.source = source;
 
             spinnerInstance = new Spinner<HomingOrbProjectile>();
-            spinnerInstance.onInitialization += OnSpinnerInitialization;
+            spinnerInstance.OnInitialization += OnSpinnerInitialization;
         }
 
         public override bool CanActivate() => true;

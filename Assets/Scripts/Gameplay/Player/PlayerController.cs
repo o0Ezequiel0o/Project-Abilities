@@ -85,8 +85,8 @@ public class PlayerController : MonoBehaviour, IEntityController
         abilityInputs.Add(AbilityType.Utility, new AbilityInput(abilityController.TryUseAbility, AbilityType.Utility));
         abilityInputs.Add(AbilityType.Ultimate, new AbilityInput(abilityController.TryUseAbility, AbilityType.Ultimate));
 
-        Run.Instance.onPause += OnPaused;
-        Run.Instance.onResume += OnResumed;
+        Run.Instance.OnPause += OnPaused;
+        Run.Instance.OnResume += OnResumed;
     }
 
     private void OnDestroy()
@@ -95,8 +95,8 @@ public class PlayerController : MonoBehaviour, IEntityController
 
         if (Run.IsNull) return;
 
-        Run.Instance.onPause -= OnPaused;
-        Run.Instance.onResume -= OnResumed;
+        Run.Instance.OnPause -= OnPaused;
+        Run.Instance.OnResume -= OnResumed;
     }
 
     private void Update()
@@ -141,7 +141,7 @@ public class PlayerController : MonoBehaviour, IEntityController
         interactInput.action.started += OnInteractionInputPerformed;
         exitVehicleInput.action.performed += OnExitVehicleInputPerformed;
 
-        abilityController.onAbilityOverriden += ResetInputState;
+        abilityController.OnAbilityOverriden += ResetInputState;
 
         gameInputEnabled = true;
     }
@@ -164,7 +164,7 @@ public class PlayerController : MonoBehaviour, IEntityController
         interactInput.action.started -= OnInteractionInputPerformed;
         exitVehicleInput.action.performed -= OnExitVehicleInputPerformed;
 
-        abilityController.onAbilityOverriden -= ResetInputState;
+        abilityController.OnAbilityOverriden -= ResetInputState;
 
         entityMove.StopMoving();
         gameInputEnabled = false;

@@ -32,10 +32,10 @@ namespace Zeke.Items
 
             extraTomeExperience = data.ExtraMultPerTome.GetValue(GetTomesAmount());
 
-            itemHandler.onItemAdded += OnItemAdded;
-            itemHandler.onItemRemoved += OnItemRemoved;
-            itemHandler.onStacksAdded += OnItemStacksUpdated;
-            itemHandler.onStacksRemoved += OnItemStacksUpdated;
+            itemHandler.OnItemAdded += OnItemAdded;
+            itemHandler.OnItemRemoved += OnItemRemoved;
+            itemHandler.OnStacksAdded += OnItemStacksUpdated;
+            itemHandler.OnStacksRemoved += OnItemStacksUpdated;
         }
 
         public override void OnRemoved()
@@ -45,10 +45,10 @@ namespace Zeke.Items
                 levelHandler.ExperienceMultiplier.RemoveMultiplier(experienceMultiplier);
             }
 
-            itemHandler.onItemAdded -= OnItemAdded;
-            itemHandler.onItemRemoved -= OnItemRemoved;
-            itemHandler.onStacksAdded -= OnItemStacksUpdated;
-            itemHandler.onStacksRemoved -= OnItemStacksUpdated;
+            itemHandler.OnItemAdded -= OnItemAdded;
+            itemHandler.OnItemRemoved -= OnItemRemoved;
+            itemHandler.OnStacksAdded -= OnItemStacksUpdated;
+            itemHandler.OnStacksRemoved -= OnItemStacksUpdated;
         }
 
         public override void OnStacksAdded(int amount)

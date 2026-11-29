@@ -39,7 +39,7 @@ namespace Zeke.Abilities.Modules
             this.controller = controller;
 
             spinnerInstance = new Spinner<T>();
-            spinnerInstance.onInitialization += OnSpinnerInitialization;
+            spinnerInstance.OnInitialization += OnSpinnerInitialization;
         }
 
         protected void InitializeSpinner(float distance, float speed, int amount)

@@ -11,19 +11,19 @@ public class InteractableTooltipScreenLoader : MonoBehaviour
 
     private void Awake()
     {
-        Run.Instance.onPlayerAdded += OnPlayerAdded;
+        Run.Instance.OnPlayerAdded += OnPlayerAdded;
     }
 
     private void OnPlayerAdded(Player newPlayer)
     {
-        Run.Instance.onPlayerAdded -= OnPlayerAdded;
+        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
 
         bool playerHasRequiredComponents = newPlayer.TryGetComponent(out interactionHandler);
 
         if (!playerHasRequiredComponents) return;
 
-        interactionHandler.onInteractableSelected += OnInteractableSelected;
-        interactionHandler.onInteractableUnselected += OnInteractableUnselected;
+        interactionHandler.OnInteractableSelected += OnInteractableSelected;
+        interactionHandler.OnInteractableUnselected += OnInteractableUnselected;
     }
 
     public void OnInteractableSelected(GameObject interactable)

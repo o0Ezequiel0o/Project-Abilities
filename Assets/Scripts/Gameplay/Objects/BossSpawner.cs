@@ -54,7 +54,7 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
 
         if (boss.TryGetComponent(out Damageable damageable))
         {
-            damageable.onDespawn += OnBossDeath;
+            damageable.OnDespawn += OnBossDeath;
         }
 
         GlobalEventBus.Invoke(new SpawnedBossEvent(level, levelInstance, character, boss));
@@ -69,7 +69,7 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
         Instantiate(portalPrefab, portalSpawn.position, Quaternion.identity);
         GlobalEventBus.Invoke(new RunLevelHandler.LevelEndEvent());
 
-        damageable.onDespawn -= OnBossDeath;
+        damageable.OnDespawn -= OnBossDeath;
     }
 
     public readonly struct SpawnBossEvent : IGlobalEvent

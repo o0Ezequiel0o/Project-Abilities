@@ -52,7 +52,7 @@ public class SpawnableSpawner : MonoBehaviour
             destroyEventTracker = characterInstance.AddComponent<DestroyEventTracker>();
         }
 
-        destroyEventTracker.onDestroy += (_) => GlobalEventBus.Invoke(new SpawnableDestroyEvent(characterInstance));
+        destroyEventTracker.OnDestroyed += (_) => GlobalEventBus.Invoke(new SpawnableDestroyEvent(characterInstance));
         GlobalEventBus.Invoke(new SpawnableSpawnedEvent(characterInstance));
     }
 }

@@ -12,8 +12,8 @@ public abstract class Bomb : MonoBehaviour, IPoolableGameObjectConfirmator, IPoo
     [field: Header("Events")]
     [field: SerializeField] public UnityEvent<Bomb> OnDespawn { get; private set; }
 
-    public Action<IPoolableGameObjectConfirmator> PoolableReady { get; set; }
-    public Action<IPoolableGameObjectConfirmator> PoolableBusy { get; set; }
+    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
+    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
 
     protected float knockback = 0f;
     protected float armorPenetration = 0f;

@@ -53,8 +53,8 @@ public partial class Damageable : MonoBehaviour, IUpgradable
 
     public readonly OrderedAction<IKillEvent> onDeath = new OrderedAction<IKillEvent>();
 
-    public Action<Damageable> onDespawn;
-    public Action onAnyHealthUpdate;
+    public event Action<Damageable> OnDespawn;
+    public event Action OnAnyHealthUpdate;
 
     public bool Immune => immunitySources.Count > 0;
 
@@ -218,7 +218,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
 
         if (damage > 0)
         {
-            onAnyHealthUpdate?.Invoke();
+            OnAnyHealthUpdate?.Invoke();
         }
 
         return new DamageTakenInfo(healthDamage, shieldDamage);
@@ -231,7 +231,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
 
         if (healthHealed > 0)
         {
-            onAnyHealthUpdate?.Invoke();
+            OnAnyHealthUpdate?.Invoke();
         }
 
         return healthHealed;
@@ -244,7 +244,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
 
         if (shieldGained > 0)
         {
-            onAnyHealthUpdate?.Invoke();
+            OnAnyHealthUpdate?.Invoke();
         }
 
         return shieldGained;
@@ -262,8 +262,8 @@ public partial class Damageable : MonoBehaviour, IUpgradable
         IsAlive = true;
 
         MarkedForDeath = false;
-        MaxHealth.onValueChanged += SyncHealth;
-        MaxShield.onValueChanged += SyncShield;
+        MaxHealth.OnValueChanged += SyncHealth;
+        MaxShield.OnValueChanged += SyncShield;
     }
 
     private void Update()
@@ -273,7 +273,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
 
     private void OnDestroy()
     {
-        onDespawn?.Invoke(this);
+        OnDespawn?.Invoke(this);
     }
 
     private void SyncHealth(StatUpdate statUpdate)
@@ -292,7 +292,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
             _health = MaxHealth.Value;
         }
 
-        onAnyHealthUpdate?.Invoke();
+        OnAnyHealthUpdate?.Invoke();
     }
 
     private void SyncShield(StatUpdate statUpdate)
@@ -301,7 +301,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
 
         if (change == 0f) return;
 
-        onAnyHealthUpdate?.Invoke();
+        OnAnyHealthUpdate?.Invoke();
     }
 
     private void UpdateRegeneration()
@@ -319,7 +319,7 @@ public partial class Damageable : MonoBehaviour, IUpgradable
                 Shield += ShieldRegen.Value * regenTimer;
             }
 
-            onAnyHealthUpdate?.Invoke();
+            OnAnyHealthUpdate?.Invoke();
             regenTimer = 0f;
         }
     }

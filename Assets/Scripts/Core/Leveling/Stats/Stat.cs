@@ -16,15 +16,15 @@ public class Stat : IUpgradable
     public float ValueWithoutDerived => Mathf.Clamp((ScaledBaseValue + standardFlatModifier) * standardMultiplier, valueLimits.Min, valueLimits.Max);
 
     public int ValueInt => Mathf.FloorToInt(Value);
-    public float ExtraValue => (Value - ScaledBaseValue);
+    public float ExtraValue => Value - ScaledBaseValue;
 
     public int Level { get; private set; } = 1;
 
     ///<summary>When you want to read the real value of a stat.</summary>
-    public Action<StatUpdate> onValueChanged;
+    public event Action<StatUpdate> OnValueChanged;
 
     ///<summary>When you update a Derived value to avoid circular dependency (like a stat scaling based on another). Does not calculate other derived values. </summary>
-    public Action<StatUpdate> onNonDerivedValueChanged;
+    public event Action<StatUpdate> OnNonDerivedValueChanged;
 
     private float standardFlatModifier = 0f;
     private float derivedFlatModifier = 0f;
@@ -70,8 +70,8 @@ public class Stat : IUpgradable
 
         if (updated)
         {
-            onValueChanged?.Invoke(new StatUpdate(oldValue));
-            onNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
+            OnValueChanged?.Invoke(new StatUpdate(oldValue));
+            OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
         }
     }
 
@@ -92,7 +92,7 @@ public class Stat : IUpgradable
 
         if (updated)
         {
-            onValueChanged?.Invoke(new StatUpdate(oldValue));
+            OnValueChanged?.Invoke(new StatUpdate(oldValue));
         }
     }
 
@@ -108,7 +108,7 @@ public class Stat : IUpgradable
         if (!standardMultipliers.Contains(statMultiplier))
         {
             standardMultipliers.Add(statMultiplier);
-            statMultiplier.onValueChanged += RecalculateStandardMultiplierValue;
+            statMultiplier.OnValueChanged += RecalculateStandardMultiplierValue;
 
             RecalculateStandardMultiplierValue();
         }
@@ -117,7 +117,7 @@ public class Stat : IUpgradable
     public void RemoveMultiplier(Multiplier statMultiplier)
     {
         if (!standardMultipliers.Remove(statMultiplier)) return;
-        statMultiplier.onValueChanged -= RecalculateStandardMultiplierValue;
+        statMultiplier.OnValueChanged -= RecalculateStandardMultiplierValue;
 
         RecalculateStandardMultiplierValue();
     }
@@ -134,7 +134,7 @@ public class Stat : IUpgradable
         if (!derivedMultipliers.Contains(statMultiplier))
         {
             derivedMultipliers.Add(statMultiplier);
-            statMultiplier.onValueChanged += RecalculateDerivedMultiplierValue;
+            statMultiplier.OnValueChanged += RecalculateDerivedMultiplierValue;
 
             RecalculateDerivedMultiplierValue();
         }
@@ -143,7 +143,7 @@ public class Stat : IUpgradable
     public void RemoveDerivedMultiplier(Multiplier statMultiplier)
     {
         derivedMultipliers.Remove(statMultiplier);
-        statMultiplier.onValueChanged -= RecalculateDerivedMultiplierValue;
+        statMultiplier.OnValueChanged -= RecalculateDerivedMultiplierValue;
 
         RecalculateDerivedMultiplierValue();
     }
@@ -158,8 +158,8 @@ public class Stat : IUpgradable
             standardMultiplier *= standardMultipliers[i].Value;
         }
 
-        onValueChanged?.Invoke(new StatUpdate(oldValue));
-        onNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
+        OnValueChanged?.Invoke(new StatUpdate(oldValue));
+        OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
     }
 
     private void RecalculateDerivedMultiplierValue()
@@ -172,7 +172,7 @@ public class Stat : IUpgradable
             derivedMultiplier *= derivedMultipliers[i].Value;
         }
 
-        onValueChanged?.Invoke(new StatUpdate(oldValue));
+        OnValueChanged?.Invoke(new StatUpdate(oldValue));
     }
 
     public void Upgrade(int levels)
@@ -182,15 +182,15 @@ public class Stat : IUpgradable
 
         if (increase != 0f)
         {
-            onValueChanged?.Invoke(new StatUpdate(oldValue));
-            onNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
+            OnValueChanged?.Invoke(new StatUpdate(oldValue));
+            OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
         }
     }
 
     public void Clear()
     {
-        onValueChanged = null;
-        onNonDerivedValueChanged = null;
+        OnValueChanged = null;
+        OnNonDerivedValueChanged = null;
         standardMultipliers.Clear();
         derivedMultipliers.Clear();
         standardFlatModifier = 0f;
@@ -209,7 +209,7 @@ public class Stat : IUpgradable
     {
         public float Value { get; protected set; } = 1f;
 
-        public Action onValueChanged;
+        public event Action OnValueChanged;
 
         public Multiplier() : this(1f) { }
 
@@ -223,7 +223,7 @@ public class Stat : IUpgradable
             if (Value != newMultiplierValue)
             {
                 Value = newMultiplierValue;
-                onValueChanged?.Invoke();
+                OnValueChanged?.Invoke();
             }
         }
     }

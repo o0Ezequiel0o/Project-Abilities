@@ -11,19 +11,19 @@ public class HealthBarScreenLoader : MonoBehaviour
 
     private void Awake()
     {
-        Run.Instance.onPlayerAdded += OnPlayerAdded;
+        Run.Instance.OnPlayerAdded += OnPlayerAdded;
         healthBar = window.TryGetElement<ScreenHealthBar>("Health Bar");
     }
 
     private void OnPlayerAdded(Player newPlayer)
     {
-        Run.Instance.onPlayerAdded -= OnPlayerAdded;
+        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
 
         bool playerHasRequiredComponents = newPlayer.TryGetComponent(out damageable);
 
         if (!playerHasRequiredComponents) return;
 
-        damageable.onAnyHealthUpdate += UpdateBar;
+        damageable.OnAnyHealthUpdate += UpdateBar;
 
         UpdateBar();
     }

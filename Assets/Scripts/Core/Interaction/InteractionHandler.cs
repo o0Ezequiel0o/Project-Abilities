@@ -18,8 +18,8 @@ public class InteractionHandler : MonoBehaviour
 
     public GameObject SelectedInteractable => currentInteractable?.gameObject;
 
-    public Action<GameObject> onInteractableSelected;
-    public Action<GameObject> onInteractableUnselected;
+    public event Action<GameObject> OnInteractableSelected;
+    public event Action<GameObject> OnInteractableUnselected;
 
     private GameObject overlayObjectInstance;
     private InteractableData currentInteractable;
@@ -132,14 +132,14 @@ public class InteractionHandler : MonoBehaviour
         UpdateInteractableDisplay(interactableData);
         overlayObjectInstance.SetActive(true);
 
-        onInteractableSelected?.Invoke(interactableData.gameObject);
+        OnInteractableSelected?.Invoke(interactableData.gameObject);
     }
 
     private void HideInteractableOverlay(InteractableData interactableData)
     {
         overlayObjectInstance.SetActive(false);
 
-        onInteractableUnselected?.Invoke(interactableData.gameObject);
+        OnInteractableUnselected?.Invoke(interactableData.gameObject);
     }
 
     private void UpdateInteractableDisplay(InteractableData interactableData)

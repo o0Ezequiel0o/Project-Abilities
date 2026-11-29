@@ -20,8 +20,8 @@ public class AbilityDisplaySlot : MonoBehaviour, IPointerEnterHandler, IPointerE
     [SerializeField] private StatusBar cooldownBar;
     [SerializeField] private StatusBar durationBar;
 
-    public Action<AbilityDisplaySlot> onPointerEnter;
-    public Action<AbilityDisplaySlot> onPointerExit;
+    public event Action<AbilityDisplaySlot> OnPointerEntered;
+    public event Action<AbilityDisplaySlot> OnPointerExited;
 
     public Sprite Background
     {
@@ -99,11 +99,11 @@ public class AbilityDisplaySlot : MonoBehaviour, IPointerEnterHandler, IPointerE
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        onPointerEnter?.Invoke(this);
+        OnPointerEntered?.Invoke(this);
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        onPointerExit?.Invoke(this);
+        OnPointerExited?.Invoke(this);
     }
 }

@@ -8,7 +8,7 @@ public class Spinner<T> where T : Component
     public float RotationSpeed { get; set; } = 0f;
     public Transform Pivot { get; private set; }
 
-    public Action<List<T>> onInitialization;
+    public event Action<List<T>> OnInitialization;
     public GameObjectPool<T> Pool => objectPool;
 
     private readonly GameObjectPool<T> objectPool = new GameObjectPool<T>();
@@ -38,8 +38,8 @@ public class Spinner<T> where T : Component
             currentAngle += anglePerObject;
         }
 
-        onInitialization?.Invoke(spawnedObjects);
-        OnInitialization(spawnedObjects);
+        OnInitialization?.Invoke(spawnedObjects);
+        Initialize(spawnedObjects);
     }
 
     public void UpdateDistanceFromPivot(float distance)
@@ -95,7 +95,7 @@ public class Spinner<T> where T : Component
         }
     }
 
-    protected virtual void OnInitialization(List<T> spawnedObjects) { }
+    protected virtual void Initialize(List<T> spawnedObjects) { }
 
     private void CreatePivot(Transform parent)
     {

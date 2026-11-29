@@ -16,12 +16,12 @@ namespace Zeke.Abilities
         public readonly OrderedAction<IAbility> onAbilityUsed = new OrderedAction<IAbility>();
         public readonly OrderedAction<Ability.ChargeInfo> onAbilityChargesUpdated = new OrderedAction<Ability.ChargeInfo>();
 
-        public Action<IAbility> onAbilityAdded;
-        public Action<IAbility> onAbilityRemoved;
+        public event Action<IAbility> OnAbilityAdded;
+        public event Action<IAbility> OnAbilityRemoved;
 
-        public Action<AbilityOverrideData> onAbilityOverriden;
+        public event Action<AbilityOverrideData> OnAbilityOverriden;
 
-        public Action<AbilityType, bool> onUseAbility;
+        public event Action<AbilityType, bool> OnUseAbility;
 
         public IReadOnlyDictionary<AbilityType, AbilityTypeSlot> AbilityTypeSlots => abilityTypeSlots;
 
@@ -174,12 +174,12 @@ namespace Zeke.Abilities
             if (abilityTypeSlots[abilityType].Abilities.Count > 1)
             {
                 IAbility overridenAbility = abilityTypeSlots[abilityType].Abilities[^2];
-                onAbilityOverriden?.Invoke(new AbilityOverrideData(ability, overridenAbility, false));
+                OnAbilityOverriden?.Invoke(new AbilityOverrideData(ability, overridenAbility, false));
 
                 overridenAbility.Disable();
             }
 
-            onAbilityAdded?.Invoke(ability);
+            OnAbilityAdded?.Invoke(ability);
 
             return ability;
         }
@@ -193,12 +193,12 @@ namespace Zeke.Abilities
 
                 ability.Disable();
 
-                onAbilityRemoved?.Invoke(ability);
+                OnAbilityRemoved?.Invoke(ability);
                 abilityTypeSlot.Abilities.RemoveAt(index);
 
                 if (hadMultipleAbilitiesInSlot && wasCurrentAbility)
                 {
-                    onAbilityOverriden?.Invoke(new AbilityOverrideData(abilityTypeSlot.CurrentAbilitySlot, ability, true));
+                    OnAbilityOverriden?.Invoke(new AbilityOverrideData(abilityTypeSlot.CurrentAbilitySlot, ability, true));
                 }
 
                 return ability;
@@ -214,7 +214,7 @@ namespace Zeke.Abilities
                 IAbility replaceAbility = abilityTypeSlot.Abilities[index];
 
                 replaceAbility.Disable();
-                onAbilityRemoved?.Invoke(replaceAbility);
+                OnAbilityRemoved?.Invoke(replaceAbility);
 
                 IAbility newAbility = newAbilityData.CreateModularAbility(this, spawn, gameObject, replaceAbility.Type);
 
@@ -229,10 +229,10 @@ namespace Zeke.Abilities
 
                 if (abilityTypeSlot == abilityTypeSlot.CurrentAbilitySlot)
                 {
-                    onAbilityOverriden?.Invoke(new AbilityOverrideData(newAbility, replaceAbility, true));
+                    OnAbilityOverriden?.Invoke(new AbilityOverrideData(newAbility, replaceAbility, true));
                 }
 
-                onAbilityAdded?.Invoke(newAbility);
+                OnAbilityAdded?.Invoke(newAbility);
 
                 return replaceAbility;
             }
@@ -252,7 +252,7 @@ namespace Zeke.Abilities
                 if (ability == null || IsLocked(abilityType)) return;
                 if (holding && !ability.Data.CanHold) return;
 
-                onUseAbility?.Invoke(abilityType, holding);
+                OnUseAbility?.Invoke(abilityType, holding);
                 UseAbility(ability, holding);
             }
         }

@@ -15,14 +15,14 @@ public class PauseWindow : MonoBehaviour
 
     private void OnEnable()
     {
-        uiWindow.onWindowOpened += OnWindowOpened;
-        uiWindow.onWindowClosed += OnWindowClosed;
+        uiWindow.OnWindowOpened += OnWindowOpened;
+        uiWindow.OnWindowClosed += OnWindowClosed;
     }
 
     private void OnDisable()
     {
-        uiWindow.onWindowOpened -= OnWindowOpened;
-        uiWindow.onWindowClosed -= OnWindowClosed;
+        uiWindow.OnWindowOpened -= OnWindowOpened;
+        uiWindow.OnWindowClosed -= OnWindowClosed;
     }
 
     private void OnWindowOpened(UIWindow _)

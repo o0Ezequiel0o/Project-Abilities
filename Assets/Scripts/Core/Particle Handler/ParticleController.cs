@@ -11,8 +11,8 @@ public class ParticleController : MonoBehaviour, IPoolableGameObjectConfirmator
 
     [SerializeField] private bool follow;
 
-    public Action<IPoolableGameObjectConfirmator> PoolableReady { get; set; }
-    public Action<IPoolableGameObjectConfirmator> PoolableBusy { get; set; }
+    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
+    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
 
     private ParticleSystem particleInstance;
     private bool isRunning = false;

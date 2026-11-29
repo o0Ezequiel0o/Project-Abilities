@@ -4,20 +4,20 @@ using System;
 
 public class ProjectileDetector : MonoBehaviour, IProjectileTrigger
 {
-    public Action<Projectile> onProjectileEnter;
-    public Action<Projectile> onProjectileExit;
+    public event Action<Projectile> OnProjectileEnter;
+    public event Action<Projectile> OnProjectileExit;
 
     public List<Projectile> Projectiles { get; private set; } = new List<Projectile>();
 
-    public void OnProjectileEnter(Projectile projectile)
+    public void Enter(Projectile projectile)
     {
-        onProjectileEnter?.Invoke(projectile);
+        OnProjectileEnter?.Invoke(projectile);
         Projectiles.Add(projectile);
     }
 
-    public void OnProjectileExit(Projectile projectile)
+    public void Exit(Projectile projectile)
     {
-        onProjectileExit?.Invoke(projectile);
+        OnProjectileExit?.Invoke(projectile);
         Projectiles.Remove(projectile);
     }
 }

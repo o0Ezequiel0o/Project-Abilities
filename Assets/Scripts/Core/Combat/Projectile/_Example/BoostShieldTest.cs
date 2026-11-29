@@ -8,7 +8,7 @@ public class BoostShieldTest : MonoBehaviour, IProjectileTrigger
 
     private readonly Dictionary<Projectile, float> projectilesSpeedChangeAmount = new Dictionary<Projectile, float>();
 
-    public void OnProjectileEnter(Projectile projectile)
+    public void Enter(Projectile projectile)
     {
         float oldSpeed = projectile.Speed;
 
@@ -26,7 +26,7 @@ public class BoostShieldTest : MonoBehaviour, IProjectileTrigger
         projectilesSpeedChangeAmount.Add(projectile, projectile.Speed - oldSpeed);
     }
 
-    public void OnProjectileExit(Projectile projectile)
+    public void Exit(Projectile projectile)
     {
         projectile.OnDespawn.RemoveListener(RemoveProjectile);
 

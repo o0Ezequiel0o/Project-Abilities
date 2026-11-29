@@ -3,10 +3,10 @@ using System;
 
 public class DestroyEventTracker : MonoBehaviour
 {
-    public Action<GameObject> onDestroy;
+    public event Action<GameObject> OnDestroyed;
 
     private void OnDestroy()
     {
-        onDestroy?.Invoke(gameObject);
+        OnDestroyed?.Invoke(gameObject);
     }
 }

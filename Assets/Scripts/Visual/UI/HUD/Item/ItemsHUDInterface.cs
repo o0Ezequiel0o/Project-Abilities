@@ -33,7 +33,7 @@ namespace Zeke.Items
         [SerializeField] private float xOffsetPerSpawn = 100f;
         [SerializeField] private float xOffsetDecreaseRate = 50f;
 
-        public Action<UIWindow> onItemModified;
+        public event Action<UIWindow> OnItemModified;
 
         protected readonly Dictionary<ItemData, GameObject> dummyWindows = new Dictionary<ItemData, GameObject>();
 
@@ -70,9 +70,9 @@ namespace Zeke.Items
 
             itemSlots.Add(itemData, windowInstance);
 
-            OnItemModified(itemData);
+            OnModifiedItem(itemData);
 
-            onItemModified?.Invoke(windowInstance);
+            OnItemModified?.Invoke(windowInstance);
 
             return windowInstance;
         }
@@ -82,7 +82,7 @@ namespace Zeke.Items
             if (itemSlots.TryGetValue(itemData, out UIWindow windowInstance))
             {
                 itemSlots.Remove(itemData);
-                onItemModified?.Invoke(windowInstance);
+                OnItemModified?.Invoke(windowInstance);
 
                 OnItemRemoved(itemData, windowInstance);
 
@@ -101,7 +101,7 @@ namespace Zeke.Items
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(window.TryGetElement<LayoutGroup>("Layout Group").GetComponent<RectTransform>());
 
-            OnItemModified(stackUpdate.itemData);
+            OnModifiedItem(stackUpdate.itemData);
 
             if (stackUpdate.amount > 0)
             {
@@ -119,12 +119,12 @@ namespace Zeke.Items
                 OnStacksRemoved(stackUpdate.itemData);
             }
 
-            onItemModified?.Invoke(windowInstance);
+            OnItemModified?.Invoke(windowInstance);
 
             return windowInstance;
         }
 
-        protected virtual void OnItemModified(ItemData itemData)
+        protected virtual void OnModifiedItem(ItemData itemData)
         {
             CenterOnItem(itemData);
         }

@@ -11,8 +11,8 @@ namespace Zeke.PoolableGameObjects
         {
             if (poolableGameObjects.Contains(poolableGameObject)) return;
 
-            poolableGameObject.onRelease += DestroyPoolable;
-            poolableGameObject.onDestroy += UnmarkPoolableForDestroy;
+            poolableGameObject.OnRelease += DestroyPoolable;
+            poolableGameObject.OnDestroyed += UnmarkPoolableForDestroy;
 
             poolableGameObjects.Add(poolableGameObject);
         }

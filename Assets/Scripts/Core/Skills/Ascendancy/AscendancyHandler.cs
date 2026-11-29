@@ -11,7 +11,7 @@ namespace Zeke.Abilities.Ascendancy
         [SerializeField] private AscendanciesData ascendanciesData;
         [SerializeField] private LevelHandler levelHandler;
 
-        public Action<AscendanceElementInfo> onAscendancyReady;
+        public event Action<AscendanceElementInfo> OnAscendancyReady;
 
         private AbilityController controller;
 
@@ -33,7 +33,7 @@ namespace Zeke.Abilities.Ascendancy
                 if (ascendanciesData.Elements.TryGetValue(abilities[i].Data, out AscendanceElement element))
                 {
                     if (element.RequiredLevel > levelHandler.Level) continue;
-                    onAscendancyReady?.Invoke(new AscendanceElementInfo(abilities[i].Data, element));
+                    OnAscendancyReady?.Invoke(new AscendanceElementInfo(abilities[i].Data, element));
 
                     ascendenciesReadied.Add(abilities[i].Data);
                 }

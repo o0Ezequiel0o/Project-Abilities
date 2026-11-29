@@ -11,8 +11,8 @@ public abstract class AreaEffect : MonoBehaviour, IPoolableGameObjectConfirmator
     [field: Header("Events")]
     [field: SerializeField] public UnityEvent<AreaEffect> OnDespawn { get; private set; }
 
-    public Action<IPoolableGameObjectConfirmator> PoolableReady { get; set; }
-    public Action<IPoolableGameObjectConfirmator> PoolableBusy { get; set; }
+    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
+    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
 
     protected float tickInterval = 0f;
     protected int currentTick = 0;

@@ -35,13 +35,13 @@ public class Run : GameService<Run>
         }
     }
 
-    public Action onPause;
-    public Action onResume;
+    public event Action OnPause;
+    public event Action OnResume;
 
-    public Action<Player> onPlayerSpawned;
+    public event Action<Player> OnPlayerSpawned;
 
-    public Action<Player> onPlayerAdded;
-    public Action<Player> onPlayerRemoved;
+    public event Action<Player> OnPlayerAdded;
+    public event Action<Player> OnPlayerRemoved;
 
     public bool IsPaused => pauseIDs.Count > 0;
     public float RunTimer { get; private set; }
@@ -77,7 +77,7 @@ public class Run : GameService<Run>
 
     public void PlayerSpawned(Player player)
     {
-        onPlayerSpawned?.Invoke(player);
+        OnPlayerSpawned?.Invoke(player);
     }
 
     public void AddPlayer(Player player)
@@ -85,14 +85,14 @@ public class Run : GameService<Run>
         if (!players.Contains(player))
         {
             players.Add(player);
-            onPlayerAdded?.Invoke(player);
+            OnPlayerAdded?.Invoke(player);
         }
     }
 
     public void RemovePlayer(Player player)
     {
         players.Remove(player);
-        onPlayerRemoved?.Invoke(player);
+        OnPlayerRemoved?.Invoke(player);
     }
 
     public int GetUniqueID()
@@ -113,7 +113,7 @@ public class Run : GameService<Run>
 
         if (pauseIDs.Count == 1)
         {
-            onPause?.Invoke();
+            OnPause?.Invoke();
         }
     }
 
@@ -127,7 +127,7 @@ public class Run : GameService<Run>
 
         if (pauseIDs.Count == 0)
         {
-            onResume?.Invoke();
+            OnResume?.Invoke();
         }
     }
 

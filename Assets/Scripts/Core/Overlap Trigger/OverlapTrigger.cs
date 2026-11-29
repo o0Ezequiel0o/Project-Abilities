@@ -9,8 +9,8 @@ public abstract class OverlapTrigger
 
     public List<Collider2D> Overlapping => collidersInside;
 
-    public Action<Collider2D> onTriggerEnter;
-    public Action<Collider2D> onTriggerExit;
+    public event Action<Collider2D> OnTriggerEnter;
+    public event Action<Collider2D> OnTriggerExit;
 
     protected readonly List<Collider2D> hits = new List<Collider2D>();
 
@@ -52,7 +52,7 @@ public abstract class OverlapTrigger
         {
             if (!InHits(collidersInside[i]))
             {
-                onTriggerExit?.Invoke(collidersInside[i]);
+                OnTriggerExit?.Invoke(collidersInside[i]);
 
                 collidersInsideHash.Remove(collidersInside[i]);
                 collidersInside.Remove(collidersInside[i]);
@@ -63,7 +63,7 @@ public abstract class OverlapTrigger
         {
             if (!collidersInsideHash.Contains(hits[i]))
             {
-                onTriggerEnter?.Invoke(hits[i]);
+                OnTriggerEnter?.Invoke(hits[i]);
 
                 collidersInsideHash.Add(hits[i]);
                 collidersInside.Add(hits[i]);

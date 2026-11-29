@@ -10,12 +10,12 @@ public class ExperienceScreenLoader : MonoBehaviour
 
     private void Awake()
     {
-        Run.Instance.onPlayerAdded += OnPlayerAdded;
+        Run.Instance.OnPlayerAdded += OnPlayerAdded;
     }
 
     private void OnPlayerAdded(Player newPlayer)
     {
-        Run.Instance.onPlayerAdded -= OnPlayerAdded;
+        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
 
         bool playerHasRequiredComponents = newPlayer.TryGetComponent(out levelHandler);
 

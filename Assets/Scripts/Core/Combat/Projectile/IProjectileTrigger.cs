@@ -1,6 +1,6 @@
 public interface IProjectileTrigger
 {
-    public void OnProjectileEnter(Projectile projectile);
+    public void Enter(Projectile projectile);
 
-    public void OnProjectileExit(Projectile projectile);
+    public void Exit(Projectile projectile);
 }

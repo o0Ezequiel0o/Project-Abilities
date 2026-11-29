@@ -103,13 +103,13 @@ public class AbilityControllerInterface : MonoBehaviour
 
     private void SpawnAbilityDisplaySlots()
     {
-        System.Collections.IList list = Enum.GetValues(typeof(AbilityType));
+        AbilityType[] list = (AbilityType[])Enum.GetValues(typeof(AbilityType));
 
-        for (int i = 0; i < list.Count; i++)
+        for (int i = 0; i < list.Length; i++)
         {
             AbilityDisplaySlot slot = Instantiate(abilityDisplaySlotPrefab, abilityDisplaySlotsRoot);
-            slot.onPointerEnter += OnPointerEnterSlot;
-            slot.onPointerExit += OnPointerExitSlot;
+            slot.OnPointerEntered += OnPointerEnterSlot;
+            slot.OnPointerExited += OnPointerExitSlot;
             slot.gameObject.SetActive(false);
         }
     }

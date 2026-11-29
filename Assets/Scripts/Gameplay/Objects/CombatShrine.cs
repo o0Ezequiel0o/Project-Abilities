@@ -162,12 +162,12 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
             }
 
             GlobalEventBus.Invoke(new SpawnableSpawnedEvent(enemy));
-            destroyEventTracker.onDestroy += (_) => GlobalEventBus.Invoke(new SpawnableDestroyEvent(enemy));
+            destroyEventTracker.OnDestroyed += (_) => GlobalEventBus.Invoke(new SpawnableDestroyEvent(enemy));
 
             if (enemy.TryGetComponent(out Damageable damageable))
             {
                 spawnedCharacters.Add(damageable);
-                damageable.onDespawn += OnSpawnedEntityDeath;
+                damageable.OnDespawn += OnSpawnedEntityDeath;
             }
 
             yield return null;

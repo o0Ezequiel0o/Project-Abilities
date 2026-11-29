@@ -14,13 +14,13 @@ public class PlayerStart : MonoBehaviour
 
     private void OnEnable()
     {
-        Run.Instance.onPlayerSpawned += MovePlayerToPoint;
+        Run.Instance.OnPlayerSpawned += MovePlayerToPoint;
     }
 
     private void OnDisable()
     {
         if (Run.IsNull) return;
-        Run.Instance.onPlayerSpawned -= MovePlayerToPoint;
+        Run.Instance.OnPlayerSpawned -= MovePlayerToPoint;
     }
 
     private void MovePlayerToPoint(Player player)

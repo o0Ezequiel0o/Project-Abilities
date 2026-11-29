@@ -35,7 +35,7 @@ namespace Zeke.Items
 
             if (hasRequiredComponents)
             {
-                damageable.MaxHealth.onValueChanged += OnHealthStatChanged;
+                damageable.MaxHealth.OnValueChanged += OnHealthStatChanged;
                 damageable.onTakeDamage.Subscribe(OnTakeDamage, data.ProcPriority);
             }
 
@@ -47,7 +47,7 @@ namespace Zeke.Items
             if (!hasRequiredComponents) return;
 
             damageable.onTakeDamage.Unsubscribe(OnTakeDamage);
-            damageable.MaxHealth.onValueChanged -= OnHealthStatChanged;
+            damageable.MaxHealth.OnValueChanged -= OnHealthStatChanged;
 
             if (statusEffectHandler != null)
             {

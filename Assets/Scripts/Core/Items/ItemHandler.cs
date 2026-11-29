@@ -15,11 +15,11 @@ namespace Zeke.Items
         public List<Item> Items => items;
         public List<ItemData> ItemsData => itemsData;
 
-        public Action<ItemData> onItemAdded;
-        public Action<ItemData> onItemRemoved;
+        public event Action<ItemData> OnItemAdded;
+        public event Action<ItemData> OnItemRemoved;
 
-        public Action<ItemStackUpdate> onStacksAdded;
-        public Action<ItemStackUpdate> onStacksRemoved;
+        public event Action<ItemStackUpdate> OnStacksAdded;
+        public event Action<ItemStackUpdate> OnStacksRemoved;
 
         private readonly List<Item> items = new List<Item>();
         private readonly List<ItemData> itemsData = new List<ItemData>();
@@ -140,7 +140,7 @@ namespace Zeke.Items
             itemsData.Add(itemData);
 
             item.Initialize();
-            onItemAdded?.Invoke(itemData);
+            OnItemAdded?.Invoke(itemData);
             AddItemStacks(item, stacks);
         }
 
@@ -152,7 +152,7 @@ namespace Zeke.Items
             {
                 items.Remove(item);
                 itemsData.Remove(item.Data);
-                onItemRemoved?.Invoke(item.Data);
+                OnItemRemoved?.Invoke(item.Data);
 
                 item.OnRemoved();
             }
@@ -165,7 +165,7 @@ namespace Zeke.Items
             item.stacks += stacks;
             item.OnStacksAdded(stacks);
 
-            onStacksAdded?.Invoke(new ItemStackUpdate(item.Data, item.stacks, stacks));
+            OnStacksAdded?.Invoke(new ItemStackUpdate(item.Data, item.stacks, stacks));
         }
 
         private void RemoveItemStacks(Item item, int stacks)
@@ -177,7 +177,7 @@ namespace Zeke.Items
             item.stacks -= maxStacks;
             item.OnStacksRemoved(maxStacks);
 
-            onStacksRemoved?.Invoke(new ItemStackUpdate(item.Data, item.stacks, -maxStacks));
+            OnStacksRemoved?.Invoke(new ItemStackUpdate(item.Data, item.stacks, -maxStacks));
         }
 
         public readonly struct ItemStackUpdate

@@ -3,16 +3,16 @@ using System;
 
 public class GraphicVisibilityTracker : MonoBehaviour
 {
-    public Action onEnable;
-    public Action onDisable;
+    public event Action OnEnabled;
+    public event Action OnDisabled;
 
     private void OnEnable()
     {
-        onEnable?.Invoke();
+        OnEnabled?.Invoke();
     }
 
     private void OnDisable()
     {
-        onDisable?.Invoke();
+        OnDisabled?.Invoke();
     }
 }

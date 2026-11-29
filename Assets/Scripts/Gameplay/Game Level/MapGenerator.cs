@@ -25,7 +25,7 @@ public class MapGenerator : MonoBehaviour
     public Graph Graph => graph;
     public bool LootGenerated => generated;
 
-    public Action onLootGenerated;
+    public event Action OnLootGenerated;
 
     private Graph graph;
     private bool generated;
@@ -54,7 +54,7 @@ public class MapGenerator : MonoBehaviour
         }
 
         generated = true;
-        onLootGenerated?.Invoke();
+        OnLootGenerated?.Invoke();
     }
 
     private void SpawnRandomMapObject()

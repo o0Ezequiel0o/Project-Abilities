@@ -32,8 +32,8 @@ namespace Zeke.UI.MenuManagment
 
             Instance.registeredMenus[menu.Identifier].Add(menu);
 
-            menu.onMenuOpened += Instance.OnMenuOpened;
-            menu.onMenuClosed += Instance.OnMenuClosed;
+            menu.OnMenuOpened += Instance.OnMenuOpened;
+            menu.OnMenuClosed += Instance.OnMenuClosed;
         }
 
         public void UnregisterMenu(Menu menu)
@@ -45,8 +45,8 @@ namespace Zeke.UI.MenuManagment
 
             Instance.registeredMenus[menu.Identifier].Remove(menu);
 
-            menu.onMenuOpened -= Instance.OnMenuOpened;
-            menu.onMenuClosed -= Instance.OnMenuClosed;
+            menu.OnMenuOpened -= Instance.OnMenuOpened;
+            menu.OnMenuClosed -= Instance.OnMenuClosed;
         }
 
         public bool CanOpen(Menu menu)

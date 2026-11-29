@@ -11,8 +11,8 @@ namespace Zeke.PoolableGameObjects
         [SerializeField] private UnityEvent onRetrieved;
         [SerializeField] private UnityEvent onReleased;
 
-        public Action<PoolableGameObject> onRelease;
-        public Action<PoolableGameObject> onDestroy;
+        public event Action<PoolableGameObject> OnRelease;
+        public event Action<PoolableGameObject> OnDestroyed;
 
         private PoolableConfirmator[] confirmators;
         private IPoolableGameObjectListener[] listeners;
@@ -119,13 +119,13 @@ namespace Zeke.PoolableGameObjects
             if (ready)
             {
                 gameObject.SetActive(false);
-                onRelease?.Invoke(this);
+                OnRelease?.Invoke(this);
             }
         }
 
         private void OnDestroy()
         {
-            onDestroy?.Invoke(this);
+            OnDestroyed?.Invoke(this);
         }
     }
 }

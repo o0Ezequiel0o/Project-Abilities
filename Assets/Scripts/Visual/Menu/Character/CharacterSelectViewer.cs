@@ -30,7 +30,7 @@ public class CharacterSelectViewer : MonoBehaviour
 
     private void Awake()
     {
-        characterSelector.onCharacterSelected += UpdateDisplay;
+        characterSelector.OnCharacterSelected += UpdateDisplay;
     }
 
     private void UpdateDisplay(Character character)

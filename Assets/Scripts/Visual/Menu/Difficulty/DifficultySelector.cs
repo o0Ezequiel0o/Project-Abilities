@@ -22,7 +22,7 @@ public class DifficultySelector : MonoBehaviour
     [SerializeField] private List<GameDifficulty> difficulties;
 
     public GameDifficulty SelectedDifficulty { get; private set; }
-    public Action<GameDifficulty> onDifficultySelected;
+    public event Action<GameDifficulty> OnDifficultySelected;
 
     private void Awake()
     {
@@ -51,20 +51,20 @@ public class DifficultySelector : MonoBehaviour
     {
         if (defaultDifficulty != null)
         {
-            onDifficultySelected?.Invoke(defaultDifficulty);
+            OnDifficultySelected?.Invoke(defaultDifficulty);
         }
     }
 
     private void OnToggleValueChanged(bool state, GameDifficulty difficulty)
     {
         if (state == false) return;
-        OnDifficultySelected(difficulty);
+        SelectDifficulty(difficulty);
     }
 
-    private void OnDifficultySelected(GameDifficulty difficulty)
+    private void SelectDifficulty(GameDifficulty difficulty)
     {
         SelectedDifficulty = difficulty;
         selectedSave.LoadDifficulty(difficulty);
-        onDifficultySelected?.Invoke(difficulty);
+        OnDifficultySelected?.Invoke(difficulty);
     }
 }
