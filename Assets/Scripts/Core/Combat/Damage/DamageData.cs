@@ -1,4 +1,4 @@
-namespace Zeke.Damage
+namespace Zeke.DamageSystem
 {
     public readonly struct DamageData
     {

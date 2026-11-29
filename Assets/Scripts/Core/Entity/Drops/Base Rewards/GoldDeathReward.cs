@@ -1,6 +1,6 @@
 using UnityEngine;
 using System;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 using Zeke.Entities;
 
 [Serializable]

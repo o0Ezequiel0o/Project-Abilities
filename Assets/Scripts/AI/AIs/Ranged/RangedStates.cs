@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
+using Zeke.Stats;
 
 public class RangedIdleState : State
 {

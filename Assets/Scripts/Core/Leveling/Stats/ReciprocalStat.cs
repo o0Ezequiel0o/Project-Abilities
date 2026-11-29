@@ -1,16 +1,19 @@
 using System;
 using UnityEngine;
 
-[Serializable]
-public struct ReciprocalStat : IStackStat
+namespace Zeke.Stats
 {
-    [SerializeField] private float startExponent;
-
-    [SerializeField] private float baseValue;
-    [SerializeField] private float coefficient;
-
-    public readonly float GetValue(int stacks)
+    [Serializable]
+    public struct ReciprocalStat : IStackStat
     {
-        return coefficient * Mathf.Pow(baseValue, startExponent + stacks);
+        [SerializeField] private float startExponent;
+
+        [SerializeField] private float baseValue;
+        [SerializeField] private float coefficient;
+
+        public readonly float GetValue(int stacks)
+        {
+            return coefficient * Mathf.Pow(baseValue, startExponent + stacks);
+        }
     }
 }

@@ -1,5 +1,5 @@
 using UnityEngine;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
 public class HealthBarRenderer : MonoBehaviour
 {

@@ -1,6 +1,6 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
 namespace Zeke.Projectiles
 {

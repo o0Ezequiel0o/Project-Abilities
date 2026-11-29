@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.InteractionSystem;
 
 public class Portal : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {

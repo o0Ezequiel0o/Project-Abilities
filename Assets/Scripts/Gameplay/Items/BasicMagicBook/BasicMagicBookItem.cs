@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Abilities;
 using System;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Items
 {

@@ -13,7 +13,7 @@ public class Limits
     public static Limits Zero => new Limits(0f, 0f);
 
     public Limits() { }
-    
+
     public Limits(float min, float max)
     {
         this.min = min;

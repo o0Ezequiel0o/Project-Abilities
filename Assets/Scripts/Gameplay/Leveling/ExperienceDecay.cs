@@ -1,4 +1,6 @@
 using UnityEngine;
+using Zeke.Stats;
+using Zeke.UpgradeSystem;
 
 [RequireComponent(typeof(LevelHandler))]
 public class ExperienceDecay : MonoBehaviour

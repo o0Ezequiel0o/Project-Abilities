@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.InteractionSystem;
 
 namespace Zeke.Items
 {

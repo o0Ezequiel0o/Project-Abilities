@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zeke.UI;
 using TMPro;
+using Zeke.InteractionSystem;
 
 namespace Zeke.Items
 {

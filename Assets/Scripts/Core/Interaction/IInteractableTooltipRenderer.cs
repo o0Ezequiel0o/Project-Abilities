@@ -1,8 +1,11 @@
 using UnityEngine;
 
-public interface IInteractableTooltipRenderer
+namespace Zeke.InteractionSystem
 {
-    public Sprite Icon { get; }
-    public string Name { get; }
-    public string Cost { get; }
+    public interface IInteractableTooltipRenderer
+    {
+        public Sprite Icon { get; }
+        public string Name { get; }
+        public string Cost { get; }
+    }
 }

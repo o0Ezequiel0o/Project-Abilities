@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Orb Cooldown Reduction", menuName = "ScriptableObjects/Passives/OrbCooldownReduction", order = 1)]
 public class OrbCooldownReductionSkillData : PassiveData

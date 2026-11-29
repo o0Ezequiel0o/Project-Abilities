@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.Entities;
+using Zeke.Stats;
 
 public class SlowStatus : StatusEffect
 {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Hack Item Generators", menuName = "ScriptableObjects/Passives/HackItemGenerators", order = 1)]
 public class HackItemGeneratorsSkillData : PassiveData

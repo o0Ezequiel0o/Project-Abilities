@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zeke.GlobalEventsBus;
 using Zeke.UI;
+using Zeke.InteractionSystem;
 
 namespace Zeke.Items
 {

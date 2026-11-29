@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Slow", menuName = "ScriptableObjects/Status Effects/Slow", order = 1)]
 public class SlowStatusData : StatusEffectData

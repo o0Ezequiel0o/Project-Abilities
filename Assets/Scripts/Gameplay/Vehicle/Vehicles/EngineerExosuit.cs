@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Items;
 using Zeke.Entities;
+using Zeke.Stats;
 
 public class EngineerExosuit : Exosuit
 {

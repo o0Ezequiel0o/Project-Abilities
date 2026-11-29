@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public interface IInteractable
+namespace Zeke.InteractionSystem
 {
-    public Sprite InteractOverlay { get; }
+    public interface IInteractable
+    {
+        public Sprite InteractOverlay { get; }
 
-    public bool CanSelect(GameObject source);
+        public bool CanSelect(GameObject source);
 
-    public bool CanInteract(GameObject source);
+        public bool CanInteract(GameObject source);
 
-    public bool Interact(GameObject source);
+        public bool Interact(GameObject source);
+    }
 }

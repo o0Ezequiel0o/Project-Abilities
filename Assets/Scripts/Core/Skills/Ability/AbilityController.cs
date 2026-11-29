@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Zeke.Collections;
+using Zeke.Stats;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Abilities
 {

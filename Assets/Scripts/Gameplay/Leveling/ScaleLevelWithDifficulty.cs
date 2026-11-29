@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.PoolableGameObjects;
+using Zeke.UpgradeSystem;
 
 public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListener
 {

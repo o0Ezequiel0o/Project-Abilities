@@ -1,4 +1,7 @@
-public interface IUpgradable
+namespace Zeke.UpgradeSystem
 {
-    public void Upgrade(int levels);
+    public interface IUpgradable
+    {
+        public void Upgrade(int levels);
+    }
 }

@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Zeke.Stats;
 
-namespace Zeke.Damage
+namespace Zeke.DamageSystem
 {
-
     public partial class Damageable
     {
         public class HealEvent : IHealEvent, IHealedHealthEvent, IHealHealthEvent, IHitHealEvent

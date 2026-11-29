@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Orb Extra Damage", menuName = "ScriptableObjects/Passives/OrbExtraDamage", order = 1)]
 public class OrbExtraDamageSkillData : PassiveData

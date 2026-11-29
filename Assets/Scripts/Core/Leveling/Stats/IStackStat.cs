@@ -1,4 +1,7 @@
-public interface IStackStat
+namespace Zeke.Stats
 {
-    public float GetValue(int stacks);
+    public interface IStackStat
+    {
+        public float GetValue(int stacks);
+    }
 }

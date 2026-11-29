@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Heal On Kill", menuName = "ScriptableObjects/Passives/HealOnKill", order = 1)]
 public class HealOnKillSkillData : PassiveData

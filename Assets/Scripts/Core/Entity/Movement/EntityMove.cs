@@ -1,4 +1,6 @@
 using UnityEngine;
+using Zeke.Stats;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Entities
 {

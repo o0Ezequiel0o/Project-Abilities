@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Thorns", menuName = "ScriptableObjects/Passives/Thorns", order = 1)]
 public class ThornsSkillData : PassiveData

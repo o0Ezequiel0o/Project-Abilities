@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.Collections;
+using Zeke.Stats;
 
 namespace Zeke.Entities
 {

@@ -1,4 +1,7 @@
 using UnityEngine;
+using Zeke.Stats;
+using Zeke.UpgradeSystem;
+
 using static Zeke.Items.ItemHandler;
 
 namespace Zeke.Items

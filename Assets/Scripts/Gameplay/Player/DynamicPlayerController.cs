@@ -2,6 +2,7 @@ using UnityEngine.InputSystem;
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Entities;
+using Zeke.InteractionSystem;
 
 public class DynamicPlayerController : MonoBehaviour, IEntityController
 {

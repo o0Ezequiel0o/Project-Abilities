@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Projectiles;
+using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {

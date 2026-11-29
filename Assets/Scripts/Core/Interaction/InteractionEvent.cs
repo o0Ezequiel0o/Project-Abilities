@@ -1,14 +1,17 @@
 using UnityEngine;
 using Zeke.GlobalEventsBus;
 
-public readonly struct InteractionEvent : IGlobalEvent
+namespace Zeke.InteractionSystem
 {
-    public readonly GameObject gameObject;
-    public readonly bool success;
-
-    public InteractionEvent(GameObject gameObject, bool success)
+    public readonly struct InteractionEvent : IGlobalEvent
     {
-        this.gameObject = gameObject;
-        this.success = success;
+        public readonly GameObject gameObject;
+        public readonly bool success;
+
+        public InteractionEvent(GameObject gameObject, bool success)
+        {
+            this.gameObject = gameObject;
+            this.success = success;
+        }
     }
 }

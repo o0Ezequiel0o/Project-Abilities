@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
 public abstract class Bomb : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
 {

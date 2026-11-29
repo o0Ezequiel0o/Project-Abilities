@@ -1,7 +1,7 @@
 using UnityEngine;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
-using static Zeke.Damage.Damageable;
+using static Zeke.DamageSystem.Damageable;
 
 namespace Zeke.Items
 {

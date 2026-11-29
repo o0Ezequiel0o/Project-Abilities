@@ -1,6 +1,6 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
 public class BombItemBomb : Bomb
 {

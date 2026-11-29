@@ -3,52 +3,55 @@ using UnityEngine.UI;
 using Zeke.UI;
 using TMPro;
 
-public class InteractableTooltipScreenLoader : MonoBehaviour
+namespace Zeke.InteractionSystem
 {
-    [SerializeField] private UIWindow window;
-
-    private InteractionHandler interactionHandler;
-
-    private void Awake()
+    public class InteractableTooltipScreenLoader : MonoBehaviour
     {
-        Run.Instance.OnPlayerAdded += OnPlayerAdded;
-    }
+        [SerializeField] private UIWindow window;
 
-    private void OnPlayerAdded(Player newPlayer)
-    {
-        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+        private InteractionHandler interactionHandler;
 
-        bool playerHasRequiredComponents = newPlayer.TryGetComponent(out interactionHandler);
-
-        if (!playerHasRequiredComponents) return;
-
-        interactionHandler.OnInteractableSelected += OnInteractableSelected;
-        interactionHandler.OnInteractableUnselected += OnInteractableUnselected;
-    }
-
-    public void OnInteractableSelected(GameObject interactable)
-    {
-        if (interactable.TryGetComponent(out IInteractableTooltipRenderer renderer))
+        private void Awake()
         {
-            UpdateWindowDisplay(renderer);
-            window.SetGraphicVisibility(true);
+            Run.Instance.OnPlayerAdded += OnPlayerAdded;
         }
-        else if (window.IsVisible)
+
+        private void OnPlayerAdded(Player newPlayer)
+        {
+            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+
+            bool playerHasRequiredComponents = newPlayer.TryGetComponent(out interactionHandler);
+
+            if (!playerHasRequiredComponents) return;
+
+            interactionHandler.OnInteractableSelected += OnInteractableSelected;
+            interactionHandler.OnInteractableUnselected += OnInteractableUnselected;
+        }
+
+        public void OnInteractableSelected(GameObject interactable)
+        {
+            if (interactable.TryGetComponent(out IInteractableTooltipRenderer renderer))
+            {
+                UpdateWindowDisplay(renderer);
+                window.SetGraphicVisibility(true);
+            }
+            else if (window.IsVisible)
+            {
+                window.SetGraphicVisibility(false);
+            }
+        }
+
+        public void OnInteractableUnselected(GameObject interactable)
         {
             window.SetGraphicVisibility(false);
         }
-    }
 
-    public void OnInteractableUnselected(GameObject interactable)
-    {
-        window.SetGraphicVisibility(false);
-    }
+        private void UpdateWindowDisplay(IInteractableTooltipRenderer renderer)
+        {
+            window.TryGetElement<TextMeshProUGUI>("Name").SetText(renderer.Name);
+            window.TryGetElement<TextMeshProUGUI>("Cost").SetText(renderer.Cost);
 
-    private void UpdateWindowDisplay(IInteractableTooltipRenderer renderer)
-    {
-        window.TryGetElement<TextMeshProUGUI>("Name").SetText(renderer.Name);
-        window.TryGetElement<TextMeshProUGUI>("Cost").SetText(renderer.Cost);
-
-        window.TryGetElement<Image>("Icon").sprite = renderer.Icon;
+            window.TryGetElement<Image>("Icon").sprite = renderer.Icon;
+        }
     }
 }

@@ -1,14 +1,17 @@
 using UnityEngine;
 using System;
 
-[Serializable]
-public struct ExponentialStat : IStackStat
+namespace Zeke.Stats
 {
-    [SerializeField] private float startValue;
-    [SerializeField] private float baseValue;
-
-    public readonly float GetValue(int stacks)
+    [Serializable]
+    public struct ExponentialStat : IStackStat
     {
-        return startValue + Mathf.Pow(baseValue, stacks);
+        [SerializeField] private float startValue;
+        [SerializeField] private float baseValue;
+
+        public readonly float GetValue(int stacks)
+        {
+            return startValue + Mathf.Pow(baseValue, stacks);
+        }
     }
 }

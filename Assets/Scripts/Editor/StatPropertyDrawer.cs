@@ -1,15 +1,18 @@
 using UnityEngine.UIElements;
 using UnityEditor;
 
-[CustomPropertyDrawer(typeof(Stat))]
-public class StatPropertyDrawer : PropertyDrawer
+namespace Zeke.Stats
 {
-    public VisualTreeAsset visualTreeAsset;
-
-    public override VisualElement CreatePropertyGUI(SerializedProperty property)
+    [CustomPropertyDrawer(typeof(Stat))]
+    public class StatPropertyDrawer : PropertyDrawer
     {
-        var root = visualTreeAsset.CloneTree();
-        root.Q<Foldout>("RootFoldout").text = property.displayName;
-        return root;
+        public VisualTreeAsset visualTreeAsset;
+
+        public override VisualElement CreatePropertyGUI(SerializedProperty property)
+        {
+            var root = visualTreeAsset.CloneTree();
+            root.Q<Foldout>("RootFoldout").text = property.displayName;
+            return root;
+        }
     }
 }

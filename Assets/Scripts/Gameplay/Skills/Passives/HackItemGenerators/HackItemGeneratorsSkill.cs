@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Items;
+using Zeke.Stats;
 
 public class HackItemGeneratorsSkill : PassiveBase
 {

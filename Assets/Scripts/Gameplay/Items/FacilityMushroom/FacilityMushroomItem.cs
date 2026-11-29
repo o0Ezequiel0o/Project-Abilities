@@ -2,7 +2,7 @@ using UnityEngine;
 using Zeke.Abilities;
 using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
 namespace Zeke.Items
 {

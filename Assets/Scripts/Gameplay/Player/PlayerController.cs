@@ -4,6 +4,7 @@ using System;
 using Zeke.Abilities;
 using System.Collections.Generic;
 using Zeke.Entities;
+using Zeke.InteractionSystem;
 
 public class PlayerController : MonoBehaviour, IEntityController
 {

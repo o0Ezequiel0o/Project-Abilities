@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using Zeke.Stats;
 
 using static Zeke.Abilities.Modules.Reload;
 

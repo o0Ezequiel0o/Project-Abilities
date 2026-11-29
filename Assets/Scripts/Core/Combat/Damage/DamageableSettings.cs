@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Zeke.Damage
+namespace Zeke.DamageSystem
 {
     [CreateAssetMenu(fileName = "Damageable Settings", menuName = "Damageable Settings", order = 1)]
     public class DamageableSettings : ScriptableObject

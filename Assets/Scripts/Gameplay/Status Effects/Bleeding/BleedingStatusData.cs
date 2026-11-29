@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Bleeding", menuName = "ScriptableObjects/Status Effects/Bleeding", order = 1)]
 public class BleedingStatusData : StatusEffectData

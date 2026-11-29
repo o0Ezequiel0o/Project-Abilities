@@ -5,8 +5,9 @@ using Zeke.Abilities;
 using Zeke.Items;
 using Zeke.UI;
 using TMPro;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 using Zeke.Entities;
+using Zeke.UpgradeSystem;
 
 public class DebugEnemyViewer : MonoBehaviour
 {

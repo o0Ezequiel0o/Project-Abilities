@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Abilities.Modules;
+using Zeke.Stats;
 
 namespace Zeke.Abilities
 {

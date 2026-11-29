@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 [CreateAssetMenu(fileName = "Defense System", menuName = "ScriptableObjects/Passives/DefenseSystem", order = 1)]
 public class DefenseSystemSkillData : PassiveData

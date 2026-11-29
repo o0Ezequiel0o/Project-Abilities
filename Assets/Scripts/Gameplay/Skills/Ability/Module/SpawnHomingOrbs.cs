@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 using Zeke.Projectiles;
+using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {

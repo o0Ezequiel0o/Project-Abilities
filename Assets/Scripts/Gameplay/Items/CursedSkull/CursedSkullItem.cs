@@ -1,7 +1,8 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 using Zeke.Entities;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Items
 {

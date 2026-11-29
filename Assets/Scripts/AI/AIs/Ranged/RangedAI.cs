@@ -2,7 +2,7 @@ using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
 using Zeke.TeamSystem;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 using Zeke.Entities;
 
 public class RangedAI : CombatAI, IEntityController

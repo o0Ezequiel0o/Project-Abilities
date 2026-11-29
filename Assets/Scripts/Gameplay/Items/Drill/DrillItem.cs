@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.Damage;
+using Zeke.DamageSystem;
 
 namespace Zeke.Items
 {

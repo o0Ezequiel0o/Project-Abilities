@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Collections;
 using System;
+using Zeke.Stats;
+using Zeke.UpgradeSystem;
 
-using static Stat;
+using static Zeke.Stats.Stat;
 
-namespace Zeke.Damage
+namespace Zeke.DamageSystem
 {
     public partial class Damageable : MonoBehaviour, IUpgradable
     {

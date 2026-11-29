@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.Projectiles;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {

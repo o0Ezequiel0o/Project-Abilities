@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.Abilities;
-using Zeke.Damage;
+using Zeke.DamageSystem;
+using Zeke.Stats;
 
 public class OrbCooldownReductionSkill : PassiveBase
 {
