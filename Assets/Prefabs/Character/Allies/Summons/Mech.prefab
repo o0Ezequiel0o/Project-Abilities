@@ -183,12 +183,11 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   damageable: {fileID: 1735273188120366476}
   statusEffectHandler: {fileID: 8409502478468267525}
-  itemHandler: {fileID: 0}
   suitAbilities:
   - key: 0
     value: {fileID: 11400000, guid: 58a2ac7f0276c654085da7e59258168e, type: 2}
   abilityLock:
-    abilityTypes: 0200000003000000i
+    abilityLocks: 0200000003000000i
   flatMoveSpeedBoost: 2
   moveSpeedMultiplier: 1
 --- !u!114 &1735273188120366476

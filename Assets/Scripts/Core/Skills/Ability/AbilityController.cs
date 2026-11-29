@@ -276,17 +276,17 @@ namespace Zeke.Abilities
 
         public void AddAbilityLock(AbilityLock abilityLock)
         {
-            for (int i = 0; i < abilityLock.AbilityTypes.Count; i++)
+            for (int i = 0; i < abilityLock.AbilityLocks.Count; i++)
             {
-                abilityTypeSlots[abilityLock.AbilityTypes[i]].AbilityLocks.Add(abilityLock);
+                abilityTypeSlots[abilityLock.AbilityLocks[i]].AbilityLocks.Add(abilityLock);
             }
         }
 
         public void RemoveAbilityLock(AbilityLock abilityLock)
         {
-            for (int i = 0; i < abilityLock.AbilityTypes.Count; i++)
+            for (int i = 0; i < abilityLock.AbilityLocks.Count; i++)
             {
-                abilityTypeSlots[abilityLock.AbilityTypes[i]].AbilityLocks.Remove(abilityLock);
+                abilityTypeSlots[abilityLock.AbilityLocks[i]].AbilityLocks.Remove(abilityLock);
             }
         }
 

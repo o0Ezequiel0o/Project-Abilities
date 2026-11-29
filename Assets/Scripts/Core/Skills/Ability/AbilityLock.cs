@@ -7,9 +7,13 @@ namespace Zeke.Abilities
     [Serializable]
     public class AbilityLock
     {
-        [SerializeField] private List<AbilityType> abilityTypes = new List<AbilityType>();
+        [SerializeField] private List<AbilityType> abilityLocks = new List<AbilityType>();
 
-        public IReadOnlyList<AbilityType> AbilityTypes => abilityTypes;
+        public IReadOnlyList<AbilityType> AbilityLocks => abilityLocks;
+
+        private static readonly AbilityType[] abilityTypes = (AbilityType[])Enum.GetValues(typeof(AbilityType));
+
+        public static AbilityLock All => new AbilityLock((AbilityType[])abilityTypes.Clone());
 
         public AbilityLock(params AbilityType[] abilityTypes)
         {
@@ -17,9 +21,9 @@ namespace Zeke.Abilities
 
             for (int i = 0; i < abilityTypes.Length; i++)
             {
-                if (!this.abilityTypes.Contains(abilityTypes[i]))
+                if (!abilityLocks.Contains(abilityTypes[i]))
                 {
-                    this.abilityTypes.Add(abilityTypes[i]);
+                    abilityLocks.Add(abilityTypes[i]);
                 }      
             }
         }
