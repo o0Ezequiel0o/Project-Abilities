@@ -9,6 +9,7 @@ using Zeke.DamageSystem;
 using Zeke.Entities;
 using Zeke.UpgradeSystem;
 using Zeke.StatusEffects;
+using Zeke.Abilities.UI;
 
 public class DebugEnemyViewer : MonoBehaviour
 {
