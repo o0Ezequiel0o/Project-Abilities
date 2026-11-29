@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Zeke.Core.Damage;
 
 public class DamageableParticles : MonoBehaviour
 {

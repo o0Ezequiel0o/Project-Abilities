@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Core.Damage;
 
 namespace Zeke.Abilities.Modules.Stats
 {

@@ -1,5 +1,7 @@
 using UnityEngine;
-using static Damageable;
+using Zeke.Core.Damage;
+
+using static Zeke.Core.Damage.Damageable;
 
 public class ThornsSkill : PassiveBase
 {

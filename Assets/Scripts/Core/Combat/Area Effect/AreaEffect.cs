@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using Zeke.PoolableGameObjects;
+using Zeke.Core.PoolableGameObjects;
 
 public abstract class AreaEffect : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
 {

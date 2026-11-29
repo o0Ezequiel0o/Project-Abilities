@@ -1,9 +1,8 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
-using Zeke.PoolableGameObjects;
 
-namespace Zeke.PoolableGameObjects
+namespace Zeke.Core.PoolableGameObjects
 {
     [DisallowMultipleComponent]
     public class PoolableGameObject : MonoBehaviour
@@ -18,7 +17,6 @@ namespace Zeke.PoolableGameObjects
         private IPoolableGameObjectListener[] listeners;
 
         private bool ready = false;
-        private int timesRetrieved = 0;
 
         private struct PoolableConfirmator
         {
@@ -35,7 +33,6 @@ namespace Zeke.PoolableGameObjects
         public void OnRetrievedFromPool()
         {
             ready = false;
-            timesRetrieved += 1;
 
             for (int i = 0; i < confirmators.Length; i++)
             {
@@ -128,16 +125,16 @@ namespace Zeke.PoolableGameObjects
             OnDestroyed?.Invoke(this);
         }
     }
-}
 
-public readonly struct PoolableConfirmatorUpdate
-{
-    public readonly IPoolableGameObjectConfirmator confirmator;
-    public readonly bool ready;
-
-    public PoolableConfirmatorUpdate(IPoolableGameObjectConfirmator confirmator, bool ready)
+    public readonly struct PoolableConfirmatorUpdate
     {
-        this.confirmator = confirmator;
-        this.ready = ready;
+        public readonly IPoolableGameObjectConfirmator confirmator;
+        public readonly bool ready;
+
+        public PoolableConfirmatorUpdate(IPoolableGameObjectConfirmator confirmator, bool ready)
+        {
+            this.confirmator = confirmator;
+            this.ready = ready;
+        }
     }
 }

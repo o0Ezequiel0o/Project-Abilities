@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using Zeke.PoolableGameObjects;
+using Zeke.Core.PoolableGameObjects;
 
 public class SoundInstance : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
 {

@@ -1,13 +1,16 @@
-public readonly struct DamageData
+namespace Zeke.Core.Damage
 {
-    public readonly float armorPenetration;
-    public readonly float procCoefficient;
-    public readonly float damage;
-
-    public DamageData(float damage, float armorPenetration, float procCoefficient)
+    public readonly struct DamageData
     {
-        this.damage = damage;
-        this.armorPenetration = armorPenetration;
-        this.procCoefficient = procCoefficient;
+        public readonly float armorPenetration;
+        public readonly float procCoefficient;
+        public readonly float damage;
+
+        public DamageData(float damage, float armorPenetration, float procCoefficient)
+        {
+            this.damage = damage;
+            this.armorPenetration = armorPenetration;
+            this.procCoefficient = procCoefficient;
+        }
     }
 }

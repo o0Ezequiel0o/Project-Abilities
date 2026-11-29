@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
-using static Damageable;
+using Zeke.Core.Damage;
+
+using static Zeke.Core.Damage.Damageable;
 
 namespace Zeke.Items
 {

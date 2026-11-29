@@ -1,6 +1,8 @@
 using UnityEngine;
+using Zeke.Core.Damage;
+
 using static Stat;
-using static Damageable;
+using static Zeke.Core.Damage.Damageable;
 
 namespace Zeke.Items
 {

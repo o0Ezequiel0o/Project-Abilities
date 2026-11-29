@@ -1,40 +1,43 @@
 using UnityEngine;
 
-public struct DamageInfo
+namespace Zeke.Core.Damage
 {
-    public float baseDamage;
-    public float procCoefficient;
-    public float armorPenetration;
-
-    public bool ignoresShield;
-    public bool lethal;
-    public bool hit;
-
-    public Vector3 direction;
-
-    public DamageInfo(Damageable.DamageEvent damageEvent)
+    public struct DamageInfo
     {
-        baseDamage = damageEvent.BaseDamage;
-        procCoefficient = damageEvent.ProcCoefficient;
-        armorPenetration = damageEvent.ArmorPenetration;
+        public float baseDamage;
+        public float procCoefficient;
+        public float armorPenetration;
 
-        ignoresShield = damageEvent.IgnoresShield;
-        lethal = damageEvent.IsLethal;
-        hit = damageEvent.IsHit;
+        public bool ignoresShield;
+        public bool lethal;
+        public bool hit;
 
-        direction = damageEvent.Direction;
-    }
+        public Vector3 direction;
 
-    public DamageInfo(float baseDamage, float armorPenetration, float procCoefficient)
-    {
-        this.baseDamage = baseDamage;
-        this.armorPenetration = armorPenetration;
-        this.procCoefficient = procCoefficient;
+        public DamageInfo(Damageable.DamageEvent damageEvent)
+        {
+            baseDamage = damageEvent.BaseDamage;
+            procCoefficient = damageEvent.ProcCoefficient;
+            armorPenetration = damageEvent.ArmorPenetration;
 
-        ignoresShield = false;
-        lethal = true;
-        hit = true;
+            ignoresShield = damageEvent.IgnoresShield;
+            lethal = damageEvent.IsLethal;
+            hit = damageEvent.IsHit;
 
-        direction = Vector3.zero;
+            direction = damageEvent.Direction;
+        }
+
+        public DamageInfo(float baseDamage, float armorPenetration, float procCoefficient)
+        {
+            this.baseDamage = baseDamage;
+            this.armorPenetration = armorPenetration;
+            this.procCoefficient = procCoefficient;
+
+            ignoresShield = false;
+            lethal = true;
+            hit = true;
+
+            direction = Vector3.zero;
+        }
     }
 }

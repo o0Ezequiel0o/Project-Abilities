@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 using System;
-using Zeke.PoolableGameObjects;
+using Zeke.Core.PoolableGameObjects;
 using UnityEngine.Events;
 
 public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener

@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.PoolableGameObjects;
+using Zeke.Core.PoolableGameObjects;
 using Zeke.TeamSystem;
+using Zeke.Core.Damage;
 
 public class GiantOrbProjectile : DamageProjectileBase
 {
@@ -28,7 +29,8 @@ public class GiantOrbProjectile : DamageProjectileBase
 
     private readonly List<RaycastHit2D> closeTargets = new List<RaycastHit2D>();
 
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float smallOrbDamage, float smallOrbSpeed, float smallOrbRange, int smallOrbPierce, GameObject source, Teams team)
+    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float smallOrbDamage, 
+        float smallOrbSpeed, float smallOrbRange, int smallOrbPierce, GameObject source, Teams team)
     {
         homingOrbDamage = smallOrbDamage;
         homingOrbSpeed = smallOrbSpeed;

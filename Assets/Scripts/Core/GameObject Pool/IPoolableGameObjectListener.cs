@@ -1,4 +1,4 @@
-namespace Zeke.PoolableGameObjects
+namespace Zeke.Core.PoolableGameObjects
 {
     public interface IPoolableGameObjectListener
     {

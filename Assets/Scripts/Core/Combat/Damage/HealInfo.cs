@@ -1,31 +1,34 @@
 using UnityEngine;
 
-public struct HealInfo
+namespace Zeke.Core.Damage
 {
-    public float baseHealing;
-    public float procCoefficient;
-
-    public bool hit;
-
-    public Vector3 direction;
-
-    public HealInfo(Damageable.HealEvent healEvent)
+    public struct HealInfo
     {
-        baseHealing = healEvent.BaseHealing;
-        procCoefficient = healEvent.ProcCoefficient;
+        public float baseHealing;
+        public float procCoefficient;
 
-        hit = healEvent.IsHit;
+        public bool hit;
 
-        direction = healEvent.Direction;
-    }
+        public Vector3 direction;
 
-    public HealInfo(float baseHealing, float procCoefficient)
-    {
-        this.baseHealing = baseHealing;
-        this.procCoefficient = procCoefficient;
+        public HealInfo(Damageable.HealEvent healEvent)
+        {
+            baseHealing = healEvent.BaseHealing;
+            procCoefficient = healEvent.ProcCoefficient;
 
-        hit = true;
+            hit = healEvent.IsHit;
 
-        direction = Vector3.zero;
+            direction = healEvent.Direction;
+        }
+
+        public HealInfo(float baseHealing, float procCoefficient)
+        {
+            this.baseHealing = baseHealing;
+            this.procCoefficient = procCoefficient;
+
+            hit = true;
+
+            direction = Vector3.zero;
+        }
     }
 }

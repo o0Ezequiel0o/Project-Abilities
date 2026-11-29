@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.LowLevel;
 using UnityEngine.PlayerLoop;
 
-namespace Zeke.PoolableGameObjects
+namespace Zeke.Core.PoolableGameObjects
 {
 //    internal static class PoolableGameObjectsManagerBootstrapper 
 //    {

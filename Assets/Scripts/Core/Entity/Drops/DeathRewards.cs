@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Core.Damage;
 
 public class DeathRewards : MonoBehaviour
 {

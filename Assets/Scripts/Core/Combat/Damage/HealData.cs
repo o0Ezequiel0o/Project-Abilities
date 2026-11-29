@@ -1,11 +1,14 @@
-public readonly struct HealData
+namespace Zeke.Core.Damage
 {
-    public readonly float procCoefficient;
-    public readonly float healing;
-
-    public HealData(float healing, float procCoefficient)
+    public readonly struct HealData
     {
-        this.healing = healing;
-        this.procCoefficient = procCoefficient;
+        public readonly float procCoefficient;
+        public readonly float healing;
+
+        public HealData(float healing, float procCoefficient)
+        {
+            this.healing = healing;
+            this.procCoefficient = procCoefficient;
+        }
     }
 }

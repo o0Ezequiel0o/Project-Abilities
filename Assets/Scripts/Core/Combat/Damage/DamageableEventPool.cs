@@ -1,40 +1,43 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-using static Damageable;
+using static Zeke.Core.Damage.Damageable;
 
-public class DamageableEventPool : GameService<DamageableEventPool>
+namespace Zeke.Core.Damage
 {
-    private readonly Stack<DamageEvent> damageEvents = new Stack<DamageEvent>();
-    private readonly Stack<HealEvent> healEvents = new Stack<HealEvent>();
-
-    public DamageEvent GetDamage(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
+    public class DamageableEventPool : GameService<DamageableEventPool>
     {
-        if (damageEvents.Count == 0)
+        private readonly Stack<DamageEvent> damageEvents = new Stack<DamageEvent>();
+        private readonly Stack<HealEvent> healEvents = new Stack<HealEvent>();
+
+        public DamageEvent GetDamage(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
         {
-            return new DamageEvent().Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
+            if (damageEvents.Count == 0)
+            {
+                return new DamageEvent().Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
+            }
+
+            return damageEvents.Pop().Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
         }
 
-        return damageEvents.Pop().Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
-    }
-
-    public void ReturnDamage(DamageEvent damageEvent)
-    {
-        damageEvents.Push(damageEvent);
-    }
-
-    public HealEvent GetHeal(HealInfo healInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
-    {
-        if (healEvents.Count == 0)
+        public void ReturnDamage(DamageEvent damageEvent)
         {
-            return new HealEvent().Initialize(healInfo, receiver, userSource, sourceObject, procChain);
+            damageEvents.Push(damageEvent);
         }
 
-        return healEvents.Pop().Initialize(healInfo, receiver, userSource, sourceObject, procChain);
-    }
+        public HealEvent GetHeal(HealInfo healInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
+        {
+            if (healEvents.Count == 0)
+            {
+                return new HealEvent().Initialize(healInfo, receiver, userSource, sourceObject, procChain);
+            }
 
-    public void ReturnHeal(HealEvent healEvent)
-    {
-        healEvents.Push(healEvent);
+            return healEvents.Pop().Initialize(healInfo, receiver, userSource, sourceObject, procChain);
+        }
+
+        public void ReturnHeal(HealEvent healEvent)
+        {
+            healEvents.Push(healEvent);
+        }
     }
 }

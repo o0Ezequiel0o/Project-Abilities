@@ -2,8 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
-using Zeke.PoolableGameObjects;
+using Zeke.Core.PoolableGameObjects;
 using Zeke.TeamSystem;
+using Zeke.Core.Damage;
 
 public abstract class Bomb : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
 {

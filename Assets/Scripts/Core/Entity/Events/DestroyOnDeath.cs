@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Core.Damage;
 
 [DisallowMultipleComponent]
 public class DestroyOnDeath : MonoBehaviour
