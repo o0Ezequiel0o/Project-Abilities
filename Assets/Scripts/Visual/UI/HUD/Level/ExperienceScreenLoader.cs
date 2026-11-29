@@ -2,7 +2,7 @@ using UnityEngine;
 using Zeke.UI;
 using TMPro;
 
-namespace Zeke.UpgradeSystem
+namespace Zeke.UpgradeSystem.UI
 {
     public class ExperienceScreenLoader : MonoBehaviour
     {

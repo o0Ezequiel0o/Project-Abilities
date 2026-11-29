@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.StatusEffects;
 
 public class Exosuit : Vehicle
 {

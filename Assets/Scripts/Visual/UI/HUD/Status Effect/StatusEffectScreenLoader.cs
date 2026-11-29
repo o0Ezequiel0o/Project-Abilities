@@ -1,40 +1,43 @@
 using UnityEngine;
 
-public class StatusEffectScreenLoader : MonoBehaviour
+namespace Zeke.StatusEffects.UI
 {
-    [Header("Settings")]
-    [SerializeField] private StatusEffectInterface window;
-
-    private StatusEffectHandler statusEffectHandler;
-
-    private void Awake()
+    public class StatusEffectScreenLoader : MonoBehaviour
     {
-        Run.Instance.OnPlayerAdded += OnPlayerAdded;
-    }
+        [Header("Settings")]
+        [SerializeField] private StatusEffectInterface window;
 
-    private void OnPlayerAdded(Player newPlayer)
-    {
-        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+        private StatusEffectHandler statusEffectHandler;
 
-        bool playerHasRequiredComponents = newPlayer.TryGetComponent(out statusEffectHandler);
+        private void Awake()
+        {
+            Run.Instance.OnPlayerAdded += OnPlayerAdded;
+        }
 
-        if (!playerHasRequiredComponents) return;
+        private void OnPlayerAdded(Player newPlayer)
+        {
+            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
 
-        SubscribeToEvents();
-        LoadInterfaceData();
-    }
+            bool playerHasRequiredComponents = newPlayer.TryGetComponent(out statusEffectHandler);
 
-    private void SubscribeToEvents()
-    {
-        statusEffectHandler.onEffectApplied.Subscribe(window.AddStatusEffectSlot);
-        statusEffectHandler.onEffectRemoved.Subscribe(window.RemoveStatusEffectSlot);
+            if (!playerHasRequiredComponents) return;
 
-        statusEffectHandler.onStacksApplied.Subscribe(window.UpdateStatusEffectSlot);
-        statusEffectHandler.onStacksRemoved.Subscribe(window.UpdateStatusEffectSlot);
-    }
+            SubscribeToEvents();
+            LoadInterfaceData();
+        }
 
-    private void LoadInterfaceData()
-    {
-        window.LoadData(statusEffectHandler.StatusEffects);
+        private void SubscribeToEvents()
+        {
+            statusEffectHandler.onEffectApplied.Subscribe(window.AddStatusEffectSlot);
+            statusEffectHandler.onEffectRemoved.Subscribe(window.RemoveStatusEffectSlot);
+
+            statusEffectHandler.onStacksApplied.Subscribe(window.UpdateStatusEffectSlot);
+            statusEffectHandler.onStacksRemoved.Subscribe(window.UpdateStatusEffectSlot);
+        }
+
+        private void LoadInterfaceData()
+        {
+            window.LoadData(statusEffectHandler.StatusEffects);
+        }
     }
 }

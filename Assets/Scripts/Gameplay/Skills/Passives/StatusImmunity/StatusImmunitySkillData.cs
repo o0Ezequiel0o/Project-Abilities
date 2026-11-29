@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Zeke.StatusEffects;
 
 [CreateAssetMenu(fileName = "Status Immunity", menuName = "ScriptableObjects/Passives/StatusImmunity", order = 1)]
 public class StatusImmunitySkillData : PassiveData

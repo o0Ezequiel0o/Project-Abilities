@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.StatusEffects;
 
 namespace Zeke.Abilities.Modules
 {

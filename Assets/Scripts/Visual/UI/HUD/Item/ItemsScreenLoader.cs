@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zeke.UI;
 
-namespace Zeke.Items
+namespace Zeke.Items.UI
 {
     public class ItemsScreenLoader : MonoBehaviour, IUIToggeable
     {

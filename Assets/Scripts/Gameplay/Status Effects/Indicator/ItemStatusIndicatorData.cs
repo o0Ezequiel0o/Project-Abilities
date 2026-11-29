@@ -1,10 +1,13 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Item Status Indicator", menuName = "ScriptableObjects/Status Effects/new Item Status Indicator", order = 1)]
-public class ItemStatusIndicatorData : StatusEffectData
+namespace Zeke.StatusEffects
 {
-    public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
+    [CreateAssetMenu(fileName = "Item Status Indicator", menuName = "ScriptableObjects/Status Effects/new Item Status Indicator", order = 1)]
+    public class ItemStatusIndicatorData : StatusEffectData
     {
-        return new ItemStatusIndicator(statusEffectHandler, receiver, source, this);
+        public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
+        {
+            return new ItemStatusIndicator(statusEffectHandler, receiver, source, this);
+        }
     }
 }

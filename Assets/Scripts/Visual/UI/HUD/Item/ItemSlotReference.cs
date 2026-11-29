@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Zeke.Items
+namespace Zeke.Items.UI
 {
     public class ItemSlotReference : MonoBehaviour
     {

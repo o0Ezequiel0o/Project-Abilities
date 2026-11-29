@@ -1,36 +1,39 @@
 using UnityEngine;
 using TMPro;
 
-public class DamageNumber : MonoBehaviour
+namespace Zeke.DamageSystem.VFX
 {
-    [Header("Dependency")]
-    [SerializeField] private TMP_Text display;
-    [SerializeField] private MeshRenderer meshRenderer;
-
-    [Header("Settings")]
-
-    [SerializeField] private bool roundToCeil = true;
-
-    public MeshRenderer MeshRenderer => meshRenderer;
-
-    public float Value { get; private set; }
-
-    public void Initialize(float value, float size, Color color)
+    public class DamageNumber : MonoBehaviour
     {
-        display.transform.localScale = Vector2.one * size;
-        display.color = color;
-        UpdateValue(value);
-    }
+        [Header("Dependency")]
+        [SerializeField] private TMP_Text display;
+        [SerializeField] private MeshRenderer meshRenderer;
 
-    public void UpdateAlpha(float alpha)
-    {
-        display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
-    }
+        [Header("Settings")]
 
-    public void UpdateValue(float value)
-    {
-        if (roundToCeil) value = Mathf.Ceil(value);
-        display.SetText(NumberFormatter.FormatNumber(value));
-        Value = value;
+        [SerializeField] private bool roundToCeil = true;
+
+        public MeshRenderer MeshRenderer => meshRenderer;
+
+        public float Value { get; private set; }
+
+        public void Initialize(float value, float size, Color color)
+        {
+            display.transform.localScale = Vector2.one * size;
+            display.color = color;
+            UpdateValue(value);
+        }
+
+        public void UpdateAlpha(float alpha)
+        {
+            display.color = new Color(display.color.r, display.color.g, display.color.b, alpha);
+        }
+
+        public void UpdateValue(float value)
+        {
+            if (roundToCeil) value = Mathf.Ceil(value);
+            display.SetText(NumberFormatter.FormatNumber(value));
+            Value = value;
+        }
     }
 }

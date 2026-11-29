@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.Stats;
+using Zeke.StatusEffects;
 
 namespace Zeke.Abilities.Modules
 {

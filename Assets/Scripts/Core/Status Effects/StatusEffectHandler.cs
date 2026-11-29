@@ -2,200 +2,203 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Collections;
 
-public class StatusEffectHandler : MonoBehaviour
+namespace Zeke.StatusEffects
 {
-    [Header("Settings")]
-    private readonly List<StatusEffectData> immunity = new List<StatusEffectData>();
-
-    public bool Immune => immunitySources.Count > 0;
-
-    public List<StatusEffect> StatusEffects => statusEffects;
-
-    /// <summary> Called before any effect is applied. Returns the data of the status effect, source and stacks to apply. </summary>
-    public readonly OrderedAction<EffectApplyInfo> onApplyEffect = new OrderedAction<EffectApplyInfo>();
-
-    public readonly OrderedAction<StatusEffect> onEffectApplied = new OrderedAction<StatusEffect>();
-    public readonly OrderedAction<StatusEffect> onStacksApplied = new OrderedAction<StatusEffect>();
-    public readonly OrderedAction<StatusEffect> onEffectRemoved = new OrderedAction<StatusEffect>();
-    public readonly OrderedAction<StatusEffect> onStacksRemoved = new OrderedAction<StatusEffect>();
-
-    private readonly List<StatusEffect> statusEffects = new List<StatusEffect>();
-    private readonly HashSet<ImmunitySourceID> immunitySources = new HashSet<ImmunitySourceID>();
-
-    public class ImmunitySourceID { }
-
-    public StatusEffect ApplyEffect(StatusEffectData statusEffectData, GameObject source)
+    public class StatusEffectHandler : MonoBehaviour
     {
-        return ApplyEffect(statusEffectData, source, 1);
-    }
+        [Header("Settings")]
+        private readonly List<StatusEffectData> immunity = new List<StatusEffectData>();
 
-    public StatusEffect ApplyEffect(StatusEffectData statusEffectData, GameObject source, int stacks)
-    {
-        onApplyEffect?.Invoke(new EffectApplyInfo(statusEffectData, source, stacks));
+        public bool Immune => immunitySources.Count > 0;
 
-        if (immunity.Contains(statusEffectData) || Immune && !statusEffectData.AlwaysApply) return null;
+        public List<StatusEffect> StatusEffects => statusEffects;
 
-        if (TryGetActiveStatusEffect(statusEffectData, out StatusEffect statusEffect))
+        /// <summary> Called before any effect is applied. Returns the data of the status effect, source and stacks to apply. </summary>
+        public readonly OrderedAction<EffectApplyInfo> onApplyEffect = new OrderedAction<EffectApplyInfo>();
+
+        public readonly OrderedAction<StatusEffect> onEffectApplied = new OrderedAction<StatusEffect>();
+        public readonly OrderedAction<StatusEffect> onStacksApplied = new OrderedAction<StatusEffect>();
+        public readonly OrderedAction<StatusEffect> onEffectRemoved = new OrderedAction<StatusEffect>();
+        public readonly OrderedAction<StatusEffect> onStacksRemoved = new OrderedAction<StatusEffect>();
+
+        private readonly List<StatusEffect> statusEffects = new List<StatusEffect>();
+        private readonly HashSet<ImmunitySourceID> immunitySources = new HashSet<ImmunitySourceID>();
+
+        public class ImmunitySourceID { }
+
+        public StatusEffect ApplyEffect(StatusEffectData statusEffectData, GameObject source)
         {
+            return ApplyEffect(statusEffectData, source, 1);
+        }
+
+        public StatusEffect ApplyEffect(StatusEffectData statusEffectData, GameObject source, int stacks)
+        {
+            onApplyEffect?.Invoke(new EffectApplyInfo(statusEffectData, source, stacks));
+
+            if (immunity.Contains(statusEffectData) || Immune && !statusEffectData.AlwaysApply) return null;
+
+            if (TryGetActiveStatusEffect(statusEffectData, out StatusEffect statusEffect))
+            {
+                ApplyStacks(statusEffect, stacks);
+            }
+            else
+            {
+                statusEffect = AddNewStatusEffect(statusEffectData, source, stacks);
+            }
+
+            return statusEffect;
+        }
+
+        public void RemoveEffect(StatusEffectData statusEffectData)
+        {
+            RemoveEffect(statusEffectData, int.MaxValue);
+        }
+
+        public void RemoveEffect(StatusEffectData statusEffectData, int stacks)
+        {
+            for (int i = 0; i < statusEffects.Count; i++)
+            {
+                if (statusEffectData == statusEffects[i].Data)
+                {
+                    RemoveEffect(statusEffects[i], stacks);
+                    return;
+                }
+            }
+        }
+
+        public void RemoveEffect(StatusEffect statusEffect)
+        {
+            RemoveEffect(statusEffect, int.MaxValue);
+        }
+
+        public void RemoveEffect(StatusEffect statusEffect, int stacks)
+        {
+            if (!statusEffects.Contains(statusEffect)) return;
+
+            int maxStacks = Mathf.Min(stacks, statusEffect.stacks);
+
+            statusEffect.stacks -= maxStacks;
+            statusEffect.OnStacksRemoved(maxStacks);
+            onStacksRemoved?.Invoke(statusEffect);
+
+            if (statusEffect.stacks <= 0)
+            {
+                statusEffect.OnRemove();
+                statusEffects.Remove(statusEffect);
+                onEffectRemoved?.Invoke(statusEffect);
+            }
+        }
+
+        public bool TryGetActiveStatusEffect(StatusEffectData statusEffect, out StatusEffect activeStatusEffect)
+        {
+            activeStatusEffect = null;
+
+            for (int i = 0; i < statusEffects.Count; i++)
+            {
+                if (statusEffects[i].Data == statusEffect)
+                {
+                    activeStatusEffect = statusEffects[i];
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool HasStatusEffect(StatusEffectData statusEffect)
+        {
+            for (int i = 0; i < statusEffects.Count; i++)
+            {
+                if (statusEffects[i].Data == statusEffect)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public void ApplyImmunityToStatusEffect(StatusEffectData statusEffect)
+        {
+            immunity.Add(statusEffect);
+        }
+
+        public void RemoveImmunityToStatusEffect(StatusEffectData statusEffect)
+        {
+            immunity.Remove(statusEffect);
+        }
+
+        public void AddImmunitySource(ImmunitySourceID id)
+        {
+            immunitySources.Add(id);
+        }
+
+        public void RemoveImmunitySource(ImmunitySourceID id)
+        {
+            immunitySources.Remove(id);
+        }
+
+        private void Update()
+        {
+            for (int i = 0; i < statusEffects.Count; i++)
+            {
+                statusEffects[i].OnUpdate();
+            }
+        }
+
+        private void LateUpdate()
+        {
+            for (int i = 0; i < statusEffects.Count; i++)
+            {
+                statusEffects[i].OnLateUpdate();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            for (int i = 0; i < statusEffects.Count; i++)
+            {
+                statusEffects[i].OnDestroy();
+            }
+        }
+
+        private StatusEffect AddNewStatusEffect(StatusEffectData statusEffectData, GameObject source, int stacks)
+        {
+            StatusEffect statusEffect = statusEffectData.CreateEffect(this, gameObject, source);
+
+            statusEffect.Initialize();
+            statusEffects.Add(statusEffect);
+            onEffectApplied?.Invoke(statusEffect);
+
             ApplyStacks(statusEffect, stacks);
-        }
-        else
-        {
-            statusEffect = AddNewStatusEffect(statusEffectData, source, stacks);
+
+            return statusEffect;
         }
 
-        return statusEffect;
-    }
-
-    public void RemoveEffect(StatusEffectData statusEffectData)
-    {
-        RemoveEffect(statusEffectData, int.MaxValue);
-    }
-
-    public void RemoveEffect(StatusEffectData statusEffectData, int stacks)
-    {
-        for (int i = 0; i < statusEffects.Count; i++)
+        private void ApplyStacks(StatusEffect statusEffect, int stacks)
         {
-            if (statusEffectData == statusEffects[i].Data)
+            int stacksToApply = Mathf.Min(stacks, statusEffect.Data.MaxStacks - statusEffect.stacks);
+
+            if (stacksToApply > 0)
             {
-                RemoveEffect(statusEffects[i], stacks);
-                return;
-            }
-        }
-    }
-
-    public void RemoveEffect(StatusEffect statusEffect)
-    {
-        RemoveEffect(statusEffect, int.MaxValue);
-    }
-
-    public void RemoveEffect(StatusEffect statusEffect, int stacks)
-    {
-        if (!statusEffects.Contains(statusEffect)) return;
-
-        int maxStacks = Mathf.Min(stacks, statusEffect.stacks);
-
-        statusEffect.stacks -= maxStacks;
-        statusEffect.OnStacksRemoved(maxStacks);
-        onStacksRemoved?.Invoke(statusEffect);
-
-        if (statusEffect.stacks <= 0)
-        {
-            statusEffect.OnRemove();
-            statusEffects.Remove(statusEffect);
-            onEffectRemoved?.Invoke(statusEffect);
-        }
-    }
-
-    public bool TryGetActiveStatusEffect(StatusEffectData statusEffect, out StatusEffect activeStatusEffect)
-    {
-        activeStatusEffect = null;
-
-        for (int i = 0; i < statusEffects.Count; i++)
-        {
-            if (statusEffects[i].Data == statusEffect)
-            {
-                activeStatusEffect = statusEffects[i];
-                return true;
+                statusEffect.stacks += stacksToApply;
+                statusEffect.OnStacksApplied(stacksToApply);
+                onStacksApplied?.Invoke(statusEffect);
             }
         }
 
-        return false;
-    }
-
-    public bool HasStatusEffect(StatusEffectData statusEffect)
-    {
-        for (int i = 0; i < statusEffects.Count; i++)
+        public readonly struct EffectApplyInfo
         {
-            if (statusEffects[i].Data == statusEffect)
+            public readonly StatusEffectData data;
+            public readonly GameObject source;
+            public readonly int stacks;
+
+            public EffectApplyInfo(StatusEffectData data, GameObject source, int stacks)
             {
-                return true;
+                this.data = data;
+                this.source = source;
+                this.stacks = stacks;
             }
-        }
-
-        return false;
-    }
-
-    public void ApplyImmunityToStatusEffect(StatusEffectData statusEffect)
-    {
-        immunity.Add(statusEffect);
-    }
-
-    public void RemoveImmunityToStatusEffect(StatusEffectData statusEffect)
-    {
-        immunity.Remove(statusEffect);
-    }
-
-    public void AddImmunitySource(ImmunitySourceID id)
-    {
-        immunitySources.Add(id);
-    }
-
-    public void RemoveImmunitySource(ImmunitySourceID id)
-    {
-        immunitySources.Remove(id);
-    }
-
-    private void Update()
-    {
-        for (int i = 0; i < statusEffects.Count; i++)
-        {
-            statusEffects[i].OnUpdate();
-        }
-    }
-
-    private void LateUpdate()
-    {
-        for (int i = 0; i < statusEffects.Count; i++)
-        {
-            statusEffects[i].OnLateUpdate();
-        }
-    }
-
-    private void OnDestroy()
-    {
-        for (int i = 0; i < statusEffects.Count; i++)
-        {
-            statusEffects[i].OnDestroy();
-        }
-    }
-
-    private StatusEffect AddNewStatusEffect(StatusEffectData statusEffectData, GameObject source, int stacks)
-    {
-        StatusEffect statusEffect = statusEffectData.CreateEffect(this, gameObject, source);
-
-        statusEffect.Initialize();
-        statusEffects.Add(statusEffect);
-        onEffectApplied?.Invoke(statusEffect);
-
-        ApplyStacks(statusEffect, stacks);
-
-        return statusEffect;
-    }
-
-    private void ApplyStacks(StatusEffect statusEffect, int stacks)
-    {
-        int stacksToApply = Mathf.Min(stacks, statusEffect.Data.MaxStacks - statusEffect.stacks);
-
-        if (stacksToApply > 0)
-        {
-            statusEffect.stacks += stacksToApply;
-            statusEffect.OnStacksApplied(stacksToApply);
-            onStacksApplied?.Invoke(statusEffect);
-        }
-    }
-
-    public readonly struct EffectApplyInfo
-    {
-        public readonly StatusEffectData data;
-        public readonly GameObject source;
-        public readonly int stacks;
-
-        public EffectApplyInfo(StatusEffectData data, GameObject source, int stacks)
-        {
-            this.data = data;
-            this.source = source;
-            this.stacks = stacks;
         }
     }
 }

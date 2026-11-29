@@ -1,16 +1,19 @@
 using UnityEngine;
 using Zeke.Stats;
 
-[CreateAssetMenu(fileName = "Slow", menuName = "ScriptableObjects/Status Effects/Slow", order = 1)]
-public class SlowStatusData : StatusEffectData
+namespace Zeke.StatusEffects
 {
-    [field: Space]
-
-    [field: SerializeField] public float Duration { get; private set; }
-    [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MoveSpeedMultiplier { get; private set; }
-
-    public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
+    [CreateAssetMenu(fileName = "Slow", menuName = "ScriptableObjects/Status Effects/Slow", order = 1)]
+    public class SlowStatusData : StatusEffectData
     {
-        return new SlowStatus(statusEffectHandler, receiver, source, this);
+        [field: Space]
+
+        [field: SerializeField] public float Duration { get; private set; }
+        [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MoveSpeedMultiplier { get; private set; }
+
+        public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
+        {
+            return new SlowStatus(statusEffectHandler, receiver, source, this);
+        }
     }
 }

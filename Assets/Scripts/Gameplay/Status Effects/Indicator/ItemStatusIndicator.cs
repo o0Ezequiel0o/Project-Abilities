@@ -1,26 +1,29 @@
 using UnityEngine;
 
-public class ItemStatusIndicator : StatusEffect
+namespace Zeke.StatusEffects
 {
-    public override StatusEffectData Data => effectData;
-    private readonly ItemStatusIndicatorData effectData;
-
-    public ItemStatusIndicator(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, ItemStatusIndicatorData effectData)
+    public class ItemStatusIndicator : StatusEffect
     {
-        this.effectData = effectData;
+        public override StatusEffectData Data => effectData;
+        private readonly ItemStatusIndicatorData effectData;
+
+        public ItemStatusIndicator(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, ItemStatusIndicatorData effectData)
+        {
+            this.effectData = effectData;
+        }
+
+        public override void Initialize() { }
+
+        public override void OnStacksApplied(int stacks) { }
+
+        public override void OnStacksRemoved(int stacks) { }
+
+        public override void OnUpdate() { }
+
+        public override void OnLateUpdate() { }
+
+        public override void OnRemove() { }
+
+        public override void OnDestroy() { }
     }
-
-    public override void Initialize() {}
-
-    public override void OnStacksApplied(int stacks) {}
-
-    public override void OnStacksRemoved(int stacks) {}
-
-    public override void OnUpdate() {}
-
-    public override void OnLateUpdate() {}
-    
-    public override void OnRemove() {}
-
-    public override void OnDestroy() {}
 }

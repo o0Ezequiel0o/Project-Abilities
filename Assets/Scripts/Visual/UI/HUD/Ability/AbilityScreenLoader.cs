@@ -1,65 +1,67 @@
 using UnityEngine;
-using Zeke.Abilities;
 
-public class AbilityScreenLoader : MonoBehaviour
+namespace Zeke.Abilities.UI
 {
-    [Header("Settings")]
-    [SerializeField] private AbilityControllerInterface window;
-
-    private AbilityController abilityController;
-
-    private bool playerHasRequiredComponents = false;
-
-    private void Awake()
+    public class AbilityScreenLoader : MonoBehaviour
     {
-        Run.Instance.OnPlayerAdded += OnPlayerAdded;
-    }
+        [Header("Settings")]
+        [SerializeField] private AbilityControllerInterface window;
 
-    private void OnPlayerAdded(Player newPlayer)
-    {
-        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+        private AbilityController abilityController;
 
-        playerHasRequiredComponents = newPlayer.TryGetComponent(out abilityController);
+        private bool playerHasRequiredComponents = false;
 
-        if (!playerHasRequiredComponents) return;
-
-        SubscribeToEvents();
-        LoadInterfaceData();
-    }
-
-    private void Update()
-    {
-        if (playerHasRequiredComponents)
+        private void Awake()
         {
-            UpdateSkillsInterface();
+            Run.Instance.OnPlayerAdded += OnPlayerAdded;
         }
-    }
 
-    private void SubscribeToEvents()
-    {
-        abilityController.OnAbilityAdded += window.AddAbilitySlot;
-        abilityController.OnAbilityRemoved += window.RemoveAbilitySlot;
-
-        abilityController.OnAbilityOverriden += OnAbilityOverriden;
-    }
-
-    private void UpdateSkillsInterface()
-    {
-        foreach (AbilityController.AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
+        private void OnPlayerAdded(Player newPlayer)
         {
-            if (abilityTypeSlot.CurrentAbilitySlot == null) continue;
-            window.UpdateAbilitySlotRender(abilityTypeSlot.CurrentAbilitySlot);
+            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+
+            playerHasRequiredComponents = newPlayer.TryGetComponent(out abilityController);
+
+            if (!playerHasRequiredComponents) return;
+
+            SubscribeToEvents();
+            LoadInterfaceData();
         }
-    }
 
-    private void LoadInterfaceData()
-    {
-        window.LoadData(abilityController.AbilityTypeSlots);
-    }
+        private void Update()
+        {
+            if (playerHasRequiredComponents)
+            {
+                UpdateSkillsInterface();
+            }
+        }
 
-    private void OnAbilityOverriden(AbilityController.AbilityOverrideData abilityOverrideData)
-    {
-        window.RemoveAbilitySlot(abilityOverrideData.overridenAbility);
-        window.AddAbilitySlot(abilityOverrideData.overrideAbility);
+        private void SubscribeToEvents()
+        {
+            abilityController.OnAbilityAdded += window.AddAbilitySlot;
+            abilityController.OnAbilityRemoved += window.RemoveAbilitySlot;
+
+            abilityController.OnAbilityOverriden += OnAbilityOverriden;
+        }
+
+        private void UpdateSkillsInterface()
+        {
+            foreach (AbilityController.AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
+            {
+                if (abilityTypeSlot.CurrentAbilitySlot == null) continue;
+                window.UpdateAbilitySlotRender(abilityTypeSlot.CurrentAbilitySlot);
+            }
+        }
+
+        private void LoadInterfaceData()
+        {
+            window.LoadData(abilityController.AbilityTypeSlots);
+        }
+
+        private void OnAbilityOverriden(AbilityController.AbilityOverrideData abilityOverrideData)
+        {
+            window.RemoveAbilitySlot(abilityOverrideData.overridenAbility);
+            window.AddAbilitySlot(abilityOverrideData.overrideAbility);
+        }
     }
 }

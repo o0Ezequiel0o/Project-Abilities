@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zeke.Tooltips;
 
-namespace Zeke.Items
+namespace Zeke.Items.UI
 {
     [RequireComponent(typeof(ItemSlotReference)), RequireComponent(typeof(UITooltipTrigger))]
     public class ItemInfoDisplay : MonoBehaviour

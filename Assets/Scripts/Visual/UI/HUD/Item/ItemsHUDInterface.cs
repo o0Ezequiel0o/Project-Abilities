@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zeke.UI;
 
-namespace Zeke.Items
+namespace Zeke.Items.UI
 {
     public class ItemsHUDInterface : ItemsInterface
     {

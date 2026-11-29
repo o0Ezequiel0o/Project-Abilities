@@ -1,69 +1,71 @@
 using UnityEngine;
-using Zeke.DamageSystem;
 
-public class DamageableNumbers : MonoBehaviour
+namespace Zeke.DamageSystem.VFX
 {
-    [Header("Settings")]
-    [SerializeField] private float displaySize = 1f;
-
-    [Space]
-
-    [SerializeField] private float yStart = 0.5f;
-    [SerializeField] private float yLowest = -0.5f;
-    [SerializeField] private float yLower = 0.3f;
-
-    [Space]
-
-    [SerializeField] private float xRandom = 0.15f;
-
-    private float currentYoffset = 0f;
-
-    private void Reset()
+    public class DamageableNumbers : MonoBehaviour
     {
-        displaySize = 1f;
-        yStart = 0.5f;
-        yLowest = -0.5f;
-        yLower = 0.3f;
-    }
+        [Header("Settings")]
+        [SerializeField] private float displaySize = 1f;
 
-    private void Awake()
-    {
-        SubscribeToEvents();
-        currentYoffset = yStart;
-    }
+        [Space]
 
-    private void Update()
-    {
-        UpdateCurrentOffset(currentYoffset + (DamageNumbersManager.Instance.Config.FloatSpeed * Time.deltaTime));
-    }
+        [SerializeField] private float yStart = 0.5f;
+        [SerializeField] private float yLowest = -0.5f;
+        [SerializeField] private float yLower = 0.3f;
 
-    private void SubscribeToEvents()
-    {
-        if (TryGetComponent(out Damageable damageable))
+        [Space]
+
+        [SerializeField] private float xRandom = 0.15f;
+
+        private float currentYoffset = 0f;
+
+        private void Reset()
         {
-            damageable.onTakenDamage.Subscribe(DisplayDamageNumber);
-            damageable.onReceivedHealth.Subscribe(DisplayHealNumber);
+            displaySize = 1f;
+            yStart = 0.5f;
+            yLowest = -0.5f;
+            yLower = 0.3f;
         }
-    }
 
-    private void DisplayDamageNumber(Damageable.IDealtDamageEvent damageEvent)
-    {
-        Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
+        private void Awake()
+        {
+            SubscribeToEvents();
+            currentYoffset = yStart;
+        }
 
-        DamageNumbersManager.Instance.DisplayDamageNumber(transform.position, gameObject, damageEvent.UncappedDamageDealt, displaySize, spawnOffset);
-        UpdateCurrentOffset(currentYoffset - yLower);
-    }
+        private void Update()
+        {
+            UpdateCurrentOffset(currentYoffset + (DamageNumbersManager.Instance.Config.FloatSpeed * Time.deltaTime));
+        }
 
-    private void DisplayHealNumber(Damageable.IHealedHealthEvent healEvent)
-    {
-        Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
+        private void SubscribeToEvents()
+        {
+            if (TryGetComponent(out Damageable damageable))
+            {
+                damageable.onTakenDamage.Subscribe(DisplayDamageNumber);
+                damageable.onReceivedHealth.Subscribe(DisplayHealNumber);
+            }
+        }
 
-        DamageNumbersManager.Instance.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset);
-        UpdateCurrentOffset(currentYoffset - yLower);
-    }
+        private void DisplayDamageNumber(Damageable.IDealtDamageEvent damageEvent)
+        {
+            Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
 
-    private void UpdateCurrentOffset(float newOffsetValue)
-    {
-        currentYoffset = Mathf.Clamp(newOffsetValue, yLowest, yStart);
+            DamageNumbersManager.Instance.DisplayDamageNumber(transform.position, gameObject, damageEvent.UncappedDamageDealt, displaySize, spawnOffset);
+            UpdateCurrentOffset(currentYoffset - yLower);
+        }
+
+        private void DisplayHealNumber(Damageable.IHealedHealthEvent healEvent)
+        {
+            Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
+
+            DamageNumbersManager.Instance.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset);
+            UpdateCurrentOffset(currentYoffset - yLower);
+        }
+
+        private void UpdateCurrentOffset(float newOffsetValue)
+        {
+            currentYoffset = Mathf.Clamp(newOffsetValue, yLowest, yStart);
+        }
     }
 }

@@ -2,139 +2,142 @@ using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 
-public class BurningStatus : StatusEffect
+namespace Zeke.StatusEffects
 {
-    public override StatusEffectData Data => effectData;
-    private readonly BurningStatusData effectData;
-
-    private readonly StatusEffectHandler statusEffectHandler;
-
-    private readonly GameObject receiver;
-    private readonly GameObject source;
-
-    private Damageable damageable;
-
-    private int currentTicks = 0;
-    private float timer = 0f;
-
-    private ParticleController particles;
-    private ParticleController trailParticles;
-
-    private readonly Stat.Multiplier damageReceivedMultiplier = new Stat.Multiplier(1);
-
-    public BurningStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BurningStatusData effectData)
+    public class BurningStatus : StatusEffect
     {
-        this.statusEffectHandler = statusEffectHandler;
+        public override StatusEffectData Data => effectData;
+        private readonly BurningStatusData effectData;
 
-        this.receiver = receiver;
-        this.source = source;
+        private readonly StatusEffectHandler statusEffectHandler;
 
-        this.effectData = effectData;
-    }
+        private readonly GameObject receiver;
+        private readonly GameObject source;
 
-    public override void Initialize()
-    {
-        if (!receiver.TryGetComponent(out damageable) || effectData.Ticks <= 0)
+        private Damageable damageable;
+
+        private int currentTicks = 0;
+        private float timer = 0f;
+
+        private ParticleController particles;
+        private ParticleController trailParticles;
+
+        private readonly Stat.Multiplier damageReceivedMultiplier = new Stat.Multiplier(1);
+
+        public BurningStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BurningStatusData effectData)
         {
-            statusEffectHandler.RemoveEffect(this);
-        }
-        else
-        {
-            damageable.DamageReceivedMultiplier.AddMultiplier(damageReceivedMultiplier);
+            this.statusEffectHandler = statusEffectHandler;
+
+            this.receiver = receiver;
+            this.source = source;
+
+            this.effectData = effectData;
         }
 
-        particles = StatusEffectParticlesPool.Instance.Get(effectData.Particles);
-        trailParticles = StatusEffectParticlesPool.Instance.Get(effectData.TrailParticles);
-
-        particles.transform.position = Vector3.zero;
-        trailParticles.transform.position = Vector3.zero;
-
-        particles.gameObject.SetActive(true);
-        trailParticles.gameObject.SetActive(true);
-
-        particles.TriggerParticles();
-        trailParticles.TriggerParticles();
-    }
-
-    public override void OnStacksApplied(int stacks)
-    {
-        damageReceivedMultiplier.UpdateMultiplier(CalculateDamageReceivedMultiplier());
-    }
-
-    public override void OnStacksRemoved(int stacks)
-    {
-        damageReceivedMultiplier.UpdateMultiplier(CalculateDamageReceivedMultiplier());
-    }
-
-    public override void OnUpdate()
-    {
-        timer += Time.deltaTime;
-
-        if (timer >= effectData.TickTime)
+        public override void Initialize()
         {
-            float damage = effectData.Damage * (1 + Run.Instance.Difficulty);
-            DamageInfo damageInfo = new DamageInfo(damage, 0f, 0f) { hit = false };
-            damageable.DealDamage(damageInfo, source, null);
-            UpdateTicks();
-        }
-    }
+            if (!receiver.TryGetComponent(out damageable) || effectData.Ticks <= 0)
+            {
+                statusEffectHandler.RemoveEffect(this);
+            }
+            else
+            {
+                damageable.DamageReceivedMultiplier.AddMultiplier(damageReceivedMultiplier);
+            }
 
-    public override void OnLateUpdate()
-    {
-        if (particles != null)
-        {
-            particles.transform.position = receiver.transform.position;
+            particles = StatusEffectParticlesPool.Instance.Get(effectData.Particles);
+            trailParticles = StatusEffectParticlesPool.Instance.Get(effectData.TrailParticles);
+
+            particles.transform.position = Vector3.zero;
+            trailParticles.transform.position = Vector3.zero;
+
+            particles.gameObject.SetActive(true);
+            trailParticles.gameObject.SetActive(true);
+
+            particles.TriggerParticles();
+            trailParticles.TriggerParticles();
         }
 
-        if (trailParticles != null)
+        public override void OnStacksApplied(int stacks)
         {
-            trailParticles.transform.position = receiver.transform.position;
-        }
-    }
-
-    public override void OnRemove()
-    {
-        if (particles != null)
-        {
-            particles.StopParticles();
-        }
-        if (trailParticles != null)
-        {
-            trailParticles.StopParticles();
+            damageReceivedMultiplier.UpdateMultiplier(CalculateDamageReceivedMultiplier());
         }
 
-        damageable.DamageReceivedMultiplier.RemoveMultiplier(damageReceivedMultiplier);
-    }
-
-    public override void OnDestroy()
-    {
-        if (particles != null)
+        public override void OnStacksRemoved(int stacks)
         {
-            particles.StopParticles();
+            damageReceivedMultiplier.UpdateMultiplier(CalculateDamageReceivedMultiplier());
         }
 
-        if (trailParticles != null)
+        public override void OnUpdate()
         {
-            trailParticles.StopParticles();
+            timer += Time.deltaTime;
+
+            if (timer >= effectData.TickTime)
+            {
+                float damage = effectData.Damage * (1 + Run.Instance.Difficulty);
+                DamageInfo damageInfo = new DamageInfo(damage, 0f, 0f) { hit = false };
+                damageable.DealDamage(damageInfo, source, null);
+                UpdateTicks();
+            }
         }
 
-        damageable.DamageReceivedMultiplier.RemoveMultiplier(damageReceivedMultiplier);
-    }
-
-    private void UpdateTicks()
-    {
-        currentTicks += 1;
-        timer = 0f;
-
-        if (currentTicks >= effectData.Ticks)
+        public override void OnLateUpdate()
         {
-            statusEffectHandler.RemoveEffect(this, 1);
-            currentTicks = 0;
-        }
-    }
+            if (particles != null)
+            {
+                particles.transform.position = receiver.transform.position;
+            }
 
-    private float CalculateDamageReceivedMultiplier()
-    {
-        return 1f + (Mathf.FloorToInt(stacks / effectData.StacksRequired) * effectData.IncreasePerStacksRequired);
+            if (trailParticles != null)
+            {
+                trailParticles.transform.position = receiver.transform.position;
+            }
+        }
+
+        public override void OnRemove()
+        {
+            if (particles != null)
+            {
+                particles.StopParticles();
+            }
+            if (trailParticles != null)
+            {
+                trailParticles.StopParticles();
+            }
+
+            damageable.DamageReceivedMultiplier.RemoveMultiplier(damageReceivedMultiplier);
+        }
+
+        public override void OnDestroy()
+        {
+            if (particles != null)
+            {
+                particles.StopParticles();
+            }
+
+            if (trailParticles != null)
+            {
+                trailParticles.StopParticles();
+            }
+
+            damageable.DamageReceivedMultiplier.RemoveMultiplier(damageReceivedMultiplier);
+        }
+
+        private void UpdateTicks()
+        {
+            currentTicks += 1;
+            timer = 0f;
+
+            if (currentTicks >= effectData.Ticks)
+            {
+                statusEffectHandler.RemoveEffect(this, 1);
+                currentTicks = 0;
+            }
+        }
+
+        private float CalculateDamageReceivedMultiplier()
+        {
+            return 1f + (Mathf.FloorToInt(stacks / effectData.StacksRequired) * effectData.IncreasePerStacksRequired);
+        }
     }
 }

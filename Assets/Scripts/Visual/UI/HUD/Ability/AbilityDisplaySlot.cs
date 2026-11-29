@@ -4,106 +4,109 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System;
 
-public class AbilityDisplaySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+namespace Zeke.Abilities.UI
 {
-    [Header("Dependency")]
-    [SerializeField] private Image background;
-    [SerializeField] private TextMeshProUGUI chargesText;
-
-    [Header("Overlays")]
-    [SerializeField] private Image cooldownOverlay;
-    [SerializeField] private Image durationOverlay;
-    [SerializeField] private Image usableOverlay;
-
-    [Space]
-
-    [SerializeField] private StatusBar cooldownBar;
-    [SerializeField] private StatusBar durationBar;
-
-    public event Action<AbilityDisplaySlot> OnPointerEntered;
-    public event Action<AbilityDisplaySlot> OnPointerExited;
-
-    public Sprite Background
+    public class AbilityDisplaySlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        get
+        [Header("Dependency")]
+        [SerializeField] private Image background;
+        [SerializeField] private TextMeshProUGUI chargesText;
+
+        [Header("Overlays")]
+        [SerializeField] private Image cooldownOverlay;
+        [SerializeField] private Image durationOverlay;
+        [SerializeField] private Image usableOverlay;
+
+        [Space]
+
+        [SerializeField] private StatusBar cooldownBar;
+        [SerializeField] private StatusBar durationBar;
+
+        public event Action<AbilityDisplaySlot> OnPointerEntered;
+        public event Action<AbilityDisplaySlot> OnPointerExited;
+
+        public Sprite Background
         {
-            return background.sprite;
+            get
+            {
+                return background.sprite;
+            }
+            set
+            {
+                background.sprite = value;
+            }
         }
-        set
+
+        public Sprite CooldowSprite
         {
-            background.sprite = value;
+            get
+            {
+                return cooldownOverlay.sprite;
+            }
+            set
+            {
+                cooldownOverlay.sprite = value;
+            }
         }
-    }
 
-    public Sprite CooldowSprite
-    {
-        get
+        public Sprite DurationSprite
         {
-            return cooldownOverlay.sprite;
+            get
+            {
+                return durationOverlay.sprite;
+            }
+            set
+            {
+                durationOverlay.sprite = value;
+            }
         }
-        set
+
+        public Sprite UsableSprite
         {
-            cooldownOverlay.sprite = value;
+            get
+            {
+                return usableOverlay.sprite;
+            }
+            set
+            {
+                usableOverlay.sprite = value;
+            }
         }
-    }
 
-    public Sprite DurationSprite
-    {
-        get
+        public void UpdateCooldownBar(float fillAmount)
         {
-            return durationOverlay.sprite;
+            cooldownBar.UpdateBar(fillAmount);
         }
-        set
+
+        public void UpdateDurationBar(float fillAmount)
         {
-            durationOverlay.sprite = value;
+            durationBar.UpdateBar(fillAmount);
         }
-    }
 
-    public Sprite UsableSprite
-    {
-        get
+        public void UpdateUseState(int charges, bool durationActive)
         {
-            return usableOverlay.sprite;
+            bool activeState = charges <= 0 && durationActive;
+            usableOverlay.gameObject.SetActive(activeState);
         }
-        set
+
+        public void UpdateChargesText(int amount)
         {
-            usableOverlay.sprite = value;
+            chargesText.text = amount.ToString();
         }
-    }
 
-    public void UpdateCooldownBar(float fillAmount)
-    {
-        cooldownBar.UpdateBar(fillAmount);
-    }
+        public void ClearChargesText()
+        {
+            chargesText.text = null;
+        }
 
-    public void UpdateDurationBar(float fillAmount)
-    {
-        durationBar.UpdateBar(fillAmount);
-    }
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            OnPointerEntered?.Invoke(this);
+        }
 
-    public void UpdateUseState(int charges, bool durationActive)
-    {
-        bool activeState = charges <= 0 && durationActive;
-        usableOverlay.gameObject.SetActive(activeState);
-    }
-
-    public void UpdateChargesText(int amount)
-    {
-        chargesText.text = amount.ToString();
-    }
-
-    public void ClearChargesText()
-    {
-        chargesText.text = null;
-    }
-
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        OnPointerEntered?.Invoke(this);
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        OnPointerExited?.Invoke(this);
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            OnPointerExited?.Invoke(this);
+        }
     }
 }

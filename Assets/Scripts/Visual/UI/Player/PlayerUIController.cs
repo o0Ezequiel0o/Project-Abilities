@@ -1,6 +1,6 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
-using Zeke.Items;
+using Zeke.Items.UI;
 
 public class PlayerUIController : MonoBehaviour
 {

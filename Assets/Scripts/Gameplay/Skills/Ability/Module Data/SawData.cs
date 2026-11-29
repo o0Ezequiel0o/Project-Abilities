@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using Zeke.StatusEffects;
 
 namespace Zeke.Abilities.Modules
 {

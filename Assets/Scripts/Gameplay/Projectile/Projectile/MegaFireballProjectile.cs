@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using Zeke.StatusEffects;
 
 namespace Zeke.Projectiles
 {

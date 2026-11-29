@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using Zeke.UI;
 using TMPro;
 
-namespace Zeke.InteractionSystem
+namespace Zeke.InteractionSystem.UI
 {
     public class InteractableTooltipScreenLoader : MonoBehaviour
     {
