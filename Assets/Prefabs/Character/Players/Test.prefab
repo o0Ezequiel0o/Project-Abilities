@@ -117,6 +117,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.AddRandomItems
   itemHandler: {fileID: 329926689602090099}
-  amount: 1
-  onUpdate: 0
+  amount: 0
+  onUpdate: 1
   cooldown: 0
