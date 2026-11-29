@@ -1,0 +1,33 @@
+﻿using UnityEngine;
+
+public abstract class BaseAI : MonoBehaviour, IEntityController
+{
+    public StateMachine StateMachine { get; private set; } = new StateMachine();
+
+    public abstract State DefaultState { get; }
+
+    public virtual void SetActiveState(bool state)
+    {
+        enabled = state;
+    }
+
+    protected virtual void Start()
+    {
+        StateMachine.ChangeState(DefaultState);
+    }
+
+    protected virtual void Update()
+    {
+        StateMachine.Update();
+    }
+
+    protected virtual void LateUpdate()
+    {
+        StateMachine.LateUpdate();
+    }
+
+    protected virtual void OnDestroy()
+    {
+        StateMachine?.Destroy();
+    }
+}

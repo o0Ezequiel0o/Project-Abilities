@@ -1,0 +1,207 @@
+﻿using UnityEngine;
+using Zeke.Abilities;
+using Zeke.Abilities.Indicators;
+
+public class ZombieIdleState : State
+{
+    private readonly ZombieAI ai;
+
+    public ZombieIdleState(ZombieAI ai)
+    {
+        this.ai = ai;
+    }
+
+    public override void Enter()
+    {
+        ai.EntityMove.StopMoving();
+        ai.EntityAim.StopAiming();
+    }
+
+    public override void Update()
+    {
+        if (!ai.HasTarget)
+        {
+            if (ai.TryGetRandomTarget(out Transform foundTarget))
+            {
+                ai.Target = foundTarget;
+                ai.StateMachine.ChangeState(ai.FollowState);
+            }
+        }
+        else
+        {
+            ai.StateMachine.ChangeState(ai.FollowState);
+        }
+    }
+}
+
+public class ZombieFollowState : State
+{
+    private readonly ZombieAI ai;
+
+    public ZombieFollowState(ZombieAI ai)
+    {
+        this.ai = ai;
+    }
+
+    public override void Enter() { }
+
+    public override void Update()
+    {
+        if (!ai.HasTarget)
+        {
+            ai.StateMachine.ChangeState(ai.IdleState);
+            return;
+        }
+
+        Vector2 targetDirection = (ai.Target.position - ai.transform.position).normalized;
+        ai.EntityAim.AimTowards(targetDirection);
+
+        if (ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle) && ai.TargetInRange(ai.Settings.AttackRange) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
+        {
+            if (ai.AbilityController.CanUseAbility(ai.Settings.AttackType))
+            {
+                ai.StateMachine.ChangeState(ai.AttackState);
+                return;
+            }
+        }
+
+        ai.EntityMove.MoveTowards(targetDirection);
+    }
+}
+
+public class ZombieAttackState : State
+{
+    private enum AttackPhase { WindUp, Attack, Recover }
+
+    private readonly ZombieAI ai;
+    private readonly AbilityIndicator abilityIndicator;
+
+    private AttackPhase attackPhase = AttackPhase.WindUp;
+    private float attackTimer;
+    private float recoverTimer;
+
+    private AbilityType selectedAbilityType;
+
+    public ZombieAttackState(ZombieAI ai, AbilityIndicator abilityIndicator)
+    {
+        this.ai = ai;
+        this.abilityIndicator = abilityIndicator;
+    }
+
+    public override void Enter()
+    {
+        ai.EntityMove.StopMoving();
+        ai.EntityAim.StopAiming();
+
+        selectedAbilityType = ai.Settings.AttackType;
+
+        attackPhase = AttackPhase.WindUp;
+        attackTimer = 0f;
+        recoverTimer = 0f;
+
+        abilityIndicator?.Reset(ai.gameObject, ai.AttackIndicatorSpawn);
+    }
+
+    public override void Update()
+    {
+        switch (attackPhase)
+        {
+            case AttackPhase.WindUp:
+                UpdateWindUp();
+                break;
+            case AttackPhase.Attack:
+                UpdateAttackPhase();
+                break;
+            case AttackPhase.Recover:
+                UpdateRecover();
+                break;
+        }
+    }
+
+    public override void LateUpdate()
+    {
+        abilityIndicator?.LateUpdate();
+    }
+
+    public override void Exit()
+    {
+        abilityIndicator?.Disable();
+    }
+
+    public override void Destroy()
+    {
+        if (abilityIndicator == null) return;
+
+        if (AbilityIndicatorPool.IsNull)
+        {
+            abilityIndicator.Destroy();
+        }
+        else
+        {
+            abilityIndicator.Disable();
+            AbilityIndicatorPool.Instance.Return(abilityIndicator);
+        }
+    }
+
+    private void UpdateWindUp()
+    {
+        if (ai.AbilityController.IsLocked(selectedAbilityType))
+        {
+            ai.StateMachine.ChangeState(ai.HasTarget ? ai.FollowState : ai.IdleState);
+        }
+        else if (abilityIndicator == null)
+        {
+            PerformAttack();
+            attackPhase = AttackPhase.Attack;
+        }
+        else
+        {
+            attackTimer += Time.deltaTime;
+            abilityIndicator.Update();
+
+            if (attackTimer > abilityIndicator.FirstHideTime)
+            {
+                PerformAttack();
+                attackPhase = AttackPhase.Attack;
+            }
+        }
+    }
+
+    private void UpdateAttackPhase()
+    {
+        if (abilityIndicator != null)
+        {
+            attackTimer += Time.deltaTime;
+            abilityIndicator.Update();
+
+            if (attackTimer > abilityIndicator.LastHideTime)
+            {
+                attackPhase = AttackPhase.Recover;
+            }
+        }
+        else
+        {
+            attackPhase = AttackPhase.Recover;
+        }
+    }
+
+    private void UpdateRecover()
+    {
+        recoverTimer += Time.deltaTime;
+
+        if (recoverTimer > ai.Settings.AttackRecover)
+        {
+            FinishAttack();
+        }
+    }
+
+    private void PerformAttack()
+    {
+        ai.AbilityController.TryUseAbility(selectedAbilityType);
+    }
+
+    private void FinishAttack()
+    {
+        ai.StateMachine.ChangeState(ai.HasTarget ? ai.FollowState : ai.IdleState);
+    }
+}

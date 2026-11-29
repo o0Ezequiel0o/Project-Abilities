@@ -1,12 +1,12 @@
-public abstract class State<T>
+public abstract class State
 {
-    public abstract void ExitState(T context);
+    public virtual void Exit() { }
 
-    public abstract void EnterState(T context);
+    public virtual void Enter() { }
 
-    public abstract void UpdateState(T context);
+    public virtual void Update() { }
 
-    public abstract void LateUpdateState(T context);
+    public virtual void LateUpdate() { }
 
-    public abstract void DestroyState(T context);
+    public virtual void Destroy() { }
 }

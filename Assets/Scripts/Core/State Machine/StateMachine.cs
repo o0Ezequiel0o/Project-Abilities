@@ -1,12 +1,40 @@
-public abstract class StateMachine<T> where T : class
+public class StateMachine
 {
-    protected State<T> currentState;
+    protected State currentState;
 
-    public abstract void Update();
+    public virtual void Enter()
+    {
+        currentState?.Enter();
+    }
 
-    public abstract void LateUpdate();
+    public virtual void Exit()
+    {
+        currentState?.Exit();
+    }
 
-    public abstract void ChangeState(State<T> newState);
+    public virtual void Update()
+    {
+        currentState?.Update();
+    }
 
-    public abstract void Destroy();
+    public virtual void LateUpdate()
+    {
+        currentState?.LateUpdate();
+    }
+
+    public virtual void ChangeState(State newState)
+    {
+        if (currentState == newState) return;
+
+        currentState?.Exit();
+        currentState = newState;
+        currentState?.Enter();
+    }
+
+    public virtual void Destroy()
+    {
+        currentState?.Exit();
+        currentState?.Destroy();
+        currentState = null;
+    }
 }

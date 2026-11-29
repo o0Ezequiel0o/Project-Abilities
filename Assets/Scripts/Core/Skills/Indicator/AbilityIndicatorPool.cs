@@ -10,6 +10,19 @@ namespace Zeke.Abilities.Indicators
 
         private readonly Dictionary<AbilityIndicatorData, Stack<AbilityIndicator>> abilityIndicators = new Dictionary<AbilityIndicatorData, Stack<AbilityIndicator>>();
 
+        public AbilityIndicator Get(AbilityController abilityController, AbilityType abilityType, GameObject source, Transform castPosition)
+        {
+            if (abilityController.TryGetAbility(abilityType, out IAbility ability))
+            {
+                if (abilityIndicatorDB.TryGetAbilityIndicator(ability.Data, out AbilityIndicatorData indicatorData))
+                {
+                    return Get(indicatorData, source, castPosition);
+                }
+            }
+
+            return null;
+        }
+
         public AbilityIndicator Get(AbilityIndicatorData indicatorData, GameObject source, Transform castPosition)
         {
             if (abilityIndicators.TryGetValue(indicatorData, out Stack<AbilityIndicator> indicators))
