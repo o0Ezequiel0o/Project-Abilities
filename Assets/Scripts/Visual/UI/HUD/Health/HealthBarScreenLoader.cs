@@ -1,6 +1,6 @@
 using UnityEngine;
 using Zeke.UI;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 public class HealthBarScreenLoader : MonoBehaviour
 {

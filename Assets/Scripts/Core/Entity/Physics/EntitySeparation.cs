@@ -1,62 +1,65 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-[DisallowMultipleComponent]
-[RequireComponent(typeof(Physics))]
-[RequireComponent(typeof(EntityMove))]
-public class EntitySeparation : MonoBehaviour
+namespace Zeke.Entities
 {
-    [SerializeField] private EntityPhysics physics;
-    [SerializeField] private EntityMove entityMove;
-
-    [Space]
-
-    [Min(0f), SerializeField] private float separationDistance = 0.6f;
-    [Min(0f), SerializeField] private float separationForce = 1f;
-
-    [Space]
-
-    [SerializeField] private LayerMask entityLayer;
-    [SerializeField] private LayerMask objectLayer;
-
-    private LayerMask Layers => entityLayer | objectLayer;
-
-    private readonly List<Collider2D> hits = new List<Collider2D>(4);
-
-    private int bucketIndex = 0;
-
-    public void UpdateSeparation()
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(Physics))]
+    [RequireComponent(typeof(EntityMove))]
+    public class EntitySeparation : MonoBehaviour
     {
-        if (physics.MoveForces == Vector2.zero) return;
-        if (entityMove.MoveDirection == Vector2.zero) return;
+        [SerializeField] private EntityPhysics physics;
+        [SerializeField] private EntityMove entityMove;
 
-        hits.Clear();
+        [Space]
 
-        ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = Layers, useLayerMask = true };
-        Physics2D.OverlapCircle(transform.position, separationDistance, contactFilter, hits);
+        [Min(0f), SerializeField] private float separationDistance = 0.6f;
+        [Min(0f), SerializeField] private float separationForce = 1f;
 
-        Vector3 averageDirection = Vector3.zero;
+        [Space]
 
-        for (int i = 0; i < hits.Count; i++)
+        [SerializeField] private LayerMask entityLayer;
+        [SerializeField] private LayerMask objectLayer;
+
+        private LayerMask Layers => entityLayer | objectLayer;
+
+        private readonly List<Collider2D> hits = new List<Collider2D>(4);
+
+        private int bucketIndex = 0;
+
+        public void UpdateSeparation()
         {
-            averageDirection += (transform.position - hits[i].transform.position).normalized;
+            if (physics.MoveForces == Vector2.zero) return;
+            if (entityMove.MoveDirection == Vector2.zero) return;
+
+            hits.Clear();
+
+            ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = Layers, useLayerMask = true };
+            Physics2D.OverlapCircle(transform.position, separationDistance, contactFilter, hits);
+
+            Vector3 averageDirection = Vector3.zero;
+
+            for (int i = 0; i < hits.Count; i++)
+            {
+                averageDirection += (transform.position - hits[i].transform.position).normalized;
+            }
+
+            if (averageDirection != Vector3.zero)
+            {
+                averageDirection = (averageDirection + (Vector3)physics.MoveForces.normalized).normalized;
+                physics.AddForce(separationForce, averageDirection);
+            }
         }
 
-        if (averageDirection != Vector3.zero)
+        private void OnEnable()
         {
-            averageDirection = (averageDirection + (Vector3)physics.MoveForces.normalized).normalized;
-            physics.AddForce(separationForce, averageDirection);
+            bucketIndex = EntitySeparationController.Instance.Register(this);
         }
-    }
 
-    private void OnEnable()
-    {
-        bucketIndex = EntitySeparationController.Instance.Register(this);
-    }
-
-    private void OnDisable()
-    {
-        if (EntitySeparationController.IsNull) return;
-        EntitySeparationController.Instance.Unregister(this, bucketIndex);
+        private void OnDisable()
+        {
+            if (EntitySeparationController.IsNull) return;
+            EntitySeparationController.Instance.Unregister(this, bucketIndex);
+        }
     }
 }

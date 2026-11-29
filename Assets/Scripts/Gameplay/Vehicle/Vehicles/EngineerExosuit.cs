@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Items;
+using Zeke.Entities;
 
 public class EngineerExosuit : Exosuit
 {

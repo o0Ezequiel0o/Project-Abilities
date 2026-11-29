@@ -1,25 +1,28 @@
 ﻿using UnityEngine;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public class CollisionDamage : MonoBehaviour, IUpgradable
+namespace Zeke.Entities
 {
-    [SerializeField] private Stat damage;
-    [SerializeField] private float armorPenetration = 0f;
-    [SerializeField] private float procCoefficient = 0f;
-
-    public void DealDamage(GameObject target)
+    public class CollisionDamage : MonoBehaviour, IUpgradable
     {
-        if (target.TryGetComponent(out Damageable damageable))
+        [SerializeField] private Stat damage;
+        [SerializeField] private float armorPenetration = 0f;
+        [SerializeField] private float procCoefficient = 0f;
+
+        public void DealDamage(GameObject target)
         {
-            Vector2 direction = (transform.position - target.transform.position).normalized;
-            DamageInfo damageInfo = new DamageInfo(damage.Value, armorPenetration, procCoefficient) { hit = true, direction = direction };
+            if (target.TryGetComponent(out Damageable damageable))
+            {
+                Vector2 direction = (transform.position - target.transform.position).normalized;
+                DamageInfo damageInfo = new DamageInfo(damage.Value, armorPenetration, procCoefficient) { hit = true, direction = direction };
 
-            damageable.DealDamage(damageInfo, gameObject, gameObject);
+                damageable.DealDamage(damageInfo, gameObject, gameObject);
+            }
         }
-    }
 
-    public void Upgrade(int levels)
-    {
-        damage.Upgrade(levels);
+        public void Upgrade(int levels)
+        {
+            damage.Upgrade(levels);
+        }
     }
 }

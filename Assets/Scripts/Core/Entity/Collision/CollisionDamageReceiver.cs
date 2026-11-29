@@ -2,50 +2,53 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
 
-[DisallowMultipleComponent]
-[RequireComponent(typeof(Collider2D))]
-public class CollisionDamageReceiver : MonoBehaviour
+namespace Zeke.Entities
 {
-    [Header("Dependency")]
-    [SerializeField] private Collider2D collider;
-
-    [Header("Settings")]
-    [SerializeField] private LayerMask layerMask;
-    [SerializeField] private float interval = 0.2f;
-
-    private readonly List<Collider2D> hits = new List<Collider2D>(32);
-
-    private float damageTimer;
-
-    private void Reset()
+    [DisallowMultipleComponent]
+    [RequireComponent(typeof(Collider2D))]
+    public class CollisionDamageReceiver : MonoBehaviour
     {
-        collider = GetComponent<Collider2D>();
-    }
+        [Header("Dependency")]
+        [SerializeField] private Collider2D collider;
 
-    private void Update()
-    {
-        damageTimer += Time.deltaTime;
+        [Header("Settings")]
+        [SerializeField] private LayerMask layerMask;
+        [SerializeField] private float interval = 0.2f;
 
-        if (damageTimer >= interval)
+        private readonly List<Collider2D> hits = new List<Collider2D>(32);
+
+        private float damageTimer;
+
+        private void Reset()
         {
-            damageTimer = 0f;
-            CheckCollisions();
+            collider = GetComponent<Collider2D>();
         }
-    }
 
-    private void CheckCollisions()
-    {
-        ContactFilter2D contactFilter = new ContactFilter2D() { useLayerMask = true, layerMask = layerMask };
-
-        int amount = collider.Overlap(contactFilter, hits);
-
-        for (int i = 0; i < amount; i++)
+        private void Update()
         {
-            GameObject hit = hits[i].gameObject;
+            damageTimer += Time.deltaTime;
 
-            if (TeamManager.Instance.IsEnemy(gameObject, hit) && hit.TryGetComponent(out CollisionDamage collisionDamage))
+            if (damageTimer >= interval)
             {
-                collisionDamage.DealDamage(gameObject);
+                damageTimer = 0f;
+                CheckCollisions();
+            }
+        }
+
+        private void CheckCollisions()
+        {
+            ContactFilter2D contactFilter = new ContactFilter2D() { useLayerMask = true, layerMask = layerMask };
+
+            int amount = collider.Overlap(contactFilter, hits);
+
+            for (int i = 0; i < amount; i++)
+            {
+                GameObject hit = hits[i].gameObject;
+
+                if (TeamManager.Instance.IsEnemy(gameObject, hit) && hit.TryGetComponent(out CollisionDamage collisionDamage))
+                {
+                    collisionDamage.DealDamage(gameObject);
+                }
             }
         }
     }

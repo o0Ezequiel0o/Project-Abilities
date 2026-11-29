@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using Zeke.Core.PoolableGameObjects;
+using Zeke.PoolableGameObjects;
 
 public class ParticleController : MonoBehaviour, IPoolableGameObjectConfirmator
 {

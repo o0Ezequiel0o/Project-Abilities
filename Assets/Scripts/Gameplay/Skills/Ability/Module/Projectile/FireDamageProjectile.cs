@@ -1,7 +1,8 @@
 using UnityEngine;
-using Zeke.Core.PoolableGameObjects;
+using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
+using Zeke.Projectiles;
 
 namespace Zeke.Abilities.Modules.Projectiles
 {

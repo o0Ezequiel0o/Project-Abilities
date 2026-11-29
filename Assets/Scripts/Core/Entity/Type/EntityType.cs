@@ -1,7 +1,10 @@
-public enum EntityType
+namespace Zeke.Entities
 {
-    Normal,
-    Minion,
-    Elite,
-    Boss,
+    public enum EntityType
+    {
+        Normal,
+        Minion,
+        Elite,
+        Boss,
+    }
 }

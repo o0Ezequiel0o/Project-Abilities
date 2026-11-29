@@ -3,6 +3,7 @@ using UnityEngine;
 using System;
 using Zeke.Abilities;
 using System.Collections.Generic;
+using Zeke.Entities;
 
 public class PlayerController : MonoBehaviour, IEntityController
 {

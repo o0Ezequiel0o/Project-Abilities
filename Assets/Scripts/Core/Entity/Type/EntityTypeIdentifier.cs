@@ -1,8 +1,11 @@
 using UnityEngine;
 
-public class EntityTypeIdentifier : MonoBehaviour
+namespace Zeke.Entities
 {
-    [SerializeField] private EntityType type;
+    public class EntityTypeIdentifier : MonoBehaviour
+    {
+        [SerializeField] private EntityType type;
 
-    public EntityType Type => type;
+        public EntityType Type => type;
+    }
 }

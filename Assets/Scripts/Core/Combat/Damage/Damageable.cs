@@ -5,7 +5,7 @@ using System;
 
 using static Stat;
 
-namespace Zeke.Core.Damage
+namespace Zeke.Damage
 {
     public partial class Damageable : MonoBehaviour, IUpgradable
     {

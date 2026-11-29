@@ -1,162 +1,165 @@
 using UnityEngine;
 using Zeke.TeamSystem;
 
-public class BoomerangProjectile : DamageProjectileBase
+namespace Zeke.Projectiles
 {
-    [Header("Return settings")]
-    [SerializeField] private float returnDeceleration;
-    [SerializeField] private float speedIncreaseRate;
-    [SerializeField] private float speedCap;
-
-    [Space]
-
-    [SerializeField] private float startRotationSpeed;
-    [SerializeField] private float rotationSpeedIncreaseRate;
-
-    [Space]
-
-    [SerializeField] private float maxReturnTime = 10f;
-
-    private BoomerangState state = BoomerangState.Normal;
-    private Vector3 lastSourcePosition = Vector3.zero;
-
-    private float currentRotationSpeed = 0f;
-    private float targetAngle = 0f;
-
-    private float returnTimer = 0f;
-
-    public override void OnRetrievedFromPool()
+    public class BoomerangProjectile : DamageProjectileBase
     {
-        base.OnRetrievedFromPool();
+        [Header("Return settings")]
+        [SerializeField] private float returnDeceleration;
+        [SerializeField] private float speedIncreaseRate;
+        [SerializeField] private float speedCap;
 
-        state = BoomerangState.Normal;
+        [Space]
 
-        currentRotationSpeed = 0f;
-        targetAngle = 0f;
-        returnTimer = 0f;
-    }
+        [SerializeField] private float startRotationSpeed;
+        [SerializeField] private float rotationSpeedIncreaseRate;
 
-    protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
-    {
-        currentRotationSpeed = startRotationSpeed;
-        if (SourceUser == null) lastSourcePosition = startPosition;
-    }
+        [Space]
 
-    protected override void Update()
-    {
-        if (SourceUser != null)
+        [SerializeField] private float maxReturnTime = 10f;
+
+        private BoomerangState state = BoomerangState.Normal;
+        private Vector3 lastSourcePosition = Vector3.zero;
+
+        private float currentRotationSpeed = 0f;
+        private float targetAngle = 0f;
+
+        private float returnTimer = 0f;
+
+        public override void OnRetrievedFromPool()
         {
-            lastSourcePosition = SourceUser.transform.position;
+            base.OnRetrievedFromPool();
+
+            state = BoomerangState.Normal;
+
+            currentRotationSpeed = 0f;
+            targetAngle = 0f;
+            returnTimer = 0f;
         }
 
-        switch (state)
+        protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
         {
-            case BoomerangState.Slowing:
-                UpdateSlowDownState();
-                break;
-
-            case BoomerangState.Returning:
-                UpdateOwnerTrackingState(lastSourcePosition);
-                break;
+            currentRotationSpeed = startRotationSpeed;
+            if (SourceUser == null) lastSourcePosition = startPosition;
         }
 
-        base.Update();
-    }
-
-    protected override void OnCollision(RaycastHit2D hit)
-    {
-        GameObject receiver = hit.collider.gameObject;
-
-        if (receiver == SourceUser)
+        protected override void Update()
         {
-            if (state == BoomerangState.Returning)
+            if (SourceUser != null)
             {
-                Despawn();
+                lastSourcePosition = SourceUser.transform.position;
             }
-            else
+
+            switch (state)
+            {
+                case BoomerangState.Slowing:
+                    UpdateSlowDownState();
+                    break;
+
+                case BoomerangState.Returning:
+                    UpdateOwnerTrackingState(lastSourcePosition);
+                    break;
+            }
+
+            base.Update();
+        }
+
+        protected override void OnCollision(RaycastHit2D hit)
+        {
+            GameObject receiver = hit.collider.gameObject;
+
+            if (receiver == SourceUser)
+            {
+                if (state == BoomerangState.Returning)
+                {
+                    Despawn();
+                }
+                else
+                {
+                    return;
+                }
+            }
+
+            if (objectsNotExited.Contains(receiver))
             {
                 return;
             }
+
+            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            {
+                Hit(receiver);
+            }
         }
 
-        if (objectsNotExited.Contains(receiver))
+        protected override void OnMaxDistanceReached()
         {
-            return;
-        }
-
-        if (TeamManager.Instance.IsEnemy(Team, receiver))
-        {
-            Hit(receiver);
-        }
-    }
-
-    protected override void OnMaxDistanceReached()
-    {
-        MaxRange = Mathf.Infinity;
-        state = BoomerangState.Slowing;
-    }
-
-    private void Hit(GameObject receiver)
-    {
-        if (state == BoomerangState.Normal)
-        {
+            MaxRange = Mathf.Infinity;
             state = BoomerangState.Slowing;
         }
 
-        bool damageRejected = DealDamage(receiver);
-
-        if (damageRejected) return;
-
-        ApplyKnockback(receiver, Direction);
-    }
-
-    private void UpdateSlowDownState()
-    {
-        float decelerationStep = returnDeceleration * Time.deltaTime;
-        Speed = Mathf.Max(0f, Speed - decelerationStep);
-
-        if (Speed <= 0f)
+        private void Hit(GameObject receiver)
         {
-            InvertDirectionAndRotation();
-            state = BoomerangState.Returning;
+            if (state == BoomerangState.Normal)
+            {
+                state = BoomerangState.Slowing;
+            }
+
+            bool damageRejected = DealDamage(receiver);
+
+            if (damageRejected) return;
+
+            ApplyKnockback(receiver, Direction);
         }
-    }
 
-    private void UpdateOwnerTrackingState(Vector3 targetPos)
-    {
-        float accelerationStep = speedIncreaseRate * Time.deltaTime;
-
-        Speed = Mathf.Clamp(Speed + accelerationStep, 0f, speedCap);
-        currentRotationSpeed += rotationSpeedIncreaseRate * Time.deltaTime;
-
-        targetAngle = GetRotation(targetPos - transform.position);
-
-        float rotationStep = currentRotationSpeed * Time.deltaTime;
-        float angle = Mathf.MoveTowardsAngle(transform.eulerAngles.z, targetAngle, rotationStep);
-
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        Direction = transform.up.normalized;
-
-        returnTimer += Time.deltaTime;
-
-        if (returnTimer > maxReturnTime)
+        private void UpdateSlowDownState()
         {
-            Despawn();
+            float decelerationStep = returnDeceleration * Time.deltaTime;
+            Speed = Mathf.Max(0f, Speed - decelerationStep);
+
+            if (Speed <= 0f)
+            {
+                InvertDirectionAndRotation();
+                state = BoomerangState.Returning;
+            }
         }
-    }
 
-    private void InvertDirectionAndRotation()
-    {
-        float angle = GetRotation(Direction * -1f);
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        private void UpdateOwnerTrackingState(Vector3 targetPos)
+        {
+            float accelerationStep = speedIncreaseRate * Time.deltaTime;
 
-        Direction = transform.up.normalized;
-    }
+            Speed = Mathf.Clamp(Speed + accelerationStep, 0f, speedCap);
+            currentRotationSpeed += rotationSpeedIncreaseRate * Time.deltaTime;
 
-    private enum BoomerangState
-    {
-        Normal,
-        Slowing,
-        Returning
+            targetAngle = GetRotation(targetPos - transform.position);
+
+            float rotationStep = currentRotationSpeed * Time.deltaTime;
+            float angle = Mathf.MoveTowardsAngle(transform.eulerAngles.z, targetAngle, rotationStep);
+
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            Direction = transform.up.normalized;
+
+            returnTimer += Time.deltaTime;
+
+            if (returnTimer > maxReturnTime)
+            {
+                Despawn();
+            }
+        }
+
+        private void InvertDirectionAndRotation()
+        {
+            float angle = GetRotation(Direction * -1f);
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+            Direction = transform.up.normalized;
+        }
+
+        private enum BoomerangState
+        {
+            Normal,
+            Slowing,
+            Returning
+        }
     }
 }

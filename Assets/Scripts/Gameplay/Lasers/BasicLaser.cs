@@ -1,6 +1,6 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 public class FireBasicLaser : Laser
 {

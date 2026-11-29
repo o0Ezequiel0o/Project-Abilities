@@ -1,8 +1,8 @@
 using UnityEngine;
 using Zeke.Abilities;
-using Zeke.Core.PoolableGameObjects;
+using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 namespace Zeke.Items
 {

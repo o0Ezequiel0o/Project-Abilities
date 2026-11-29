@@ -1,49 +1,52 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BoostShieldTest : MonoBehaviour, IProjectileTrigger
+namespace Zeke.Projectiles
 {
-    [SerializeField] private float slowSpeedMultiplier = 1f;
-    [SerializeField] private float boostSpeedMultiplier = 1f;
-
-    private readonly Dictionary<Projectile, float> projectilesSpeedChangeAmount = new Dictionary<Projectile, float>();
-
-    public void Enter(Projectile projectile)
+    public class BoostShieldTest : MonoBehaviour, IProjectileTrigger
     {
-        float oldSpeed = projectile.Speed;
+        [SerializeField] private float slowSpeedMultiplier = 1f;
+        [SerializeField] private float boostSpeedMultiplier = 1f;
 
-        if (ProjectileEnteredShield(projectile))
+        private readonly Dictionary<Projectile, float> projectilesSpeedChangeAmount = new Dictionary<Projectile, float>();
+
+        public void Enter(Projectile projectile)
         {
-            projectile.Speed *= boostSpeedMultiplier;
+            float oldSpeed = projectile.Speed;
+
+            if (ProjectileEnteredShield(projectile))
+            {
+                projectile.Speed *= boostSpeedMultiplier;
+            }
+            else
+            {
+                projectile.Speed *= slowSpeedMultiplier;
+            }
+
+
+            projectile.OnDespawn.AddListener(RemoveProjectile);
+            projectilesSpeedChangeAmount.Add(projectile, projectile.Speed - oldSpeed);
         }
-        else
+
+        public void Exit(Projectile projectile)
         {
-            projectile.Speed *= slowSpeedMultiplier;
+            projectile.OnDespawn.RemoveListener(RemoveProjectile);
+
+            projectile.Speed -= projectilesSpeedChangeAmount[projectile];
+            projectilesSpeedChangeAmount.Remove(projectile);
         }
 
+        private void RemoveProjectile(Projectile projectile)
+        {
+            projectilesSpeedChangeAmount.Remove(projectile);
+        }
 
-        projectile.OnDespawn.AddListener(RemoveProjectile);
-        projectilesSpeedChangeAmount.Add(projectile, projectile.Speed - oldSpeed);
-    }
+        private bool ProjectileEnteredShield(Projectile projectile)
+        {
+            float enterDirection = Mathf.Sign((transform.position - projectile.PreviousPosition).normalized.y);
+            float shieldDirection = Mathf.Sign(transform.up.y);
 
-    public void Exit(Projectile projectile)
-    {
-        projectile.OnDespawn.RemoveListener(RemoveProjectile);
-
-        projectile.Speed -= projectilesSpeedChangeAmount[projectile];
-        projectilesSpeedChangeAmount.Remove(projectile);
-    }
-
-    private void RemoveProjectile(Projectile projectile)
-    {
-        projectilesSpeedChangeAmount.Remove(projectile);
-    }
-
-    private bool ProjectileEnteredShield(Projectile projectile)
-    {
-        float enterDirection = Mathf.Sign((transform.position - projectile.PreviousPosition).normalized.y);
-        float shieldDirection = Mathf.Sign(transform.up.y);
-
-        return enterDirection == shieldDirection;
+            return enterDirection == shieldDirection;
+        }
     }
 }

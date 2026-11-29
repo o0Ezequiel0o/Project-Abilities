@@ -1,7 +1,7 @@
 using UnityEngine;
 using Zeke.Collections;
 
-namespace Zeke.Core.Damage
+namespace Zeke.Damage
 {
     public class DamageableEventListener : MonoBehaviour
     {

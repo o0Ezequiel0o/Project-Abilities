@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.Abilities;
+using Zeke.Entities;
 
 namespace Zeke.Items
 {

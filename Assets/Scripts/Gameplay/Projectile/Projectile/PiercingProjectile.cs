@@ -1,62 +1,65 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public class PiercingProjectile : DamageProjectileBase
+namespace Zeke.Projectiles
 {
-    [SerializeField] private bool allyCollision;
-
-    private int pierce = -1;
-    private int currentHits = 0;
-
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
+    public class PiercingProjectile : DamageProjectileBase
     {
-        this.pierce = pierce;
-        Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
-    }
+        [SerializeField] private bool allyCollision;
 
-    protected virtual void OnHit(GameObject receiver) { }
+        private int pierce = -1;
+        private int currentHits = 0;
 
-    protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
-    {
-        currentHits = 0;
-    }
-
-    protected override void OnCollision(RaycastHit2D hit)
-    {
-        GameObject receiver = hit.collider.gameObject;
-
-        if (receiver == SourceUser) return;
-        if (objectsNotExited.Contains(hit.collider.gameObject)) return;
-
-        if (TeamManager.Instance.IsEnemy(Team, receiver))
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
-            Hit(hit.transform.gameObject);
-        }
-        else if (!allyCollision) return;
-
-        UpdatePiercing();
-    }
-
-    protected virtual void UpdatePiercing()
-    {
-        currentHits += 1;
-
-        if (pierce >= 0 && currentHits > pierce)
-        {
-            Despawn();
-        }
-    }
-
-    protected virtual void Hit(GameObject receiver)
-    {
-        bool damageRejected = DealDamage(receiver);
-
-        if (!damageRejected)
-        {
-            ApplyKnockback(receiver, Direction);
+            this.pierce = pierce;
+            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
-        OnHit(receiver);
+        protected virtual void OnHit(GameObject receiver) { }
+
+        protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
+        {
+            currentHits = 0;
+        }
+
+        protected override void OnCollision(RaycastHit2D hit)
+        {
+            GameObject receiver = hit.collider.gameObject;
+
+            if (receiver == SourceUser) return;
+            if (objectsNotExited.Contains(hit.collider.gameObject)) return;
+
+            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            {
+                Hit(hit.transform.gameObject);
+            }
+            else if (!allyCollision) return;
+
+            UpdatePiercing();
+        }
+
+        protected virtual void UpdatePiercing()
+        {
+            currentHits += 1;
+
+            if (pierce >= 0 && currentHits > pierce)
+            {
+                Despawn();
+            }
+        }
+
+        protected virtual void Hit(GameObject receiver)
+        {
+            bool damageRejected = DealDamage(receiver);
+
+            if (!damageRejected)
+            {
+                ApplyKnockback(receiver, Direction);
+            }
+
+            OnHit(receiver);
+        }
     }
 }

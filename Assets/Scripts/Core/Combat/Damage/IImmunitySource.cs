@@ -1,4 +1,4 @@
-namespace Zeke.Core.Damage
+namespace Zeke.Damage
 {
     public interface IImmunitySource { }
 }

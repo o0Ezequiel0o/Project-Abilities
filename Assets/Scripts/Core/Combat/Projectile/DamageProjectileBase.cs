@@ -1,70 +1,73 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public abstract class DamageProjectileBase : Projectile
+namespace Zeke.Projectiles
 {
-    public float Damage { get; protected set; }
-
-    public GameObject SourceUser { get; protected set; }
-    public Teams Team { get; private set; }
-
-    protected float armorPenetration = 0f;
-    protected float procCoefficient = 1f;
-
-    protected float knockback = 0f;
-
-    public override void OnRetrievedFromPool()
+    public abstract class DamageProjectileBase : Projectile
     {
-        base.OnRetrievedFromPool();
-        Damage = 0f;
+        public float Damage { get; protected set; }
 
-        SourceUser = null;
-        Team = Teams.IgnoreTeam;
-    }
+        public GameObject SourceUser { get; protected set; }
+        public Teams Team { get; private set; }
 
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
-    {
-        Team = team;
-        SourceUser = source;
-        Damage = damageData.damage;
-        armorPenetration = damageData.armorPenetration;
-        procCoefficient = damageData.procCoefficient;
+        protected float armorPenetration = 0f;
+        protected float procCoefficient = 1f;
 
-        this.knockback = knockback;
+        protected float knockback = 0f;
 
-        Launch(position, speed, direction, maxRange);
-        OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
-    }
-
-    public virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team) { }
-
-    protected bool DealDamage(GameObject receiver)
-    {
-        if (receiver.TryGetComponent(out Damageable damageable))
+        public override void OnRetrievedFromPool()
         {
-            DamageInfo damageInfo = new DamageInfo(Damage, armorPenetration, procCoefficient) 
+            base.OnRetrievedFromPool();
+            Damage = 0f;
+
+            SourceUser = null;
+            Team = Teams.IgnoreTeam;
+        }
+
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
+        {
+            Team = team;
+            SourceUser = source;
+            Damage = damageData.damage;
+            armorPenetration = damageData.armorPenetration;
+            procCoefficient = damageData.procCoefficient;
+
+            this.knockback = knockback;
+
+            Launch(position, speed, direction, maxRange);
+            OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
+        }
+
+        public virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team) { }
+
+        protected bool DealDamage(GameObject receiver)
+        {
+            if (receiver.TryGetComponent(out Damageable damageable))
             {
-                direction = GetHitDirection(receiver),
-            };
+                DamageInfo damageInfo = new DamageInfo(Damage, armorPenetration, procCoefficient)
+                {
+                    direction = GetHitDirection(receiver),
+                };
 
-            Damageable.IDamageEvent damageEvent = damageable.DealDamage(damageInfo, SourceUser, gameObject);
-            return damageEvent.IsRejected;
+                Damageable.IDamageEvent damageEvent = damageable.DealDamage(damageInfo, SourceUser, gameObject);
+                return damageEvent.IsRejected;
+            }
+
+            return true;
         }
 
-        return true;
-    }
-
-    protected void ApplyKnockback(GameObject receiver, Vector2 direction)
-    {
-        if (knockback != 0f && receiver.TryGetComponent(out Physics physics))
+        protected void ApplyKnockback(GameObject receiver, Vector2 direction)
         {
-            physics.AddForce(knockback, direction);
+            if (knockback != 0f && receiver.TryGetComponent(out Physics physics))
+            {
+                physics.AddForce(knockback, direction);
+            }
         }
-    }
 
-    protected Vector2 GetHitDirection(GameObject receiver)
-    {
-        return (receiver.transform.position - lastPosition).normalized;
+        protected Vector2 GetHitDirection(GameObject receiver)
+        {
+            return (receiver.transform.position - lastPosition).normalized;
+        }
     }
 }

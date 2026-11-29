@@ -1,6 +1,7 @@
 using PrimeTween;
 using UnityEngine;
 using Zeke.Items;
+using Zeke.Entities;
 
 public class ItemChest : ItemGenerator
 {

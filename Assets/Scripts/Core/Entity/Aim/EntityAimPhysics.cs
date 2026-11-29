@@ -1,19 +1,22 @@
 using UnityEngine;
 
-public class EntityAimPhysics : EntityAim
+namespace Zeke.Entities
 {
-    [Header("Dependency")]
-    [SerializeField] private Physics physics;
-
-    public override Vector2 AimDirection => transform.up;
-    
-    private void Reset()
+    public class EntityAimPhysics : EntityAim
     {
-        physics = GetComponentInChildren<Physics>();
-    }
+        [Header("Dependency")]
+        [SerializeField] private Physics physics;
 
-    protected override void UpdateRotationInternal(float desiredRotation, float step)
-    {
-        physics.Rotate(desiredRotation, step);
+        public override Vector2 AimDirection => transform.up;
+
+        private void Reset()
+        {
+            physics = GetComponentInChildren<Physics>();
+        }
+
+        protected override void UpdateRotationInternal(float desiredRotation, float step)
+        {
+            physics.Rotate(desiredRotation, step);
+        }
     }
 }

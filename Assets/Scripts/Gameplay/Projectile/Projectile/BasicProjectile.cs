@@ -1,34 +1,37 @@
 using UnityEngine;
 using Zeke.TeamSystem;
 
-public class BasicProjectile : DamageProjectileBase
+namespace Zeke.Projectiles
 {
-    [SerializeField] protected bool allyCollision;
-    [SerializeField] protected bool allyDamage;
-
-    protected override void OnCollision(RaycastHit2D hit)
+    public class BasicProjectile : DamageProjectileBase
     {
-        GameObject receiver = hit.collider.gameObject;
+        [SerializeField] protected bool allyCollision;
+        [SerializeField] protected bool allyDamage;
 
-        if (receiver == SourceUser) return;
-
-        if (TeamManager.Instance.IsEnemy(Team, receiver) || allyDamage)
+        protected override void OnCollision(RaycastHit2D hit)
         {
-            Hit(receiver);
-            TeleportToHitPoint(hit.point);
+            GameObject receiver = hit.collider.gameObject;
+
+            if (receiver == SourceUser) return;
+
+            if (TeamManager.Instance.IsEnemy(Team, receiver) || allyDamage)
+            {
+                Hit(receiver);
+                TeleportToHitPoint(hit.point);
+            }
+            else if (!allyCollision) return;
+
+            Despawn();
         }
-        else if (!allyCollision) return;
 
-        Despawn();
-    }
-    
-    protected virtual void Hit(GameObject receiver)
-    {
-        bool damageRejected = DealDamage(receiver);
-
-        if (!damageRejected)
+        protected virtual void Hit(GameObject receiver)
         {
-            ApplyKnockback(receiver, Direction);
+            bool damageRejected = DealDamage(receiver);
+
+            if (!damageRejected)
+            {
+                ApplyKnockback(receiver, Direction);
+            }
         }
     }
 }

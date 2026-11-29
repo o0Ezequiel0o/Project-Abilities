@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 namespace Zeke.Abilities.Modules
 {

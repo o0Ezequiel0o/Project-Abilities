@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using Zeke.Entities;
 
 public abstract class BaseAI : MonoBehaviour, IEntityController
 {

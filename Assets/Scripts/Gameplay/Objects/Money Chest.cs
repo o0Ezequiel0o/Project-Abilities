@@ -1,5 +1,6 @@
 using PrimeTween;
 using UnityEngine;
+using Zeke.Entities;
 
 public class MoneyChest : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {

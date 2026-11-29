@@ -1,12 +1,15 @@
 using UnityEngine;
 
-public class FlankingShotProjectile : PiercingProjectile
+namespace Zeke.Projectiles
 {
-    [Header("Flanking Shot")]
-    [SerializeField] private float pierceDamageMultiplier;
-
-    protected override void OnHit(GameObject receiver)
+    public class FlankingShotProjectile : PiercingProjectile
     {
-        Damage *= pierceDamageMultiplier;
+        [Header("Flanking Shot")]
+        [SerializeField] private float pierceDamageMultiplier;
+
+        protected override void OnHit(GameObject receiver)
+        {
+            Damage *= pierceDamageMultiplier;
+        }
     }
 }

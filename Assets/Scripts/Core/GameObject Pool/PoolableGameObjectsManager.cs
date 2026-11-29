@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Zeke.Core.PoolableGameObjects 
+namespace Zeke.PoolableGameObjects 
 {
     public static class PoolableGameObjectsManager
     {

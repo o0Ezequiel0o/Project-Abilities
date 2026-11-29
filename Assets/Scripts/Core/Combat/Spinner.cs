@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using Zeke.Core.PoolableGameObjects;
+using Zeke.PoolableGameObjects;
 
 public class Spinner<T> where T : Component
 {

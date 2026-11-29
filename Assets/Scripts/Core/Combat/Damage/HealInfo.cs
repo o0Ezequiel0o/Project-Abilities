@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Zeke.Core.Damage
+namespace Zeke.Damage
 {
     public struct HealInfo
     {

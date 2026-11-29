@@ -1,5 +1,5 @@
 using UnityEngine;
-using Zeke.Core.PoolableGameObjects;
+using Zeke.PoolableGameObjects;
 
 public class SoundManager : GameService<SoundManager>
 {

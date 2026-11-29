@@ -1,19 +1,22 @@
 using UnityEngine;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-[DisallowMultipleComponent]
-public class DestroyOnDeath : MonoBehaviour
+namespace Zeke.Entities
 {
-    private void Awake()
+    [DisallowMultipleComponent]
+    public class DestroyOnDeath : MonoBehaviour
     {
-        if (TryGetComponent(out Damageable damageable))
+        private void Awake()
         {
-            damageable.onDeath.Subscribe(Destroy);
+            if (TryGetComponent(out Damageable damageable))
+            {
+                damageable.onDeath.Subscribe(Destroy);
+            }
         }
-    }
 
-    private void Destroy(Damageable.IKillEvent _)
-    {
-        Destroy(gameObject);
+        private void Destroy(Damageable.IKillEvent _)
+        {
+            Destroy(gameObject);
+        }
     }
 }

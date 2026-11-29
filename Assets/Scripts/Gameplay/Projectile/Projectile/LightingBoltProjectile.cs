@@ -1,78 +1,81 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public class LightingBoltProjectile : DamageProjectileBase
+namespace Zeke.Projectiles
 {
-    [SerializeField] private bool allyCollision;
-
-    [Header("Lighting Bolt | Spread")]
-    [SerializeField] private float spreadMaxRadius = 3f;
-
-    private float spreadTargets;
-
-    private readonly List<Collider2D> hits = new List<Collider2D>();
-    private readonly HashSet<GameObject> ignoreTargets = new HashSet<GameObject>();
-
-    public override void OnRetrievedFromPool()
+    public class LightingBoltProjectile : DamageProjectileBase
     {
-        base.OnRetrievedFromPool();
-        ignoreTargets.Clear();
-    }
+        [SerializeField] private bool allyCollision;
 
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float spreadTargets, GameObject source, Teams team)
-    {
-        this.spreadTargets = spreadTargets;
-        Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
-    }
+        [Header("Lighting Bolt | Spread")]
+        [SerializeField] private float spreadMaxRadius = 3f;
 
-    protected override void OnCollision(RaycastHit2D hit)
-    {
-        GameObject receiver = hit.collider.gameObject;
+        private float spreadTargets;
 
-        if (receiver == SourceUser) return;
+        private readonly List<Collider2D> hits = new List<Collider2D>();
+        private readonly HashSet<GameObject> ignoreTargets = new HashSet<GameObject>();
 
-        if (TeamManager.Instance.IsEnemy(Team, receiver))
+        public override void OnRetrievedFromPool()
         {
-            Hit(hit.transform.gameObject);
+            base.OnRetrievedFromPool();
+            ignoreTargets.Clear();
         }
-        else if (!allyCollision) return;
 
-        TeleportToHitPoint(hit.point);
-        Despawn();
-    }
-
-    private void Hit(GameObject receiver)
-    {
-        bool damageRejected = DealDamage(receiver);
-
-        if (damageRejected) return;
-
-        ApplyKnockback(receiver, Direction);
-
-        if (spreadTargets > 0)
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float spreadTargets, GameObject source, Teams team)
         {
-            spreadTargets -= 1;
-            ignoreTargets.Add(receiver);
-            SpreadToNearTargets(receiver);
+            this.spreadTargets = spreadTargets;
+            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
-    }
 
-    private void SpreadToNearTargets(GameObject receiver)
-    {
-        hits.Clear();
-
-        ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = hitLayer, useLayerMask = true };
-        Physics2D.OverlapCircle(receiver.transform.position, spreadMaxRadius, contactFilter, hits);
-
-        for (int i = 0; i < hits.Count; i++)
+        protected override void OnCollision(RaycastHit2D hit)
         {
-            if (TeamManager.Instance.IsAlly(Team, hits[i].gameObject)) continue;
-            if (ignoreTargets.Contains(hits[i].gameObject)) continue;
+            GameObject receiver = hit.collider.gameObject;
 
-            Hit(hits[i].gameObject);
-            break;
+            if (receiver == SourceUser) return;
+
+            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            {
+                Hit(hit.transform.gameObject);
+            }
+            else if (!allyCollision) return;
+
+            TeleportToHitPoint(hit.point);
+            Despawn();
+        }
+
+        private void Hit(GameObject receiver)
+        {
+            bool damageRejected = DealDamage(receiver);
+
+            if (damageRejected) return;
+
+            ApplyKnockback(receiver, Direction);
+
+            if (spreadTargets > 0)
+            {
+                spreadTargets -= 1;
+                ignoreTargets.Add(receiver);
+                SpreadToNearTargets(receiver);
+            }
+        }
+
+        private void SpreadToNearTargets(GameObject receiver)
+        {
+            hits.Clear();
+
+            ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = hitLayer, useLayerMask = true };
+            Physics2D.OverlapCircle(receiver.transform.position, spreadMaxRadius, contactFilter, hits);
+
+            for (int i = 0; i < hits.Count; i++)
+            {
+                if (TeamManager.Instance.IsAlly(Team, hits[i].gameObject)) continue;
+                if (ignoreTargets.Contains(hits[i].gameObject)) continue;
+
+                Hit(hits[i].gameObject);
+                break;
+            }
         }
     }
 }

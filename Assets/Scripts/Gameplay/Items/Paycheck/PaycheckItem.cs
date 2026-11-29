@@ -1,5 +1,6 @@
 using UnityEngine;
-using Zeke.Core.Damage;
+using Zeke.Damage;
+using Zeke.Entities;
 
 namespace Zeke.Items
 {

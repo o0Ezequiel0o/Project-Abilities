@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.TeamSystem;
+using Zeke.Entities;
 
 public class TurretAI : CombatAI, IEntityController
 {

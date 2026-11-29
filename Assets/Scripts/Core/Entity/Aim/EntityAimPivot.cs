@@ -1,19 +1,22 @@
 using UnityEngine;
 
-public class EntityAimPivot : EntityAim
+namespace Zeke.Entities
 {
-    [Header("Dependency")]
-    [SerializeField] private Transform pivot;
-
-    public override Vector2 AimDirection => pivot.up;
-    
-    private void Reset()
+    public class EntityAimPivot : EntityAim
     {
-        pivot = GetComponentInChildren<Transform>();
-    }
+        [Header("Dependency")]
+        [SerializeField] private Transform pivot;
 
-    protected override void UpdateRotationInternal(float desiredRotation, float step)
-    {
-        pivot.rotation = Quaternion.Euler(0f, 0f, Mathf.MoveTowardsAngle(pivot.eulerAngles.z, desiredRotation, step));
+        public override Vector2 AimDirection => pivot.up;
+
+        private void Reset()
+        {
+            pivot = GetComponentInChildren<Transform>();
+        }
+
+        protected override void UpdateRotationInternal(float desiredRotation, float step)
+        {
+            pivot.rotation = Quaternion.Euler(0f, 0f, Mathf.MoveTowardsAngle(pivot.eulerAngles.z, desiredRotation, step));
+        }
     }
 }

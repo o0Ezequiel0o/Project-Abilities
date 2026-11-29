@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Zeke.Core.PoolableGameObjects
+namespace Zeke.PoolableGameObjects
 {
     [DisallowMultipleComponent]
     public class PoolableGameObject : MonoBehaviour

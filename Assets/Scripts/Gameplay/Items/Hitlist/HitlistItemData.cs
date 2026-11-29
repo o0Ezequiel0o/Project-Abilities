@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Zeke.Entities;
 
 namespace Zeke.Items
 {

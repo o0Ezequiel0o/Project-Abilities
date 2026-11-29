@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Entities;
 
 namespace Zeke.Abilities.Modules
 {

@@ -1,76 +1,79 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EntitySeparationController : GameService<EntitySeparationController>
+namespace Zeke.Entities
 {
-    [Tooltip("Each group is equal to 1 more frame to iterate all entities.\nRecommended: 3")]
-    [SerializeField, Min(1)] private int groups = 3;
-
-    private List<EntitySeparation>[] updateBuckets;
-
-    private int currentBucketIndex = 0;
-
-    protected override void InitializeService()
+    public class EntitySeparationController : GameService<EntitySeparationController>
     {
-        updateBuckets = new List<EntitySeparation>[groups];
+        [Tooltip("Each group is equal to 1 more frame to iterate all entities.\nRecommended: 3")]
+        [SerializeField, Min(1)] private int groups = 3;
 
-        for (int i = 0; i < groups; i++)
+        private List<EntitySeparation>[] updateBuckets;
+
+        private int currentBucketIndex = 0;
+
+        protected override void InitializeService()
         {
-            updateBuckets[i] = new List<EntitySeparation>(500);
-        }
-    }
+            updateBuckets = new List<EntitySeparation>[groups];
 
-    /// <summary>
-    /// Registers a new entity into the bucket that currently has the fewest entities.
-    /// </summary>
-    public int Register(EntitySeparation entity)
-    {
-        int targetBucket = Instance.GetSmallestBucketIndex();
-        Instance.updateBuckets[targetBucket].Add(entity);
-        return targetBucket;
-    }
-
-    /// <summary>
-    /// Removes the entity from the registered bucket.
-    /// </summary>
-    public void Unregister(EntitySeparation entity, int bucketIndex)
-    {
-        if (bucketIndex >= 0 && bucketIndex < Instance.updateBuckets.Length)
-        {
-            Instance.updateBuckets[bucketIndex].Remove(entity);
-        }
-    }
-
-    private void FixedUpdate()
-    {
-        if (updateBuckets == null || updateBuckets.Length == 0) return;
-
-        List<EntitySeparation> currentBucket = updateBuckets[currentBucketIndex];
-
-        for (int i = 0; i < currentBucket.Count; i++)
-        {
-            if (currentBucket[i] != null)
+            for (int i = 0; i < groups; i++)
             {
-                currentBucket[i].UpdateSeparation();
+                updateBuckets[i] = new List<EntitySeparation>(500);
             }
         }
 
-        currentBucketIndex = (currentBucketIndex + 1) % updateBuckets.Length;
-    }
-
-    private int GetSmallestBucketIndex()
-    {
-        int smallestIndex = 0;
-        int smallestCount = int.MaxValue;
-
-        for (int i = 0; i < updateBuckets.Length; i++)
+        /// <summary>
+        /// Registers a new entity into the bucket that currently has the fewest entities.
+        /// </summary>
+        public int Register(EntitySeparation entity)
         {
-            if (updateBuckets[i].Count < smallestCount)
+            int targetBucket = Instance.GetSmallestBucketIndex();
+            Instance.updateBuckets[targetBucket].Add(entity);
+            return targetBucket;
+        }
+
+        /// <summary>
+        /// Removes the entity from the registered bucket.
+        /// </summary>
+        public void Unregister(EntitySeparation entity, int bucketIndex)
+        {
+            if (bucketIndex >= 0 && bucketIndex < Instance.updateBuckets.Length)
             {
-                smallestCount = updateBuckets[i].Count;
-                smallestIndex = i;
+                Instance.updateBuckets[bucketIndex].Remove(entity);
             }
         }
-        return smallestIndex;
+
+        private void FixedUpdate()
+        {
+            if (updateBuckets == null || updateBuckets.Length == 0) return;
+
+            List<EntitySeparation> currentBucket = updateBuckets[currentBucketIndex];
+
+            for (int i = 0; i < currentBucket.Count; i++)
+            {
+                if (currentBucket[i] != null)
+                {
+                    currentBucket[i].UpdateSeparation();
+                }
+            }
+
+            currentBucketIndex = (currentBucketIndex + 1) % updateBuckets.Length;
+        }
+
+        private int GetSmallestBucketIndex()
+        {
+            int smallestIndex = 0;
+            int smallestCount = int.MaxValue;
+
+            for (int i = 0; i < updateBuckets.Length; i++)
+            {
+                if (updateBuckets[i].Count < smallestCount)
+                {
+                    smallestCount = updateBuckets[i].Count;
+                    smallestIndex = i;
+                }
+            }
+            return smallestIndex;
+        }
     }
 }

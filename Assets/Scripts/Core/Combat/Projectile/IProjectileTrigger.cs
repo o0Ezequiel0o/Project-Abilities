@@ -1,6 +1,9 @@
-public interface IProjectileTrigger
+namespace Zeke.Projectiles
 {
-    public void Enter(Projectile projectile);
+    public interface IProjectileTrigger
+    {
+        public void Enter(Projectile projectile);
 
-    public void Exit(Projectile projectile);
+        public void Exit(Projectile projectile);
+    }
 }

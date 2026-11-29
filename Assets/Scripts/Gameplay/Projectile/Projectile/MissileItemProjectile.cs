@@ -1,42 +1,45 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public class MissileItemProjectile : Missile
+namespace Zeke.Projectiles
 {
-    private List<IProcSource> ProcChainCopy => new List<IProcSource>(procChain);
-    private readonly List<IProcSource> procChain = new List<IProcSource>();
-
-    public override void OnRetrievedFromPool()
+    public class MissileItemProjectile : Missile
     {
-        base.OnRetrievedFromPool();
-        procChain.Clear();
-    }
+        private List<IProcSource> ProcChainCopy => new List<IProcSource>(procChain);
+        private readonly List<IProcSource> procChain = new List<IProcSource>();
 
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team, List<IProcSource> procChain)
-    {
-        this.procChain.AddRange(procChain);
-        Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
-    }
-
-    protected override void Hit(GameObject receiver)
-    {
-        bool damageRejected = false;
-
-        if (receiver.TryGetComponent(out Damageable damageable))
+        public override void OnRetrievedFromPool()
         {
-            DamageInfo damageInfo = new DamageInfo(Damage, armorPenetration, procCoefficient)
-            {
-                direction = GetHitDirection(receiver)
-            };
-
-            damageRejected = damageable.DealDamage(damageInfo, SourceUser, gameObject, ProcChainCopy).IsRejected;
+            base.OnRetrievedFromPool();
+            procChain.Clear();
         }
 
-        if (!damageRejected)
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team, List<IProcSource> procChain)
         {
-            ApplyKnockback(receiver, Direction);
+            this.procChain.AddRange(procChain);
+            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+        }
+
+        protected override void Hit(GameObject receiver)
+        {
+            bool damageRejected = false;
+
+            if (receiver.TryGetComponent(out Damageable damageable))
+            {
+                DamageInfo damageInfo = new DamageInfo(Damage, armorPenetration, procCoefficient)
+                {
+                    direction = GetHitDirection(receiver)
+                };
+
+                damageRejected = damageable.DealDamage(damageInfo, SourceUser, gameObject, ProcChainCopy).IsRejected;
+            }
+
+            if (!damageRejected)
+            {
+                ApplyKnockback(receiver, Direction);
+            }
         }
     }
 }

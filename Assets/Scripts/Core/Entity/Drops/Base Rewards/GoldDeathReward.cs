@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
-using Zeke.Core.Damage;
+using Zeke.Damage;
+using Zeke.Entities;
 
 [Serializable]
 public class GoldDeathReward : DeathReward

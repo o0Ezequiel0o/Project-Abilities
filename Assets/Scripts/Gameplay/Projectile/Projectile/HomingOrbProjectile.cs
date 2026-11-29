@@ -1,90 +1,93 @@
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public class HomingOrbProjectile : PiercingProjectile
+namespace Zeke.Projectiles
 {
-    [Header("Track settings")]
-    [SerializeField] private float speedIncreaseRate;
-    [SerializeField] private float speedCap;
-
-    [Space]
-
-    [SerializeField] private float startRotationSpeed;
-    [SerializeField] private float rotationSpeedIncreaseRate;
-
-    public bool ColliderEnabled { get; set; } = true;
-
-    private bool HasTarget => target != null && target.gameObject.activeInHierarchy;
-
-    private Vector3 lastTargetPosition;
-    private Transform target;
-
-    private float currentRotationSpeed = 0f;
-    private float targetAngle = 0f;
-
-    public override void OnRetrievedFromPool()
+    public class HomingOrbProjectile : PiercingProjectile
     {
-        base.OnRetrievedFromPool();
-        ColliderEnabled = true;
-        target = null;
+        [Header("Track settings")]
+        [SerializeField] private float speedIncreaseRate;
+        [SerializeField] private float speedCap;
 
-        currentRotationSpeed = 0f;
-        targetAngle = 0f;
-    }
+        [Space]
 
-    public void SetTarget(Transform target)
-    {
-        this.target = target;
+        [SerializeField] private float startRotationSpeed;
+        [SerializeField] private float rotationSpeedIncreaseRate;
 
-        if (HasTarget)
+        public bool ColliderEnabled { get; set; } = true;
+
+        private bool HasTarget => target != null && target.gameObject.activeInHierarchy;
+
+        private Vector3 lastTargetPosition;
+        private Transform target;
+
+        private float currentRotationSpeed = 0f;
+        private float targetAngle = 0f;
+
+        public override void OnRetrievedFromPool()
         {
-            lastTargetPosition = target.transform.position;
-        }
-    }
+            base.OnRetrievedFromPool();
+            ColliderEnabled = true;
+            target = null;
 
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, Transform target, GameObject source, Teams team)
-    {
-        SetTarget(target);
-        Launch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
-    }
-
-    protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
-    {
-        base.OnLaunch(startPosition, speed, direction, maxRange);
-        currentRotationSpeed = startRotationSpeed;
-    }
-
-    protected override void Update()
-    {
-        if (HasTarget)
-        {
-            lastTargetPosition = target.position;
-            UpdateTrackingState(lastTargetPosition);
+            currentRotationSpeed = 0f;
+            targetAngle = 0f;
         }
 
-        base.Update();
-    }
+        public void SetTarget(Transform target)
+        {
+            this.target = target;
 
-    protected override void OnCollision(RaycastHit2D hit)
-    {
-        if (!ColliderEnabled) return;
-        base.OnCollision(hit);
-    }
+            if (HasTarget)
+            {
+                lastTargetPosition = target.transform.position;
+            }
+        }
 
-    private void UpdateTrackingState(Vector3 targetPos)
-    {
-        float accelerationStep = speedIncreaseRate * Time.deltaTime;
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, Transform target, GameObject source, Teams team)
+        {
+            SetTarget(target);
+            Launch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+        }
 
-        Speed = Mathf.Clamp(Speed + accelerationStep, 0f, speedCap);
-        currentRotationSpeed += rotationSpeedIncreaseRate * Time.deltaTime;
+        protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
+        {
+            base.OnLaunch(startPosition, speed, direction, maxRange);
+            currentRotationSpeed = startRotationSpeed;
+        }
 
-        targetAngle = GetRotation(targetPos - transform.position);
+        protected override void Update()
+        {
+            if (HasTarget)
+            {
+                lastTargetPosition = target.position;
+                UpdateTrackingState(lastTargetPosition);
+            }
 
-        float rotationStep = currentRotationSpeed * Time.deltaTime;
-        float angle = Mathf.MoveTowardsAngle(transform.eulerAngles.z, targetAngle, rotationStep);
+            base.Update();
+        }
 
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
-        Direction = transform.up.normalized;
+        protected override void OnCollision(RaycastHit2D hit)
+        {
+            if (!ColliderEnabled) return;
+            base.OnCollision(hit);
+        }
+
+        private void UpdateTrackingState(Vector3 targetPos)
+        {
+            float accelerationStep = speedIncreaseRate * Time.deltaTime;
+
+            Speed = Mathf.Clamp(Speed + accelerationStep, 0f, speedCap);
+            currentRotationSpeed += rotationSpeedIncreaseRate * Time.deltaTime;
+
+            targetAngle = GetRotation(targetPos - transform.position);
+
+            float rotationStep = currentRotationSpeed * Time.deltaTime;
+            float angle = Mathf.MoveTowardsAngle(transform.eulerAngles.z, targetAngle, rotationStep);
+
+            transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            Direction = transform.up.normalized;
+        }
     }
 }

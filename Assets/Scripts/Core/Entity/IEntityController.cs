@@ -1,4 +1,7 @@
-public interface IEntityController
+namespace Zeke.Entities
 {
-    public void SetActiveState(bool state);
+    public interface IEntityController
+    {
+        public void SetActiveState(bool state);
+    }
 }

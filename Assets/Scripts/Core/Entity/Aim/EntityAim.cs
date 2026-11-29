@@ -1,34 +1,37 @@
 using UnityEngine;
 
-public abstract class EntityAim : MonoBehaviour, IUpgradable
+namespace Zeke.Entities
 {
-    [Header("Settings")]
-    [field: SerializeField] public Stat RotationSpeed { get; private set; }
-
-    public abstract Vector2 AimDirection { get; }
-
-    private Vector2 desiredAimDirection = Vector2.up;
-
-    public void AimTowards(Vector2 desiredDirection)
+    public abstract class EntityAim : MonoBehaviour, IUpgradable
     {
-        desiredAimDirection = desiredDirection;
-    }
+        [Header("Settings")]
+        [field: SerializeField] public Stat RotationSpeed { get; private set; }
 
-    public void StopAiming()
-    {
-        desiredAimDirection = AimDirection;
-    }
+        public abstract Vector2 AimDirection { get; }
 
-    public virtual void Upgrade(int levels)
-    {
-        RotationSpeed.Upgrade(levels);
-    }
+        private Vector2 desiredAimDirection = Vector2.up;
 
-    private void FixedUpdate()
-    {
-        float desiredRotation = (Mathf.Atan2(desiredAimDirection.y, desiredAimDirection.x) * Mathf.Rad2Deg) - 90f;
-        UpdateRotationInternal(desiredRotation, RotationSpeed.Value * Time.fixedDeltaTime);
-    }
+        public void AimTowards(Vector2 desiredDirection)
+        {
+            desiredAimDirection = desiredDirection;
+        }
 
-    protected abstract void UpdateRotationInternal(float desiredRotation, float step);
+        public void StopAiming()
+        {
+            desiredAimDirection = AimDirection;
+        }
+
+        public virtual void Upgrade(int levels)
+        {
+            RotationSpeed.Upgrade(levels);
+        }
+
+        private void FixedUpdate()
+        {
+            float desiredRotation = (Mathf.Atan2(desiredAimDirection.y, desiredAimDirection.x) * Mathf.Rad2Deg) - 90f;
+            UpdateRotationInternal(desiredRotation, RotationSpeed.Value * Time.fixedDeltaTime);
+        }
+
+        protected abstract void UpdateRotationInternal(float desiredRotation, float step);
+    }
 }

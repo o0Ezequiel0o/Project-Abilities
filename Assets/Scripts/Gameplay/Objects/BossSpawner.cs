@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.GlobalEventsBus;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {

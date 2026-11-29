@@ -1,73 +1,76 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
-public class FireBallProjectile : DamageProjectileBase
+namespace Zeke.Projectiles
 {
-    [SerializeField] protected bool allyCollision;
-
-    [Header("Fireball Settings")]
-    public StatusEffectData statusEffectToApply;
-
-    private float damageRadius;
-    private readonly List<Collider2D> hits = new List<Collider2D>();
-
-    public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float damageRadius, GameObject source, Teams team)
+    public class FireBallProjectile : DamageProjectileBase
     {
-        this.damageRadius = damageRadius;
-        Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
-    }
+        [SerializeField] protected bool allyCollision;
 
-    protected override void OnCollision(RaycastHit2D hit)
-    {
-        GameObject receiver = hit.collider.gameObject;
+        [Header("Fireball Settings")]
+        public StatusEffectData statusEffectToApply;
 
-        if (receiver == SourceUser) return;
+        private float damageRadius;
+        private readonly List<Collider2D> hits = new List<Collider2D>();
 
-        if (TeamManager.Instance.IsEnemy(Team, receiver) || allyCollision)
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float damageRadius, GameObject source, Teams team)
         {
-            TeleportToHitPoint(hit.point);
-            StopLoopingHits();
+            this.damageRadius = damageRadius;
+            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+        }
+
+        protected override void OnCollision(RaycastHit2D hit)
+        {
+            GameObject receiver = hit.collider.gameObject;
+
+            if (receiver == SourceUser) return;
+
+            if (TeamManager.Instance.IsEnemy(Team, receiver) || allyCollision)
+            {
+                TeleportToHitPoint(hit.point);
+                StopLoopingHits();
+                Explode();
+            }
+        }
+
+        protected override void OnMaxDistanceReached()
+        {
             Explode();
         }
-    }
 
-    protected override void OnMaxDistanceReached()
-    {
-        Explode();
-    }
-
-    private void Explode()
-    {
-        hits.Clear();
-
-        ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = hitLayer, useLayerMask = true };
-        Physics2D.OverlapCircle(TipPosition, damageRadius, contactFilter, hits);
-
-        for (int i = 0; i < hits.Count; i++)
+        private void Explode()
         {
-            Hit(hits[i].gameObject);
+            hits.Clear();
+
+            ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = hitLayer, useLayerMask = true };
+            Physics2D.OverlapCircle(TipPosition, damageRadius, contactFilter, hits);
+
+            for (int i = 0; i < hits.Count; i++)
+            {
+                Hit(hits[i].gameObject);
+            }
+
+            Despawn();
         }
 
-        Despawn();
-    }
-
-    void Hit(GameObject receiver)
-    {
-        if (TeamManager.Instance.IsAlly(Team, receiver)) return;
-
-        if (Physics2D.Linecast(TipPosition, receiver.transform.position, blockLayer)) return;
-
-        bool damageRejected = DealDamage(receiver);
-
-        if (damageRejected) return;
-
-        if (receiver.TryGetComponent(out StatusEffectHandler statusEffectHandler))
+        void Hit(GameObject receiver)
         {
-            statusEffectHandler.ApplyEffect(statusEffectToApply, SourceUser);
-        }
+            if (TeamManager.Instance.IsAlly(Team, receiver)) return;
 
-        ApplyKnockback(receiver, Direction);
+            if (Physics2D.Linecast(TipPosition, receiver.transform.position, blockLayer)) return;
+
+            bool damageRejected = DealDamage(receiver);
+
+            if (damageRejected) return;
+
+            if (receiver.TryGetComponent(out StatusEffectHandler statusEffectHandler))
+            {
+                statusEffectHandler.ApplyEffect(statusEffectToApply, SourceUser);
+            }
+
+            ApplyKnockback(receiver, Direction);
+        }
     }
 }

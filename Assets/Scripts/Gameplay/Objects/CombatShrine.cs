@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.GlobalEventsBus;
 using Zeke.Items;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {

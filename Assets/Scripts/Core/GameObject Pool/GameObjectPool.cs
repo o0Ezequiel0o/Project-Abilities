@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Zeke.Core.PoolableGameObjects
+namespace Zeke.PoolableGameObjects
 {
     public interface IGameObjectPool
     {

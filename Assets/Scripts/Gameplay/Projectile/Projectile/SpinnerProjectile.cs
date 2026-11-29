@@ -1,17 +1,20 @@
 using UnityEngine;
 
-public class SpinnerProjectile : PiercingProjectile
+namespace Zeke.Projectiles
 {
-    protected override void Hit(GameObject receiver)
+    public class SpinnerProjectile : PiercingProjectile
     {
-        bool damageRejected = DealDamage(receiver);
-
-        if (damageRejected) return;
-
-        if (SourceUser != null)
+        protected override void Hit(GameObject receiver)
         {
-            Vector2 direction = (receiver.transform.position - SourceUser.transform.position).normalized;
-            ApplyKnockback(receiver, direction);
+            bool damageRejected = DealDamage(receiver);
+
+            if (damageRejected) return;
+
+            if (SourceUser != null)
+            {
+                Vector2 direction = (receiver.transform.position - SourceUser.transform.position).normalized;
+                ApplyKnockback(receiver, direction);
+            }
         }
     }
 }

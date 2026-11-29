@@ -1,8 +1,9 @@
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 using Zeke.TeamSystem;
+using Zeke.Entities;
 
 public class ZombieAI : CombatAI
 {

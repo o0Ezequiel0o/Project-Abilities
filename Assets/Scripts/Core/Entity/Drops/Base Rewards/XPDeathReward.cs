@@ -1,6 +1,6 @@
 using UnityEngine;
 using System;
-using Zeke.Core.Damage;
+using Zeke.Damage;
 
 [Serializable]
 public class XPDeathReward : DeathReward

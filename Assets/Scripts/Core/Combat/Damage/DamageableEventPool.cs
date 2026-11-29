@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-using static Zeke.Core.Damage.Damageable;
+using static Zeke.Damage.Damageable;
 
-namespace Zeke.Core.Damage
+namespace Zeke.Damage
 {
     public class DamageableEventPool : GameService<DamageableEventPool>
     {
