@@ -10,8 +10,8 @@ namespace Zeke.Stats
     {
         private const float ExpandedBottomSpacing = 3f;
 
-        private static readonly Color HeaderBackgroundColor = new Color(0.2f, 0.2f, 0.2f, 1f);
-        private static readonly Color ContentBackgroundColor = new Color(0.25f, 0.25f, 0.25f, 1f);
+        private static readonly Color HeaderBackgroundColor = new Color(0.25f, 0.25f, 0.25f, 1f);
+        private static readonly Color ContentBackgroundColor = new Color(0.28f, 0.28f, 0.28f, 1f);
         private static readonly Color BoxBorderColor = new Color(0.10f, 0.10f, 0.10f, 0.9f);
 
         public override VisualElement CreatePropertyGUI(SerializedProperty property)
@@ -22,7 +22,6 @@ namespace Zeke.Stats
                 value = property.isExpanded
             };
 
-            // 1. Full-width box on the Foldout header row
             Toggle headerToggle = foldout.Q<Toggle>();
             if (headerToggle != null)
             {
@@ -37,7 +36,6 @@ namespace Zeke.Stats
                 SetBorder(headerToggle.style, BoxBorderColor, 1f, 3f);
             }
 
-            // 2. Slightly darker box around all Foldout content
             VisualElement contentContainer = foldout.Q<VisualElement>("unity-content");
             if (contentContainer != null)
             {
@@ -65,7 +63,6 @@ namespace Zeke.Stats
             SerializedProperty increaseProp = property.FindPropertyRelative("increase");
             SerializedProperty limitsProp = property.FindPropertyRelative("valueLimits");
 
-            // Base
             FloatField baseField = new FloatField("Base")
             {
                 value = baseValueProp.floatValue
@@ -74,7 +71,6 @@ namespace Zeke.Stats
             baseField.BindProperty(baseValueProp);
             foldout.Add(baseField);
 
-            // Increase
             FloatField increaseField = new FloatField("Increase")
             {
                 value = increaseProp.floatValue
