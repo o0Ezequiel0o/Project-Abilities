@@ -39,7 +39,6 @@ MonoBehaviour:
   - rid: 9133315464761704500
   - rid: 9133315464761704502
   - rid: 9133315464761704503
-  <IndicatorData>k__BackingField: {fileID: 0}
   references:
     version: 2
     RefIds:
