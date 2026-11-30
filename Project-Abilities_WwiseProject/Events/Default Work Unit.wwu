@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WwiseDocument Type="WorkUnit" ID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}" SchemaVersion="139">
+	<Events>
+		<WorkUnit Name="Default Work Unit" ID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}" PersistMode="Standalone"/>
+	</Events>
+</WwiseDocument>
