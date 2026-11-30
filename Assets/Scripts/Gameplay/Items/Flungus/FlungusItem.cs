@@ -92,7 +92,9 @@ namespace Zeke.Items
                 float healing = data.Healing.GetValue(stacks);
 
                 ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.HitLayers, useLayerMask = true };
-                for (int i = 0; i < Physics2D.OverlapCircle(source.transform.position, data.Radius.GetValue(stacks), contactFilter, hits); i++)
+                int hitAmount = Physics2D.OverlapCircle(source.transform.position, data.Radius.GetValue(stacks), contactFilter, hits);
+
+                for (int i = 0; i < hitAmount; i++)
                 {
                     if (TeamManager.Instance.IsEnemy(hits[i].gameObject, source)) continue;
 

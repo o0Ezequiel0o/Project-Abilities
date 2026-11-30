@@ -54,7 +54,9 @@ public class HackItemGeneratorsSkill : PassiveBase
     private void FindItemGenerator()
     {
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.CheckLayers, useLayerMask = true };
-        for (int i = 0; i < Physics2D.CircleCast(source.transform.position, data.Radius, Vector2.zero, contactFilter, hits, 0f); i++)
+        int hitsAmount = Physics2D.CircleCast(source.transform.position, data.Radius, Vector2.zero, contactFilter, hits, 0f);
+
+        for (int i = 0; i < hitsAmount; i++)
         {
             if (hits[i].transform.TryGetComponent(out ItemGenerator itemGenerator) && itemGenerator.CanHack(source))
             {

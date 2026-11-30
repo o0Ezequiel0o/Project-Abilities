@@ -89,8 +89,9 @@ namespace Zeke.Items
             hits.Clear();
 
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.TargetLayers, useLayerMask = true };
+            int hitsAmount = Physics2D.OverlapCircle(source.transform.position, data.SearchRadius, contactFilter, hits);
 
-            for (int i = 0; i < Physics2D.OverlapCircle(source.transform.position, data.SearchRadius, contactFilter, hits); i++)
+            for (int i = 0; i < hitsAmount; i++)
             {
                 GameObject newTarget = hits[i].gameObject;
 

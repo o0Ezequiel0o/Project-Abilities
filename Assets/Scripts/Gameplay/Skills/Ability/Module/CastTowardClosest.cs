@@ -99,7 +99,9 @@ namespace Zeke.Abilities.Modules
         private void FaceTowardsTarget(Transform transform)
         {
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.TargetLayer, useLayerMask = true };
-            for (int i = 0; i < Physics2D.CircleCast(transform.position, targetRadius.Value, Vector2.zero, contactFilter, hits, 0f); i++)
+            int hitsAmount = Physics2D.CircleCast(transform.position, targetRadius.Value, Vector2.zero, contactFilter, hits, 0f);
+
+            for (int i = 0; i < hitsAmount; i++)
             {
                 GameObject receiver = hits[i].collider.gameObject;
 

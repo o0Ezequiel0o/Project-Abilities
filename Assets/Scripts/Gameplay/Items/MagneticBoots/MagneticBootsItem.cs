@@ -59,8 +59,9 @@ namespace Zeke.Items
             homingOrb.Launch(source.transform.position, data.OrbSpeed, -source.transform.up, data.OrbRange, damageData, data.OrbPierce, source, TeamManager.Instance.GetTeam(source));
 
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.TargetLayers, useLayerMask = true };
+            int hitsAmount = Physics2D.CircleCast(source.transform.position, data.FindTargetRange, Vector2.zero, contactFilter, rayHits, 0f);
 
-            for (int i = 0; i < Physics2D.CircleCast(source.transform.position, data.FindTargetRange, Vector2.zero, contactFilter, rayHits, 0f); i++)
+            for (int i = 0; i < hitsAmount; i++)
             {
                 if (rayHits[i].collider.gameObject == source) continue;
                 if (TeamManager.Instance.IsAlly(source, rayHits[i].collider.gameObject)) continue;

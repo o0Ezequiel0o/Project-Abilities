@@ -89,7 +89,9 @@ public class DefenseSystemSkill : PassiveBase
         float damage = Mathf.Max(data.MinDamage, damageable.MaxShield.Value * data.MaxShieldDamageRatio);
 
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.HitLayers, useLayerMask = true };
-        for (int i = 0; i < Physics2D.OverlapCircle(source.transform.position, radius.Value, contactFilter, hits); i++)
+        int hitsAmount = Physics2D.OverlapCircle(source.transform.position, radius.Value, contactFilter, hits);
+
+        for (int i = 0; i < hitsAmount; i++)
         {
             GameObject receiver = hits[i].gameObject;
 
