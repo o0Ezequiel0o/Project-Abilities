@@ -7,7 +7,7 @@
       "dependencies": {
         "com.unity.nuget.newtonsoft-json": "3.2.0"
       },
-      "hash": "6b83e9a3c62d6799a986ae12c6bd6cd10676feed"
+      "hash": "0c915665a9bcedb69a1502918d470e57aaee9edc"
     },
     "com.kyrylokuzyk.primetween": {
       "version": "file:../Packages/com.kyrylokuzyk.primetween.tgz",
