@@ -63,25 +63,18 @@ namespace Zeke.Stats
             SerializedProperty increaseProp = property.FindPropertyRelative("increase");
             SerializedProperty limitsProp = property.FindPropertyRelative("valueLimits");
 
-            FloatField baseField = new FloatField("Base")
-            {
-                value = baseValueProp.floatValue
-            };
+            FloatField baseField = new FloatField("Base");
             baseField.AddToClassList(BaseField<float>.alignedFieldUssClassName);
             baseField.BindProperty(baseValueProp);
             foldout.Add(baseField);
 
-            FloatField increaseField = new FloatField("Increase")
-            {
-                value = increaseProp.floatValue
-            };
+            FloatField increaseField = new FloatField("Increase");
             increaseField.AddToClassList(BaseField<float>.alignedFieldUssClassName);
             increaseField.BindProperty(increaseProp);
             foldout.Add(increaseField);
 
             // Value Limits via default / registered PropertyDrawer
             PropertyField limitsField = new PropertyField(limitsProp);
-            limitsField.Bind(property.serializedObject);
             foldout.Add(limitsField);
 
             return foldout;
