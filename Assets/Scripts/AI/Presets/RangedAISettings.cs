@@ -18,7 +18,4 @@ public class RangedAISettings : ScriptableObject
     [field: SerializeField] public float MinStartAttackAngle { get; private set; }
     [field: SerializeField] public float AttackRecover { get; private set; }
     [field: SerializeField] public float AimingSpeedMultiplier { get; private set; }
-
-    [field: Header("Sounds")]
-    [field: SerializeField] public Sound WindUpSound { get; private set; }
 }

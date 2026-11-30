@@ -26,7 +26,4 @@ public class RobotBossAISettings : ScriptableObject
 
     [field: Header("Attack Indicator")]
     [field: SerializeField] public AttackIndicatorData AttackIndicatorDB { get; private set; }
-
-    [field: Header("Sounds")]
-    [field: SerializeField] public Sound WindUpSound { get; private set; }
 }

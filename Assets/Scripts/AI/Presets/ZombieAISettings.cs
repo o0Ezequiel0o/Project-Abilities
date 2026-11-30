@@ -16,7 +16,4 @@ public class ZombieAISettings : ScriptableObject
 
     [field: SerializeField] public float MinStartAttackAngle { get; private set; }
     [field: SerializeField] public float AttackRecover { get; private set; }
-
-    [field: Header("Sounds")]
-    [field: SerializeField] public Sound WindUpSound { get; private set; }
 }
