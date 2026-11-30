@@ -67,8 +67,6 @@ namespace Zeke.SoundSystem
 
         protected virtual void OnDestroy()
         {
-            AkUnitySoundEngine.CancelEventCallbackGameObject(gameObject);
-
             foreach (uint playingID in playingIDToCue.Keys)
             {
                 AkUnitySoundEngine.StopPlayingID(playingID);
