@@ -1,0 +1,7 @@
+Event	ID	Name			Wwise Object Path	Notes
+	2051061508	Stop_Test			\Default Work Unit\Stop_Test	
+	3187507146	Play_Test			\Default Work Unit\Play_Test	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	597958611	Police_siren	.cache\E9\{E9AF6EC9-3741-2702-0DA2-93D4FB5A1631}.wem		\Containers\Default Work Unit\Sounds\Police_siren		1537052
+

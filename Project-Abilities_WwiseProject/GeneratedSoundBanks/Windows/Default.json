@@ -1,0 +1,57 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "176",
+  "SoundBanks": [
+   {
+    "Id": "782826392",
+    "Type": "User",
+    "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
+    "Language": "SFX",
+    "Hash": "{B4E2F0A8-5F33-1708-284D-354BC7DBE6DE}",
+    "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
+    "ShortName": "Default",
+    "Path": "Default.bnk",
+    "Media": [
+     {
+      "Id": "597958611",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Police_siren.wav",
+      "CachePath": "E9/{E9AF6EC9-3741-2702-0DA2-93D4FB5A1631}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3187507146",
+      "Name": "Play_Test",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Test",
+      "GUID": "{63C514BC-8D34-430F-9D8E-8513D6A52DAE}",
+      "DurationType": "OneShot",
+      "DurationMin": "8.712902",
+      "DurationMax": "8.712902",
+      "MediaRefs": [
+       {
+        "Id": "597958611"
+       }
+      ]
+     },
+     {
+      "Id": "2051061508",
+      "Name": "Stop_Test",
+      "ObjectPath": "\\Events\\Default Work Unit\\Stop_Test",
+      "GUID": "{5C73C3FF-701A-4A05-9BCD-6A49C2B947D5}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0"
+     }
+    ]
+   }
+  ],
+  "FileHash": "{D58288FC-AEC1-9D05-BF81-99868734B9F2}"
+ }
+}

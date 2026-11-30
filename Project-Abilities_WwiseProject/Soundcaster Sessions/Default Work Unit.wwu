@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{1DFD3981-A13F-4C10-9402-634BF2C0E653}" SchemaVersion="139">
 	<SoundcasterSessions>
-		<WorkUnit Name="Default Work Unit" ID="{1DFD3981-A13F-4C10-9402-634BF2C0E653}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{1DFD3981-A13F-4C10-9402-634BF2C0E653}" PersistMode="Standalone">
+			<ChildrenList>
+				<SoundcasterSession Name="Test Session" ID="{25701501-30BA-4D02-B601-F58CF8689A95}">
+					<ModuleList>
+						<Module>
+							<ObjectRef Name="Play_Test" ID="{63C514BC-8D34-430F-9D8E-8513D6A52DAE}" WorkUnitID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}"/>
+							<Position X="0" Y="0"/>
+						</Module>
+						<Module>
+							<ObjectRef Name="Stop_Test" ID="{5C73C3FF-701A-4A05-9BCD-6A49C2B947D5}" WorkUnitID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}"/>
+							<Position X="0" Y="1"/>
+						</Module>
+					</ModuleList>
+				</SoundcasterSession>
+			</ChildrenList>
+		</WorkUnit>
 	</SoundcasterSessions>
 </WwiseDocument>

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cb585d1fa80c0a42925b39fc84ab0c0, type: 3}
+  m_Name: Audio Cue Map
+  m_EditorClassIdentifier: Zeke.Core::Zeke.SoundSystem.WwiseCueMap
+  bindings:
+  - key: {fileID: 11400000, guid: c267b9c86cdd65f43940effac498ccf4, type: 2}
+    value:
+      playEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 11400000, guid: d0415ce94d7e661409d6c386f19111d4, type: 2}
+      stopEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 11400000, guid: 96cc8d05010c71e4dba04a7fc24afb32, type: 2}
