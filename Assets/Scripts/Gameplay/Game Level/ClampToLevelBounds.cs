@@ -1,5 +1,5 @@
 using UnityEngine;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 
 [DefaultExecutionOrder(100), RequireComponent(typeof(Rigidbody2D))]
 public class ClampToLevelBounds : MonoBehaviour

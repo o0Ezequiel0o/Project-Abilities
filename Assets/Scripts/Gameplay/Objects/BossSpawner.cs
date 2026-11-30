@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 using Zeke.DamageSystem;
 using Zeke.InteractionSystem;
 

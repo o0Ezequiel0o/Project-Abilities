@@ -2,7 +2,7 @@ using PrimeTween;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 using Zeke.Items;
 using Zeke.DamageSystem;
 using Zeke.InteractionSystem;

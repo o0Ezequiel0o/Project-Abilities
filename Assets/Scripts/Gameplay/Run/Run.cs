@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 
 public class Run : GameService<Run>
 {

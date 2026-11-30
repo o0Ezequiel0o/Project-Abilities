@@ -1,6 +1,6 @@
 using System;
 
-namespace Zeke.GlobalEventsBus
+namespace Zeke.EventSystem
 {
     public interface IGlobalEvent { }
 

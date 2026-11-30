@@ -1,6 +1,6 @@
 using UnityEngine.Events;
 using UnityEngine;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 
 public class GameLevelEventListener : MonoBehaviour
 {

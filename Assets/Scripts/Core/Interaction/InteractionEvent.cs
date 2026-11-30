@@ -1,5 +1,5 @@
 using UnityEngine;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 
 namespace Zeke.InteractionSystem
 {

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.UI;
 using System;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 
 namespace Zeke.InteractionSystem
 {

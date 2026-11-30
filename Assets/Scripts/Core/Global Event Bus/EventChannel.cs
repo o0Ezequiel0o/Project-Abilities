@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System;
 
-namespace Zeke.GlobalEventsBus
+namespace Zeke.EventSystem
 {
     internal static class EventChannel<T> where T : IGlobalEvent
     {

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 using Zeke.UI;
 using Zeke.InteractionSystem;
 

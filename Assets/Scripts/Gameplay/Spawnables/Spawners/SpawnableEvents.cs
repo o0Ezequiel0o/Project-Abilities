@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-using Zeke.GlobalEventsBus;
+using Zeke.EventSystem;
 
 public readonly struct SpawnableSpawnedEvent : IGlobalEvent
 {
