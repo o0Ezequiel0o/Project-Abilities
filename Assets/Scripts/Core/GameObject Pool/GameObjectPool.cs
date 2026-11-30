@@ -16,6 +16,8 @@ namespace Zeke.PoolableGameObjects
         private readonly Stack<ComponentGameObjectLink> free = new Stack<ComponentGameObjectLink>();
         private readonly List<ComponentGameObjectLink> busy = new List<ComponentGameObjectLink>();
 
+        public event Action<T> OnReleased;
+
         public int BusyCount => busy.Count;
         public int FreeCount => free.Count;
 
@@ -25,12 +27,15 @@ namespace Zeke.PoolableGameObjects
         {
             for (int i = 0; i < busy.Count; i++)
             {
-                if (busy[i].poolableGameObject == poolable)
+                ComponentGameObjectLink link = busy[i];
+
+                if (link.poolableGameObject == poolable)
                 {
-                    free.Push(busy[i]);
-                    busy.RemoveAt(i);
+                    free.Push(link);
+                    RemoveWithIndexShift(busy, i);
 
                     poolable.OnReleased();
+                    OnReleased?.Invoke(link.component);
 
                     break;
                 }
@@ -43,7 +48,7 @@ namespace Zeke.PoolableGameObjects
             {
                 if (busy[i].poolableGameObject == poolable)
                 {
-                    busy.RemoveAt(i);
+                    RemoveWithIndexShift(busy, i); ;
 
                     poolable.OnRelease -= Release;
                     poolable.OnDestroyed -= Remove;
@@ -161,6 +166,13 @@ namespace Zeke.PoolableGameObjects
 
             free.Clear();
             busy.Clear();
+        }
+
+        private void RemoveWithIndexShift<TItem>(List<TItem> list, int index)
+        {
+            int lastIndex = list.Count - 1;
+            list[index] = list[lastIndex];
+            list.RemoveAt(lastIndex);
         }
 
         private readonly struct ComponentGameObjectLink
