@@ -22,9 +22,6 @@ MonoBehaviour:
   m_AdditionalPlatformBuildSettings: []
   m_OverrideGlobalSceneList: 0
   m_Scenes:
-  - m_enabled: 0
-    m_path: Assets/Scenes/Test Scene.unity
-    m_guid: d2be831190bcbe843bcc3bea1ec816f7
   - m_enabled: 1
     m_path: Assets/Scenes/Main Menu.unity
     m_guid: 9520a929bee0f6f4f87fe2f363a223ef

@@ -20,7 +20,7 @@ public class ClampToLevelBounds : MonoBehaviour
 
     private void Start()
     {
-        if (levelInstance == null)
+        if (levelInstance == null && !RunLevelHandler.IsNull)
         {
             levelInstance = RunLevelHandler.Instance.CurrentLevelInstance;
         }

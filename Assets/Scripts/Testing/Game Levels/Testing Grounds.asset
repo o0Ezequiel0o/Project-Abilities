@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58a16b898b9c49246bff0f7ff9384cda, type: 3}
+  m_Name: Testing Grounds
+  m_EditorClassIdentifier: Zeke.Gameplay::GameLevel
+  <Prefab>k__BackingField: {fileID: 8914390778102466730, guid: 5cd449a75d4292d44986cac8b8e8b5f4, type: 3}
+  nextLevelPool:
+  - {fileID: 11400000}
+  bossWhitelist: []
+  <StartLevel>k__BackingField: 1
+  <ID>k__BackingField: TestingGrounds.TestingGrounds

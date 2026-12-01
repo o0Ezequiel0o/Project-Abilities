@@ -27,6 +27,20 @@ public class RunLevelHandler : GameService<RunLevelHandler>
         }
     }
 
+    public void RemoveLevel(GameLevel level)
+    {
+        if (level.StartLevel) startLevels.Remove(level.ID);
+        gameLevels.Remove(level.ID);
+    }
+
+    public void RemoveLevels(List<GameLevel> levels)
+    {
+        for (int i = 0; i < levels.Count; i++)
+        {
+            RemoveLevel(levels[i]);
+        }
+    }
+
     public GameLevel GetLevel(string id)
     {
         return gameLevels.GetValueOrDefault(id);
