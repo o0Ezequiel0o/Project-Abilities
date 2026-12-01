@@ -6,7 +6,7 @@ namespace Zeke.StatusEffects
 {
     public class StatusEffectHandler : MonoBehaviour
     {
-        [Header("Settings")]
+        [Header("Settings")] [Tooltip("Gives immunity to anything equal or inheriting from this status effect.")]
         private readonly List<StatusEffectData> immunity = new List<StatusEffectData>();
 
         public bool Immune => immunitySources.Count > 0;
@@ -42,7 +42,7 @@ namespace Zeke.StatusEffects
 
             onStatusEffect?.Invoke(new EffectApplyInfo(statusEffectData, source, stacks));
 
-            if (immunity.Contains(statusEffectData) || (Immune && !statusEffectData.AlwaysApply)) return false;
+            if (IsImmuneToStatusEffect(statusEffectData) || (Immune && !statusEffectData.AlwaysApply)) return false;
 
             if (TryGetActiveStatusEffect(statusEffectData, out StatusEffect statusEffect))
             {
@@ -60,11 +60,24 @@ namespace Zeke.StatusEffects
             }
         }
 
+        private bool IsImmuneToStatusEffect(StatusEffectData statusEffectData)
+        {
+            for (int i = 0; i < immunity.Count; i++)
+            {
+                if (statusEffectData == immunity[i] == statusEffectData.BaseEffectData == immunity[i])
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         public bool OverrideEffect(StatusEffectData statusEffectData)
         {
             if (!statusEffectData.IsOverrideable) return false;
 
-            if (immunity.Contains(statusEffectData) || (Immune && !statusEffectData.AlwaysApply)) return false;
+            if (IsImmuneToStatusEffect(statusEffectData) || (Immune && !statusEffectData.AlwaysApply)) return false;
 
             if (TryGetActiveStatusEffect(statusEffectData, out StatusEffect statusEffect))
             {
