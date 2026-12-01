@@ -23,8 +23,76 @@ namespace Zeke.StatusEffects
             VisualElement root = new VisualElement();
             StatusEffectData data = (StatusEffectData)target;
 
+            HelpBox hierarchyWarningBox = new HelpBox(string.Empty, HelpBoxMessageType.Warning);
+            hierarchyWarningBox.style.display = DisplayStyle.None;
+            hierarchyWarningBox.style.marginBottom = 6;
+            root.Add(hierarchyWarningBox);
+
             VisualElement baseFieldsContainer = new VisualElement();
             VisualElement childFieldsContainer = new VisualElement();
+
+            void ValidateHierarchy(SerializedProperty baseProp)
+            {
+                if (baseProp == null || baseProp.objectReferenceValue == null)
+                {
+                    hierarchyWarningBox.style.display = DisplayStyle.None;
+                    return;
+                }
+
+                Object assignedObj = baseProp.objectReferenceValue;
+
+                if (assignedObj == data)
+                {
+                    hierarchyWarningBox.style.display = DisplayStyle.None;
+                    return;
+                }
+
+                HashSet<Object> visited = new HashSet<Object> { data };
+                Object current = assignedObj;
+
+                while (current != null)
+                {
+                    if (!visited.Add(current))
+                    {
+                        hierarchyWarningBox.messageType = HelpBoxMessageType.Error;
+
+                        hierarchyWarningBox.text = $"Circular base dependency detected involving '{current.name}'. " +
+                            $"Break the loop by setting one asset's Base Effect Data to null or itself.";
+
+                        hierarchyWarningBox.style.display = DisplayStyle.Flex;
+                        return;
+                    }
+
+                    using (SerializedObject currentSerialized = new SerializedObject(current))
+                    {
+                        SerializedProperty nextBaseProp = currentSerialized.FindProperty("baseEffectData");
+                        Object nextObj = nextBaseProp?.objectReferenceValue;
+
+                        // Stop walking if we hit a valid root (null or self-reference)
+                        if (nextObj == null || nextObj == current)
+                            break;
+
+                        current = nextObj;
+                    }
+                }
+
+                using (SerializedObject baseSerializedObj = new SerializedObject(assignedObj))
+                {
+                    SerializedProperty parentBaseProp = baseSerializedObj.FindProperty("baseEffectData");
+                    if (parentBaseProp != null &&
+                        parentBaseProp.objectReferenceValue != null &&
+                        parentBaseProp.objectReferenceValue != assignedObj)
+                    {
+                        hierarchyWarningBox.text = $"Multi-level inheritance detected: '{assignedObj.name}' already inherits from '{parentBaseProp.objectReferenceValue.name}'." +
+                            $" Only 1 level of BaseEffectData inheritance is allowed, this effect will inherit directly from '{assignedObj.name}' instead of the root.";
+
+                        hierarchyWarningBox.style.display = DisplayStyle.Flex;
+                        return;
+                    }
+                }
+
+                hierarchyWarningBox.style.display = DisplayStyle.None;
+            }
 
             SerializedProperty scriptProp = serializedObject.FindProperty("m_Script");
             if (scriptProp != null)
@@ -46,6 +114,8 @@ namespace Zeke.StatusEffects
                     baseFieldsContainer.style.display = data.IsEffectDataRoot
                         ? DisplayStyle.Flex
                         : DisplayStyle.None;
+
+                    ValidateHierarchy(baseDataProp);
                 });
             }
 
@@ -89,6 +159,8 @@ namespace Zeke.StatusEffects
             baseFieldsContainer.style.display = data.IsEffectDataRoot
                 ? DisplayStyle.Flex
                 : DisplayStyle.None;
+
+            ValidateHierarchy(baseDataProp);
 
             return root;
         }

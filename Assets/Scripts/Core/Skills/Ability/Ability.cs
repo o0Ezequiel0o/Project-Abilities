@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Stats;
+using System;
 
 namespace Zeke.Abilities
 {
     public class Ability : IAbility
     {
+        public static readonly AbilityType[] AbilityTypes = (AbilityType[])Enum.GetValues(typeof(AbilityType));
+
         public AbilityData Data => data;
 
         public int Level { get; private set; }
@@ -367,5 +370,13 @@ namespace Zeke.Abilities
                 this.newCharges = newCharges;
             }
         }
+    }
+
+    public enum AbilityType
+    {
+        Primary,
+        Secondary,
+        Utility,
+        Ultimate
     }
 }

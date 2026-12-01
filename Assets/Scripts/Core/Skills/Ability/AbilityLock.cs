@@ -11,7 +11,7 @@ namespace Zeke.Abilities
 
         public IReadOnlyList<AbilityType> AbilityLocks => abilityLocks;
 
-        private static readonly AbilityType[] abilityTypes = (AbilityType[])Enum.GetValues(typeof(AbilityType));
+        private static readonly AbilityType[] abilityTypes = Ability.AbilityTypes;
 
         public static AbilityLock All => new AbilityLock((AbilityType[])abilityTypes.Clone());
 

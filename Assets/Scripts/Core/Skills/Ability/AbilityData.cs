@@ -45,12 +45,4 @@ namespace Zeke.Abilities
             return modularAbility;
         }
     }
-
-    public enum AbilityType
-    {
-        Primary,
-        Secondary,
-        Utility,
-        Ultimate
-    }
 }

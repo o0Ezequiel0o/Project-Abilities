@@ -104,7 +104,7 @@ namespace Zeke.Abilities.UI
 
         private void SpawnAbilityDisplaySlots()
         {
-            AbilityType[] list = (AbilityType[])Enum.GetValues(typeof(AbilityType));
+            AbilityType[] list = Ability.AbilityTypes;
 
             for (int i = 0; i < list.Length; i++)
             {
