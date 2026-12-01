@@ -51,6 +51,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         private void LaunchProjectile(Vector3 position, Vector3 direction, float speed, float maxRange, GameObject source)
         {
+            Debug.Log(data.FireDistance);
             position += data.FireDistance * direction;
             direction = ApplySpreadToDirection(direction);
             projectile.LaunchProjectile(position, direction, speed, maxRange, source);

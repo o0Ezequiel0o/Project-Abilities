@@ -15,7 +15,6 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: 
   <Description>k__BackingField: 
-  <AbilityType>k__BackingField: 0
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 1
   cooldownTime:
@@ -40,7 +39,6 @@ MonoBehaviour:
   - rid: 9133315464761704484
   - rid: 9133315464761704486
   - rid: 9133315464761704487
-  <IndicatorData>k__BackingField: {fileID: 11400000, guid: 2ec5749152799634e948e5fd55b0b038, type: 2}
   references:
     version: 2
     RefIds:
