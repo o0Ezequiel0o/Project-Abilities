@@ -9,9 +9,7 @@ namespace Zeke.TestingGrounds
         [field: SerializeField] public Sprite InteractOverlay { get; private set; }
 
         public Sprite Icon => null;
-        public string Cost => $"On: {active}.";
-
-        private bool active = false;
+        public string Cost => $"On: Always.";
 
         public bool CanInteract(GameObject source) => true;
 
@@ -19,11 +17,7 @@ namespace Zeke.TestingGrounds
 
         public bool Interact(GameObject source)
         {
-            active = !active;
-
-            if (active) InvokeTriggerEnabledEvent(source);
-            else InvokeTriggerDisabledEvent(source);
-
+            InvokeTriggerEnabledEvent(source);
             return true;
         }
     }
