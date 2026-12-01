@@ -63,7 +63,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         private float GetRandomSpreadAngle()
         {
-            return UnityEngine.Random.Range(data.Spread.Min, data.Spread.Max);
+            return Random.Range(data.Spread.Min, data.Spread.Max);
         }
 
         private Vector2 ApplySpreadToDirection(Vector2 direction)
