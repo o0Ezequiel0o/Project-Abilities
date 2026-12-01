@@ -31,5 +31,5 @@ MonoBehaviour:
       type: {class: ReciprocalStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: -1
-        increase: 0.85
+        increase: 0.9
         coefficient: 5
