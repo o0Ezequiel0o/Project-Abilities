@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Zeke.StatusEffects
 {
-    public class TemplateStatusEffect : StatusEffect
+    public class TemplateStatusEffect : StatusEffect<TemplateStatusEffectData>
     {
         public override StatusEffectData Data => effectData;
         private readonly TemplateStatusEffectData effectData;
@@ -12,6 +12,8 @@ namespace Zeke.StatusEffects
         private readonly GameObject receiver;
         private readonly GameObject source;
 
+        private float templateVar;
+
         public TemplateStatusEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, TemplateStatusEffectData effectData)
         {
             this.statusEffectHandler = statusEffectHandler;
@@ -20,6 +22,13 @@ namespace Zeke.StatusEffects
             this.source = source;
 
             this.effectData = effectData;
+
+            templateVar = effectData.TemplateVar;
+        }
+
+        public override void ApplyOverride(TemplateStatusEffectData @override)
+        {
+            if (@override.TemplateVar > templateVar) templateVar = @override.TemplateVar;
         }
 
         public override void Initialize() { }

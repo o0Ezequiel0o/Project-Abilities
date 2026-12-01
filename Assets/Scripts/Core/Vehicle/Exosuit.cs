@@ -37,7 +37,7 @@ public class Exosuit : Vehicle
         if (source.TryGetComponent(out StatusEffectHandler statusEffectHandler))
         {
             statusEffectHandler.AddImmunitySource(statusImmunityID);
-            statusEffectHandler.onApplyEffect.Subscribe(RedirectStatusEffect);
+            statusEffectHandler.onStatusEffect.Subscribe(RedirectStatusEffect);
         }
     }
 
@@ -51,7 +51,7 @@ public class Exosuit : Vehicle
         if (source.TryGetComponent(out StatusEffectHandler statusEffectHandler))
         {
             statusEffectHandler.RemoveImmunitySource(statusImmunityID);
-            statusEffectHandler.onApplyEffect.Unsubscribe(RedirectStatusEffect);
+            statusEffectHandler.onStatusEffect.Unsubscribe(RedirectStatusEffect);
         }
     }
 

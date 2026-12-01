@@ -1,9 +1,10 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.StatusEffects
 {
-    public class BleedingStatus : StatusEffect
+    public class BleedingStatus : StatusEffect<BleedingStatusData>
     {
         public override StatusEffectData Data => effectData;
         private readonly BleedingStatusData effectData;
@@ -18,6 +19,12 @@ namespace Zeke.StatusEffects
         private float timer = 0f;
         private int currentTicks;
 
+        private int ticks;
+        private float tickTime;
+
+        private IStackStat maxHealthRatio;
+        private IStackStat maxDamage;
+
         public BleedingStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BleedingStatusData effectData)
         {
             this.statusEffectHandler = statusEffectHandler;
@@ -26,11 +33,26 @@ namespace Zeke.StatusEffects
             this.source = source;
 
             this.effectData = effectData;
+
+            ticks = effectData.Ticks;
+            tickTime = effectData.TickTime;
+
+            maxHealthRatio = effectData.MaxHealthRatio;
+            maxDamage = effectData.MaxDamage;
+        }
+
+        public override void ApplyOverride(BleedingStatusData @override)
+        {
+            if (@override.Ticks > ticks) ticks = @override.Ticks;
+            if (@override.TickTime < tickTime) tickTime = @override.TickTime;
+
+            if (@override.MaxHealthRatio.IsHigher(maxHealthRatio, stacks)) maxHealthRatio = @override.MaxHealthRatio;
+            if (@override.MaxDamage.IsHigher(maxDamage, stacks)) maxDamage = @override.MaxDamage;
         }
 
         public override void Initialize()
         {
-            if (!receiver.TryGetComponent(out damageable) || effectData.Ticks <= 0)
+            if (!receiver.TryGetComponent(out damageable) || ticks <= 0)
             {
                 statusEffectHandler.RemoveEffect(this);
             }
@@ -44,10 +66,10 @@ namespace Zeke.StatusEffects
         {
             timer += Time.deltaTime;
 
-            if (timer >= effectData.TickTime)
+            if (timer >= tickTime)
             {
-                float damage = damageable.MaxHealth.Value * effectData.MaxHealthRatio.GetValue(stacks);
-                damage = Mathf.Min(damage, effectData.MaxDamage.GetValue(stacks));
+                float damage = damageable.MaxHealth.Value * maxHealthRatio.GetValue(stacks);
+                damage = Mathf.Min(damage, maxDamage.GetValue(stacks));
                 DamageInfo damageInfo = new DamageInfo(damage, 0f, 0f) { hit = false };
                 damageable.DealDamage(damageInfo, source, null);
                 SpawnBloodStain();
@@ -74,7 +96,7 @@ namespace Zeke.StatusEffects
             currentTicks += 1;
             timer = 0f;
 
-            if (currentTicks >= effectData.Ticks)
+            if (currentTicks >= ticks)
             {
                 statusEffectHandler.RemoveEffect(this, 1);
                 currentTicks = 0;

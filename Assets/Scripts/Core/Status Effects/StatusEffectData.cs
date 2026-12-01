@@ -4,14 +4,39 @@ namespace Zeke.StatusEffects
 {
     public abstract class StatusEffectData : ScriptableObject
     {
-        [field: Header("Display")]
-        [field: SerializeField] public Sprite Icon { get; private set; }
+        [Header("Display")]
+        [SerializeField] private Sprite icon;
 
-        [field: Header("Data")]
-        [field: SerializeField] public bool AlwaysApply { get; private set; }
-        [field: SerializeField, Min(1)] public int MaxStacks { private set; get; } = 1;
-        [field: SerializeField] public StatusEffectType StatusEffectType { private set; get; }
+        [Header("Data")]
+        [SerializeField] private bool alwaysApply;
+        [SerializeField] private bool isOverrideable;
+
+        [Space]
+
+        [SerializeField, Min(1)] private int maxStacks = 1;
+        [SerializeField] private StatusEffectType statusEffectType;
+
+        public Sprite Icon => IsEffectDataRoot ? icon : BaseEffectData.icon;
+
+        public bool AlwaysApply => IsEffectDataRoot ? alwaysApply : BaseEffectData.alwaysApply;
+        public bool IsOverrideable => IsEffectDataRoot ? isOverrideable : BaseEffectData.isOverrideable;
+
+        public int MaxStacks => IsEffectDataRoot ? maxStacks : BaseEffectData.maxStacks;
+        public StatusEffectType StatusEffectType => IsEffectDataRoot ? statusEffectType : BaseEffectData.statusEffectType;
+
+        public abstract StatusEffectData BaseEffectData { get; }
+
+        public bool IsEffectDataRoot => BaseEffectData == this;
 
         public abstract StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source);
+    }
+
+    public abstract class StatusEffectData<TSelf> : StatusEffectData where TSelf : StatusEffectData<TSelf>
+    {
+        [SerializeField] private TSelf baseEffectData;
+
+        public override StatusEffectData BaseEffectData => baseEffectData ?? this;
+
+        public TSelf TypedBaseEffectData => baseEffectData;
     }
 }

@@ -4,10 +4,8 @@ using Zeke.Stats;
 namespace Zeke.StatusEffects
 {
     [CreateAssetMenu(fileName = "Slow", menuName = "ScriptableObjects/Status Effects/Slow", order = 1)]
-    public class SlowStatusData : StatusEffectData
+    public class SlowStatusData : StatusEffectData<SlowStatusData>
     {
-        [field: Space]
-
         [field: SerializeField] public float Duration { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MoveSpeedMultiplier { get; private set; }
 

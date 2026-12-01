@@ -10,19 +10,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 42e0773bb3e5b614fa8dfd45b8a78fa6, type: 3}
-  m_Name: Flanking Shot Slow
-  m_EditorClassIdentifier: Assembly-CSharp::SlowStatusData
-  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <MaxStacks>k__BackingField: 1
-  <StatusEffectType>k__BackingField: 2
-  <Duration>k__BackingField: 2
+  m_Name: Slow
+  m_EditorClassIdentifier: Zeke.Gameplay::Zeke.StatusEffects.SlowStatusData
+  icon: {fileID: 0}
+  alwaysApply: 0
+  isOverrideable: 0
+  maxStacks: 1
+  statusEffectType: 2
+  baseEffectData: {fileID: 0}
+  <Duration>k__BackingField: 3
   <MoveSpeedMultiplier>k__BackingField:
-    rid: 2308103117131219030
+    rid: 5546513487605530715
   references:
     version: 2
     RefIds:
-    - rid: 2308103117131219030
+    - rid: 5546513487605530715
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
-        startValue: 0
-        increase: 0.5
+        startValue: 0.5
+        increase: 0

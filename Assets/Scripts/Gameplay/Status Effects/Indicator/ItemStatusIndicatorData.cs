@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Zeke.StatusEffects
 {
     [CreateAssetMenu(fileName = "Item Status Indicator", menuName = "ScriptableObjects/Status Effects/new Item Status Indicator", order = 1)]
-    public class ItemStatusIndicatorData : StatusEffectData
+    public class ItemStatusIndicatorData : StatusEffectData<ItemStatusIndicatorData>
     {
         public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
         {

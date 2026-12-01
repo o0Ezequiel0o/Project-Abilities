@@ -12,10 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72755ecb2ac718c4396c975715c09efc, type: 3}
   m_Name: Weaker Bleeding
   m_EditorClassIdentifier: Assembly-CSharp::BleedingStatusData
-  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <AlwaysApply>k__BackingField: 0
-  <MaxStacks>k__BackingField: 9999
-  <StatusEffectType>k__BackingField: 2
+  icon: {fileID: 21300000, guid: ef70b23796fac4e41837a54c32f25ed0, type: 3}
+  alwaysApply: 0
+  isOverrideable: 0
+  maxStacks: 2147483647
+  statusEffectType: 2
+  baseEffectData: {fileID: 11400000, guid: 6a23c38cf1531774184c1ad484ce7c57, type: 2}
   <Ticks>k__BackingField: 5
   <TickTime>k__BackingField: 0.5
   <MaxHealthRatio>k__BackingField:

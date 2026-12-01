@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccd3e02462034e44ba9038577927a8fd, type: 3}
   m_Name: Black Blood
   m_EditorClassIdentifier: Assembly-CSharp::ItemStatusIndicatorData
-  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <AlwaysApply>k__BackingField: 1
-  <MaxStacks>k__BackingField: 1
-  <StatusEffectType>k__BackingField: 0
+  icon: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  alwaysApply: 1
+  isOverrideable: 0
+  maxStacks: 1
+  statusEffectType: 0
+  baseEffectData: {fileID: 0}

@@ -4,7 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.StatusEffects
 {
-    public class BurningStatus : StatusEffect
+    public class BurningStatus : StatusEffect<BurningStatusData>
     {
         public override StatusEffectData Data => effectData;
         private readonly BurningStatusData effectData;
@@ -24,6 +24,14 @@ namespace Zeke.StatusEffects
 
         private readonly Stat.Multiplier damageReceivedMultiplier = new Stat.Multiplier(1);
 
+        private int damage;
+
+        private float tickTime;
+        private int ticks;
+
+        private readonly int stacksRequired;
+        private readonly float increasePerStacksRequired;
+
         public BurningStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BurningStatusData effectData)
         {
             this.statusEffectHandler = statusEffectHandler;
@@ -32,11 +40,28 @@ namespace Zeke.StatusEffects
             this.source = source;
 
             this.effectData = effectData;
+
+            damage = effectData.Damage;
+
+            tickTime = effectData.TickTime;
+            ticks = effectData.Ticks;
+
+            stacksRequired = effectData.StacksRequired;
+            increasePerStacksRequired = effectData.IncreasePerStacksRequired;
+        }
+
+        public override void ApplyOverride(BurningStatusData @override)
+        {
+            if (@override.Damage > damage) damage = @override.Damage;
+            if (@override.TickTime < tickTime) tickTime = @override.TickTime;
+            if (@override.Ticks > ticks) ticks = @override.Ticks;
+
+            //stacksRequired and increasePerStackRequired is very specific
         }
 
         public override void Initialize()
         {
-            if (!receiver.TryGetComponent(out damageable) || effectData.Ticks <= 0)
+            if (!receiver.TryGetComponent(out damageable) || ticks <= 0)
             {
                 statusEffectHandler.RemoveEffect(this);
             }
@@ -72,10 +97,10 @@ namespace Zeke.StatusEffects
         {
             timer += Time.deltaTime;
 
-            if (timer >= effectData.TickTime)
+            if (timer >= tickTime)
             {
-                float damage = effectData.Damage * (1 + Run.Instance.Difficulty);
-                DamageInfo damageInfo = new DamageInfo(damage, 0f, 0f) { hit = false };
+                float scaledDamage = damage * (1 + Run.Instance.Difficulty);
+                DamageInfo damageInfo = new DamageInfo(scaledDamage, 0f, 0f) { hit = false };
                 damageable.DealDamage(damageInfo, source, null);
                 UpdateTicks();
             }
@@ -137,7 +162,7 @@ namespace Zeke.StatusEffects
 
         private float CalculateDamageReceivedMultiplier()
         {
-            return 1f + (Mathf.FloorToInt(stacks / effectData.StacksRequired) * effectData.IncreasePerStacksRequired);
+            return 1f + (Mathf.FloorToInt(stacks / stacksRequired) * increasePerStacksRequired);
         }
     }
 }

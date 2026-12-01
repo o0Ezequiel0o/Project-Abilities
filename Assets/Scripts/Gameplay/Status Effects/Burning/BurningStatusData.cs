@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Zeke.StatusEffects
 {
     [CreateAssetMenu(fileName = "Burning", menuName = "ScriptableObjects/Status Effects/Burning", order = 1)]
-    public class BurningStatusData : StatusEffectData
+    public class BurningStatusData : StatusEffectData<BurningStatusData>
     {
         [field: Header("Visual")]
         [field: SerializeField] public ParticleController Particles { get; private set; }

@@ -4,7 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.StatusEffects
 {
-    public class SlowStatus : StatusEffect
+    public class SlowStatus : StatusEffect<SlowStatusData>
     {
         public override StatusEffectData Data => effectData;
         private readonly SlowStatusData effectData;
@@ -19,6 +19,9 @@ namespace Zeke.StatusEffects
 
         private float timer = 0f;
 
+        private float duration;
+        private IStackStat moveSpeedMultiplierStat;
+
         public SlowStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, SlowStatusData effectData)
         {
             this.statusEffectHandler = statusEffectHandler;
@@ -28,6 +31,21 @@ namespace Zeke.StatusEffects
 
             this.effectData = effectData;
             moveSpeedMultiplier = new Stat.Multiplier(1f);
+
+            duration = effectData.Duration;
+            moveSpeedMultiplierStat = effectData.MoveSpeedMultiplier;
+        }
+
+        public override void ApplyOverride(SlowStatusData @override)
+        {
+            if (@override.Duration > timer) timer = @override.Duration;
+            if (@override.Duration > duration) duration = @override.Duration;
+
+            if (@override.MoveSpeedMultiplier.IsLower(moveSpeedMultiplierStat, stacks))
+            {
+                moveSpeedMultiplierStat = @override.MoveSpeedMultiplier;
+                moveSpeedMultiplier.UpdateMultiplier(moveSpeedMultiplierStat.GetValue(stacks));
+            }
         }
 
         public override void Initialize()

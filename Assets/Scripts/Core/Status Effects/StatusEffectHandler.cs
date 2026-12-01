@@ -14,7 +14,7 @@ namespace Zeke.StatusEffects
         public List<StatusEffect> StatusEffects => statusEffects;
 
         /// <summary> Called before any effect is applied. Returns the data of the status effect, source and stacks to apply. </summary>
-        public readonly OrderedAction<EffectApplyInfo> onApplyEffect = new OrderedAction<EffectApplyInfo>();
+        public readonly OrderedAction<EffectApplyInfo> onStatusEffect = new OrderedAction<EffectApplyInfo>();
 
         public readonly OrderedAction<StatusEffect> onEffectApplied = new OrderedAction<StatusEffect>();
         public readonly OrderedAction<StatusEffect> onStacksApplied = new OrderedAction<StatusEffect>();
@@ -26,27 +26,53 @@ namespace Zeke.StatusEffects
 
         public class ImmunitySourceID { }
 
-        public StatusEffect ApplyEffect(StatusEffectData statusEffectData, GameObject source)
+        public bool ApplyEffect(StatusEffectData statusEffectData, GameObject source)
         {
             return ApplyEffect(statusEffectData, source, 1);
         }
 
-        public StatusEffect ApplyEffect(StatusEffectData statusEffectData, GameObject source, int stacks)
+        public bool ApplyEffect(StatusEffectData statusEffectData, GameObject source, int stacks)
         {
-            onApplyEffect?.Invoke(new EffectApplyInfo(statusEffectData, source, stacks));
+            if (stacks < 0) return false;
 
-            if (immunity.Contains(statusEffectData) || Immune && !statusEffectData.AlwaysApply) return null;
+            if (stacks == 0)
+            {
+                return OverrideEffect(statusEffectData);
+            }
+
+            onStatusEffect?.Invoke(new EffectApplyInfo(statusEffectData, source, stacks));
+
+            if (immunity.Contains(statusEffectData) || (Immune && !statusEffectData.AlwaysApply)) return false;
 
             if (TryGetActiveStatusEffect(statusEffectData, out StatusEffect statusEffect))
             {
-                ApplyStacks(statusEffect, stacks);
+                if (statusEffectData.IsOverrideable)
+                {
+                    statusEffect.ApplyOverride(statusEffectData);
+                }
+
+                return ApplyStacks(statusEffect, stacks);
             }
             else
             {
-                statusEffect = AddNewStatusEffect(statusEffectData, source, stacks);
+                AddNewStatusEffect(statusEffectData, source, stacks);
+                return true;
+            }
+        }
+
+        public bool OverrideEffect(StatusEffectData statusEffectData)
+        {
+            if (!statusEffectData.IsOverrideable) return false;
+
+            if (immunity.Contains(statusEffectData) || (Immune && !statusEffectData.AlwaysApply)) return false;
+
+            if (TryGetActiveStatusEffect(statusEffectData, out StatusEffect statusEffect))
+            {
+                statusEffect.ApplyOverride(statusEffectData);
+                return true;
             }
 
-            return statusEffect;
+            return false;
         }
 
         public void RemoveEffect(StatusEffectData statusEffectData)
@@ -58,7 +84,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                if (statusEffectData == statusEffects[i].Data)
+                if (statusEffectData.BaseEffectData == statusEffects[i].Data.BaseEffectData)
                 {
                     RemoveEffect(statusEffects[i], stacks);
                     return;
@@ -95,7 +121,7 @@ namespace Zeke.StatusEffects
 
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                if (statusEffects[i].Data == statusEffect)
+                if (statusEffects[i].Data.BaseEffectData == statusEffect.BaseEffectData)
                 {
                     activeStatusEffect = statusEffects[i];
                     return true;
@@ -109,7 +135,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                if (statusEffects[i].Data == statusEffect)
+                if (statusEffects[i].Data.BaseEffectData == statusEffect.BaseEffectData)
                 {
                     return true;
                 }
@@ -175,7 +201,7 @@ namespace Zeke.StatusEffects
             return statusEffect;
         }
 
-        private void ApplyStacks(StatusEffect statusEffect, int stacks)
+        private bool ApplyStacks(StatusEffect statusEffect, int stacks)
         {
             int stacksToApply = Mathf.Min(stacks, statusEffect.Data.MaxStacks - statusEffect.stacks);
 
@@ -184,7 +210,10 @@ namespace Zeke.StatusEffects
                 statusEffect.stacks += stacksToApply;
                 statusEffect.OnStacksApplied(stacksToApply);
                 onStacksApplied?.Invoke(statusEffect);
+                return true;
             }
+
+            return false;
         }
 
         public readonly struct EffectApplyInfo

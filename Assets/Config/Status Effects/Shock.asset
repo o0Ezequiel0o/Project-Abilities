@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7031163fdd810e40a2974638f05c9f2, type: 3}
   m_Name: Shock
   m_EditorClassIdentifier: Assembly-CSharp::ShockStatusData
-  <Icon>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  <AlwaysApply>k__BackingField: 0
-  <MaxStacks>k__BackingField: 1
-  <StatusEffectType>k__BackingField: 2
+  icon: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
+  alwaysApply: 0
+  isOverrideable: 0
+  maxStacks: 1
+  statusEffectType: 2
+  baseEffectData: {fileID: 0}
+  <Duration>k__BackingField: 5
   moveSpeedMultiplier: 0.01
   aimSpeedMultiplier: 0.01

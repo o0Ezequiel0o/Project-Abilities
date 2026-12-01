@@ -4,10 +4,8 @@ using Zeke.Stats;
 namespace Zeke.StatusEffects
 {
     [CreateAssetMenu(fileName = "Bleeding", menuName = "ScriptableObjects/Status Effects/Bleeding", order = 1)]
-    public class BleedingStatusData : StatusEffectData
+    public class BleedingStatusData : StatusEffectData<BleedingStatusData>
     {
-        [field: Space]
-
         [field: SerializeField] public int Ticks { get; private set; }
         [field: SerializeField] public float TickTime { get; private set; }
 
