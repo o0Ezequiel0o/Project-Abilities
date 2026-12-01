@@ -194,7 +194,6 @@ Transform:
   m_Children:
   - {fileID: 1474243316}
   - {fileID: 588172038}
-  - {fileID: 636566986}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &153487546
@@ -1227,7 +1226,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 54836247}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &647422455
 GameObject:
@@ -3359,7 +3358,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1608614820}
   - component: {fileID: 1608614821}
-  - component: {fileID: 1608614822}
   m_Layer: 0
   m_Name: Debug
   m_TagString: Untagged
@@ -3400,19 +3398,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 256
   selectInput: {fileID: 2528258934333979048, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
---- !u!114 &1608614822
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1608614819}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b34527576471ac343974431186e1d020, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::XPCheat
-  experience: 10000
 --- !u!1001 &1609754655
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4405,3 +4390,4 @@ SceneRoots:
   - {fileID: 1608614820}
   - {fileID: 1287713666}
   - {fileID: 542593252}
+  - {fileID: 636566986}

@@ -2,6 +2,10 @@ namespace Zeke.Stats
 {
     public partial interface IStackStat
     {
+        public float StartValue { get; }
+        public float Increase { get; }
+        public float Coefficient { get; }
+
         public float GetValue(int stacks);
 
         public bool IsHigher(IStackStat stat, int stacks)

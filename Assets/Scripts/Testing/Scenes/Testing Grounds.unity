@@ -194,7 +194,6 @@ Transform:
   m_Children:
   - {fileID: 1474243316}
   - {fileID: 588172038}
-  - {fileID: 636566986}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &153487546
@@ -1227,7 +1226,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 54836247}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &647422455
 GameObject:
@@ -4391,3 +4390,4 @@ SceneRoots:
   - {fileID: 1608614820}
   - {fileID: 1287713666}
   - {fileID: 542593252}
+  - {fileID: 636566986}
