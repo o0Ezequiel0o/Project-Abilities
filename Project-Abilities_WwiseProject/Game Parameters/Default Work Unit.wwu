@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WwiseDocument Type="WorkUnit" ID="{A1B554AA-D32B-4483-BA2A-EE4E567BF5F6}" SchemaVersion="139">
 	<GameParameters>
-		<WorkUnit Name="Default Work Unit" ID="{A1B554AA-D32B-4483-BA2A-EE4E567BF5F6}" PersistMode="Standalone"/>
+		<WorkUnit Name="Default Work Unit" ID="{A1B554AA-D32B-4483-BA2A-EE4E567BF5F6}" PersistMode="Standalone">
+			<ChildrenList>
+				<Folder Name="Sound" ID="{6C38FBEF-75BB-4913-ACDF-8319611F6C55}" ShortID="10311263">
+					<ChildrenList>
+						<GameParameter Name="Master_Volume" ID="{ADAE23D6-F6D0-40CE-9B18-75BACE13EEBA}">
+							<PropertyList>
+								<Property Name="InitialValue" Type="Real64" Value="0.5"/>
+								<Property Name="Max" Type="Real64" Value="1"/>
+							</PropertyList>
+						</GameParameter>
+					</ChildrenList>
+				</Folder>
+			</ChildrenList>
+		</WorkUnit>
 	</GameParameters>
 </WwiseDocument>
