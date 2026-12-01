@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Heartbeat Scanner
   <Description>k__BackingField: 'When dealing <style="Damage">damage</style>, for every 10% <style="Health">health</style> the target is missing, deal 5% <style="Level Modifier">(+5% per stack)</style> more <style="Damage">damage</style>. '
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <MissingHealthRatioForStack>k__BackingField: 0.1
   <DamageMultPerStack>k__BackingField:
     rid: 2308103117131219023
@@ -30,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.05
+        coefficient: 1

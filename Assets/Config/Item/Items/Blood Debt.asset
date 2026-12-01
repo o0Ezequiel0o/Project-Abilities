@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Blood Debt
   <Description>k__BackingField: Taking <style="Damage">damage</style> <style="Healing">heals</style> you by 15. <style="Level Modifier">(+15 per stack)</style>.
   <Rarity>k__BackingField: 2
+  <ProcPriority>k__BackingField: 0
   <Healing>k__BackingField:
     rid: 2308103107532554320
   <ProcCoefficient>k__BackingField: 1
@@ -30,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 15
+        coefficient: 1

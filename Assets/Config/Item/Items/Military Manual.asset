@@ -33,8 +33,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.12
+        coefficient: 1
     - rid: 2308103184254763090
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 0.03
+        coefficient: 1

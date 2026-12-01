@@ -8,10 +8,12 @@ namespace Zeke.Stats
     {
         [SerializeField] private float startValue;
         [SerializeField] private float increase;
+        [SerializeField] private float coefficient;
 
         public readonly float GetValue(int stacks)
         {
-            return startValue + (increase * stacks);
+            if (coefficient == 0) Debug.LogWarning("Stat has 0 coefficient, perhaps you forgot to set the value?.");
+            return coefficient * (startValue + (increase * stacks));
         }
     }
 }

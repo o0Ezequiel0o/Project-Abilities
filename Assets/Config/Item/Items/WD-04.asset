@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: WD-04
   <Description>k__BackingField: "Increases <style=\"Move Speed\">move speed</style> by 0.15 <style=\"Level Modifier\">(+0.15 per stack)</style> and <style=\"Aim Speed\">aim speed</style> by 60\xB0 <style=\"Level Modifier\">(+60\xB0 per stack)</style>."
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <ExtraMoveSpeed>k__BackingField:
     rid: 2308103074910306383
   <ExtraRotationSpeed>k__BackingField:
@@ -31,8 +32,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.15
+        coefficient: 1
     - rid: 2308103074910306384
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 60
+        coefficient: 1

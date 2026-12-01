@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Riot Shield
   <Description>k__BackingField: Increases <style="Shield">shield</style> by 14 <style="Level Modifier">(+6 per stack)</style> and <style="Shield Regen">shield regen</style> by 5 <style="Level Modifier">(+5 per stack)</style>.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <ExtraShield>k__BackingField:
     rid: 2308103069819469904
   <ExtraShieldRegen>k__BackingField:
@@ -31,8 +32,10 @@ MonoBehaviour:
       data:
         startValue: 8
         increase: 6
+        coefficient: 1
     - rid: 2308103069819469905
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 5
+        coefficient: 1

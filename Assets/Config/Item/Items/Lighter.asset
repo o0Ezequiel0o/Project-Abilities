@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Lighter
   <Description>k__BackingField: Kills light enemies 1 <style="Level Modifier">(+1 per stack)</style> meters around it on fire.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <Radius>k__BackingField:
     rid: 2308102863504277872
   <StatusEffectToApply>k__BackingField: {fileID: 11400000, guid: 0195ac4fba5f4d748a37f9b91d367d23, type: 2}
@@ -33,3 +34,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 1
+        coefficient: 1

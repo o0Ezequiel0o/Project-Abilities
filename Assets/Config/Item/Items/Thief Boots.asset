@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Thief Boots
   <Description>k__BackingField: 'Increases <style="Move Speed">move speed</style> by 15% <style="Level Modifier">(+15% per stack)</style> after being 5 meters away from enemies for 3 seconds. '
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <HitLayers>k__BackingField:
     serializedVersion: 2
     m_Bits: 256
@@ -34,3 +35,4 @@ MonoBehaviour:
       data:
         startValue: 1
         increase: 0.15
+        coefficient: 1

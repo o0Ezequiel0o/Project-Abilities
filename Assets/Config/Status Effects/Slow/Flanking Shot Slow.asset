@@ -29,3 +29,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.5
+        coefficient: 1

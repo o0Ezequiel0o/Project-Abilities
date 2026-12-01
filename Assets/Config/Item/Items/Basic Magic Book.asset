@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Basic Magic Book
   <Description>k__BackingField: Leveling up upgrades a random skill 1 <style="Level Modifier">(+1 per stack)</style> levels.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <Levels>k__BackingField:
     rid: 2308103117131219033
   references:
@@ -29,3 +30,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 1
+        coefficient: 1

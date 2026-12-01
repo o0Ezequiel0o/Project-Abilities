@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Dead Man's Switch
   <Description>k__BackingField: 'Killing an enemy deals <style="Damage">damage</style> in a 3 <style="Level Modifier">(+3 per stack)</style> meter radius around it equal to the <style="Overflow Damage">overflow damage</style>, <style="Value Cap">minimum 25</style> <style="Level Modifier">(+12 per stack)</style> <style="Damage">damage</style>. '
   <Rarity>k__BackingField: 2
+  <ProcPriority>k__BackingField: 0
   <ArmorPenetration>k__BackingField: 0
   <ProcCoefficient>k__BackingField: 1
   <MinDamage>k__BackingField:
@@ -39,8 +40,10 @@ MonoBehaviour:
       data:
         startValue: 13
         increase: 12
+        coefficient: 1
     - rid: 2308103122480005200
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 2
+        coefficient: 1

@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Thorns
   <Description>k__BackingField: Increase <style="Health Regen">health regen</style> by 3 <style="Level Modifier">(+3 per stack)</style> and taking <style="Damage">damage</style> applies 1 <style="Level Modifier">(+1 per stack)</style> weaker bleeding to the enemy.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <Effect>k__BackingField: {fileID: 11400000, guid: 67c94c0163d9a9c45bf33481a2de7bd4, type: 2}
   <Stacks>k__BackingField:
     rid: 2308103066509115392
@@ -32,8 +33,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 3
+        coefficient: 1
     - rid: 2308103066509115392
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 1
+        coefficient: 1

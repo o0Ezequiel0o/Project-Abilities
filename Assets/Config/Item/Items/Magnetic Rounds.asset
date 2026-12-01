@@ -19,9 +19,9 @@ MonoBehaviour:
   <Name>k__BackingField: Magnetic Rounds
   <Description>k__BackingField: Deal 10% <style="Level Modifier">(+10% per stack)</style> <style="Damage">damage</style> to enemies with <style="Shield">shield</style>.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <DamageMultiplier>k__BackingField:
     rid: 2308103063999873106
-  <DealDamageEventPriority>k__BackingField: 0
   references:
     version: 2
     RefIds:
@@ -30,3 +30,4 @@ MonoBehaviour:
       data:
         startValue: 1
         increase: 0.1
+        coefficient: 1

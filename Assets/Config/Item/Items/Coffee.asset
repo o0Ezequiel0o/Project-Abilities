@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Coffee
   <Description>k__BackingField: 'Increases primary skill <style="Recharge Speed">recharge speed</style> by 4% <style="Level Modifier">(+4% per stack)</style> and <style="Move Speed">move speed</style> by 0.1 <style="Level Modifier">(+0.1 per stack)</style>. '
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <AbilityType>k__BackingField: 0
   <ExtraChargeSpeed>k__BackingField:
     rid: 2308103117131219034
@@ -32,8 +33,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.04
+        coefficient: 1
     - rid: 2308103117131219035
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 0.1
+        coefficient: 1

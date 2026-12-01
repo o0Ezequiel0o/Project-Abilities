@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Book of Knowledge
   <Description>k__BackingField: Receive 50% <style="Level Modifier">(+50% per stack)</style> more <style="Experience">experience</style> and +3% for every tome.
   <Rarity>k__BackingField: 3
+  <ProcPriority>k__BackingField: 0
   <XPMult>k__BackingField:
     rid: 2308102863504277867
   <ExtraMultPerTome>k__BackingField:
@@ -32,8 +33,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.03
+        coefficient: 1
     - rid: 2308102863504277867
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 1
         increase: 0.5
+        coefficient: 1

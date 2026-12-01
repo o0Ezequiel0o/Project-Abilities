@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Copper Wires
   <Description>k__BackingField: <style="Hit">Hits</style> have a 25% chance to spread to the closest 3 <style="Level Modifier">(+1 per stack)</style> targets in a 4 <style="Level Modifier">(+2 per stack)</style> meters radius.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <ProcChance>k__BackingField: 25
   <ProcCoefficient>k__BackingField: 0.5
   <ArmorPenetration>k__BackingField: 0
@@ -40,8 +41,10 @@ MonoBehaviour:
       data:
         startValue: 2
         increase: 1
+        coefficient: 1
     - rid: 2308103065204424784
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 2
         increase: 2
+        coefficient: 1

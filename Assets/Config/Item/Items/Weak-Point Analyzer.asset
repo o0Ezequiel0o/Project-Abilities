@@ -19,10 +19,10 @@ MonoBehaviour:
   <Name>k__BackingField: Weak-Point Analyzer
   <Description>k__BackingField: <style="Hit">Hits</style> have 10% <style="Level Modifier">(+10% per stack)</style> chance to deal double <style="Damage">damage</style>.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <Chance>k__BackingField:
     rid: 2308103065204424786
   <DamageMultiplier>k__BackingField: 2
-  <HitEventPriority>k__BackingField: 0
   references:
     version: 2
     RefIds:
@@ -31,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 10
+        coefficient: 1

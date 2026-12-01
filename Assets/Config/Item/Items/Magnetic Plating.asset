@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Magnetic Plating
   <Description>k__BackingField: While you have at least 10% of your <style="Max Shield">max shield</style> you have 40 <style="Armor">armor</style> <style="Level Modifier">(+40 per stack)</style> and gain 40 <style="Level Modifier">(+10 per stack)</style> <style="Max Shield">max shield</style>.
   <Rarity>k__BackingField: 2
+  <ProcPriority>k__BackingField: 0
   <ExtraShield>k__BackingField:
     rid: 1633593162037461068
   <ExtraArmor>k__BackingField:
@@ -32,8 +33,10 @@ MonoBehaviour:
       data:
         startValue: 30
         increase: 10
+        coefficient: 1
     - rid: 1633593162037461069
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 40
+        coefficient: 1

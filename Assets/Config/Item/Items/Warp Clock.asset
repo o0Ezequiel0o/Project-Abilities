@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Warp Clock
   <Description>k__BackingField: '<style="Damage">Damage</style> taken in the last 3 seconds is stored (paused when not taking damage). After not taking <style="Damage">damage</style> for 4 seconds <style="Healing">heal</style> 3 times every 1 second 5% <style="Level Modifier">(+5% per stack)</style> of the stored damage '
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <StoreTime>k__BackingField: 3
   <TriggerTimeRequired>k__BackingField: 4
   <DamageHealRatio>k__BackingField:
@@ -34,3 +35,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.1
+        coefficient: 1

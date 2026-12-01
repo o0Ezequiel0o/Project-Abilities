@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Facility Mushroom
   <Description>k__BackingField: Using an ability <style="Value Cap">(minimum 1 second base cooldown)</style> has a 10% of chance to spawn a spores cloud that scales in <style="Damage">damage</style>, radius and ticks with the ability base cooldown time.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: -2497321183487775535, guid: 151913c5139187948bc52ef62017c52e, type: 3}
   <MinCooldownRequired>k__BackingField: 1
   <ProcChance>k__BackingField:
@@ -36,8 +37,10 @@ MonoBehaviour:
       data:
         startValue: 10
         increase: 0
+        coefficient: 1
     - rid: 1633593202607128653
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 1
+        coefficient: 1

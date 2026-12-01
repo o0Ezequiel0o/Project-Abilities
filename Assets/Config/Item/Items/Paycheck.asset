@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Paycheck
   <Description>k__BackingField: Deal up to 25% <style="Level Modifier">(+25% per stack)</style> more <style="Damage">damage</style> based on your current gold.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <GoldRequiredForStack>k__BackingField: 10
   <DamageMultPerStack>k__BackingField:
     rid: 2308103083634196560
@@ -32,8 +33,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.01
+        coefficient: 1
     - rid: 2308103083634196561
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 1
         increase: 0.25
+        coefficient: 1

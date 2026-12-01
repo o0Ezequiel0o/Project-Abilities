@@ -7,11 +7,12 @@ namespace Zeke.Stats
     public struct ExponentialStat : IStackStat
     {
         [SerializeField] private float startValue;
-        [SerializeField] private float baseValue;
+        [SerializeField] private float increase;
+        [SerializeField] private float coefficient;
 
         public readonly float GetValue(int stacks)
         {
-            return startValue + Mathf.Pow(baseValue, stacks);
+            return coefficient * (startValue + Mathf.Pow(increase, stacks));
         }
     }
 }

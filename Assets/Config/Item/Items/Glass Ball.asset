@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Glass Ball
   <Description>k__BackingField: Every 10 seconds gain 60 <style="Level Modifier">(+60 per stack)</style> <style="Armor">armor</style> until taking <style="Damage">damage</style>.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <ActiveVisual>k__BackingField: {fileID: 4276854059904540485, guid: 1cecfbe7f3c62414ebc4dc2f6ae76de3, type: 3}
   <Cooldown>k__BackingField: 10
   <Armor>k__BackingField:
@@ -31,3 +32,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 60
+        coefficient: 1

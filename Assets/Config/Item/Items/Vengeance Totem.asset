@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Vengeance Totem
   <Description>k__BackingField: Taking <style="Damage">damage</style> deals 10 <style="Level Modifier">(+10 per stack)</style> <style="Damage">damage</style> back.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <Damage>k__BackingField:
     rid: 2308102863504277878
   <ProcCoefficient>k__BackingField: 0
@@ -31,3 +32,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 10
+        coefficient: 1

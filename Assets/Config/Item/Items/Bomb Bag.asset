@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Bomb Bag
   <Description>k__BackingField: Every 5 seconds, after you use your utility skill spawn a bomb that deals 50 <style="Level Modifier">(+50 per stack)</style> <style="Damage">damage</style>.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <BombPrefab>k__BackingField: {fileID: 3012280798003382207, guid: 24cc4553fc09c72439f258ea3c21f634, type: 3}
   <AbilityType>k__BackingField: 2
   <Damage>k__BackingField:
@@ -37,3 +38,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 50
+        coefficient: 1

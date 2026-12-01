@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Jazz Vinyl
   <Description>k__BackingField: Hits have a 10% <style="Level Modifier">(+10% per stack)</style> chance to slow down target by 25%.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: b0d4eabeef0c7f541b5d97d233512206, type: 2}
   <ProcChance>k__BackingField:
     rid: 2308103117131219031
@@ -30,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 10
+        coefficient: 1

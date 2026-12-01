@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Extinction Bow
   <Description>k__BackingField: Deal 10% <style="Level Modifier">(+10% per stack)</style> <style="Damage">damage</style> to Elite and Boss enemies.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   Types: 0200000003000000i
   <DamageMultiplier>k__BackingField:
     rid: 2308103083634196559
@@ -30,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 1
         increase: 0.1
+        coefficient: 1

@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Glass Shards
   <Description>k__BackingField: Hits have a 10% <style="Level Modifier">(+10% per stack)</style> chance to cause bleeding.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <StatusEffect>k__BackingField: {fileID: 11400000, guid: 6a23c38cf1531774184c1ad484ce7c57, type: 2}
   <ProcChance>k__BackingField:
     rid: 2308102863504277870
@@ -30,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 10
+        coefficient: 1

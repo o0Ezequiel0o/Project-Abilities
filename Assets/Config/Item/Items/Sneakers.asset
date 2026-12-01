@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Sneakers
   <Description>k__BackingField: Increases <style="Move Speed">move speed</style> by 0.2 <style="Level Modifier">(+0.2 per stack)</style>.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <ExtraMoveSpeed>k__BackingField:
     rid: 2308103074910306385
   references:
@@ -29,3 +30,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.2
+        coefficient: 1

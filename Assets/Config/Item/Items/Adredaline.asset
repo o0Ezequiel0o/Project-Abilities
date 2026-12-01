@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Adredaline
   <Description>k__BackingField: <style="Healing">Heal</style> 2 <style="Level Modifier">(+2 per stack)</style> <style="Health">health</style> every second and gain 1% (+1% per stack) <style="Healing Received">healing received</style> for every 10% missing <style="Health">health</style>.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <Cooldown>k__BackingField: 1
   <Healing>k__BackingField:
     rid: 2308103083634196570
@@ -34,8 +35,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 0.01
+        coefficient: 1
     - rid: 2308103083634196570
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 2
+        coefficient: 1

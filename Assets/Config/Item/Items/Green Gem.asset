@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Green Gem
   <Description>k__BackingField: Increases <style="Max Health">max health</style> by 40 <style="Level Modifier">(+40 per stack)</style> and <style="Health Regen">health regen</style> by 1 <style="Level Modifier">(+1 per stack)</style>.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <ExtraHealth>k__BackingField:
     rid: 2308103083634196564
   <ExtraHealthRegen>k__BackingField:
@@ -31,8 +32,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 40
+        coefficient: 1
     - rid: 2308103083634196565
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
         increase: 1
+        coefficient: 1

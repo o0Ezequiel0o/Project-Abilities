@@ -1,6 +1,6 @@
 namespace Zeke.Stats
 {
-    public interface IStackStat
+    public partial interface IStackStat
     {
         public float GetValue(int stacks);
 

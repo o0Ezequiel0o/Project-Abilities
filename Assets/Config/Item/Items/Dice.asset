@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Dice
   <Description>k__BackingField: Increases <style="Luck">luck</style> by 1 <style="Level Modifier">(+1 per stack)</style>.
   <Rarity>k__BackingField: 3
+  <ProcPriority>k__BackingField: 0
   <ExtraLuck>k__BackingField:
     rid: 2308103117131219036
   references:
@@ -29,3 +30,4 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 1
+        coefficient: 1

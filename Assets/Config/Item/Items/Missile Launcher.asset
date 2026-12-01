@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Missile Launcher
   <Description>k__BackingField: <style="Hit">Hits</style> have a 10% chance to spawn a missile that deals 300% <style="Level Modifier">(+100% per stack)</style> <style="Base Damage">base damage</style>.
   <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
   <MissilePrefab>k__BackingField: {fileID: 786095908060177754, guid: 8150bc3e50f9b494ebc4b37f14482a65, type: 3}
   <ProcChance>k__BackingField: 10
   <SpawnDirection>k__BackingField: {x: 0, y: -1}
@@ -37,3 +38,4 @@ MonoBehaviour:
       data:
         startValue: 2
         increase: 1
+        coefficient: 1

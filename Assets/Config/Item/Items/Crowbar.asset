@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Crowbar
   <Description>k__BackingField: Hits on enemies with more than 90% <style="Health">health</style> deal 50% <style="Level Modifier">(+50% per stack)</style>.
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <HealthThreshold>k__BackingField: 0.9
   <DamageMult>k__BackingField:
     rid: 2308102863504277874
@@ -30,3 +31,4 @@ MonoBehaviour:
       data:
         startValue: 1
         increase: 0.5
+        coefficient: 1

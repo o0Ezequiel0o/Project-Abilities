@@ -19,6 +19,7 @@ MonoBehaviour:
   <Name>k__BackingField: Flungus
   <Description>k__BackingField: 'Standing still spawn a <style="Healing">healing</style> area below that <style="Healing">heals</style> all allies 1 <style="Level Modifier">(+1 per stack)</style> <style="Health">health</style> in a 0.5 <style="Level Modifier">(+0.1 per stack)</style> radius. '
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
   <HealCooldown>k__BackingField: 0.25
   <ActivateDelay>k__BackingField: 0
   <Particles>k__BackingField: {fileID: 5017539559455958488, guid: 8dbf258c1d1de0d41ab89f60126a2686, type: 3}
@@ -39,8 +40,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 1
+        coefficient: 1
     - rid: 2308102863504277869
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0.8
         increase: 0.1
+        coefficient: 1
