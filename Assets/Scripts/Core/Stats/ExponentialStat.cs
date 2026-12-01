@@ -16,6 +16,7 @@ namespace Zeke.Stats
 
         public readonly float GetValue(int stacks)
         {
+            if (coefficient == 0) Debug.LogWarning("Stat has 0 coefficient, perhaps you forgot to set the value?.");
             return coefficient * (startValue + Mathf.Pow(increase, stacks));
         }
     }

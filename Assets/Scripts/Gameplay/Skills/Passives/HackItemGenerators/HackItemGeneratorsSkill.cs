@@ -29,7 +29,7 @@ public class HackItemGeneratorsSkill : PassiveBase
 
     public override void Awake()
     {
-        progressBarInstance = GameObject.Instantiate(data.ProgressBarPrefab, Run.Instance.WorldCanvas.transform);
+        progressBarInstance = Object.Instantiate(data.ProgressBarPrefab, Run.Instance.WorldCanvas.transform);
         progressBarInstance.gameObject.SetActive(false);
     }
 
@@ -131,7 +131,7 @@ public class HackItemGeneratorsSkill : PassiveBase
     {
         if (progressBarInstance != null)
         {
-            GameObject.Destroy(progressBarInstance.gameObject);
+            Object.Destroy(progressBarInstance.gameObject);
         }
     }
 
