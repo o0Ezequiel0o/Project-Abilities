@@ -20,22 +20,20 @@ public class PlayerCameraTarget : MonoBehaviour
 
     private void OnEnable()
     {
-        if (cameraController != null)
-        {
-            zoomInput.action.performed += OnZoomInput;
-        }
+        if (zoomInput == null) return;
+        zoomInput.action.performed += OnZoomInput;
     }
 
     private void OnDisable()
     {
-        if (cameraController != null)
-        {
-            zoomInput.action.performed -= OnZoomInput;
-        }
+        if (zoomInput == null) return;
+        zoomInput.action.performed -= OnZoomInput;
     }
 
     private void OnZoomInput(InputAction.CallbackContext ctx)
     {
+        if (cameraController == null) return;
+
         Vector2 value = ctx.ReadValue<Vector2>();
         cameraController.Zoom += -value.y * zoomAmount;
     }
