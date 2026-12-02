@@ -13,17 +13,12 @@ namespace Zeke.StatusEffects
 
         public ParticleController Get(ParticleController controller)
         {
-            return Get(controller, null);
-        }
-
-        public ParticleController Get(ParticleController controller, Transform parent)
-        {
             if (!Instance.particlePools.TryGetValue(controller.gameObject, out GameObjectPool<ParticleController> pool))
             {
                 Instance.particlePools.Add(controller.gameObject, new GameObjectPool<ParticleController>());
             }
 
-            return Instance.particlePools[controller.gameObject].Get(controller, parent);
+            return Instance.particlePools[controller.gameObject].Get(controller, transform);
         }
 
         protected override void InitializeService()
@@ -37,7 +32,7 @@ namespace Zeke.StatusEffects
 
                 for (int j = 0; j < preparedEffects[i].amount; j++)
                 {
-                    ParticleController controller = Instantiate(preparedEffects[i].prefab);
+                    ParticleController controller = Instantiate(preparedEffects[i].prefab, transform);
                     particlePools[preparedEffects[i].prefab.gameObject].Add(controller);
                     controller.gameObject.SetActive(false);
                 }

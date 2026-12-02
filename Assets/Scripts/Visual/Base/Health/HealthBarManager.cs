@@ -79,7 +79,7 @@ public class HealthBarManager : GameService<HealthBarManager>
         if (!healthBars.ContainsKey(prefab))
         {
             healthBars.Add(prefab, new Stack<SpriteHealthBar>());
-            instance = Instantiate(prefab);
+            instance = Instantiate(prefab, transform);
             instance.gameObject.SetActive(false);
 
             return instance;
@@ -91,7 +91,7 @@ public class HealthBarManager : GameService<HealthBarManager>
             return instance;
         }
 
-        instance = Instantiate(prefab);
+        instance = Instantiate(prefab, transform);
         instance.gameObject.SetActive(false);
 
         return instance;

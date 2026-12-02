@@ -136,7 +136,7 @@ public class LevelSpawnableSpawner : MonoBehaviour
 
     private void SpawnSpawnable(CachedCharacterData cachedCharacter, Spawnpoint spawnpoint)
     {
-        GameObject characterInstance = spawnpoint.Spawn(cachedCharacter.Prefab);
+        GameObject characterInstance = spawnpoint.Spawn(cachedCharacter.Prefab, transform);
 
         if (!characterInstance.TryGetComponent(out DestroyEventTracker destroyEventTracker))
         {

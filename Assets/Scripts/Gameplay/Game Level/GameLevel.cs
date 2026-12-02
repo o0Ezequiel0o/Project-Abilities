@@ -28,4 +28,9 @@ public class GameLevel : ScriptableObject
     {
         return Instantiate(Prefab, Vector3.zero, Quaternion.identity);
     }
+
+    public GameLevelInstance CreateInstance(Transform parent)
+    {
+        return Instantiate(Prefab, Vector3.zero, Quaternion.identity, parent);
+    }
 }

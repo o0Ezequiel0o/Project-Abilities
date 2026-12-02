@@ -53,7 +53,7 @@ namespace Zeke.SoundSystem
                 return;
             }
 
-            WwisePoolableAKGameObjOneShot akGameObj = akGameObjOneShotPool.Get(wwiseAKGameObjectOneShotPrefab);
+            WwisePoolableAKGameObjOneShot akGameObj = akGameObjOneShotPool.Get(wwiseAKGameObjectOneShotPrefab, transform);
 
             akGameObj.transform.position = @event.position;
             akGameObj.gameObject.SetActive(true);
@@ -75,7 +75,7 @@ namespace Zeke.SoundSystem
 
             if (!followPoolableAKGameObjs.TryGetValue(@event.source, out WwisePoolableAKGameObjFollow akGameObjFollow))
             {
-                akGameObjFollow = akGameObjFollowPool.Get(wwiseAKGameObjectFollowPrefab);
+                akGameObjFollow = akGameObjFollowPool.Get(wwiseAKGameObjectFollowPrefab, transform);
                 followPoolableAKGameObjs.Add(@event.source, akGameObjFollow);
 
                 akGameObjFollow.Source = @event.source;

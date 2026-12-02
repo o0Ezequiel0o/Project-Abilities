@@ -40,12 +40,17 @@ public class MapSpawnpoint : Spawnpoint
 
     public override GameObject Spawn(GameObject prefab)
     {
+        return Spawn(prefab);
+    }
+
+    public override GameObject Spawn(GameObject prefab, Transform parent)
+    {
         if (selectedNode == null)
         {
             UnityEngine.Debug.LogWarning($"{nameof(selectedNode)} is null, node should have been assigned before calling spawn.", this);
         }
 
-        return Instantiate(prefab, selectedNode.position, Quaternion.identity);
+        return Instantiate(prefab, selectedNode.position, Quaternion.identity, parent);
     }
 
     protected override void ProcessBlockState(Action<bool> onFinishedProcessing, ContactFilter2D contactFilter)

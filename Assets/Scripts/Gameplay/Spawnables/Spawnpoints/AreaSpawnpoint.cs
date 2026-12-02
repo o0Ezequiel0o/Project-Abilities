@@ -28,7 +28,12 @@ public class AreaSpawnpoint : Spawnpoint
 
     public override GameObject Spawn(GameObject prefab)
     {
-        return Instantiate(prefab, GetRandomPositionInBounds(), Quaternion.identity);
+        return Spawn(prefab, null);
+    }
+
+    public override GameObject Spawn(GameObject prefab, Transform parent)
+    {
+        return Instantiate(prefab, GetRandomPositionInBounds(), Quaternion.identity, parent);
     }
 
     Vector3 GetRandomPositionInBounds()

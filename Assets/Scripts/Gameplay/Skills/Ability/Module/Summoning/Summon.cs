@@ -67,7 +67,7 @@ namespace Zeke.Abilities.Modules.Summoning
         private void SpawnSummon(Vector3 position, Quaternion rotation)
         {
             if (data.FixedRotation) rotation = Quaternion.identity;
-            GameObject summonInstance = GameObject.Instantiate(data.Summon, position, rotation);
+            GameObject summonInstance = Object.Instantiate(data.Summon, position, rotation);
 
             for (int i = 0; i < modules.Count; i++)
             {
@@ -109,12 +109,12 @@ namespace Zeke.Abilities.Modules.Summoning
         protected void DestroySummon(GameObject summon)
         {
             summons.Remove(summon);
-            GameObject.Destroy(summon);
+            Object.Destroy(summon);
         }
 
         protected void DestroySummons()
         {
-            for (int i = 0; i < summons.Count; i++)
+            for (int i = summons.Count - 1; i >= 0; i--)
             {
                 DestroySummon(summons[i]);
             }

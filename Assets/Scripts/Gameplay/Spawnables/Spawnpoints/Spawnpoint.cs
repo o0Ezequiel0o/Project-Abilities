@@ -21,6 +21,8 @@ public abstract class Spawnpoint : MonoBehaviour, IWeighted
 
     public abstract GameObject Spawn(GameObject prefab);
 
+    public abstract GameObject Spawn(GameObject prefab, Transform parent);
+
     public void ProcessBlockedState(Action<bool> onFinishedProcessing)
     {
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = blockLayers, useLayerMask = true };

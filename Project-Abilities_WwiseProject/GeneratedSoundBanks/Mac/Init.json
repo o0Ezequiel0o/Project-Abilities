@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{701ECBBD-9C7B-4030-8CDB-749EE5D1C7B9}",
     "Language": "SFX",
-    "Hash": "{98180B34-A5AB-5B5C-21B4-931BF0161676}",
+    "Hash": "{965FDDCD-1433-7F2A-9F55-CA8A4D64D57E}",
     "ObjectPath": "Init",
     "ShortName": "Init",
     "Path": "Init.bnk",
@@ -36,14 +36,43 @@
     },
     "Busses": [
      {
+      "Id": "623086306",
+      "Name": "Sound",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Master\\Sound",
+      "GUID": "{C886264B-75B1-4BAC-A2D5-0FBB1B4D4337}"
+     },
+     {
       "Id": "2246998526",
       "Name": "Main Audio Bus",
       "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus",
       "GUID": "{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}"
+     },
+     {
+      "Id": "3991942870",
+      "Name": "Music",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Master\\Music",
+      "GUID": "{9423495A-1D65-40E9-8D1E-6E0BE34A8341}"
+     },
+     {
+      "Id": "4056684167",
+      "Name": "Master",
+      "ObjectPath": "\\Busses\\Default Work Unit\\Main Audio Bus\\Master",
+      "GUID": "{36345BAB-AF50-423A-BBA2-7BB55DFC8A5F}"
+     }
+    ],
+    "GameParameters": [
+     {
+      "Id": "4179668880",
+      "Name": "Master_Volume",
+      "ObjectPath": "\\Game Parameters\\Default Work Unit\\Sound\\Master_Volume",
+      "GUID": "{ADAE23D6-F6D0-40CE-9B18-75BACE13EEBA}",
+      "Min": "0",
+      "Max": "1",
+      "DefaultValue": "0.5"
      }
     ]
    }
   ],
-  "FileHash": "{47A85ADF-B485-5D6C-ACC1-DBE3430F16A5}"
+  "FileHash": "{9A074712-9756-1A89-2D1A-92795718B0E7}"
  }
 }

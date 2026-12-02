@@ -45,7 +45,7 @@ public class SpawnableSpawner : MonoBehaviour
 
     private void SpawnCharacter(Character character, Spawnpoint spawnpoint)
     {
-        GameObject characterInstance = spawnpoint.Spawn(character.Prefab);
+        GameObject characterInstance = spawnpoint.Spawn(character.Prefab, transform);
 
         if (!characterInstance.TryGetComponent(out DestroyEventTracker destroyEventTracker))
         {

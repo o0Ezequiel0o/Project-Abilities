@@ -75,8 +75,10 @@ public class RunLevelHandler : GameService<RunLevelHandler>
 
     private void OnDestroy()
     {
-        CurrentLevel = null;
-        CurrentLevelInstance = null;
+        if (CurrentLevelInstance != null)
+        {
+            UnloadLevel(CurrentLevelInstance);
+        }  
     }
 
     private void LoadNewLevel(string levelID)
@@ -98,6 +100,9 @@ public class RunLevelHandler : GameService<RunLevelHandler>
 
         DestroyNonPlayerSpawnables();
         Destroy(level.gameObject);
+
+        CurrentLevel = null;
+        CurrentLevelInstance = null;
 
         GlobalEventBus.Invoke(new LevelUnloadedEvent(level));
     }
