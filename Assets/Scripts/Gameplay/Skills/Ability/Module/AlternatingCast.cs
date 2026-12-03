@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
@@ -17,6 +18,16 @@ namespace Zeke.Abilities.Modules
         {
             this.data = data;
             this.modules = modules;
+        }
+
+        public override void Inject(IObjectResolver resolver)
+        {
+            base.Inject(resolver);
+
+            for (int i = 0; i < modules.Count; i++)
+            {
+                modules[i].Inject(resolver);
+            }
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)

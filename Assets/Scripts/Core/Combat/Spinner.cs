@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Zeke.PoolableGameObjects;
+using VContainer;
+using VContainer.Unity;
 
 public class Spinner<T> where T : Component
 {
@@ -11,7 +13,12 @@ public class Spinner<T> where T : Component
     public event Action<List<T>> OnInitialization;
     public GameObjectPool<T> Pool => objectPool;
 
-    private readonly GameObjectPool<T> objectPool = new GameObjectPool<T>();
+    private readonly GameObjectPool<T> objectPool;
+
+    public Spinner(IObjectResolver resolver)
+    {
+        objectPool = new GameObjectPool<T>((prefab, parent) => resolver.Instantiate(prefab, parent));
+    }
 
     public void InitializeSpinner(Transform pivotParent, T prefab, float distance, float speed, int amount)
     {
@@ -82,7 +89,7 @@ public class Spinner<T> where T : Component
         if (Pivot == null) return;
 
         objectPool.Clear();
-        GameObject.Destroy(Pivot.gameObject);
+        UnityEngine.Object.Destroy(Pivot.gameObject);
     }
 
     public void DisablePivotChildren()

@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
@@ -14,6 +15,12 @@ namespace Zeke.Abilities.Modules
         {
             this.data = data;
             this.module = module;
+        }
+
+        public override void Inject(IObjectResolver resolver)
+        {
+            base.Inject(resolver);
+            module.Inject(resolver);
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)

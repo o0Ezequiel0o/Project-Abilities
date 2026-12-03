@@ -4,6 +4,7 @@ using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Projectiles;
 using Zeke.Stats;
+using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
@@ -34,6 +35,8 @@ namespace Zeke.Abilities.Modules
         private readonly List<RaycastHit2D> targetsInLaunchPath = new List<RaycastHit2D>();
         private readonly List<Collider2D> unfilteredTargetsInRange = new List<Collider2D>();
 
+        private IObjectResolver resolver;
+
         public SpawnHomingOrbs(SpawnHomingOrbsData data, Stat amount, Stat maxRange, Stat pierce, Stat damage, Stat fireCooldown)
         {
             this.data = data;
@@ -44,11 +47,17 @@ namespace Zeke.Abilities.Modules
             this.fireCooldown = fireCooldown;
         }
 
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
         {
             this.source = source;
 
-            spinnerInstance = new Spinner<HomingOrbProjectile>();
+            spinnerInstance = new Spinner<HomingOrbProjectile>(resolver);
             spinnerInstance.OnInitialization += OnSpinnerInitialization;
         }
 

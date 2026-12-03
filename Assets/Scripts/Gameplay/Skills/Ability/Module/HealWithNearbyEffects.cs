@@ -40,14 +40,12 @@ namespace Zeke.Abilities.Modules
         {
             if (!hasRequiredComponents) return;
 
-            hits.Clear();
-
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.HitLayers, useLayerMask = true };
-            Physics2D.OverlapCircle(source.transform.position, radius.Value, contactFilter, hits);
+            int hitsCount = Physics2D.OverlapCircle(source.transform.position, radius.Value, contactFilter, hits);
 
             float healingToReceive = 0f;
 
-            for (int i = 0; i < hits.Count; i++)
+            for (int i = 0; i < hitsCount; i++)
             {
                 if (hits[i].TryGetComponent(out StatusEffectHandler statusEffectHandler))
                 {

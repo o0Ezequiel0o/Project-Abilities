@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
@@ -18,12 +19,20 @@ namespace Zeke.Abilities.Modules
 
         protected Spinner<T> spinnerInstance;
 
+        private IObjectResolver resolver;
+
         public GenericSpinner(GenericSpinnerData<T> data, Stat distance, Stat amount, Stat speed)
         {
             this.data = data;
             this.distance = distance;
             this.amount = amount;
             this.speed = speed;
+        }
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
         }
 
         protected virtual void OnSpinnerInitialization(List<T> spawnedObjects) { }
@@ -39,7 +48,7 @@ namespace Zeke.Abilities.Modules
             this.ability = ability;
             this.controller = controller;
 
-            spinnerInstance = new Spinner<T>();
+            spinnerInstance = new Spinner<T>(resolver);
             spinnerInstance.OnInitialization += OnSpinnerInitialization;
         }
 

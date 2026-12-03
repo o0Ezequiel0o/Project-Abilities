@@ -21,6 +21,18 @@ namespace Zeke.PoolableGameObjects
         public int BusyCount => busy.Count;
         public int FreeCount => free.Count;
 
+        private Func<GameObject, Transform, GameObject> instantiateFunc;
+
+        public GameObjectPool()
+        {
+            instantiateFunc = UnityEngine.Object.Instantiate;
+        }
+
+        public GameObjectPool(Func<GameObject, Transform, GameObject> instantiateFunc)
+        {
+            this.instantiateFunc = instantiateFunc;
+        }
+
         public T GetActive(int index) => busy[index].component;
 
         public void Release(PoolableGameObject poolable)
@@ -114,7 +126,7 @@ namespace Zeke.PoolableGameObjects
                 return component;
             }
 
-            GameObject gameObject = UnityEngine.Object.Instantiate(prefab, parent);
+            GameObject gameObject = instantiateFunc(prefab, parent);
 
             if (Add(gameObject)) return Get();
 

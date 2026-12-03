@@ -4,6 +4,8 @@ using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 using Zeke.StatusEffects;
+using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.Abilities.Modules
 {
@@ -24,11 +26,19 @@ namespace Zeke.Abilities.Modules
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
 
+        private IObjectResolver resolver;
+
         public Saw(SawData data, Stat damage, Stat damageCooldown)
         {
             this.data = data;
             this.damage = damage;
             this.damageCooldown = damageCooldown;
+        }
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -38,7 +48,7 @@ namespace Zeke.Abilities.Modules
 
             if (data.Prefab != null)
             {
-                sawInstance = GameObject.Instantiate(data.Prefab, source.transform.position, Quaternion.identity);
+                sawInstance = resolver.Instantiate(data.Prefab, source.transform.position, Quaternion.identity);
                 sawInstance.SetActive(false);
             }
         }

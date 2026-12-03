@@ -1,4 +1,6 @@
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
@@ -16,6 +18,8 @@ namespace Zeke.Abilities.Modules
 
         private Laser laserInstance = null;
 
+        private IObjectResolver resolver;
+
         public FireBasicLaser(FireBasicLaserData data, Stat damage, Stat maxRange, Stat damageCooldown)
         {
             this.data = data;
@@ -24,12 +28,18 @@ namespace Zeke.Abilities.Modules
             this.damageCooldown = damageCooldown;
         }
 
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
         {
             this.spawn = spawn;
             this.source = source;
 
-            GameObject laserGOInstance = GameObject.Instantiate(data.Prefab, source.transform.position, Quaternion.identity);
+            GameObject laserGOInstance = resolver.Instantiate(data.Prefab, source.transform.position, Quaternion.identity);
 
             if (laserGOInstance.TryGetComponent(out laserInstance))
             {
@@ -85,7 +95,7 @@ namespace Zeke.Abilities.Modules
         public override void Destroy()
         {
             if (laserInstance == null) return;
-            GameObject.Destroy(laserInstance.gameObject);
+            Object.Destroy(laserInstance.gameObject);
         }
     }
 }

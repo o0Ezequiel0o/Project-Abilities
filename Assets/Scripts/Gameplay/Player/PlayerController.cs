@@ -179,6 +179,11 @@ public class PlayerController : MonoBehaviour, IEntityController
         utilityInput.action.canceled -= abilityInputs[AbilityType.Utility].OnButtonReleased;
         ultimateInput.action.canceled -= abilityInputs[AbilityType.Ultimate].OnButtonReleased;
 
+        abilityInputs[AbilityType.Primary].OnButtonReleased();
+        abilityInputs[AbilityType.Secondary].OnButtonReleased();
+        abilityInputs[AbilityType.Utility].OnButtonReleased();
+        abilityInputs[AbilityType.Ultimate].OnButtonReleased();
+
         interactInput.action.started -= OnInteractionInputPerformed;
         exitVehicleInput.action.performed -= OnExitVehicleInputPerformed;
 
@@ -259,7 +264,9 @@ public class AbilityInput
         action?.Invoke(abilityType, false);
     }
 
-    public void OnButtonReleased(InputAction.CallbackContext _)
+    public void OnButtonReleased(InputAction.CallbackContext _) => OnButtonReleased();
+
+    public void OnButtonReleased()
     {
         held = false;
     }

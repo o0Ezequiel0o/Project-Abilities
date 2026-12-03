@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.Stats;
+using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
@@ -24,6 +25,12 @@ namespace Zeke.Abilities.Modules
             this.data = data;
             this.module = module;
             this.targetRadius = targetRadius;
+        }
+
+        public override void Inject(IObjectResolver resolver)
+        {
+            base.Inject(resolver);
+            module.Inject(resolver);
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -88,11 +95,11 @@ namespace Zeke.Abilities.Modules
 
             if (pivot != null)
             {
-                GameObject.Destroy(pivot.gameObject);
+                Object.Destroy(pivot.gameObject);
             }
             if (newSpawn != null)
             {
-                GameObject.Destroy(newSpawn.gameObject);
+                Object.Destroy(newSpawn.gameObject);
             }
         }
 

@@ -24,11 +24,10 @@ namespace Zeke.Abilities.Modules
         {
             base.OnHealthRegenTick();
 
-            hits.Clear();
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.HitLayers, useLayerMask = true };
-            Physics2D.OverlapCircle(source.transform.position, radius.Value, contactFilter, hits);
+            int hitsCount = Physics2D.OverlapCircle(source.transform.position, radius.Value, contactFilter, hits);
 
-            for (int i = 0; i < hits.Count; i++)
+            for (int i = 0; i < hitsCount; i++)
             {
                 if (TeamManager.Instance.IsEnemy(source, hits[i].gameObject)) continue;
 

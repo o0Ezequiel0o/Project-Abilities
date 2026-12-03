@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules.Summoning
@@ -19,11 +21,24 @@ namespace Zeke.Abilities.Modules.Summoning
 
         private Vector3 WorldSpawnPosition => spawn.position + (data.SpawnDistance * spawn.up);
 
+        private IObjectResolver resolver;
+
         public Summon(SummonData data, List<SummonModule> modules, Stat maxSummons)
         {
             this.data = data;
             this.modules = modules;
             this.maxSummons = maxSummons;
+        }
+
+        public override void Inject(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+            base.Inject(resolver);
+
+            for (int i = 0; i < modules.Count; i++)
+            {
+                modules[i].Inject(resolver);
+            }
         }
 
         public override bool CanActivate() => !IsBlocked(WorldSpawnPosition, data.SpawnBlockRadius, data.SpawnBlockLayers);
@@ -67,7 +82,7 @@ namespace Zeke.Abilities.Modules.Summoning
         private void SpawnSummon(Vector3 position, Quaternion rotation)
         {
             if (data.FixedRotation) rotation = Quaternion.identity;
-            GameObject summonInstance = Object.Instantiate(data.Summon, position, rotation);
+            GameObject summonInstance = resolver.Instantiate(data.Summon, position, rotation);
 
             for (int i = 0; i < modules.Count; i++)
             {

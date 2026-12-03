@@ -9,12 +9,10 @@ public static class TargetAwareness
 
     public static bool HasLineOfSight(Vector3 position, Vector3 endPosition, LayerMask blockLayers)
     {
-        rayHits.Clear();
-
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = blockLayers, useLayerMask = true };
-        Physics2D.Linecast(position, endPosition, contactFilter, rayHits);
+        int hitsCount = Physics2D.Linecast(position, endPosition, contactFilter, rayHits);
 
-        for (int i = 0; i < rayHits.Count; i++)
+        for (int i = 0; i < hitsCount; i++)
         {
             if (rayHits[i].transform.position == position) continue;
             return false;
@@ -48,12 +46,10 @@ public static class TargetAwareness
 
     private static bool HasLineOfSight(Vector3 position, Vector3 closestTargetPosition, Transform target, LayerMask blockLayers, Predicate<GameObject> filter)
     {
-        rayHits.Clear();
-
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = blockLayers, useLayerMask = true };
-        Physics2D.Linecast(position, closestTargetPosition, contactFilter, rayHits);
+        int hitsCount = Physics2D.Linecast(position, closestTargetPosition, contactFilter, rayHits);
 
-        for (int i = 0; i < rayHits.Count; i++)
+        for (int i = 0; i < hitsCount; i++)
         {
             if (rayHits[i].transform.position == position) continue;
             if (!filter(rayHits[i].transform.gameObject)) continue;
@@ -75,12 +71,10 @@ public static class TargetAwareness
 
     public static bool AnyTargetInLineOfSight(Vector3 position, Vector2 direction, float range, LayerMask targetLayers, Predicate<GameObject> filter, bool stopAtFirst)
     {
-        rayHits.Clear();
-
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = targetLayers, useLayerMask = true };
-        Physics2D.Raycast(position, direction, contactFilter, rayHits, range);
+        int hitsCount = Physics2D.Raycast(position, direction, contactFilter, rayHits, range);
 
-        for (int i = 0; i < rayHits.Count; i++)
+        for (int i = 0; i < hitsCount; i++)
         {
             if (rayHits[i].transform.position == position) continue;
 
@@ -122,15 +116,13 @@ public static class TargetAwareness
 
     public static Transform GetClosestTargetToDirection(Vector3 position, Vector2 direction, float range, LayerMask targetLayers, LayerMask blockLayers, Predicate<GameObject> filter)
     {
-        hits.Clear();
-
         Transform closestTarget = null;
         float distance = float.MaxValue;
 
         ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = targetLayers, useLayerMask = true};
-        Physics2D.OverlapCircle(position, range, contactFilter, hits);
+        int hitsCount = Physics2D.OverlapCircle(position, range, contactFilter, hits);
 
-        for (int i = 0; i < hits.Count; i++)
+        for (int i = 0; i < hitsCount; i++)
         {
             if (position == hits[i].transform.position) continue;
             if (!filter(hits[i].gameObject)) continue;

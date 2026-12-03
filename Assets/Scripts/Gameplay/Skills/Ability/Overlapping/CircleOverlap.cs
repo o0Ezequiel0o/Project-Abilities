@@ -20,8 +20,6 @@ namespace Zeke.Abilities.Modules
 
         public override List<Collider2D> GetHitsInternal(Vector2 position, float angle, LayerMask layerMask)
         {
-            hits.Clear();
-
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = layerMask, useLayerMask = true};
             Physics2D.OverlapCircle(position, radius, contactFilter, hits);
 

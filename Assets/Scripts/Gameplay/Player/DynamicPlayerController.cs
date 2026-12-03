@@ -181,6 +181,12 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
             secondaryInput.action.canceled -= secondaryAbilityInput.OnButtonReleased;
             utilityInput.action.canceled -= utilityAbilityInput.OnButtonReleased;
             ultimateInput.action.canceled -= ultimateAbilityInput.OnButtonReleased;
+
+            primaryAbilityInput.OnButtonReleased();
+            secondaryAbilityInput.OnButtonReleased();
+            utilityAbilityInput.OnButtonReleased();
+            ultimateAbilityInput.OnButtonReleased();
+
         }
 
         if (interactionHandler != null)

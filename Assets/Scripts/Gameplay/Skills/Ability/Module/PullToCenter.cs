@@ -30,12 +30,10 @@ namespace Zeke.Abilities.Modules
 
         public override void Activate(bool holding)
         {
-            hits.Clear();
-
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.HitLayers, useLayerMask = true };
-            Physics2D.CircleCast(source.transform.position, radius.Value, Vector2.zero, contactFilter, hits, 0f);
+            int hitsCount = Physics2D.CircleCast(source.transform.position, radius.Value, Vector2.zero, contactFilter, hits, 0f);
 
-            for (int i = 0; i < hits.Count; i++)
+            for (int i = 0; i < hitsCount; i++)
             {
                 if (hits[i].collider.gameObject == source) continue;
                 if (TeamManager.Instance.IsAlly(hits[i].collider.gameObject, source)) continue;
