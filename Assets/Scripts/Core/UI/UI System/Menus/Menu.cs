@@ -59,7 +59,7 @@ namespace Zeke.UI.MenuManagment
 
         private void OnDisable()
         {
-            if (menuManager != null && registered && initialized) return;
+            if (menuManager != null && registered)
             {
                 menuManager.UnregisterMenu(this);
                 registered = false;

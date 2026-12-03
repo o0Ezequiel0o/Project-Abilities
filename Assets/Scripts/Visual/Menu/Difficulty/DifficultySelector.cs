@@ -45,10 +45,7 @@ public class DifficultySelector : MonoBehaviour
                 toggle.isOn = true;
             }
         }
-    }
 
-    private void Start()
-    {
         if (defaultDifficulty != null)
         {
             OnDifficultySelected?.Invoke(defaultDifficulty);

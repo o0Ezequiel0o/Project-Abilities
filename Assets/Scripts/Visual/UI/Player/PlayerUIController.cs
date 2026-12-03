@@ -26,18 +26,12 @@ public class PlayerUIController : MonoBehaviour
 
     private void EnableInput()
     {
-        if (itemsRenderer != null)
-        {
-            toggleItemsMenuInput.action.performed += OnToggleItemsMenuInputPerformed;
-        }
+        toggleItemsMenuInput.action.performed += OnToggleItemsMenuInputPerformed;
     }
 
     private void DisableInput()
     {
-        if (itemsRenderer != null)
-        {
-            toggleItemsMenuInput.action.performed -= OnToggleItemsMenuInputPerformed;
-        }
+        toggleItemsMenuInput.action.performed -= OnToggleItemsMenuInputPerformed;
     }
 
     private void OnToggleItemsMenuInputPerformed(InputAction.CallbackContext context)

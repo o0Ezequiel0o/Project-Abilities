@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.StatusEffects
 {
@@ -15,11 +16,13 @@ namespace Zeke.StatusEffects
 
         private int currentBucketIndex = 0;
 
+        private IObjectResolver resolver;
         private IRunScreenCanvas screenCanvas;
 
         [Inject]
-        public void Construct(IRunScreenCanvas screenCanvas)
+        public void Construct(IObjectResolver resolver, IRunScreenCanvas screenCanvas)
         {
+            this.resolver = resolver;
             this.screenCanvas = screenCanvas;
         }
 
@@ -32,7 +35,7 @@ namespace Zeke.StatusEffects
         {
             if (interfaces.Count == 0)
             {
-                return Instantiate(prefab, screenCanvas.Root);
+                return resolver.Instantiate(prefab, screenCanvas.Root);
             }
 
             StatusEffectInterface statusEffectInterface = interfaces.Pop();
