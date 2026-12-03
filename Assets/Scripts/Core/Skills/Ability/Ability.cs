@@ -105,11 +105,15 @@ namespace Zeke.Abilities
             DurationActive = false;
 
             CooldownTimer = CooldownTime;
+
+            for (int i = 0; i < modules.Count; i++)
+            {
+                modules[i].OnInitialization(controller, spawn, source, this);
+            }
         }
 
         public void AddModule(AbilityModule module)
         {
-            module.OnInitialization(controller, spawn, source, this);
             modules.Add(module);
         }
 

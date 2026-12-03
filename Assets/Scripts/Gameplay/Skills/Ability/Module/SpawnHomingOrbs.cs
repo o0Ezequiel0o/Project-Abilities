@@ -56,7 +56,6 @@ namespace Zeke.Abilities.Modules
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
         {
             this.source = source;
-
             spinnerInstance = new Spinner<HomingOrbProjectile>(resolver);
             spinnerInstance.OnInitialization += OnSpinnerInitialization;
         }
