@@ -17,13 +17,13 @@ namespace Zeke.StatusEffects
         private int currentBucketIndex = 0;
 
         private IObjectResolver resolver;
-        private IRunWorldCanvas screenCanvas;
+        private IRunWorldCanvas worldCanvas;
 
         [Inject]
         public void Construct(IObjectResolver resolver, IRunWorldCanvas worldCanvas)
         {
             this.resolver = resolver;
-            this.screenCanvas = worldCanvas;
+            this.worldCanvas = worldCanvas;
         }
 
         public void StaggeredDisableAndReturn(StatusEffectInterface statusEffectInterface)
@@ -35,7 +35,7 @@ namespace Zeke.StatusEffects
         {
             if (interfaces.Count == 0)
             {
-                return resolver.Instantiate(prefab, screenCanvas.Root);
+                return resolver.Instantiate(prefab, worldCanvas.Root);
             }
 
             StatusEffectInterface statusEffectInterface = interfaces.Pop();
