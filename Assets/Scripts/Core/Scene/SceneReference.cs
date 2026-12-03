@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,50 +11,74 @@ namespace Zeke.Scenes
 
         public void Load(LoadSceneMode loadSceneMode)
         {
+            SceneManager.LoadScene(Name, loadSceneMode);
+        }
+
+        public void LoadAsync(LoadSceneMode loadSceneMode, Action<Scene> onLoaded)
+        {
             switch (loadSceneMode)
             {
                 case LoadSceneMode.Single:
-                    LoadSingle();
+                    LoadSingle(onLoaded);
                     break;
 
                 case LoadSceneMode.Additive:
-                    LoadAdditive();
+                    LoadAdditive(onLoaded);
                     break;
 
                 default:
-                    throw new System.NotImplementedException($"{loadSceneMode} not implemented for scene loading");
+                    throw new NotImplementedException($"{loadSceneMode} not implemented for scene loading");
             }
         }
 
-        public void Unload()
+        private void LoadSingle(Action<Scene> onLoaded)
         {
-            Scene scene = SceneManager.GetSceneByName(Name);
-
-            if (scene.isLoaded)
+            AsyncOperation op = SceneManager.LoadSceneAsync(Name, LoadSceneMode.Single);
+            if (op != null && onLoaded != null)
             {
-                SceneManager.UnloadSceneAsync(Name);
+                op.completed += _ => onLoaded.Invoke(SceneManager.GetSceneByName(Name));
             }
         }
 
-        private void LoadSingle()
-        {
-            SceneManager.LoadScene(Name);
-        }
-
-        private void LoadAdditive()
+        private void LoadAdditive(Action<Scene> onLoaded)
         {
             Scene scene = SceneManager.GetSceneByName(Name);
 
             if (!scene.isLoaded)
             {
-                SceneManager.LoadSceneAsync(Name, LoadSceneMode.Additive);
+                AsyncOperation op = SceneManager.LoadSceneAsync(Name, LoadSceneMode.Additive);
+                if (op != null && onLoaded != null)
+                {
+                    op.completed += _ => onLoaded.Invoke(SceneManager.GetSceneByName(Name));
+                }
+            }
+        }
+
+        public void Unload()
+        {
+            SceneManager.UnloadSceneAsync(Name);
+        }
+
+        public void Unload(Action onUnloaded)
+        {
+            Scene scene = SceneManager.GetSceneByName(Name);
+
+            if (scene.isLoaded)
+            {
+                AsyncOperation op = SceneManager.UnloadSceneAsync(Name);
+                if (op != null && onUnloaded != null)
+                {
+                    op.completed += _ => onUnloaded.Invoke();
+                }
             }
         }
 
         private void OnValidate()
         {
             if (string.IsNullOrWhiteSpace(Name))
+            {
                 Name = name;
+            }
         }
     }
 }
