@@ -1,7 +1,11 @@
 using System;
-using UnityEditor;
 using UnityEngine;
+using VContainer;
 using Zeke.TeamSystem;
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class CircleSpawnpoint : Spawnpoint
 {
@@ -11,13 +15,21 @@ public class CircleSpawnpoint : Spawnpoint
     private Vector3 RandomDirection => new Vector2(UnityEngine.Random.Range(-1f, 1f), UnityEngine.Random.Range(-1f, 1f)).normalized;
     private float RandomDistanceFromCenter => UnityEngine.Random.Range(0f, radius);
 
+    private TeamManager teamManager;
+
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        this.teamManager = teamManager;
+    }
+
     protected override void ProcessBlockState(Action<bool> onFinishedProcessing, ContactFilter2D contactFilter)
     {
         Physics2D.OverlapCircle(transform.position, radius, contactFilter, hits);
 
         for (int i = 0; i < hits.Count; i++)
         {
-            if (TeamManager.Instance.IsEnemy(team, hits[i].gameObject))
+            if (teamManager.IsEnemy(team, hits[i].gameObject))
             {
                 onFinishedProcessing?.Invoke(true);
             }

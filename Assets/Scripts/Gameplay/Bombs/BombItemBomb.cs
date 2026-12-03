@@ -1,12 +1,21 @@
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using VContainer;
 
 public class BombItemBomb : Bomb
 {
+    private TeamManager teamManager;
+
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        this.teamManager = teamManager;
+    }
+
     protected override void Hit(Collider2D hit)
     {
-        if (TeamManager.Instance.IsAlly(team, hit.gameObject)) return;
+        if (teamManager.IsAlly(team, hit.gameObject)) return;
 
         bool damageRejected = false;
 

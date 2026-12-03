@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Projectiles;
 using Zeke.Stats;
+using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
 {
@@ -13,12 +14,20 @@ namespace Zeke.Abilities.Modules
 
         private readonly Stat damage;
         private readonly Stat pierce;
+        
+        private TeamManager teamManager;
 
         public ProjectileSpinner(ProjectileSpinnerData data, Stat distance, Stat amount, Stat speed, Stat damage, Stat pierce) : base(data, distance, amount, speed)
         {
             this.data = data;
             this.damage = damage;
             this.pierce = pierce;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Activate(bool holding)
@@ -52,7 +61,7 @@ namespace Zeke.Abilities.Modules
             for (int i = 0; i < spawnedObjects.Count; i++)
             {
                 DamageData damageData = new DamageData(damage.Value, data.ArmorPenetration, data.ProcCoefficient);
-                spawnedObjects[i].Launch(spawnedObjects[i].transform.position, 0f, Vector2.zero, Mathf.Infinity, damageData, pierce.ValueInt, source, TeamManager.Instance.GetTeam(source));
+                spawnedObjects[i].Launch(spawnedObjects[i].transform.position, 0f, Vector2.zero, Mathf.Infinity, damageData, pierce.ValueInt, source, teamManager.GetTeam(source));
             }
         }
     }

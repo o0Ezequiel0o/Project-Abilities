@@ -42,7 +42,7 @@ public class ParticleController : MonoBehaviour, IPoolableGameObjectConfirmator
 
     private void Awake()
     {
-        particleInstance = Instantiate(particlePrefab);
+        particleInstance = Instantiate(particlePrefab, transform);
         particleInstance.gameObject.SetActive(false);
 
         ParticleSystem.MainModule main = particleInstance.main;

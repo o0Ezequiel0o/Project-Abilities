@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.PoolableGameObjects;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
+using Zeke.PoolableGameObjects;
 using Zeke.Projectiles;
+using Zeke.TeamSystem;
 
 namespace Zeke.Items
 {
@@ -16,12 +17,20 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
 
         private readonly GameObjectPool<MissileItemProjectile> missilePool = new GameObjectPool<MissileItemProjectile>();
+        
+        private TeamManager teamManager;
 
         public MissileItem(MissileItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -55,7 +64,7 @@ namespace Zeke.Items
 
             MissileItemProjectile missile = missilePool.Get(data.MissilePrefab);
             DamageData damageData = new DamageData(damage, data.ArmorPenetration, data.ProcCoefficient);
-            missile.Launch(source.transform.position, data.Speed, direction, data.MaxRange, damageData, data.Knockback, source, TeamManager.Instance.GetTeam(source), newProcChainBranch);
+            missile.Launch(source.transform.position, data.Speed, direction, data.MaxRange, damageData, data.Knockback, source, teamManager.GetTeam(source), newProcChainBranch);
 
             missile.gameObject.SetActive(true);
         }

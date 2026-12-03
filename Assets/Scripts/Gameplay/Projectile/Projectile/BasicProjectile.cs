@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
@@ -8,13 +9,21 @@ namespace Zeke.Projectiles
         [SerializeField] protected bool allyCollision;
         [SerializeField] protected bool allyDamage;
 
+        protected TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
+
         protected override void OnCollision(RaycastHit2D hit)
         {
             GameObject receiver = hit.collider.gameObject;
 
             if (receiver == SourceUser) return;
 
-            if (TeamManager.Instance.IsEnemy(Team, receiver) || allyDamage)
+            if (teamManager.IsEnemy(Team, receiver) || allyDamage)
             {
                 Hit(receiver);
                 TeleportToHitPoint(hit.point);

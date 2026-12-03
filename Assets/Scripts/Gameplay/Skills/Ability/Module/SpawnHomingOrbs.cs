@@ -36,6 +36,7 @@ namespace Zeke.Abilities.Modules
         private readonly List<Collider2D> unfilteredTargetsInRange = new List<Collider2D>();
 
         private IObjectResolver resolver;
+        private TeamManager teamManager;
 
         public SpawnHomingOrbs(SpawnHomingOrbsData data, Stat amount, Stat maxRange, Stat pierce, Stat damage, Stat fireCooldown)
         {
@@ -48,9 +49,10 @@ namespace Zeke.Abilities.Modules
         }
 
         [Inject]
-        public void Construct(IObjectResolver resolver)
+        public void Construct(IObjectResolver resolver, TeamManager teamManager)
         {
             this.resolver = resolver;
+            this.teamManager = teamManager;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -112,7 +114,7 @@ namespace Zeke.Abilities.Modules
             for (int i = 0; i < spawnedObjects.Count; i++)
             {
                 DamageData damageData = new DamageData(damage.Value, data.ArmorPenetration, data.ProcCoefficient);
-                spawnedObjects[i].Launch(spawnedObjects[i].transform.position, 0f, Vector2.zero, Mathf.Infinity, damageData, data.Knockback, pierce.ValueInt, source, TeamManager.Instance.GetTeam(source));
+                spawnedObjects[i].Launch(spawnedObjects[i].transform.position, 0f, Vector2.zero, Mathf.Infinity, damageData, data.Knockback, pierce.ValueInt, source, teamManager.GetTeam(source));
                 spawnedObjects[i].ColliderEnabled = false;
             }
 
@@ -167,7 +169,7 @@ namespace Zeke.Abilities.Modules
             for (int i = 0; i < unfilteredTargetsInRange.Count; i++)
             {
                 if (unfilteredTargetsInRange[i].gameObject == source) continue;
-                if (TeamManager.Instance.IsAlly(unfilteredTargetsInRange[i].gameObject, source)) continue;
+                if (teamManager.IsAlly(unfilteredTargetsInRange[i].gameObject, source)) continue;
 
                 targetsInRange.Add(unfilteredTargetsInRange[i].transform);
             }
@@ -220,7 +222,7 @@ namespace Zeke.Abilities.Modules
             spinnerInstance.RemoveFromPivot(homingOrb.transform);
 
             DamageData damageData = new DamageData(damage.Value, data.ArmorPenetration, data.ProcCoefficient);
-            homingOrb.Launch(homingOrb.transform.position, 5f, direction, maxRange.Value, damageData, pierce.ValueInt, source, TeamManager.Instance.GetTeam(source));
+            homingOrb.Launch(homingOrb.transform.position, 5f, direction, maxRange.Value, damageData, pierce.ValueInt, source, teamManager.GetTeam(source));
 
             homingOrb.SetTarget(target);
             homingOrb.ColliderEnabled = true;

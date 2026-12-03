@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using VContainer;
 
 public class HealAreaEffect : AreaEffect
 {
@@ -10,6 +11,14 @@ public class HealAreaEffect : AreaEffect
 
     protected GameObject source;
     protected Teams team;
+
+    private TeamManager teamManager;
+
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        this.teamManager = teamManager;
+    }
 
     public void CreateAreaEffect(int ticks, float tickInterval, float radius, HealData healData, GameObject source, Teams team)
     {
@@ -30,7 +39,7 @@ public class HealAreaEffect : AreaEffect
             GameObject receiver = hits[i].gameObject;
 
             if (receiver == source) continue;
-            if (TeamManager.Instance.IsEnemy(source, receiver)) continue;
+            if (teamManager.IsEnemy(source, receiver)) continue;
 
             if (receiver.TryGetComponent(out Damageable damageable))
             {

@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using VContainer;
 
 public class DefenseSystemSkill : PassiveBase
 {
@@ -22,12 +23,20 @@ public class DefenseSystemSkill : PassiveBase
 
     private readonly List<Collider2D> hits = new List<Collider2D>();
 
+    private TeamManager teamManager;
+
     public DefenseSystemSkill(GameObject source, PassiveController passiveController, DefenseSystemSkillData data, Stat radius) : base(passiveController)
     {
         this.source = source;
         this.data = data;
 
         this.radius = radius;
+    }
+
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        this.teamManager = teamManager;
     }
 
     public override void Awake()
@@ -96,7 +105,7 @@ public class DefenseSystemSkill : PassiveBase
             GameObject receiver = hits[i].gameObject;
 
             if (receiver == source) continue;
-            if (TeamManager.Instance.IsAlly(source, receiver)) continue;
+            if (teamManager.IsAlly(source, receiver)) continue;
 
             if (receiver.TryGetComponent(out Damageable damageable))
             {

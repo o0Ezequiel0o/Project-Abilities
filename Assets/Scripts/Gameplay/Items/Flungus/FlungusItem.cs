@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
+using Zeke.TeamSystem;
 
 namespace Zeke.Items
 {
@@ -22,12 +23,20 @@ namespace Zeke.Items
         private bool active = false;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
+        
+        private TeamManager teamManager;
 
         public FlungusItem(FlungusItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        } 
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -96,7 +105,7 @@ namespace Zeke.Items
 
                 for (int i = 0; i < hitAmount; i++)
                 {
-                    if (TeamManager.Instance.IsEnemy(hits[i].gameObject, source)) continue;
+                    if (teamManager.IsEnemy(hits[i].gameObject, source)) continue;
 
                     if (hits[i].TryGetComponent(out Damageable damageable))
                     {

@@ -30,9 +30,10 @@ public class TurretAI : CombatAI, IEntityController
         abilityController = GetComponentInChildren<AbilityController>();
     }
 
-    private void Awake()
+    protected override void Start()
     {
-        TargetFilter = candidateTarget => TeamManager.Instance.IsEnemy(gameObject, candidateTarget);
+        base.Start();
+        TargetFilter = candidateTarget => TeamManager.IsEnemy(gameObject, candidateTarget);
     }
 
     protected override void CreateStates()

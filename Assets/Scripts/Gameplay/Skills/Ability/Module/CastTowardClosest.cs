@@ -20,11 +20,19 @@ namespace Zeke.Abilities.Modules
 
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(8);
 
+        private TeamManager teamManager;
+
         public CastTowardClosest(CastTowardClosestData data, AbilityModule module, Stat targetRadius)
         {
             this.data = data;
             this.module = module;
             this.targetRadius = targetRadius;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Inject(IObjectResolver resolver)
@@ -113,7 +121,7 @@ namespace Zeke.Abilities.Modules
                 GameObject receiver = hits[i].collider.gameObject;
 
                 if (source == receiver) continue;
-                if (TeamManager.Instance.IsAlly(source, receiver)) continue;
+                if (teamManager.IsAlly(source, receiver)) continue;
 
                 Vector2 direction = (receiver.transform.position - source.transform.position).normalized;
                 transform.rotation = Quaternion.Euler(0f, 0f, GetRotation(direction));

@@ -17,6 +17,7 @@ namespace Zeke.Items
         private readonly GameObject source;
 
         private IObjectResolver resolver;
+        private TeamManager teamManager;
 
         public CursedSkullItem(CursedSkullItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -26,9 +27,10 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(IObjectResolver resolver)
+        public void Construct(IObjectResolver resolver, TeamManager teamManager)
         {
             this.resolver = resolver;
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -56,7 +58,7 @@ namespace Zeke.Items
 
             if (summon.TryGetComponent(out TeamIdentifier teamIdentifier))
             {
-                teamIdentifier.ChangeTeam(TeamManager.Instance.GetTeam(source));
+                teamIdentifier.ChangeTeam(teamManager.GetTeam(source));
             }
 
             int extraLevels = Mathf.FloorToInt(data.ExtraLevels.GetValue(stacks));

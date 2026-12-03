@@ -1,9 +1,9 @@
 using UnityEngine;
-using Zeke.PoolableGameObjects;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Projectiles;
 using Zeke.Stats;
+using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules.Projectiles
 {
@@ -12,7 +12,9 @@ namespace Zeke.Abilities.Modules.Projectiles
         private readonly FireDamageProjectileData<T> data;
         private readonly Stat damage;
 
-        protected readonly GameObjectPool<T> projectilePool = new GameObjectPool<T>();
+        protected ProjectilePool projectilePool;
+        
+        private TeamManager teamManager;
 
         public FireDamageProjectile(FireDamageProjectileData<T> data, Stat damage)
         {
@@ -20,10 +22,17 @@ namespace Zeke.Abilities.Modules.Projectiles
             this.damage = damage;
         }
 
+        [Inject]
+        public void Construct(IObjectResolver resolver, ProjectilePool projectilePool, TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+            this.projectilePool = projectilePool;
+        }
+
         public override void LaunchProjectile(Vector3 position, Vector3 direction, float speed, float maxRange, GameObject source)
         {
             DamageData damageData = new DamageData(damage.Value, data.ArmorPenetration, data.ProcCoefficient);
-            LaunchProjectile(position, direction, damageData, data.Knockback, speed, maxRange, source, TeamManager.Instance.GetTeam(source));
+            LaunchProjectile(position, direction, damageData, data.Knockback, speed, maxRange, source, teamManager.GetTeam(source));
         }
 
         public abstract void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, GameObject source, Teams team);
@@ -33,9 +42,6 @@ namespace Zeke.Abilities.Modules.Projectiles
             damage.Upgrade(levels);
         }
 
-        public override void Destroy()
-        {
-            projectilePool.Clear();
-        }
+        public override void Destroy() { }
     }
 }

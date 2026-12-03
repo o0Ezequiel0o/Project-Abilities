@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.TeamSystem;
 
 namespace Zeke.Entities
@@ -19,9 +20,17 @@ namespace Zeke.Entities
 
         private float damageTimer;
 
+        private TeamManager teamManager;
+
         private void Reset()
         {
             collider = GetComponent<Collider2D>();
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         private void Update()
@@ -45,7 +54,7 @@ namespace Zeke.Entities
             {
                 GameObject hit = hits[i].gameObject;
 
-                if (TeamManager.Instance.IsEnemy(gameObject, hit) && hit.TryGetComponent(out CollisionDamage collisionDamage))
+                if (teamManager.IsEnemy(gameObject, hit) && hit.TryGetComponent(out CollisionDamage collisionDamage))
                 {
                     collisionDamage.DealDamage(gameObject);
                 }

@@ -6,7 +6,9 @@ using Zeke.DamageSystem;
 using Zeke.DamageSystem.VFX;
 using Zeke.Entities;
 using Zeke.Items;
+using Zeke.Projectiles;
 using Zeke.StatusEffects;
+using Zeke.TeamSystem;
 
 public class GameInstanceLifetimeScope : LifetimeScope
 {
@@ -15,6 +17,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private RunItemRegistry itemRegistry;
     [SerializeField] private RunLevelHandler runLevelHandler;
     [SerializeField] private Run run;
+    [SerializeField] private TeamManager teamManager;
 
     [Header("Pools")]
     [SerializeField] private DamageableEventPool damageableEventPool;
@@ -23,6 +26,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private StatusEffectParticlesPool statusEffectParticlesPool;
     [SerializeField] private DamageableNumbersPool damageNumbersPool;
     [SerializeField] private HealthBarPool healthBarPool;
+    [SerializeField] private ProjectilePool projectilePool;
 
     [Header("Canvas")]
     [SerializeField] private RunScreenCanvasView runScreenCanvas;
@@ -34,6 +38,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(itemRegistry);
         builder.RegisterComponent(runLevelHandler);
         builder.RegisterComponent(run);
+        builder.RegisterComponent(teamManager);
 
         builder.RegisterComponent(damageableEventPool);
         builder.RegisterComponent(abilityIndicatorPool);
@@ -41,6 +46,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(statusEffectParticlesPool);
         builder.RegisterComponent(damageNumbersPool);
         builder.RegisterComponent(healthBarPool);
+        builder.RegisterComponent(projectilePool);
 
         builder.RegisterComponent(runScreenCanvas).As<IRunScreenCanvas>();
         builder.RegisterComponent(runWorldCanvas).As<IRunWorldCanvas>();

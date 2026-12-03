@@ -4,7 +4,7 @@ using System;
 
 namespace Zeke.TeamSystem
 {
-    public class TeamManager : GameService<TeamManager>
+    public class TeamManager : MonoBehaviour
     {
         private readonly Dictionary<GameObject, TeamIdentifier> entitiesWithTeam = new Dictionary<GameObject, TeamIdentifier>();
         private readonly Dictionary<Teams, List<GameObject>> targeteables = new Dictionary<Teams, List<GameObject>>();
@@ -180,7 +180,7 @@ namespace Zeke.TeamSystem
             return false;
         }
 
-        protected override void InitializeService()
+        private void Awake()
         {
             for (int i = 0; i < teams.Length; i++)
             {

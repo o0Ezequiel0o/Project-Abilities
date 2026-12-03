@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.TeamSystem
 {
@@ -9,21 +10,36 @@ namespace Zeke.TeamSystem
 
         public Teams Team => team;
 
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
+
         public void ChangeTeam(Teams team)
         {
-            TeamManager.Instance.ChangeTeams(gameObject, team);
+            teamManager.ChangeTeams(gameObject, team);
             this.team = team;
+        }
+
+        private void Start()
+        {
+            teamManager.Add(gameObject, this);
         }
 
         private void OnEnable()
         {
-            TeamManager.Instance.Add(gameObject, this);
+            if (didStart)
+            {
+                teamManager.Add(gameObject, this);
+            }
         }
 
         private void OnDisable()
         {
-            if (TeamManager.IsNull) return;
-            TeamManager.Instance.Remove(gameObject, this);
+            teamManager.Remove(gameObject, this);
         }
     }
 

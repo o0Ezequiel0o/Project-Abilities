@@ -27,6 +27,7 @@ namespace Zeke.Abilities.Modules
         private readonly List<Collider2D> hits = new List<Collider2D>();
 
         private IObjectResolver resolver;
+        private TeamManager teamManager;
 
         public Saw(SawData data, Stat damage, Stat damageCooldown)
         {
@@ -36,9 +37,10 @@ namespace Zeke.Abilities.Modules
         }
 
         [Inject]
-        public void Construct(IObjectResolver resolver)
+        public void Construct(IObjectResolver resolver, TeamManager teamManager)
         {
             this.resolver = resolver;
+            this.teamManager = teamManager;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -102,7 +104,7 @@ namespace Zeke.Abilities.Modules
         public override void Destroy()
         {
             if (sawInstance == null) return;
-            GameObject.Destroy(sawInstance);
+            Object.Destroy(sawInstance);
         }
 
         private void UpdateSawCollision()
@@ -130,7 +132,7 @@ namespace Zeke.Abilities.Modules
 
         private void OnHit(GameObject gameObject)
         {
-            if (TeamManager.Instance.IsAlly(source, gameObject)) return;
+            if (teamManager.IsAlly(source, gameObject)) return;
 
             if (gameObject.TryGetComponent(out Damageable damageable))
             {

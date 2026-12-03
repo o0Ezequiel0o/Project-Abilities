@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.StatusEffects;
+using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
 {
@@ -16,6 +17,14 @@ namespace Zeke.Projectiles
         private float damageRadius;
         private readonly List<Collider2D> hits = new List<Collider2D>();
 
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
+
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float damageRadius, GameObject source, Teams team)
         {
             this.damageRadius = damageRadius;
@@ -28,7 +37,7 @@ namespace Zeke.Projectiles
 
             if (receiver == SourceUser) return;
 
-            if (TeamManager.Instance.IsEnemy(Team, receiver) || allyCollision)
+            if (teamManager.IsEnemy(Team, receiver) || allyCollision)
             {
                 TeleportToHitPoint(hit.point);
                 StopLoopingHits();
@@ -58,7 +67,7 @@ namespace Zeke.Projectiles
 
         void Hit(GameObject receiver)
         {
-            if (TeamManager.Instance.IsAlly(Team, receiver)) return;
+            if (teamManager.IsAlly(Team, receiver)) return;
 
             if (Physics2D.Linecast(TipPosition, receiver.transform.position, blockLayer)) return;
 

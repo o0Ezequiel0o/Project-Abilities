@@ -3,6 +3,7 @@ using Zeke.Abilities;
 using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -16,7 +17,10 @@ namespace Zeke.Items
 
         private float timer = 0f;
 
-        private readonly GameObjectPool<BombItemBomb> bombs = new GameObjectPool<BombItemBomb>();
+        private GameObjectPool<BombItemBomb> bombs;
+
+        private IObjectResolver resolver;
+        private TeamManager teamManager;
 
         public BombBagItem(BombBagItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -25,8 +29,17 @@ namespace Zeke.Items
             this.itemHandler = itemHandler;
         }
 
+        [Inject]
+        public void Construct(IObjectResolver resolver, TeamManager teamManager)
+        {
+            this.resolver = resolver;
+            this.teamManager = teamManager;
+        }
+
         public override void Initialize()
         {
+            bombs = resolver.CreatePool<BombItemBomb>();
+
             if (source.TryGetComponent(out AbilityController abilityController))
             {
                 abilityController.onAbilityUsed.Subscribe(OnAbilityUsed, data.ProcPriority);
@@ -65,7 +78,7 @@ namespace Zeke.Items
             bomb.transform.SetPositionAndRotation(source.transform.position, Quaternion.identity);
 
             DamageData damageData = new DamageData(damage, data.ArmorPenetration, data.ProcCoefficient);
-            bomb.StartFuse(data.Fuse, data.Radius, damageData, data.Knockback, source, TeamManager.Instance.GetTeam(source));
+            bomb.StartFuse(data.Fuse, data.Radius, damageData, data.Knockback, source, teamManager.GetTeam(source));
 
             bomb.gameObject.SetActive(true);
         }

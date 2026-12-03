@@ -18,11 +18,19 @@ namespace Zeke.Abilities.Modules
         private GameObject source;
         private Transform spawn;
 
+        private TeamManager teamManager;
+
         public BasicAttack(BasicAttackData data, Stat damage, OverlapShape shape)
         {
             this.data = data;
             this.damage = damage;
             this.shape = shape;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -69,7 +77,7 @@ namespace Zeke.Abilities.Modules
 
         private bool TryDealDamage(GameObject source, Collider2D target, float damage)
         {
-            if (TeamManager.Instance.IsEnemy(source, target.gameObject))
+            if (teamManager.IsEnemy(source, target.gameObject))
             {
                 if (target.TryGetComponent(out Damageable damageable))
                 {

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using VContainer;
 
 public class DamageAreaEffect : AreaEffect
 {
@@ -11,6 +12,14 @@ public class DamageAreaEffect : AreaEffect
 
     protected GameObject source;
     protected Teams team;
+
+    private TeamManager teamManager;
+
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        this.teamManager = teamManager;
+    }
 
     public void CreateAreaEffect(int ticks, float tickInterval, float radius, DamageData damageData, GameObject source, Teams team)
     {
@@ -32,7 +41,7 @@ public class DamageAreaEffect : AreaEffect
             GameObject receiver = hits[i].gameObject;
 
             if (receiver == source) continue;
-            if (TeamManager.Instance.IsAlly(source, receiver)) continue;
+            if (teamManager.IsAlly(source, receiver)) continue;
 
             if (receiver.TryGetComponent(out Damageable damageable))
             {

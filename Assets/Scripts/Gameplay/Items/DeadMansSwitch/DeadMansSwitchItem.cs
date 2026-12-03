@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
+using Zeke.TeamSystem;
 
 namespace Zeke.Items
 {
@@ -14,12 +15,20 @@ namespace Zeke.Items
         private readonly GameObject source;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
+        
+        private TeamManager teamManager;
 
         public DeadMansSwitchItem(DeadMansSwitchItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -55,7 +64,7 @@ namespace Zeke.Items
 
             for (int i = 0; i < hits.Count; i++)
             {
-                if (TeamManager.Instance.IsAlly(source, hits[i].gameObject)) continue;
+                if (teamManager.IsAlly(source, hits[i].gameObject)) continue;
 
                 if (hits[i].TryGetComponent(out Damageable damageable))
                 {

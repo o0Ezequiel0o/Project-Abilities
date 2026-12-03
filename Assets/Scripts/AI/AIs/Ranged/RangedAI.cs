@@ -75,7 +75,7 @@ public class RangedAI : CombatAI, IEntityController
 
     private void OnDamageTaken(Damageable.IDealtDamageEvent damageEvent)
     {
-        if (TeamManager.Instance.IsAlly(damageEvent.SourceUser, gameObject)) return;
+        if (TeamManager.IsAlly(damageEvent.SourceUser, gameObject)) return;
         if (damageEvent.SourceUser == null) return;
 
         if (HasTarget)

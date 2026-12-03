@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.Entities;
 using Zeke.Stats;
+using Zeke.TeamSystem;
 
 namespace Zeke.Items
 {
@@ -23,12 +24,20 @@ namespace Zeke.Items
         private readonly Stat.Multiplier moveSpeedMultiplier = new Stat.Multiplier();
 
         private bool hasRequiredComponents = false;
+        
+        private TeamManager teamManager;
 
         public ThiefBootsItem(ThiefBootsItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -71,7 +80,7 @@ namespace Zeke.Items
             for (int i = 0; i < hits.Count; i++)
             {
                 if (hits[i].gameObject == source) continue;
-                if (TeamManager.Instance.IsAlly(source, hits[i].gameObject)) continue;
+                if (teamManager.IsAlly(source, hits[i].gameObject)) continue;
 
                 detectedEnemies = true;
                 break;

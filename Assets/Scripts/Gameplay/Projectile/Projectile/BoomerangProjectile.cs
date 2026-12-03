@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
@@ -26,6 +27,14 @@ namespace Zeke.Projectiles
         private float targetAngle = 0f;
 
         private float returnTimer = 0f;
+
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
 
         public override void OnRetrievedFromPool()
         {
@@ -86,7 +95,7 @@ namespace Zeke.Projectiles
                 return;
             }
 
-            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            if (teamManager.IsEnemy(Team, receiver))
             {
                 Hit(receiver);
             }

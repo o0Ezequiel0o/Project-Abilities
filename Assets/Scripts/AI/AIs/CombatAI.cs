@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using VContainer;
 using Zeke.TeamSystem;
 
 public abstract class CombatAI : BaseAI
@@ -14,14 +15,22 @@ public abstract class CombatAI : BaseAI
     }
 
     public virtual bool HasTarget => target != null && target.gameObject.activeInHierarchy 
-        && TeamManager.Instance.IsEnemy(gameObject, target.gameObject);
+        && TeamManager.IsEnemy(gameObject, target.gameObject);
+
+    public TeamManager TeamManager { get; private set; }
 
     private Transform target;
     private Collider2D targetCollider;
 
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        TeamManager = teamManager;
+    }
+
     public bool TryGetRandomTarget(out Transform foundTarget)
     {
-        GameObject enemy = TeamManager.Instance.GetRandomEnemy(gameObject);
+        GameObject enemy = TeamManager.GetRandomEnemy(gameObject);
         foundTarget = enemy != null ? enemy.transform : null;
         return foundTarget != null;
     }

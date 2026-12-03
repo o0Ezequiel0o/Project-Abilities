@@ -1351,14 +1351,60 @@ MonoBehaviour:
   itemRegistry: {fileID: 333291325}
   runLevelHandler: {fileID: 1920595093}
   run: {fileID: 1967376056}
+  teamManager: {fileID: 1330147970}
   damageableEventPool: {fileID: 1942885371}
   abilityIndicatorPool: {fileID: 403318022}
   statusEffectRendererPool: {fileID: 1438242285}
   statusEffectParticlesPool: {fileID: 597887916}
   damageNumbersPool: {fileID: 1880438933}
   healthBarPool: {fileID: 754233032}
+  projectilePool: {fileID: 745297002}
   runScreenCanvas: {fileID: 499638180}
   runWorldCanvas: {fileID: 193892495}
+--- !u!1 &745297000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 745297001}
+  - component: {fileID: 745297002}
+  m_Layer: 0
+  m_Name: Projectile Pool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &745297001
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745297000}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 786529973}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &745297002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 745297000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1744aca2e231047baa25cb9f6ae6eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::Zeke.Projectiles.ProjectilePool
 --- !u!1 &754233030
 GameObject:
   m_ObjectHideFlags: 0
@@ -1480,6 +1526,7 @@ Transform:
   - {fileID: 597887915}
   - {fileID: 1880438932}
   - {fileID: 403318021}
+  - {fileID: 745297001}
   - {fileID: 580556318}
   m_Father: {fileID: 647422456}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

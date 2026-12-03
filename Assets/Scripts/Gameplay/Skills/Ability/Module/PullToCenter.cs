@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.Stats;
+using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
 {
@@ -13,11 +14,19 @@ namespace Zeke.Abilities.Modules
         private GameObject source;
 
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
+        
+        private TeamManager teamManager;
 
         public PullToCenter(PullToCenterData data, Stat radius)
         {
             this.data = data;
             this.radius = radius;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -36,7 +45,7 @@ namespace Zeke.Abilities.Modules
             for (int i = 0; i < hitsCount; i++)
             {
                 if (hits[i].collider.gameObject == source) continue;
-                if (TeamManager.Instance.IsAlly(hits[i].collider.gameObject, source)) continue;
+                if (teamManager.IsAlly(hits[i].collider.gameObject, source)) continue;
 
                 float forceMultiplier = data.ScaleWithDistance ? Vector2.Distance(source.transform.position, hits[i].point) / radius.Value : 1f;
 

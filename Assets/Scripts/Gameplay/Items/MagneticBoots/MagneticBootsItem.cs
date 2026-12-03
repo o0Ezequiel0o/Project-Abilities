@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.PoolableGameObjects;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
+using Zeke.PoolableGameObjects;
 using Zeke.Projectiles;
+using Zeke.TeamSystem;
 
 namespace Zeke.Items
 {
@@ -21,12 +22,20 @@ namespace Zeke.Items
 
         private readonly GameObjectPool<HomingOrbProjectile> homingOrbs = new GameObjectPool<HomingOrbProjectile>();
         private readonly List<RaycastHit2D> rayHits = new List<RaycastHit2D>();
+        
+        private TeamManager teamManager;
 
         public MagneticBootsItem(MagneticBootsItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -56,7 +65,7 @@ namespace Zeke.Items
         {
             HomingOrbProjectile homingOrb = homingOrbs.Get(data.Prefab);
             DamageData damageData = new DamageData(data.OrbDamage.GetValue(stacks), data.ArmorPenetration, data.ProcCoefficient);
-            homingOrb.Launch(source.transform.position, data.OrbSpeed, -source.transform.up, data.OrbRange, damageData, data.OrbPierce, source, TeamManager.Instance.GetTeam(source));
+            homingOrb.Launch(source.transform.position, data.OrbSpeed, -source.transform.up, data.OrbRange, damageData, data.OrbPierce, source, teamManager.GetTeam(source));
 
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.TargetLayers, useLayerMask = true };
             int hitsAmount = Physics2D.CircleCast(source.transform.position, data.FindTargetRange, Vector2.zero, contactFilter, rayHits, 0f);
@@ -64,7 +73,7 @@ namespace Zeke.Items
             for (int i = 0; i < hitsAmount; i++)
             {
                 if (rayHits[i].collider.gameObject == source) continue;
-                if (TeamManager.Instance.IsAlly(source, rayHits[i].collider.gameObject)) continue;
+                if (teamManager.IsAlly(source, rayHits[i].collider.gameObject)) continue;
 
                 homingOrb.SetTarget(rayHits[i].transform);
                 break;

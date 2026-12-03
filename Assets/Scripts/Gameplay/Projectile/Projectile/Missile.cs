@@ -1,6 +1,5 @@
-using UnityEngine;
 using System;
-using Zeke.TeamSystem;
+using UnityEngine;
 
 namespace Zeke.Projectiles
 {
@@ -33,9 +32,9 @@ namespace Zeke.Projectiles
             }
         }
 
-        protected void Awake()
+        protected void Start()
         {
-            filter = target => TeamManager.Instance.IsEnemy(SourceUser, target);
+            filter = target => teamManager.IsEnemy(SourceUser, target);
         }
 
         public override void OnRetrievedFromPool()

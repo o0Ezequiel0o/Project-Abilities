@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using Zeke.DamageSystem;
 using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
-using Zeke.DamageSystem;
 
 namespace Zeke.Projectiles
 {
@@ -30,6 +31,14 @@ namespace Zeke.Projectiles
         private float fireHomingOrbTimer = 0f;
 
         private readonly List<RaycastHit2D> closeTargets = new List<RaycastHit2D>();
+
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
 
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float smallOrbDamage,
             float smallOrbSpeed, float smallOrbRange, int smallOrbPierce, GameObject source, Teams team)
@@ -67,7 +76,7 @@ namespace Zeke.Projectiles
 
         private void Hit(GameObject receiver)
         {
-            if (TeamManager.Instance.IsAlly(Team, receiver)) return;
+            if (teamManager.IsAlly(Team, receiver)) return;
 
             bool damageRejected = DealDamage(receiver);
 
@@ -104,7 +113,7 @@ namespace Zeke.Projectiles
             for (int i = 0; i < closeTargets.Count; i++)
             {
                 if (closeTargets[i].collider.gameObject == SourceUser) continue;
-                if (TeamManager.Instance.IsAlly(Team, closeTargets[i].collider.gameObject)) continue;
+                if (teamManager.IsAlly(Team, closeTargets[i].collider.gameObject)) continue;
                 if (Physics2D.CircleCast(position, Radius, direction, Vector3.Distance(position, closeTargets[i].transform.position), findTargetBlockLayer)) continue;
 
                 return closeTargets[i].transform;

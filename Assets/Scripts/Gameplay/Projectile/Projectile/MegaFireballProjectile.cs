@@ -25,6 +25,14 @@ namespace Zeke.Projectiles
         private readonly GameObjectPool<FireBallProjectile> fireballsPool = new GameObjectPool<FireBallProjectile>();
         private readonly HashSet<Projectile> activeFireballs = new HashSet<Projectile>();
 
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
+
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float damageRadius, int fireballsAmount, GameObject source, Teams team)
         {
             this.damageRadius = damageRadius;
@@ -42,7 +50,7 @@ namespace Zeke.Projectiles
 
             if (receiver == SourceUser) return;
 
-            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            if (teamManager.IsEnemy(Team, receiver))
             {
                 TeleportToHitPoint(hit.point);
                 Explode();
@@ -69,7 +77,7 @@ namespace Zeke.Projectiles
 
             for (int i = 0; i < hits.Count; i++)
             {
-                if (TeamManager.Instance.IsEnemy(Team, hits[i].gameObject))
+                if (teamManager.IsEnemy(Team, hits[i].gameObject))
                 {
                     Hit(hits[i].gameObject);
                 }

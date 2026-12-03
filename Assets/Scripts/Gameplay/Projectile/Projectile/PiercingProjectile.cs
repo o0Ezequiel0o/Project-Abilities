@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using VContainer;
 
 namespace Zeke.Projectiles
 {
@@ -10,6 +11,14 @@ namespace Zeke.Projectiles
 
         private int pierce = -1;
         private int currentHits = 0;
+
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
 
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
@@ -31,7 +40,7 @@ namespace Zeke.Projectiles
             if (receiver == SourceUser) return;
             if (objectsNotExited.Contains(hit.collider.gameObject)) return;
 
-            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            if (teamManager.IsEnemy(Team, receiver))
             {
                 Hit(hit.transform.gameObject);
             }

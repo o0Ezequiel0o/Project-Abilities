@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.Stats;
 using Zeke.StatusEffects;
+using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
 {
@@ -13,11 +14,19 @@ namespace Zeke.Abilities.Modules
         private readonly Stat radius;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
+        
+        private TeamManager teamManager;
 
         public AreaGiveStatusEffect(AreaGiveStatusEffectData data, Stat stacks, Stat radius) : base(data, stacks)
         {
             this.data = data;
             this.radius = radius;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override bool CanActivate() => true;
@@ -37,11 +46,11 @@ namespace Zeke.Abilities.Modules
             {
                 if (data.Targeting == TargetingType.Allies)
                 {
-                    if (TeamManager.Instance.IsEnemy(source, hits[i].gameObject)) continue;
+                    if (teamManager.IsEnemy(source, hits[i].gameObject)) continue;
                 }
                 else if (data.Targeting == TargetingType.Enemies)
                 {
-                    if (TeamManager.Instance.IsAlly(source, hits[i].gameObject)) continue;
+                    if (teamManager.IsAlly(source, hits[i].gameObject)) continue;
                 }
 
                 if (hits[i].TryGetComponent(out StatusEffectHandler statusEffectHandler))

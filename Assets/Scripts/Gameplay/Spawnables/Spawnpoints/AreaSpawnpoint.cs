@@ -1,6 +1,7 @@
 using System;
 using UnityEditor;
 using UnityEngine;
+using VContainer;
 using Zeke.TeamSystem;
 
 public class AreaSpawnpoint : Spawnpoint
@@ -11,13 +12,21 @@ public class AreaSpawnpoint : Spawnpoint
     private float RandomXinBounds => UnityEngine.Random.Range(-bounds.x * .5f, bounds.x * .5f);
     private float RandomYinBounds => UnityEngine.Random.Range(-bounds.y * .5f, bounds.y * .5f);
 
+    private TeamManager teamManager;
+
+    [Inject]
+    public void Construct(TeamManager teamManager)
+    {
+        this.teamManager = teamManager;
+    }
+
     protected override void ProcessBlockState(Action<bool> onFinishedProcessing, ContactFilter2D contactFilter)
     {
         Physics2D.OverlapBox(transform.position, bounds, Quaternion.identity.eulerAngles.z, contactFilter, hits);
 
         for (int i = 0; i < hits.Count; i++)
         {
-            if (TeamManager.Instance.IsEnemy(team, hits[i].gameObject))
+            if (teamManager.IsEnemy(team, hits[i].gameObject))
             {
                 onFinishedProcessing?.Invoke(true);
             }

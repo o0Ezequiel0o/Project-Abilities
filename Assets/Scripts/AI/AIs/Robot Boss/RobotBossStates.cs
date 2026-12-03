@@ -2,7 +2,6 @@
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
-using Zeke.TeamSystem;
 
 public class RobotBossIdleState : State
 {
@@ -366,7 +365,7 @@ public class RobotBossSecondaryAttackState : State
     private bool TargetFilter(GameObject candidateTarget)
     {
         if (candidateTarget == ai.gameObject) return false;
-        if (TeamManager.Instance.IsAlly(ai.gameObject, candidateTarget)) return false;
+        if (ai.TeamManager.IsAlly(ai.gameObject, candidateTarget)) return false;
         return true;
     }
 }

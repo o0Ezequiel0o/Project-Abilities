@@ -1,8 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
+using Zeke.TeamSystem;
 
 namespace Zeke.Items
 {
@@ -18,12 +19,20 @@ namespace Zeke.Items
         private readonly List<Transform> procTargets = new List<Transform>();
 
         private Predicate<GameObject> targetFilter = null;
+        
+        private TeamManager teamManager;
 
         public CopperWiresItem(CopperWiresItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -110,7 +119,7 @@ namespace Zeke.Items
                 return false;
             }
 
-            if (TeamManager.Instance.IsAlly(source, target))
+            if (teamManager.IsAlly(source, target))
             {
                 return false;
             }

@@ -33,7 +33,7 @@ namespace Zeke.PoolableGameObjects
         private static void DestroyPoolable(PoolableGameObject poolableGameObject)
         {
             poolableGameObjects.Remove(poolableGameObject);
-            GameObject.Destroy(poolableGameObject.gameObject);
+            Object.Destroy(poolableGameObject.gameObject);
         }
     }
 }

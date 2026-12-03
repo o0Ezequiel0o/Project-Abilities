@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
+using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
 {
@@ -16,6 +17,14 @@ namespace Zeke.Projectiles
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
         private readonly HashSet<GameObject> ignoreTargets = new HashSet<GameObject>();
+
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
 
         public override void OnRetrievedFromPool()
         {
@@ -35,7 +44,7 @@ namespace Zeke.Projectiles
 
             if (receiver == SourceUser) return;
 
-            if (TeamManager.Instance.IsEnemy(Team, receiver))
+            if (teamManager.IsEnemy(Team, receiver))
             {
                 Hit(hit.transform.gameObject);
             }
@@ -70,7 +79,7 @@ namespace Zeke.Projectiles
 
             for (int i = 0; i < hits.Count; i++)
             {
-                if (TeamManager.Instance.IsAlly(Team, hits[i].gameObject)) continue;
+                if (teamManager.IsAlly(Team, hits[i].gameObject)) continue;
                 if (ignoreTargets.Contains(hits[i].gameObject)) continue;
 
                 Hit(hits[i].gameObject);

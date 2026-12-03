@@ -25,6 +25,7 @@ namespace Zeke.Items
         private readonly List<Collider2D> hits = new List<Collider2D>();
 
         private IRunWorldCanvas worldCanvas;
+        private TeamManager teamManager;
 
         public HitlistItem(HitlistItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -34,9 +35,10 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(IRunWorldCanvas worldCanvas)
+        public void Construct(IRunWorldCanvas worldCanvas, TeamManager teamManager)
         {
             this.worldCanvas = worldCanvas;
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -105,7 +107,7 @@ namespace Zeke.Items
                 GameObject newTarget = hits[i].gameObject;
 
                 if (newTarget == source) continue;
-                if (TeamManager.Instance.IsAlly(source, newTarget)) continue;
+                if (teamManager.IsAlly(source, newTarget)) continue;
                 if (!newTarget.TryGetComponent(out EntityTypeIdentifier entityTypeIdentifier)) continue;
 
                 if (!data.ValidTypes.Contains(entityTypeIdentifier.Type)) continue;

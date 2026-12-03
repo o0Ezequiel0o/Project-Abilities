@@ -26,7 +26,7 @@ namespace Zeke.StatusEffects.UI
             statusEffectHandler = GetComponent<StatusEffectHandler>();
         }
 
-        private void OnEnable()
+        private void Start()
         {
             interfaceInstance = rendererPool.Get();
 
@@ -34,6 +34,19 @@ namespace Zeke.StatusEffects.UI
             LoadInterfaceData();
 
             interfaceInstance.gameObject.SetActive(true);
+        }
+
+        private void OnEnable()
+        {
+            if (didStart)
+            {
+                interfaceInstance = rendererPool.Get();
+
+                SubscribeToEvents();
+                LoadInterfaceData();
+
+                interfaceInstance.gameObject.SetActive(true);
+            }
         }
 
         private void OnDisable()

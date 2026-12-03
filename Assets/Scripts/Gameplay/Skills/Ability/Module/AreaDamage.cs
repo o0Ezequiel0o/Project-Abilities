@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
 {
@@ -16,12 +17,20 @@ namespace Zeke.Abilities.Modules
         private GameObject source;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
+        
+        private TeamManager teamManager;
 
         public AreaDamage(AreaDamageData data, Stat radius, Stat damage)
         {
             this.data = data;
             this.radius = radius;
             this.damage = damage;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
@@ -45,7 +54,7 @@ namespace Zeke.Abilities.Modules
 
                 if (hits[i].gameObject == source) continue;
 
-                if (TeamManager.Instance.IsAlly(hits[i].gameObject, source)) continue;
+                if (teamManager.IsAlly(hits[i].gameObject, source)) continue;
 
                 if (hits[i].TryGetComponent(out Damageable damageable))
                 {

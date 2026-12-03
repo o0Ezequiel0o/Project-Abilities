@@ -1,8 +1,9 @@
 using UnityEngine;
+using VContainer;
 using Zeke.Abilities;
+using Zeke.DamageSystem;
 using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
-using Zeke.DamageSystem;
 
 namespace Zeke.Items
 {
@@ -15,12 +16,20 @@ namespace Zeke.Items
         private readonly GameObject source;
 
         private readonly GameObjectPool<DamageAreaEffect> pool = new GameObjectPool<DamageAreaEffect>();
+        
+        private TeamManager teamManager;
 
         public FacilityMushroomItem(FacilityMushroomItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
         }
 
         public override void Initialize()
@@ -52,7 +61,7 @@ namespace Zeke.Items
             int ticks = Mathf.Max(1, Mathf.FloorToInt(ability.CooldownTime));
 
             DamageData damageData = new DamageData(damage, data.ArmorPenetration, data.ProcCoefficient);
-            areaEffect.CreateAreaEffect(ticks, data.TickInterval, radius, damageData, source, TeamManager.Instance.GetTeam(source));
+            areaEffect.CreateAreaEffect(ticks, data.TickInterval, radius, damageData, source, teamManager.GetTeam(source));
             areaEffect.transform.position = source.transform.position;
 
             areaEffect.gameObject.SetActive(true);

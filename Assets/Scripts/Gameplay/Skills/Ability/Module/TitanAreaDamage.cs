@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.TeamSystem;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
 {
@@ -29,6 +30,14 @@ namespace Zeke.Abilities.Modules
             this.healthPercentageDamageBoost = healthPercentageDamageBoost;
         }
 
+        private TeamManager teamManager;
+
+        [Inject]
+        public void Construct(TeamManager teamManager)
+        {
+            this.teamManager = teamManager;
+        }
+
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
         {
             this.source = source;
@@ -49,7 +58,7 @@ namespace Zeke.Abilities.Modules
 
                 if (hits[i].gameObject == source) continue;
 
-                if (TeamManager.Instance.IsAlly(hits[i].gameObject, source)) continue;
+                if (teamManager.IsAlly(hits[i].gameObject, source)) continue;
 
                 if (hits[i].TryGetComponent(out Damageable damageable))
                 {
