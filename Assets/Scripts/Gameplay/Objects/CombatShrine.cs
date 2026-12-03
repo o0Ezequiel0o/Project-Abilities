@@ -7,6 +7,7 @@ using Zeke.Items;
 using Zeke.DamageSystem;
 using Zeke.InteractionSystem;
 using VContainer;
+using VContainer.Unity;
 
 public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
@@ -42,6 +43,8 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private GameObject spawnedItem;
 
+    private IObjectResolver resolver;
+
     private Run run;
     private RunItemRegistry itemRegistry;
     private EnemyRegistry enemyRegistry;
@@ -49,8 +52,10 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
 
     [Inject]
-    public void Construct(Run run, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
+    public void Construct(IObjectResolver resolver, Run run, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
     {
+        this.resolver = resolver;
+
         this.run = run;
         this.itemRegistry = itemRegistry;
         this.enemyRegistry = enemyRegistry;
@@ -169,7 +174,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
                 transform.position.y + Random.Range(minSpawnRadius, maxSpawnRadius)
                 );
 
-            GameObject enemy = Instantiate(characters[i].Prefab, spawnPosition, Quaternion.identity);
+            GameObject enemy = resolver.Instantiate(characters[i].Prefab, spawnPosition, Quaternion.identity);
 
             if (!enemy.TryGetComponent(out DestroyEventTracker destroyEventTracker))
             {

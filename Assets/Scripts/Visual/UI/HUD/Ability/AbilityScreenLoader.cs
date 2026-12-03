@@ -33,6 +33,14 @@ namespace Zeke.Abilities.UI
             LoadInterfaceData();
         }
 
+        private void Start()
+        {
+            if (abilityController != null)
+            {
+                window.LoadData(abilityController.AbilityTypeSlots);
+            }
+        }
+
         private void Update()
         {
             if (playerHasRequiredComponents)

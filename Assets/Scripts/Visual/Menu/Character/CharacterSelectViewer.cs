@@ -28,7 +28,7 @@ public class CharacterSelectViewer : MonoBehaviour
     [Header("Elements")]
     [SerializeField] private UIWindow skillWindowPrefab;
 
-    private void Awake()
+    private void Start()
     {
         characterSelector.OnCharacterSelected += UpdateDisplay;
     }

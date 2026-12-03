@@ -4,6 +4,8 @@ using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using VContainer;
+using VContainer.Unity;
 using Zeke.UI;
 
 namespace Zeke.Abilities.UI
@@ -20,7 +22,15 @@ namespace Zeke.Abilities.UI
 
         private readonly Dictionary<IAbility, AbilityDisplaySlot> usedAbilityDisplaySlots = new Dictionary<IAbility, AbilityDisplaySlot>();
 
-        private void Awake()
+        private IObjectResolver resolver;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
+        private void Start()
         {
             SpawnAbilityDisplaySlots();
             descriptionWindow.gameObject.SetActive(false);
@@ -108,7 +118,7 @@ namespace Zeke.Abilities.UI
 
             for (int i = 0; i < list.Length; i++)
             {
-                AbilityDisplaySlot slot = Instantiate(abilityDisplaySlotPrefab, abilityDisplaySlotsRoot);
+                AbilityDisplaySlot slot = resolver.Instantiate(abilityDisplaySlotPrefab, abilityDisplaySlotsRoot);
                 slot.OnPointerEntered += OnPointerEnterSlot;
                 slot.OnPointerExited += OnPointerExitSlot;
                 slot.gameObject.SetActive(false);

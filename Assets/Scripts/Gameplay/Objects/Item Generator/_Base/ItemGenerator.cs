@@ -8,6 +8,7 @@ using Zeke.EventSystem;
 using Zeke.UI;
 using Zeke.InteractionSystem;
 using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.Items
 {
@@ -46,6 +47,8 @@ namespace Zeke.Items
 
         private readonly Run.PauseID pauseID = new Run.PauseID();
 
+        private IObjectResolver resolver;
+
         private Run run;
         private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
@@ -53,8 +56,10 @@ namespace Zeke.Items
         private bool selectionEnabled = false;
 
         [Inject]
-        public void Construct(Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
+        public void Construct(IObjectResolver resolver, Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
         {
+            this.resolver = resolver;
+
             this.run = run;
             this.screenCanvas = screenCanvas;
             this.itemRegistry = itemRegistry;
@@ -136,7 +141,7 @@ namespace Zeke.Items
 
         private void CreateOptionsUIWindow(List<ItemData> generatedItems, GameObject source)
         {
-            windowInstance = Instantiate(itemSelectionWindow, screenCanvas.Root);
+            windowInstance = resolver.Instantiate(itemSelectionWindow, screenCanvas.Root);
             LayoutGroup layoutGroupRoot = windowInstance.TryGetElement<LayoutGroup>("Layout Group");
 
             for (int i = 0; i < generatedItems.Count; i++)
@@ -160,7 +165,7 @@ namespace Zeke.Items
 
         private UIWindow CreateItemOptionUIWindow(Transform root, ItemData generatedItem, GameObject source)
         {
-            UIWindow optionWindowInstance = Instantiate(itemOptionWindow, root);
+            UIWindow optionWindowInstance = resolver.Instantiate(itemOptionWindow, root);
 
             optionWindowInstance.TryGetElement<Image>("Image").sprite = generatedItem.Icon;
             optionWindowInstance.TryGetElement<TextMeshProUGUI>("Name").text = generatedItem.Name;

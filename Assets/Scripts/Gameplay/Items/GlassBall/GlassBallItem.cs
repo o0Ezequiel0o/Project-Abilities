@@ -30,7 +30,7 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            visualInstance = GameObject.Instantiate(data.ActiveVisual, source.transform);
+            visualInstance = Object.Instantiate(data.ActiveVisual, source.transform);
             visualInstance.SetActive(false);
 
             if (source.TryGetComponent(out damageable))
@@ -51,7 +51,7 @@ namespace Zeke.Items
                 }
             }
 
-            GameObject.Destroy(visualInstance);
+            Object.Destroy(visualInstance);
         }
 
         public override void OnStacksAdded(int amount)

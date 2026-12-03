@@ -143,7 +143,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 54836246}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -479,11 +479,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae5fdcd5c5d09045b0550ed2c076f88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemsMenuInterface
---- !u!1 &384709294 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4003412520459049665, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-  m_PrefabInstance: {fileID: 1385050093}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &403318020
 GameObject:
   m_ObjectHideFlags: 0
@@ -975,7 +970,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 542593251}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 473.6691, y: 143.31093, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1325,7 +1320,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 673986455}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 278.59048, y: 158.9753, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1348,13 +1343,10 @@ MonoBehaviour:
     TypeName: GameLifetimeScope
   autoRun: 1
   autoInjectGameObjects:
-  - {fileID: 1287713664}
-  - {fileID: 1920595091}
-  - {fileID: 1438242283}
+  - {fileID: 1921030200}
+  - {fileID: 1451325853}
   - {fileID: 1608614819}
-  - {fileID: 519420028}
-  - {fileID: 384709294}
-  - {fileID: 4920790341374160679}
+  - {fileID: 1287713664}
   entitySeparationController: {fileID: 153487547}
   itemRegistry: {fileID: 333291325}
   runLevelHandler: {fileID: 1920595093}
@@ -1362,6 +1354,7 @@ MonoBehaviour:
   damageableEventPool: {fileID: 1942885371}
   abilityIndicatorPool: {fileID: 403318022}
   statusEffectRendererPool: {fileID: 1438242285}
+  statusEffectParticlesPool: {fileID: 597887916}
   damageNumbersPool: {fileID: 1880438933}
   healthBarPool: {fileID: 754233032}
   runScreenCanvas: {fileID: 499638180}
@@ -2350,7 +2343,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1287713664}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2982,7 +2975,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1933245215693456334, guid: 529f50574978ad642a12601c86e2db04, type: 3}
   m_PrefabInstance: {fileID: 1385050093}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 384709294}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9fdbe9d31f432bc4983a02d617dbbb4c, type: 3}
@@ -3088,8 +3081,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1451325853}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.8067739, y: 0.71013397, z: 0.03544537}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.8067627, y: 0.7101288, z: 0.03544537}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3332,8 +3325,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1608614819}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -23.35678, y: -2.13471, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -23.356781, y: -2.1347046, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3851,7 +3844,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1921030200}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0

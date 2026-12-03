@@ -4,6 +4,7 @@ using Zeke.UI;
 using TMPro;
 using Zeke.InteractionSystem;
 using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.Items
 {
@@ -33,6 +34,8 @@ namespace Zeke.Items
 
         private int cost = 0;
 
+        private IObjectResolver resolver;
+
         private Run run;
         private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
@@ -43,8 +46,10 @@ namespace Zeke.Items
         private readonly Run.PauseID pauseID = new Run.PauseID();
 
         [Inject]
-        public void Construct(Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
+        public void Construct(IObjectResolver resolver, Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
         {
+            this.resolver = resolver;
+
             this.run = run;
             this.screenCanvas = screenCanvas;
             this.itemRegistry = itemRegistry;
@@ -91,7 +96,7 @@ namespace Zeke.Items
         {
             run.Pause(pauseID);
 
-            windowInstance = Instantiate(duplicatorWindow, screenCanvas.Root);
+            windowInstance = resolver.Instantiate(duplicatorWindow, screenCanvas.Root);
 
             LoadCostPanelData();
             LoadRewardPanelData();

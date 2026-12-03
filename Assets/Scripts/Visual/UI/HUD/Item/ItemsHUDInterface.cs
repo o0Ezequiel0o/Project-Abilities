@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using VContainer;
+using VContainer.Unity;
 using Zeke.UI;
 
 namespace Zeke.Items.UI
@@ -39,6 +41,14 @@ namespace Zeke.Items.UI
 
         private float xOffset = 0f;
 
+        private IObjectResolver resolver;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
         public void AddMissingItems(ItemHandler itemHandler)
         {
             for (int i = 0; i < itemHandler.Items.Count; i++)
@@ -57,7 +67,7 @@ namespace Zeke.Items.UI
         public override UIWindow AddItem(ItemData itemData, int stacks)
         {
             Transform root = window.TryGetElement<LayoutGroup>("Layout Group").transform;
-            UIWindow windowInstance = Instantiate(itemSlotPrefab, root);
+            UIWindow windowInstance = resolver.Instantiate(itemSlotPrefab, root);
 
             windowInstance.TryGetElement<Image>("Icon").sprite = itemData.Icon;
             windowInstance.TryGetElement<Image>("Outline").sprite = itemData.Outline;
@@ -142,7 +152,7 @@ namespace Zeke.Items.UI
 
             int siblingIndex = windowInstance.transform.GetSiblingIndex();
 
-            GameObject copy = Instantiate(windowInstance.gameObject, layoutGroup.transform, false);
+            GameObject copy = resolver.Instantiate(windowInstance.gameObject, layoutGroup.transform, false);
             RectTransform copyRect = copy.GetComponent<RectTransform>();
 
             copyRect.SetSiblingIndex(siblingIndex);
@@ -163,7 +173,7 @@ namespace Zeke.Items.UI
         {
             RectTransform root = window.GetComponent<RectTransform>();
 
-            UIWindow windowInstance = Instantiate(itemAddAnimationPrefab, root.transform, false);
+            UIWindow windowInstance = resolver.Instantiate(itemAddAnimationPrefab, root.transform, false);
             RectTransform itemRect = windowInstance.GetComponent<RectTransform>();
 
             float xOffsetCap = Mathf.Max(0f, (root.rect.width - itemRect.rect.width) * 0.5f);
@@ -285,7 +295,7 @@ namespace Zeke.Items.UI
 
         private void CreateDummyItemSlotAtIndex(RectTransform root, int index)
         {
-            GameObject dummy = Instantiate(dummyWindowPrefab, root);
+            GameObject dummy = resolver.Instantiate(dummyWindowPrefab, root);
             RectTransform dummyRect = dummy.GetComponent<RectTransform>();
 
             dummy.transform.SetSiblingIndex(index);

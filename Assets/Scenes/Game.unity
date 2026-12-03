@@ -457,6 +457,7 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects:
   - {fileID: 1074700487}
+  menuManager: {fileID: 313431448}
   wwiseCuePlayer: {fileID: 1833120351}
   itemRegistry: {fileID: 1439954860}
   levelRegistry: {fileID: 1980839276}

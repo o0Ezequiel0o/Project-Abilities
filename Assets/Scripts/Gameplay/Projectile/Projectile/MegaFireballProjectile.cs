@@ -4,6 +4,7 @@ using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.StatusEffects;
+using VContainer;
 
 namespace Zeke.Projectiles
 {

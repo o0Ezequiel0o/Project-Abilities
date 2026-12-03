@@ -3,7 +3,6 @@ using UnityEngine;
 using System;
 using Zeke.PoolableGameObjects;
 using VContainer;
-using VContainer.Unity;
 
 public class Spinner<T> where T : Component
 {
@@ -17,7 +16,7 @@ public class Spinner<T> where T : Component
 
     public Spinner(IObjectResolver resolver)
     {
-        objectPool = new GameObjectPool<T>((prefab, parent) => resolver.Instantiate(prefab, parent));
+        objectPool = resolver.CreatePool<T>();
     }
 
     public void InitializeSpinner(Transform pivotParent, T prefab, float distance, float speed, int amount)

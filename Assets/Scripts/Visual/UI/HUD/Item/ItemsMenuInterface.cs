@@ -2,15 +2,25 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zeke.UI;
 using TMPro;
+using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.Items.UI
 {
     public class ItemsMenuInterface : ItemsInterface
     {
+        private IObjectResolver resolver;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
         public override UIWindow AddItem(ItemData itemData, int stacks)
         {
             Transform root = window.TryGetElement<LayoutGroup>("Layout Group").transform;
-            UIWindow windowInstance = Instantiate(itemSlotPrefab, root);
+            UIWindow windowInstance = resolver.Instantiate(itemSlotPrefab, root);
 
             windowInstance.TryGetElement<Button>("Clickbox").onClick.AddListener(() => OnItemWindowClicked(windowInstance));
 

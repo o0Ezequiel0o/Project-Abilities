@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 
@@ -25,6 +26,8 @@ namespace Zeke.StatusEffects
         private IStackStat maxHealthRatio;
         private IStackStat maxDamage;
 
+        private StatusEffectParticlesPool particlesPool;
+
         public BleedingStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BleedingStatusData effectData)
         {
             this.statusEffectHandler = statusEffectHandler;
@@ -39,6 +42,12 @@ namespace Zeke.StatusEffects
 
             maxHealthRatio = effectData.MaxHealthRatio;
             maxDamage = effectData.MaxDamage;
+        }
+
+        [Inject]
+        public void Construct(StatusEffectParticlesPool particlesPool)
+        {
+            this.particlesPool = particlesPool;
         }
 
         public override void ApplyOverride(BleedingStatusData @override)
@@ -85,7 +94,7 @@ namespace Zeke.StatusEffects
 
         private void SpawnBloodStain()
         {
-            ParticleController newBloodStain = StatusEffectParticlesPool.Instance.Get(effectData.StainParticles);
+            ParticleController newBloodStain = particlesPool.Get(effectData.StainParticles);
             newBloodStain.transform.position = receiver.transform.position;
             newBloodStain.gameObject.SetActive(true);
             newBloodStain.TriggerParticles();

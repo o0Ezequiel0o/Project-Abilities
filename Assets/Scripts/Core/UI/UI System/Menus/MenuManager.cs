@@ -4,7 +4,7 @@ using System;
 
 namespace Zeke.UI.MenuManagment
 {
-    public class MenuManager : GameService<MenuManager>
+    public class MenuManager : MonoBehaviour
     {
         [SerializeField] private Dictionary<MenuIdentifier, Dictionary<MenuState, List<MenuInteraction>>> interactions;
         [SerializeField] private Dictionary<MenuIdentifier, List<MenuConstraint>> constraints;
@@ -74,7 +74,7 @@ namespace Zeke.UI.MenuManagment
                     {
                         if (StateEquals(menuConstraints[i].state, menuInstances[x].Window) && constraints(menuConstraints[i]))
                         {
-                            Debug.Log($"{menuInstances[x].name} ({menuInstances.Count} duplicate keys) is not letting {menu} open.");
+                            Debug.Log($"{menuInstances[x].name} ({menuInstances.Count - 1} duplicate keys) is not letting {menu} open.");
                             return false;
                         }
 
@@ -83,11 +83,6 @@ namespace Zeke.UI.MenuManagment
             }
 
             return true;
-        }
-
-        protected override void InitializeService()
-        {
-            registeredMenus.Clear();
         }
 
         private void OnMenuOpened(Menu menu) => ExecuteEvents(MenuState.Open, menu);

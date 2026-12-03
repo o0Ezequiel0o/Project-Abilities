@@ -59,7 +59,7 @@ public class DefenseSystemSkill : PassiveBase
     public override void OnRemove()
     {
         if (visualInstance == null) return;
-        GameObject.Destroy(visualInstance);
+        Object.Destroy(visualInstance);
     }
 
     protected override void UpgradeInternal(int levels)
@@ -75,7 +75,7 @@ public class DefenseSystemSkill : PassiveBase
 
     private void CreateVisual()
     {
-        visualInstance = GameObject.Instantiate(data.AreaVisual, source.transform.position, Quaternion.identity);
+        visualInstance = Object.Instantiate(data.AreaVisual, source.transform.position, Quaternion.identity);
     }
 
     private void AdjustVisualSize()

@@ -33,13 +33,13 @@ namespace Zeke.Items
         public override void Initialize()
         {
             lastPosition = source.transform.position;
-            particlesInstance = GameObject.Instantiate(data.Particles, source.transform.position, Quaternion.identity);
+            particlesInstance = Object.Instantiate(data.Particles, source.transform.position, Quaternion.identity);
             particlesInstance.SetActive(false);
         }
 
         public override void OnRemoved()
         {
-            GameObject.Destroy(particlesInstance);
+            Object.Destroy(particlesInstance);
         }
 
         public override void OnStacksAdded(int amount)

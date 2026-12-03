@@ -34,6 +34,7 @@ namespace Zeke.StatusEffects
         private readonly float increasePerStacksRequired;
 
         private Run run;
+        private StatusEffectParticlesPool particlesPool;
 
         public BurningStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BurningStatusData effectData)
         {
@@ -54,9 +55,10 @@ namespace Zeke.StatusEffects
         }
 
         [Inject]
-        public void Construct(Run run)
+        public void Construct(Run run, StatusEffectParticlesPool particlesPool)
         {
             this.run = run;
+            this.particlesPool = particlesPool;
         }
 
         public override void ApplyOverride(BurningStatusData @override)
@@ -79,8 +81,8 @@ namespace Zeke.StatusEffects
                 damageable.DamageReceivedMultiplier.AddMultiplier(damageReceivedMultiplier);
             }
 
-            particles = StatusEffectParticlesPool.Instance.Get(effectData.Particles);
-            trailParticles = StatusEffectParticlesPool.Instance.Get(effectData.TrailParticles);
+            particles = particlesPool.Get(effectData.Particles);
+            trailParticles = particlesPool.Get(effectData.TrailParticles);
 
             particles.transform.position = Vector3.zero;
             trailParticles.transform.position = Vector3.zero;

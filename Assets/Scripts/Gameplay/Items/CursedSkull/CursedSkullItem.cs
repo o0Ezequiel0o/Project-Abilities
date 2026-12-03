@@ -3,6 +3,8 @@ using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Entities;
 using Zeke.UpgradeSystem;
+using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.Items
 {
@@ -14,11 +16,19 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
+        private IObjectResolver resolver;
+
         public CursedSkullItem(CursedSkullItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
         }
 
         public override void Initialize()
@@ -42,7 +52,7 @@ namespace Zeke.Items
             if (!RollProc(data.Chance, 1f, itemHandler.Luck.ValueInt)) return;
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
 
-            GameObject summon = GameObject.Instantiate(data.Prefab, damageEvent.Receiver.transform.position, Quaternion.identity);
+            GameObject summon = resolver.Instantiate(data.Prefab, damageEvent.Receiver.transform.position, Quaternion.identity);
 
             if (summon.TryGetComponent(out TeamIdentifier teamIdentifier))
             {

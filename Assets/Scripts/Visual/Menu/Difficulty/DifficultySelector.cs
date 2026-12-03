@@ -24,7 +24,7 @@ public class DifficultySelector : MonoBehaviour
     public GameDifficulty SelectedDifficulty { get; private set; }
     public event Action<GameDifficulty> OnDifficultySelected;
 
-    private void Awake()
+    private void Start()
     {
         for (int i = 0; i < difficulties.Count; i++)
         {

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.StatusEffects
 {
@@ -16,7 +18,15 @@ namespace Zeke.StatusEffects
         private readonly Stack<StatusEffectDisplaySlot> statusEffectDisplaySlots = new Stack<StatusEffectDisplaySlot>();
         private readonly Dictionary<StatusEffect, StatusEffectDisplaySlot> usedStatusEffectDisplaySlots = new Dictionary<StatusEffect, StatusEffectDisplaySlot>();
 
-        private void Awake()
+        private IObjectResolver resolver;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
+        private void Start()
         {
             SpawnStatusEffectDisplaySlots();
         }
@@ -89,7 +99,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < spawnAmount; i++)
             {
-                StatusEffectDisplaySlot slot = Instantiate(statusEffectDisplaySlotPrefab, statusEffectDisplaySlotsRoot);
+                StatusEffectDisplaySlot slot = resolver.Instantiate(statusEffectDisplaySlotPrefab, statusEffectDisplaySlotsRoot);
                 statusEffectDisplaySlots.Push(slot);
                 slot.gameObject.SetActive(false);
             }

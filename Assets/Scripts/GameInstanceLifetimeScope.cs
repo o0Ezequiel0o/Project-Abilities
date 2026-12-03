@@ -20,6 +20,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private DamageableEventPool damageableEventPool;
     [SerializeField] private AbilityIndicatorPool abilityIndicatorPool;
     [SerializeField] private StatusEffectRendererPool statusEffectRendererPool;
+    [SerializeField] private StatusEffectParticlesPool statusEffectParticlesPool;
     [SerializeField] private DamageableNumbersPool damageNumbersPool;
     [SerializeField] private HealthBarPool healthBarPool;
 
@@ -37,6 +38,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(damageableEventPool);
         builder.RegisterComponent(abilityIndicatorPool);
         builder.RegisterComponent(statusEffectRendererPool);
+        builder.RegisterComponent(statusEffectParticlesPool);
         builder.RegisterComponent(damageNumbersPool);
         builder.RegisterComponent(healthBarPool);
 

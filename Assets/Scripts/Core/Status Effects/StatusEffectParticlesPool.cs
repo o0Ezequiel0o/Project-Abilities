@@ -1,27 +1,36 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
+using VContainer;
 using Zeke.PoolableGameObjects;
 
 namespace Zeke.StatusEffects
 {
-    public class StatusEffectParticlesPool : GameService<StatusEffectParticlesPool>
+    public class StatusEffectParticlesPool : MonoBehaviour
     {
         [SerializeField] private List<PreparedEffects> preparedEffects;
 
         private readonly Dictionary<GameObject, GameObjectPool<ParticleController>> particlePools = new Dictionary<GameObject, GameObjectPool<ParticleController>>();
 
+        private IObjectResolver resolver;
+
         public ParticleController Get(ParticleController controller)
         {
-            if (!Instance.particlePools.TryGetValue(controller.gameObject, out GameObjectPool<ParticleController> pool))
+            if (!particlePools.TryGetValue(controller.gameObject, out GameObjectPool<ParticleController> pool))
             {
-                Instance.particlePools.Add(controller.gameObject, new GameObjectPool<ParticleController>());
+                particlePools.Add(controller.gameObject, resolver.CreatePool<ParticleController>());
             }
 
-            return Instance.particlePools[controller.gameObject].Get(controller, transform);
+            return particlePools[controller.gameObject].Get(controller, transform);
         }
 
-        protected override void InitializeService()
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
+        protected void Start()
         {
             for (int i = 0; i < preparedEffects.Count; i++)
             {

@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
+using VContainer.Unity;
 using Zeke.UI;
 
 namespace Zeke.Abilities.Ascendancy
@@ -27,11 +28,13 @@ namespace Zeke.Abilities.Ascendancy
 
         private bool interactionEnabled = true;
 
+        private IObjectResolver resolver;
         private Run run;
 
         [Inject]
-        public void Construct(Run run)
+        public void Construct(IObjectResolver resolver, Run run)
         {
+            this.resolver = resolver;
             this.run = run;
             run.OnPlayerAdded += OnPlayerAdded;
         }
@@ -62,7 +65,7 @@ namespace Zeke.Abilities.Ascendancy
         {
             RectTransform root = window.TryGetElement<RectTransform>("Original Root");
 
-            UIWindow originalWindowInstance = Instantiate(optionPrefab, root);
+            UIWindow originalWindowInstance = resolver.Instantiate(optionPrefab, root);
 
             originalWindowInstance.TryGetElement<Image>("Image").sprite = info.key.Icon;
             originalWindowInstance.TryGetElement<TextMeshProUGUI>("Name").text = info.key.Name;
@@ -135,7 +138,7 @@ namespace Zeke.Abilities.Ascendancy
 
         private UIWindow CreateOptionUIWindow(Transform root, AscendancyData option, AbilityData key)
         {
-            UIWindow optionWindowInstance = Instantiate(optionPrefab, root);
+            UIWindow optionWindowInstance = resolver.Instantiate(optionPrefab, root);
 
             optionWindowInstance.TryGetElement<Image>("Image").sprite = option.Icon;
             optionWindowInstance.TryGetElement<TextMeshProUGUI>("Name").text = option.Title;

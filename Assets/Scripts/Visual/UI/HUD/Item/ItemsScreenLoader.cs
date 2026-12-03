@@ -10,7 +10,6 @@ namespace Zeke.Items.UI
         [SerializeField] private ItemsMenuInterface menuWindow;
 
         private ItemHandler itemHandler;
-
         private Run run;
 
         [Inject]

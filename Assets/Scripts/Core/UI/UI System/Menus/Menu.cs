@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using VContainer;
 
 namespace Zeke.UI.MenuManagment
 {
@@ -11,6 +12,11 @@ namespace Zeke.UI.MenuManagment
 
         public event Action<Menu> OnMenuOpened;
         public event Action<Menu> OnMenuClosed;
+
+        private MenuManager menuManager;
+
+        private bool registered = false;
+        private bool initialized = false;
 
         private void Reset()
         {
@@ -26,21 +32,44 @@ namespace Zeke.UI.MenuManagment
             Window.canClose += CanClose;
         }
 
+        [Inject]
+        public void Construct(MenuManager menuManager)
+        {
+            this.menuManager = menuManager;
+        }
+
+        private void Start()
+        {
+            if (!registered)
+            {
+                menuManager.RegisterMenu(this);
+                initialized = true;
+                registered = true;
+            }
+        }
+
         private void OnEnable()
         {
-            MenuManager.Instance.RegisterMenu(this);
+            if (!registered && initialized)
+            {
+                menuManager.RegisterMenu(this);
+                registered = true;
+            }
         }
 
         private void OnDisable()
         {
-            if (MenuManager.IsNull) return;
-            MenuManager.Instance.UnregisterMenu(this);
+            if (menuManager != null && registered && initialized) return;
+            {
+                menuManager.UnregisterMenu(this);
+                registered = false;
+            }
         }
 
         private void OnWindowOpened(UIWindow window) => OnMenuOpened.Invoke(this);
         private void OnWindowClosed(UIWindow window) => OnMenuClosed.Invoke(this);
 
-        private bool CanOpen() => MenuManager.Instance.CanOpen(this);
-        private bool CanClose() => MenuManager.Instance.CanClose(this);
+        private bool CanOpen() => menuManager.CanOpen(this);
+        private bool CanClose() => menuManager.CanClose(this);
     }
 }

@@ -5,6 +5,7 @@ using Zeke.UI;
 using TMPro;
 using Zeke.InteractionSystem;
 using VContainer;
+using VContainer.Unity;
 
 namespace Zeke.Items
 {
@@ -36,6 +37,8 @@ namespace Zeke.Items
         private UIWindow windowInstance;
         private SlotData selectedSlot;
 
+        private IObjectResolver resolver;
+
         private Run run;
         private IRunScreenCanvas screenCanvas;
 
@@ -54,8 +57,10 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(Run run, IRunScreenCanvas screenCanvas)
+        public void Construct(IObjectResolver resolver, Run run, IRunScreenCanvas screenCanvas)
         {
+            this.resolver = resolver;
+
             this.run = run;
             this.screenCanvas = screenCanvas;
         }
@@ -81,7 +86,7 @@ namespace Zeke.Items
         {
             run.Pause(pauseID);
 
-            windowInstance = Instantiate(itemSelectionWindow, screenCanvas.Root);
+            windowInstance = resolver.Instantiate(itemSelectionWindow, screenCanvas.Root);
             windowInstance.TryGetElement<Button>("Close Button").onClick.AddListener(OnCloseMenu);
 
             RectTransform root = windowInstance.TryGetElement<GridLayoutGroup>("Layout Group").GetComponent<RectTransform>();
@@ -105,7 +110,7 @@ namespace Zeke.Items
 
                 if (disallowedItems.IsBlacklisted(item.Data)) continue;
 
-                UIWindow slot = Instantiate(ItemSlotWindow, root);
+                UIWindow slot = resolver.Instantiate(ItemSlotWindow, root);
 
                 slot.TryGetElement<Image>("Icon").sprite = item.Data.Icon;
                 slot.TryGetElement<TextMeshProUGUI>("Stacks").SetText("x" + item.stacks.ToString());
