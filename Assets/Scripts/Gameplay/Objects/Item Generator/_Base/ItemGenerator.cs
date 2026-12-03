@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using Zeke.EventSystem;
 using Zeke.UI;
 using Zeke.InteractionSystem;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -45,7 +46,15 @@ namespace Zeke.Items
 
         private readonly Run.PauseID pauseID = new Run.PauseID();
 
+        private RunItemRegistry itemRegistry;
+
         private bool selectionEnabled = false;
+
+        [Inject]
+        public void Construct(RunItemRegistry itemRegistry)
+        {
+            this.itemRegistry = itemRegistry;
+        }
 
         public abstract bool CanSelect(GameObject source);
 
@@ -118,7 +127,7 @@ namespace Zeke.Items
         private ItemData RollItem()
         {
             ItemRarity rarity = WeightedSelect.SelectElement(drops.RaritySlots).rarity;
-            return ItemRegistry.Instance.GetRandomItem(rarity, drops.Blacklist);
+            return itemRegistry.GetRandomItem(rarity, drops.Blacklist);
         }
 
         private void CreateOptionsUIWindow(List<ItemData> generatedItems, GameObject source)

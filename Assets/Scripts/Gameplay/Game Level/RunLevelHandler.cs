@@ -1,49 +1,22 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.EventSystem;
 
-public class RunLevelHandler : GameService<RunLevelHandler>
+public class RunLevelHandler : MonoBehaviour
 {
     public GameLevel CurrentLevel { get; private set; }
     public GameLevelInstance CurrentLevelInstance { get; private set; }
 
-    private readonly Dictionary<string, GameLevel> gameLevels = new Dictionary<string, GameLevel>();
-    private readonly List<string> startLevels = new List<string>();
-
     private readonly List<GameObject> entitiesInLevel = new List<GameObject>(1024);
     private readonly List<GameObject> entitiesInLevelCopy = new List<GameObject>(1024);
 
-    public void AddLevel(GameLevel level)
-    {
-        if (level.StartLevel) startLevels.Add(level.ID);
-        gameLevels.Add(level.ID, level);
-    }
+    private LevelRegistry levelRegistry;
 
-    public void AddLevels(List<GameLevel> levels)
+    [Inject]
+    public void Construct(LevelRegistry levelRegistry)
     {
-        for (int i = 0; i < levels.Count; i++)
-        {
-            AddLevel(levels[i]);
-        }
-    }
-
-    public void RemoveLevel(GameLevel level)
-    {
-        if (level.StartLevel) startLevels.Remove(level.ID);
-        gameLevels.Remove(level.ID);
-    }
-
-    public void RemoveLevels(List<GameLevel> levels)
-    {
-        for (int i = 0; i < levels.Count; i++)
-        {
-            RemoveLevel(levels[i]);
-        }
-    }
-
-    public GameLevel GetLevel(string id)
-    {
-        return gameLevels.GetValueOrDefault(id);
+        this.levelRegistry = levelRegistry;
     }
 
     public void LoadNextLevel()
@@ -64,13 +37,7 @@ public class RunLevelHandler : GameService<RunLevelHandler>
 
     private void Start()
     {
-        if (startLevels.Count == 0) Debug.LogWarning("No start levels loaded.");
-        else
-        {
-            string randomStartLevelID = startLevels[Random.Range(0, startLevels.Count)];
-            GameLevel startLevel = gameLevels[randomStartLevelID];
-            LoadLevel(startLevel);
-        }
+        LoadLevel(levelRegistry.GetRandomStartLevel());
     }
 
     private void OnDestroy()
@@ -78,20 +45,13 @@ public class RunLevelHandler : GameService<RunLevelHandler>
         if (CurrentLevelInstance != null)
         {
             UnloadLevel(CurrentLevelInstance);
-        }  
+        }
     }
 
     private void LoadNewLevel(string levelID)
     {
-        if (!gameLevels.ContainsKey(levelID))
-        {
-            Debug.LogWarning($"{levelID} is not registered in {nameof(gameLevels)}. (loaded from {CurrentLevel})");
-        }
-        else
-        {
-            UnloadLevel(CurrentLevelInstance);
-            LoadLevel(gameLevels[levelID]);
-        }
+        UnloadLevel(CurrentLevelInstance);
+        LoadLevel(levelRegistry.GetLevel(levelID));
     }
 
     private void UnloadLevel(GameLevelInstance level)
@@ -113,6 +73,10 @@ public class RunLevelHandler : GameService<RunLevelHandler>
 
         CurrentLevelInstance = level.CreateInstance();
         CurrentLevel = level;
+
+        //use scene loaded callack when turned into a scene
+
+        //call levelLoaded and all that from children or add a callback to LoadScene();
 
         GlobalEventBus.Invoke(new LevelLoadedEvent(CurrentLevelInstance, CurrentLevel));
         GlobalEventBus.Invoke(new LevelStartEvent());

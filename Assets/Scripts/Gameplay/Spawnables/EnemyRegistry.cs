@@ -1,6 +1,7 @@
 using System.Collections.Generic;
+using UnityEngine;
 
-public class EnemyRegistry : GameService<EnemyRegistry>
+public class EnemyRegistry : MonoBehaviour
 {
     private readonly List<Character> registeredCharacters = new List<Character>();
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.InteractionSystem;
 
 public class Portal : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
@@ -12,12 +13,20 @@ public class Portal : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 
     private bool activated = false;
 
+    private RunLevelHandler runLevelHandler;
+
+    [Inject]
+    public void Construct(RunLevelHandler runLevelHandler)
+    {
+        this.runLevelHandler = runLevelHandler;
+    }
+
     public bool CanInteract(GameObject source) => !activated;
     public bool CanSelect(GameObject source) => !activated;
 
     public bool Interact(GameObject source)
     {
-        RunLevelHandler.Instance.LoadNextLevel();
+        runLevelHandler.LoadNextLevel();
 
         Destroy(gameObject);
         activated = true;

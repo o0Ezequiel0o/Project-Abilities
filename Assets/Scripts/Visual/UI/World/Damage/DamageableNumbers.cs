@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.DamageSystem.VFX
 {
@@ -19,6 +20,14 @@ namespace Zeke.DamageSystem.VFX
 
         private float currentYoffset = 0f;
 
+        private DamageableNumbersPool numbersPool;
+
+        [Inject]
+        public void Construct(DamageableNumbersPool numbersPool)
+        {
+            this.numbersPool = numbersPool;
+        }
+
         private void Reset()
         {
             displaySize = 1f;
@@ -35,7 +44,7 @@ namespace Zeke.DamageSystem.VFX
 
         private void Update()
         {
-            UpdateCurrentOffset(currentYoffset + (DamageNumbersManager.Instance.Config.FloatSpeed * Time.deltaTime));
+            UpdateCurrentOffset(currentYoffset + (numbersPool.Config.FloatSpeed * Time.deltaTime));
         }
 
         private void SubscribeToEvents()
@@ -51,7 +60,7 @@ namespace Zeke.DamageSystem.VFX
         {
             Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
 
-            DamageNumbersManager.Instance.DisplayDamageNumber(transform.position, gameObject, damageEvent.UncappedDamageDealt, displaySize, spawnOffset);
+            numbersPool.DisplayDamageNumber(transform.position, gameObject, damageEvent.UncappedDamageDealt, displaySize, spawnOffset);
             UpdateCurrentOffset(currentYoffset - yLower);
         }
 
@@ -59,7 +68,7 @@ namespace Zeke.DamageSystem.VFX
         {
             Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
 
-            DamageNumbersManager.Instance.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset);
+            numbersPool.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset);
             UpdateCurrentOffset(currentYoffset - yLower);
         }
 

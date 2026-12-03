@@ -5,7 +5,7 @@ using Zeke.PoolableGameObjects;
 
 namespace Zeke.SoundSystem
 {
-    public class WwiseCuePlayer : GameService<WwiseCuePlayer>
+    public class WwiseCuePlayer : MonoBehaviour
     {
         [SerializeField] private WwisePoolableAKGameObjFollow wwiseAKGameObjectFollowPrefab;
         [SerializeField] private WwisePoolableAKGameObjOneShot wwiseAKGameObjectOneShotPrefab;

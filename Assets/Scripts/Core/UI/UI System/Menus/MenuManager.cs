@@ -19,34 +19,34 @@ namespace Zeke.UI.MenuManagment
                 return;
             }
 
-            if (!Instance.registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
+            if (!registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
             {
-                Instance.registeredMenus.Add(menu.Identifier, new List<Menu>());
+                registeredMenus.Add(menu.Identifier, new List<Menu>());
             }
 
-            if (Instance.registeredMenus[menu.Identifier].Contains(menu))
+            if (registeredMenus[menu.Identifier].Contains(menu))
             {
                 Debug.LogWarning("Duplicate key and menu pair");
                 return;
             }
 
-            Instance.registeredMenus[menu.Identifier].Add(menu);
+            registeredMenus[menu.Identifier].Add(menu);
 
-            menu.OnMenuOpened += Instance.OnMenuOpened;
-            menu.OnMenuClosed += Instance.OnMenuClosed;
+            menu.OnMenuOpened += OnMenuOpened;
+            menu.OnMenuClosed += OnMenuClosed;
         }
 
         public void UnregisterMenu(Menu menu)
         {
-            if (!Instance.registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
+            if (!registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
             {
                 return;
             }
 
-            Instance.registeredMenus[menu.Identifier].Remove(menu);
+            registeredMenus[menu.Identifier].Remove(menu);
 
-            menu.OnMenuOpened -= Instance.OnMenuOpened;
-            menu.OnMenuClosed -= Instance.OnMenuClosed;
+            menu.OnMenuOpened -= OnMenuOpened;
+            menu.OnMenuClosed -= OnMenuClosed;
         }
 
         public bool CanOpen(Menu menu)
@@ -61,14 +61,14 @@ namespace Zeke.UI.MenuManagment
 
         private bool TryPerformAction(Menu menu, Func<MenuConstraint, bool> constraints)
         {
-            if (!Instance.constraints.TryGetValue(menu.Identifier, out List<MenuConstraint> menuConstraints))
+            if (!this.constraints.TryGetValue(menu.Identifier, out List<MenuConstraint> menuConstraints))
             {
                 return true;
             }
 
             for (int i = 0; i < menuConstraints.Count; i++)
             {
-                if (Instance.registeredMenus.TryGetValue(menuConstraints[i].menu, out List<Menu> menuInstances))
+                if (registeredMenus.TryGetValue(menuConstraints[i].menu, out List<Menu> menuInstances))
                 {
                     for (int x = 0; x < menuInstances.Count; x++)
                     {

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.EventSystem;
 
 public class LevelSpawnableSpawner : MonoBehaviour
@@ -30,10 +31,18 @@ public class LevelSpawnableSpawner : MonoBehaviour
     private bool processingSpawnpoints = false;
     private float currentPoints = 0;
 
+    private EnemyRegistry enemyRegistry;
+
+    [Inject]
+    public void Construct(EnemyRegistry enemyRegistry)
+    {
+        this.enemyRegistry = enemyRegistry;
+    }
+
     public void WhitelistSpawnable(Character character)
     {
         whitelist.Add(character);
-        EnemyRegistry.Instance.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
+        enemyRegistry.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
     }
 
     public void WhitelistSpawnables(List<Character> characters)
@@ -46,7 +55,7 @@ public class LevelSpawnableSpawner : MonoBehaviour
 
     private void Start()
     {
-        EnemyRegistry.Instance.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
+        enemyRegistry.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
         FilterSpawnablesByDifficulty();
         currentPoints = startingPoints;
     }

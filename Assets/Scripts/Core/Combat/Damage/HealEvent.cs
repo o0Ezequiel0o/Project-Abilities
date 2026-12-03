@@ -36,7 +36,12 @@ namespace Zeke.DamageSystem
             private DamageableEventListener healEventListener;
             private bool isHealEventListener = false;
 
-            public HealEvent() { }
+            private readonly DamageableEventPool pool;
+
+            public HealEvent(DamageableEventPool pool)
+            {
+                this.pool = pool;
+            }
 
             public HealEvent Initialize(HealInfo healInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
             {
@@ -96,9 +101,9 @@ namespace Zeke.DamageSystem
                 }
                 finally
                 {
-                    if (!DamageableEventPool.IsNull)
+                    if (pool != null)
                     {
-                        DamageableEventPool.Instance.ReturnHeal(this);
+                        pool.ReturnHeal(this);
                     }
                 }
             }

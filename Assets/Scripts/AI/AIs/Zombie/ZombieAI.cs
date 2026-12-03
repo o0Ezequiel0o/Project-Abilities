@@ -4,6 +4,7 @@ using Zeke.Abilities.Indicators;
 using Zeke.DamageSystem;
 using Zeke.TeamSystem;
 using Zeke.Entities;
+using VContainer;
 
 public class ZombieAI : CombatAI
 {
@@ -34,6 +35,14 @@ public class ZombieAI : CombatAI
     public ZombieFollowState FollowState { get; private set; }
     public ZombieAttackState AttackState { get; private set; }
 
+    public AbilityIndicatorPool IndicatorPool { get; private set; }
+
+    [Inject]
+    public void Construct(AbilityIndicatorPool indicatorPool)
+    {
+        IndicatorPool = indicatorPool;
+    }
+
     private void Reset()
     {
         damageable = GetComponentInChildren<Damageable>();
@@ -45,8 +54,11 @@ public class ZombieAI : CombatAI
     private void Awake()
     {
         damageable.onTakenDamage.Subscribe(OnDamageTaken);
+    }
 
-        AbilityIndicator indicator = AbilityIndicatorPool.Instance.Get(abilityController, settings.AttackType, gameObject, attackIndicatorSpawn);
+    protected override void CreateStates()
+    {
+        AbilityIndicator indicator = IndicatorPool.Get(abilityController, settings.AttackType, gameObject, attackIndicatorSpawn);
 
         IdleState = new ZombieIdleState(this);
         FollowState = new ZombieFollowState(this);

@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.StatusEffects.UI
 {
@@ -12,6 +13,14 @@ namespace Zeke.StatusEffects.UI
         private StatusEffectInterface interfaceInstance;
         private StatusEffectHandler statusEffectHandler;
 
+        private StatusEffectRendererPool rendererPool;
+
+        [Inject]
+        public void Construct(StatusEffectRendererPool rendererPool)
+        {
+            this.rendererPool = rendererPool;
+        }
+
         private void Awake()
         {
             statusEffectHandler = GetComponent<StatusEffectHandler>();
@@ -19,7 +28,7 @@ namespace Zeke.StatusEffects.UI
 
         private void OnEnable()
         {
-            interfaceInstance = StatusEffectRendererManagerPool.Instance.Get();
+            interfaceInstance = rendererPool.Get();
 
             SubscribeToEvents();
             LoadInterfaceData();
@@ -29,10 +38,10 @@ namespace Zeke.StatusEffects.UI
 
         private void OnDisable()
         {
-            if (interfaceInstance != null && !StatusEffectRendererManagerPool.IsNull)
+            if (interfaceInstance != null && rendererPool != null)
             {
                 UnsubscribeFromEvents();
-                StatusEffectRendererManagerPool.Instance.StaggeredDisableAndReturn(interfaceInstance);
+                rendererPool.StaggeredDisableAndReturn(interfaceInstance);
 
                 interfaceInstance = null;
             }
@@ -40,10 +49,10 @@ namespace Zeke.StatusEffects.UI
 
         private void OnDestroy()
         {
-            if (interfaceInstance != null && !StatusEffectRendererManagerPool.IsNull)
+            if (interfaceInstance != null && rendererPool != null)
             {
                 UnsubscribeFromEvents();
-                StatusEffectRendererManagerPool.Instance.StaggeredDisableAndReturn(interfaceInstance);
+                rendererPool.StaggeredDisableAndReturn(interfaceInstance);
 
                 interfaceInstance = null;
             }

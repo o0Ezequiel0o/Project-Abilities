@@ -48,25 +48,6 @@ namespace Zeke.Scenes
             {
                 SceneManager.LoadSceneAsync(Name, LoadSceneMode.Additive);
             }
-
-            //Scene scene = SceneManager.GetSceneByName(Name);
-
-            //if (!scene.isLoaded)
-            //{
-            //    AsyncOperation loadOp = SceneManager.LoadSceneAsync(Name, LoadSceneMode.Additive);
-
-            //    if (loadOp != null)
-            //    {
-            //        loadOp.completed += _ =>
-            //        {
-            //            Scene loadedScene = SceneManager.GetSceneByName(Name);
-            //            if (loadedScene.IsValid())
-            //            {
-            //                SceneManager.SetActiveScene(loadedScene);
-            //            }
-            //        };
-            //    }
-            //}
         }
 
         private void OnValidate()

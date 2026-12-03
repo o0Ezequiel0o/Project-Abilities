@@ -6,6 +6,7 @@ using Zeke.EventSystem;
 using Zeke.Items;
 using Zeke.DamageSystem;
 using Zeke.InteractionSystem;
+using VContainer;
 
 public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
@@ -41,7 +42,17 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private GameObject spawnedItem;
 
+    private RunItemRegistry itemRegistry;
+    private EnemyRegistry enemyRegistry;
+
     private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
+
+    [Inject]
+    public void Construct(RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
+    {
+        this.itemRegistry = itemRegistry;
+        this.enemyRegistry = enemyRegistry;
+    }
 
     public bool CanInteract(GameObject source) => !used;
 
@@ -51,7 +62,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     {
         used = true;
 
-        enemies = EnemyRegistry.Instance.FilterCharacters(blacklist, EnemyRegistry.Filter.Blacklist);
+        enemies = enemyRegistry.FilterCharacters(blacklist, EnemyRegistry.Filter.Blacklist);
 
         if (enemies.Count == 0)
         {
@@ -197,7 +208,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     private void DropItem()
     {
         ItemRarity rarity = WeightedSelect.SelectElement(drops.RaritySlots).rarity;
-        ItemData randomItem = ItemRegistry.Instance.GetRandomItem(rarity, drops.Blacklist);
+        ItemData randomItem = itemRegistry.GetRandomItem(rarity, drops.Blacklist);
 
         spawnedItem = randomItem.CreateInWorld(transform.position, Quaternion.identity);
     }

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.Abilities.Indicators
 {
-    public class AbilityIndicatorPool : GameService<AbilityIndicatorPool>
+    public class AbilityIndicatorPool : MonoBehaviour
     {
         [SerializeField] private AbilityIndicatorDB abilityIndicatorDB;
         [SerializeField] private Canvas worldCanvas;

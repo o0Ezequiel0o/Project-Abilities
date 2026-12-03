@@ -15,13 +15,18 @@ namespace Zeke.TestingGrounds
         [Header("Patching")]
         [SerializeField] private List<GameLevel> removeLevels;
 
-        public override void OnRunStart()
+        public override void Enable()
         {
-            RunLevelHandler.Instance.RemoveLevels(removeLevels);
-            RunLevelHandler.Instance.AddLevels(levels);
+            //RunLevelHandler.Instance.RemoveLevels(removeLevels);
+            //RunLevelHandler.Instance.AddLevels(levels);
 
-            ItemRegistry.Instance.Add(items);
-            EnemyRegistry.Instance.Add(enemies);
+            //ItemRegistry.Instance.Add(items);
+            //EnemyRegistry.Instance.Add(enemies);
+        }
+
+        public override void Disable()
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

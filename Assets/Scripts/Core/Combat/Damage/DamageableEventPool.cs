@@ -5,7 +5,7 @@ using static Zeke.DamageSystem.Damageable;
 
 namespace Zeke.DamageSystem
 {
-    public class DamageableEventPool : GameService<DamageableEventPool>
+    public class DamageableEventPool : MonoBehaviour
     {
         private readonly Stack<DamageEvent> damageEvents = new Stack<DamageEvent>();
         private readonly Stack<HealEvent> healEvents = new Stack<HealEvent>();
@@ -14,7 +14,7 @@ namespace Zeke.DamageSystem
         {
             if (damageEvents.Count == 0)
             {
-                return new DamageEvent().Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
+                return new DamageEvent(this).Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
             }
 
             return damageEvents.Pop().Initialize(damageInfo, receiver, userSource, sourceObject, procChain);
@@ -29,7 +29,7 @@ namespace Zeke.DamageSystem
         {
             if (healEvents.Count == 0)
             {
-                return new HealEvent().Initialize(healInfo, receiver, userSource, sourceObject, procChain);
+                return new HealEvent(this).Initialize(healInfo, receiver, userSource, sourceObject, procChain);
             }
 
             return healEvents.Pop().Initialize(healInfo, receiver, userSource, sourceObject, procChain);

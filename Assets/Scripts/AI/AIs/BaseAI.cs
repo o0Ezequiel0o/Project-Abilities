@@ -12,8 +12,11 @@ public abstract class BaseAI : MonoBehaviour, IEntityController
         enabled = state;
     }
 
+    protected abstract void CreateStates();
+
     protected virtual void Start()
     {
+        CreateStates();
         StateMachine.ChangeState(DefaultState);
     }
 

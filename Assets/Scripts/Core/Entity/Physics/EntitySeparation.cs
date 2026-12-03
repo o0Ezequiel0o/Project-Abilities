@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Entities
 {
@@ -27,6 +28,15 @@ namespace Zeke.Entities
 
         private int bucketIndex = 0;
 
+        private EntitySeparationController controller;
+
+        [Inject]
+        public void Construct(EntitySeparationController controller)
+        {
+            this.controller = controller;
+            TryRegister();
+        }
+
         public void UpdateSeparation()
         {
             if (physics.MoveForces == Vector2.zero) return;
@@ -53,13 +63,18 @@ namespace Zeke.Entities
 
         private void OnEnable()
         {
-            bucketIndex = EntitySeparationController.Instance.Register(this);
+            TryRegister();
         }
 
         private void OnDisable()
         {
-            if (EntitySeparationController.IsNull) return;
-            EntitySeparationController.Instance.Unregister(this, bucketIndex);
+            if (controller == null) return;
+            controller.Unregister(this, bucketIndex);
+        }
+
+        private void TryRegister()
+        {
+            bucketIndex = controller.Register(this);
         }
     }
 }

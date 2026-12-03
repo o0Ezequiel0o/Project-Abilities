@@ -1,16 +1,26 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Modding
 {
-    public class ModBootstrapper : GameService<ModBootstrapper>
+    public class ModBootstrapper : MonoBehaviour
     {
         [SerializeField] private ModLoadPreset modLoadPreset;
 
-        private void Awake()
+        private IObjectResolver resolver;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
+
+        private void Start()
         {
             for (int i = 0; i < modLoadPreset.Mods.Count; i++)
             {
-                modLoadPreset.Mods[i].OnRunStart();
+                resolver.Inject(modLoadPreset.Mods[i]);
+                modLoadPreset.Mods[i].Enable();
             }
         }
     }

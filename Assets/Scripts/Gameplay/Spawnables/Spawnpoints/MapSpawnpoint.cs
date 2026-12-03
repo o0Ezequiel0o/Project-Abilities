@@ -50,7 +50,7 @@ public class MapSpawnpoint : Spawnpoint
             UnityEngine.Debug.LogWarning($"{nameof(selectedNode)} is null, node should have been assigned before calling spawn.", this);
         }
 
-        return Instantiate(prefab, selectedNode.position, Quaternion.identity, parent);
+        return Spawn(prefab, selectedNode.position, Quaternion.identity, parent);
     }
 
     protected override void ProcessBlockState(Action<bool> onFinishedProcessing, ContactFilter2D contactFilter)

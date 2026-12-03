@@ -1,12 +1,22 @@
 using UnityEngine;
+using VContainer;
 using Zeke.EventSystem;
 
-[DefaultExecutionOrder(100), RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody2D))]
 public class ClampToLevelBounds : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D rigidBody;
 
     private GameLevelInstance levelInstance;
+
+    [Inject]
+    public void Construct(RunLevelHandler runLevelHandler)
+    {
+        if (levelInstance == null && runLevelHandler != null)
+        {
+            levelInstance = runLevelHandler.CurrentLevelInstance;
+        }
+    }
 
     private void Reset()
     {
@@ -16,14 +26,6 @@ public class ClampToLevelBounds : MonoBehaviour
     private void Awake()
     {
         GlobalEventBus.Subscribe<RunLevelHandler.LevelLoadedEvent>(OnLevelLoaded);
-    }
-
-    private void Start()
-    {
-        if (levelInstance == null && !RunLevelHandler.IsNull)
-        {
-            levelInstance = RunLevelHandler.Instance.CurrentLevelInstance;
-        }
     }
 
     private void OnDestroy()

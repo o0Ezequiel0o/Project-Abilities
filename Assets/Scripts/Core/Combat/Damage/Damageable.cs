@@ -1,10 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Collections;
-using System;
 using Zeke.Stats;
 using Zeke.UpgradeSystem;
-
 using static Zeke.Stats.Stat;
 
 namespace Zeke.DamageSystem
@@ -69,6 +69,8 @@ namespace Zeke.DamageSystem
 
         private float regenTimer = 0f;
 
+        private DamageableEventPool damageableEventPool;
+
         public class ImmunitySourceID { }
 
         public static float CalculateDamageReduction(float armorValue)
@@ -88,19 +90,25 @@ namespace Zeke.DamageSystem
             return damageReduction;
         }
 
+        [Inject]
+        public void Construct(DamageableEventPool damageableEventPool)
+        {
+            this.damageableEventPool = damageableEventPool;
+        }
+
         public IDamageEvent DealDamage(DamageInfo damageInfo)
         {
-            return DealDamage(DamageableEventPool.Instance.GetDamage(damageInfo, this, null, null, new List<IProcSource>()));
+            return DealDamage(damageableEventPool.GetDamage(damageInfo, this, null, null, new List<IProcSource>()));
         }
 
         public IDamageEvent DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject)
         {
-            return DealDamage(DamageableEventPool.Instance.GetDamage(damageInfo, this, sourceUser, sourceObject, new List<IProcSource>()));
+            return DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, new List<IProcSource>()));
         }
 
         public IDamageEvent DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
         {
-            return DealDamage(DamageableEventPool.Instance.GetDamage(damageInfo, this, sourceUser, sourceObject, procChain));
+            return DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, procChain));
         }
 
         public IDamageEvent DealDamage(DamageEvent damageEvent)
@@ -111,17 +119,17 @@ namespace Zeke.DamageSystem
 
         public IHealEvent GiveHealing(HealInfo healInfo)
         {
-            return GiveHealing(DamageableEventPool.Instance.GetHeal(healInfo, null, null, null, new List<IProcSource>()));
+            return GiveHealing(damageableEventPool.GetHeal(healInfo, null, null, null, new List<IProcSource>()));
         }
 
         public IHealEvent GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject)
         {
-            return GiveHealing(DamageableEventPool.Instance.GetHeal(healInfo, this, sourceUser, sourceObject, new List<IProcSource>()));
+            return GiveHealing(damageableEventPool.GetHeal(healInfo, this, sourceUser, sourceObject, new List<IProcSource>()));
         }
 
         public IHealEvent GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
         {
-            return GiveHealing(DamageableEventPool.Instance.GetHeal(healInfo, this, sourceUser, sourceObject, procChain));
+            return GiveHealing(damageableEventPool.GetHeal(healInfo, this, sourceUser, sourceObject, procChain));
         }
 
         public IHealEvent GiveHealing(HealEvent HealEvent)
@@ -301,7 +309,7 @@ namespace Zeke.DamageSystem
 
         private void SyncShield(StatUpdate statUpdate)
         {
-            float change = MaxHealth.Value - statUpdate.oldValue;
+            float change = MaxShield.Value - statUpdate.oldValue;
 
             if (change == 0f) return;
 

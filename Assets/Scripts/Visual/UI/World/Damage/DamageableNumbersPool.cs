@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.DamageSystem.VFX
 {
-    public class DamageNumbersManager : GameService<DamageNumbersManager>
+    public class DamageableNumbersPool : MonoBehaviour
     {
         [Header("Settings")]
         [SerializeField] private DamageNumber damageNumberPrefab;
@@ -16,14 +16,14 @@ namespace Zeke.DamageSystem.VFX
         [Header("Config")]
         [SerializeField] private DamageNumbersConfig config;
 
-        public DamageNumbersConfig Config => Instance.config;
+        public DamageNumbersConfig Config => config;
 
         public float Duration => Duration;
 
         private readonly Stack<DamageNumberData> inactiveDamageNumbers = new Stack<DamageNumberData>();
         private readonly List<DamageNumberData> activeDamageNumbers = new List<DamageNumberData>();
 
-        private Queue<InitializeDamageNumberData> pendingNumbers = new Queue<InitializeDamageNumberData>();
+        private readonly Queue<InitializeDamageNumberData> pendingNumbers = new Queue<InitializeDamageNumberData>();
 
         private float currentTime = 0f;
 
@@ -39,17 +39,17 @@ namespace Zeke.DamageSystem.VFX
 
         public void DisplayDamageNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset)
         {
-            DisplayNumber(position, receiver, value, size, offset, Instance.config.DefaultDamageColor);
+            DisplayNumber(position, receiver, value, size, offset, config.DefaultDamageColor);
         }
 
         public void DisplayHealNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset)
         {
-            DisplayNumber(position, receiver, value, size, offset, Instance.config.DefaultHealColor);
+            DisplayNumber(position, receiver, value, size, offset, config.DefaultHealColor);
         }
 
         private void DisplayNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset, Color color)
         {
-            DamageNumberData damageNumberData = Instance.inactiveDamageNumbers.Count <= 0 ? new DamageNumberData(CreateDamageNumber()) : Instance.inactiveDamageNumbers.Pop();
+            DamageNumberData damageNumberData = inactiveDamageNumbers.Count <= 0 ? new DamageNumberData(CreateDamageNumber()) : inactiveDamageNumbers.Pop();
             pendingNumbers.Enqueue(new InitializeDamageNumberData(damageNumberData, receiver, value, size, offset, color, receiver.transform.position));
         }
 
@@ -97,7 +97,7 @@ namespace Zeke.DamageSystem.VFX
 
         private DamageNumber CreateDamageNumber()
         {
-            DamageNumber damageNumber = Instantiate(Instance.damageNumberPrefab, transform);
+            DamageNumber damageNumber = Instantiate(damageNumberPrefab, transform);
             damageNumber.MeshRenderer.enabled = false;
 
             return damageNumber;
@@ -105,18 +105,18 @@ namespace Zeke.DamageSystem.VFX
 
         private void ActivateDamageNumber(DamageNumberData damageNumberData, GameObject receiver, Vector2 offset, Vector3 lastPosition)
         {
-            damageNumberData.Initialize(receiver, Instance.currentTime, Instance.duration, offset, lastPosition);
+            damageNumberData.Initialize(receiver, currentTime, duration, offset, lastPosition);
 
             damageNumberData.number.gameObject.transform.SetAsLastSibling();
             damageNumberData.number.MeshRenderer.enabled = true;
 
-            Instance.activeDamageNumbers.Add(damageNumberData);
+            activeDamageNumbers.Add(damageNumberData);
         }
 
         private void InitializeDamageNumber(DamageNumber damageNumber, Vector3 position, float damage, float size, Color color)
         {
             damageNumber.Initialize(damage, size, color);
-            damageNumber.UpdateAlpha(Instance.config.StartAlpha);
+            damageNumber.UpdateAlpha(config.StartAlpha);
             damageNumber.transform.position = position;
         }
 
@@ -135,7 +135,7 @@ namespace Zeke.DamageSystem.VFX
 
                 Vector3 newPosition = damageNumberData.lastPosition;
                 Vector3 newOffset = damageNumberData.offset;
-                newOffset.y += Instance.config.FloatSpeed * Time.deltaTime;
+                newOffset.y += config.FloatSpeed * Time.deltaTime;
 
                 damageNumberData.offset = newOffset;
                 newPosition += damageNumberData.offset;

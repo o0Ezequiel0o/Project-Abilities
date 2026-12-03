@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Items;
 
 namespace Zeke.Modding
@@ -11,12 +12,29 @@ namespace Zeke.Modding
         [SerializeField] private List<Character> enemies;
         [SerializeField] private List<GameLevel> levels;
 
-        public override void OnRunStart()
-        {
-            RunLevelHandler.Instance.AddLevels(levels);
+        private ItemRegistry itemRegistry;
+        private LevelRegistry levelRegistry;
+        private EnemyRegistry enemyRegistry;
 
-            ItemRegistry.Instance.Add(items);
-            EnemyRegistry.Instance.Add(enemies);
+        [Inject]
+        public void Construct(ItemRegistry itemRegistry, LevelRegistry levelRegistry, EnemyRegistry enemyRegistry)
+        {
+            this.itemRegistry = itemRegistry;
+            this.levelRegistry = levelRegistry;
+            this.enemyRegistry = enemyRegistry;
+        }
+
+        public override void Enable()
+        {
+            levelRegistry.AddLevels(levels);
+            itemRegistry.Add(items);
+
+            enemyRegistry.Add(enemies);
+        }
+
+        public override void Disable()
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

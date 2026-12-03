@@ -51,7 +51,12 @@ namespace Zeke.DamageSystem
             private DamageableEventListener damageEventListener;
             private bool isDamageEventListener = false;
 
-            public DamageEvent() { }
+            private readonly DamageableEventPool pool;
+
+            public DamageEvent(DamageableEventPool pool)
+            {
+                this.pool = pool;
+            }
 
             public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
             {
@@ -131,9 +136,9 @@ namespace Zeke.DamageSystem
                 }
                 finally
                 {
-                    if (!DamageableEventPool.IsNull)
+                    if (pool != null)
                     {
-                        DamageableEventPool.Instance.ReturnDamage(this);
+                        pool.ReturnDamage(this);
                     }
                 }
             }

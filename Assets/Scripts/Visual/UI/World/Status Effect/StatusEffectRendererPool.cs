@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.StatusEffects
 {
-    public class StatusEffectRendererManagerPool : GameService<StatusEffectRendererManagerPool>
+    public class StatusEffectRendererPool : MonoBehaviour
     {
         [SerializeField] private StatusEffectInterface prefab;
         [SerializeField] private int poolingFramesSpread = 10;

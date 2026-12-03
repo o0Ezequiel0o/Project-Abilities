@@ -4,6 +4,7 @@ using Zeke.Abilities.Indicators;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Entities;
+using VContainer;
 
 public class RangedAI : CombatAI, IEntityController
 {
@@ -34,6 +35,14 @@ public class RangedAI : CombatAI, IEntityController
     public RangedFollowState FollowState { get; private set; }
     public RangedAttackState AttackState { get; private set; }
 
+    public AbilityIndicatorPool IndicatorPool { get; private set; }
+
+    [Inject]
+    public void Construct(AbilityIndicatorPool indicatorPool)
+    {
+        IndicatorPool = indicatorPool;
+    }
+
     private void Reset()
     {
         damageable = GetComponentInChildren<Damageable>();
@@ -45,8 +54,11 @@ public class RangedAI : CombatAI, IEntityController
     private void Awake()
     {
         damageable.onTakenDamage.Subscribe(OnDamageTaken);
+    }
 
-        AbilityIndicator indicator = AbilityIndicatorPool.Instance.Get(abilityController, settings.AttackType, gameObject, attackIndicatorSpawn);
+    protected override void CreateStates()
+    {
+        AbilityIndicator indicator = IndicatorPool.Get(abilityController, settings.AttackType, gameObject, attackIndicatorSpawn);
 
         IdleState = new RangedIdleState(this);
         FollowState = new RangedFollowState(this);

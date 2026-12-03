@@ -33,7 +33,7 @@ namespace Zeke.TestingGrounds
             {
                 for (int i = 0; i < stacks; i++)
                 {
-                    handler.AddItem(ItemRegistry.Instance.GetRandomItem(rarity));
+                    //handler.AddItem(ItemRegistry.Instance.GetRandomItem(rarity));
                 }
             }
         }

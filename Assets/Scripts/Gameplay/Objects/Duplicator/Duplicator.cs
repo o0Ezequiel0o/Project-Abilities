@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using Zeke.UI;
 using TMPro;
 using Zeke.InteractionSystem;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -32,10 +33,18 @@ namespace Zeke.Items
 
         private int cost = 0;
 
+        private RunItemRegistry itemRegistry;
+
         private UIWindow windowInstance;
         private ItemData reward;
 
         private readonly Run.PauseID pauseID = new Run.PauseID();
+
+        [Inject]
+        public void Construct(RunItemRegistry itemRegistry)
+        {
+            this.itemRegistry = itemRegistry;
+        }
 
         public bool CanSelect(GameObject source)
         {
@@ -64,7 +73,7 @@ namespace Zeke.Items
         private ItemData RollItem()
         {
             ItemRarity rarity = WeightedSelect.SelectElement(item.RaritySlots).rarity;
-            return ItemRegistry.Instance.GetRandomItem(rarity, item.Blacklist);
+            return itemRegistry.GetRandomItem(rarity, item.Blacklist);
         }
 
         private void UpdateItemDisplay()

@@ -1,12 +1,10 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Zeke.Items
 {
-    public class ItemRegistry : GameService<ItemRegistry>
+    public class ItemRegistry : MonoBehaviour
     {
-        [SerializeField] private ItemSettings itemSettings;
-
         private readonly List<ItemData> items = new List<ItemData>();
         private readonly Dictionary<ItemRarity, List<ItemData>> sortedItems = new Dictionary<ItemRarity, List<ItemData>>()
         {
@@ -16,46 +14,7 @@ namespace Zeke.Items
             { ItemRarity.Legendary, new List<ItemData>() },
         };
 
-        private readonly List<ItemData> filteredList = new List<ItemData>(256);
-
-        public ItemData GetRandomItem(ItemRarity rarity)
-        {
-            List<ItemData> itemsOfRarity = sortedItems[rarity];
-
-            if (itemsOfRarity.Count == 0)
-            {
-                throw new System.Exception($"No items of {rarity} rarity, maybe core is not loaded?");
-            }
-
-            return itemsOfRarity[Random.Range(0, itemsOfRarity.Count)];
-        }
-
-        public ItemData GetRandomItem(ItemRarity rarity, ItemBlacklist blacklist)
-        {
-            List<ItemData> itemsOfRarity = sortedItems[rarity];
-
-            if (itemsOfRarity.Count == 0)
-            {
-                throw new System.Exception($"No items of {rarity} rarity, maybe core is not loaded?");
-            }
-
-            filteredList.Clear();
-
-            foreach (ItemData item in itemsOfRarity)
-            {
-                if (!blacklist.IsBlacklisted(item))
-                {
-                    filteredList.Add(item);
-                }
-            }
-
-            if (filteredList.Count == 0)
-            {
-                throw new System.Exception($"No items of {rarity} rarity, all items ({itemsOfRarity.Count}) were blacklisted.");
-            }
-
-            return filteredList[Random.Range(0, filteredList.Count)];
-        }
+        public IReadOnlyList<ItemData> Items => items;
 
         public void Add(List<ItemData> itemList)
         {
@@ -83,6 +42,14 @@ namespace Zeke.Items
             items.Add(item);
         }
 
+        public void Remove(List<ItemData> itemList)
+        {
+            for (int i = 0; i < itemList.Count; i++)
+            {
+                Remove(itemList[i]);
+            }
+        }
+
         public void Remove(ItemData item)
         {
             if (item == null)
@@ -92,12 +59,6 @@ namespace Zeke.Items
 
             sortedItems[item.Rarity].Remove(item);
             items.Remove(item);
-        }
-
-        public enum Filter
-        {
-            Blacklist,
-            Whitelist
         }
     }
 }

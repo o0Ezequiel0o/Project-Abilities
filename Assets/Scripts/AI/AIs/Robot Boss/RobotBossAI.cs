@@ -4,6 +4,7 @@ using Zeke.Abilities.Indicators;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Entities;
+using VContainer;
 
 public class RobotBossAI : CombatAI, IEntityController
 {
@@ -35,6 +36,14 @@ public class RobotBossAI : CombatAI, IEntityController
     public RobotBossPrimaryAttackState PrimaryAttackState { get; private set; }
     public RobotBossSecondaryAttackState SecondaryAttackState { get; private set; }
 
+    public AbilityIndicatorPool IndicatorPool { get; private set; }
+
+    [Inject]
+    public void Construct(AbilityIndicatorPool indicatorPool)
+    {
+        IndicatorPool = indicatorPool;
+    }
+
     private void Reset()
     {
         damageable = GetComponentInChildren<Damageable>();
@@ -46,9 +55,12 @@ public class RobotBossAI : CombatAI, IEntityController
     private void Awake()
     {
         damageable.onTakenDamage.Subscribe(OnDamageTaken);
+    }
 
-        AbilityIndicator primaryIndicator = AbilityIndicatorPool.Instance.Get(abilityController, settings.PrimaryAttackType, gameObject, attackIndicatorSpawn);
-        AbilityIndicator secondaryIndicator = AbilityIndicatorPool.Instance.Get(abilityController, settings.SecondaryAttackType, gameObject, attackIndicatorSpawn);
+    protected override void CreateStates()
+    {
+        AbilityIndicator primaryIndicator = IndicatorPool.Get(abilityController, settings.PrimaryAttackType, gameObject, attackIndicatorSpawn);
+        AbilityIndicator secondaryIndicator = IndicatorPool.Get(abilityController, settings.SecondaryAttackType, gameObject, attackIndicatorSpawn);
 
         IdleState = new RobotBossIdleState(this);
         FollowState = new RobotBossFollowState(this);

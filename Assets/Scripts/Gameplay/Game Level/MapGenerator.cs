@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 using Zeke.Graph;
-using System;
 
 public class MapGenerator : MonoBehaviour
 {
@@ -32,7 +34,15 @@ public class MapGenerator : MonoBehaviour
 
     private int currentSpawnCredits = 0;
 
+    private IObjectResolver resolver;
+
     private readonly List<MapObject> affordableMapObjects = new List<MapObject>();
+
+    [Inject]
+    public void Construct(IObjectResolver resolver)
+    {
+        this.resolver = resolver;
+    }
 
     private void Awake()
     {
@@ -102,7 +112,7 @@ public class MapGenerator : MonoBehaviour
 
     private void SpawnMapObject(Graph.Area area, MapObject mapObject)
     {
-        Instantiate(mapObject.Prefab, area.center, Quaternion.identity, transform);
+        resolver.Instantiate(mapObject.Prefab, area.center, Quaternion.identity, transform);
         currentSpawnCredits -= mapObject.Cost;
         graph.BlockArea(area);
     }

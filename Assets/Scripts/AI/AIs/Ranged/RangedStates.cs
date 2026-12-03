@@ -147,14 +147,14 @@ public class RangedAttackState : State
     {
         if (abilityIndicator == null) return;
 
-        if (AbilityIndicatorPool.IsNull)
+        if (ai.IndicatorPool == null)
         {
             abilityIndicator.Destroy();
         }
         else
         {
             abilityIndicator.Disable();
-            AbilityIndicatorPool.Instance.Return(abilityIndicator);
+            ai.IndicatorPool.Return(abilityIndicator);
         }
     }
 

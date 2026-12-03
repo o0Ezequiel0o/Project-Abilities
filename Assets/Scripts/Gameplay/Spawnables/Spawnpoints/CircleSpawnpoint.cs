@@ -33,7 +33,7 @@ public class CircleSpawnpoint : Spawnpoint
 
     public override GameObject Spawn(GameObject prefab, Transform parent)
     {
-        return Instantiate(prefab, GetRandomPositionInBounds(), Quaternion.identity, parent);
+        return Spawn(prefab, GetRandomPositionInBounds(), Quaternion.identity, parent);
     }
 
     Vector3 GetRandomPositionInBounds()

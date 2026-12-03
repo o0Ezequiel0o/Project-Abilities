@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
+using VContainer.Unity;
 using Zeke.TeamSystem;
 
 public abstract class Spawnpoint : MonoBehaviour, IWeighted
@@ -19,9 +21,22 @@ public abstract class Spawnpoint : MonoBehaviour, IWeighted
 
     protected readonly List<Collider2D> hits = new List<Collider2D>();
 
+    protected IObjectResolver resolver;
+
     public abstract GameObject Spawn(GameObject prefab);
 
     public abstract GameObject Spawn(GameObject prefab, Transform parent);
+
+    [Inject]
+    public void Construct(IObjectResolver resolver)
+    {
+        this.resolver = resolver;
+    }
+
+    protected GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
+    {
+        return resolver.Instantiate(prefab, position, rotation, parent);
+    }
 
     public void ProcessBlockedState(Action<bool> onFinishedProcessing)
     {

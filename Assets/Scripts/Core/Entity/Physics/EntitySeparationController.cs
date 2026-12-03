@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.Entities
 {
-    public class EntitySeparationController : GameService<EntitySeparationController>
+    public class EntitySeparationController : MonoBehaviour
     {
         [Tooltip("Each group is equal to 1 more frame to iterate all entities.\nRecommended: 3")]
         [SerializeField, Min(1)] private int groups = 3;
@@ -12,23 +12,13 @@ namespace Zeke.Entities
 
         private int currentBucketIndex = 0;
 
-        protected override void InitializeService()
-        {
-            updateBuckets = new List<EntitySeparation>[groups];
-
-            for (int i = 0; i < groups; i++)
-            {
-                updateBuckets[i] = new List<EntitySeparation>(500);
-            }
-        }
-
         /// <summary>
         /// Registers a new entity into the bucket that currently has the fewest entities.
         /// </summary>
         public int Register(EntitySeparation entity)
         {
-            int targetBucket = Instance.GetSmallestBucketIndex();
-            Instance.updateBuckets[targetBucket].Add(entity);
+            int targetBucket = GetSmallestBucketIndex();
+            updateBuckets[targetBucket].Add(entity);
             return targetBucket;
         }
 
@@ -37,9 +27,19 @@ namespace Zeke.Entities
         /// </summary>
         public void Unregister(EntitySeparation entity, int bucketIndex)
         {
-            if (bucketIndex >= 0 && bucketIndex < Instance.updateBuckets.Length)
+            if (bucketIndex >= 0 && bucketIndex < updateBuckets.Length)
             {
-                Instance.updateBuckets[bucketIndex].Remove(entity);
+                updateBuckets[bucketIndex].Remove(entity);
+            }
+        }
+
+        private void Awake()
+        {
+            updateBuckets = new List<EntitySeparation>[groups];
+
+            for (int i = 0; i < groups; i++)
+            {
+                updateBuckets[i] = new List<EntitySeparation>(500);
             }
         }
 
