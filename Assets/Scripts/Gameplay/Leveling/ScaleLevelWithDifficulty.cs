@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.PoolableGameObjects;
 using Zeke.UpgradeSystem;
 
@@ -7,6 +8,14 @@ public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListen
     [Header("Dependency")]
     [SerializeField] private LevelHandler levelHandler;
     [SerializeField] private ScaleLevelWithDifficultySettings settings;
+
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
 
     public void OnRetrievedFromPool()
     {
@@ -20,14 +29,14 @@ public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListen
         levelHandler = GetComponentInChildren<LevelHandler>();
     }
 
-    private void Awake()
+    private void Start()
     {
         ScaleLevel();
     }
 
     private void ScaleLevel()
     {
-        int levels = Mathf.FloorToInt(settings.LevelPerDifficulty * Run.Instance.Difficulty);
+        int levels = Mathf.FloorToInt(settings.LevelPerDifficulty * run.Difficulty);
         levelHandler.IncreaseLevel(levels);
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Entities;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -23,11 +24,19 @@ namespace Zeke.Items
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
 
+        private IRunWorldCanvas worldCanvas;
+
         public HitlistItem(HitlistItemData data, ItemHandler itemHandler, GameObject source)
         {
             this.data = data;
             this.source = source;
             this.itemHandler = itemHandler;
+        }
+
+        [Inject]
+        public void Construct(IRunWorldCanvas worldCanvas)
+        {
+            this.worldCanvas = worldCanvas;
         }
 
         public override void Initialize()
@@ -37,7 +46,7 @@ namespace Zeke.Items
                 eventListener.OnDealDamage.Subscribe(OnDealDamage, data.ProcPriority);
             }
 
-            visualInstance = GameObject.Instantiate(data.TargetVisual, Run.Instance.WorldCanvas.transform);
+            visualInstance = Object.Instantiate(data.TargetVisual, worldCanvas.Root);
             visualInstance.SetActive(false);
         }
 
@@ -48,7 +57,7 @@ namespace Zeke.Items
                 eventListener.OnDealDamage.Unsubscribe(OnDealDamage);
             }
 
-            GameObject.Destroy(visualInstance);
+            Object.Destroy(visualInstance);
         }
 
         public override void OnUpdate()

@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.UI;
 using Zeke.DamageSystem;
+using VContainer;
 
 public class HealthBarScreenLoader : MonoBehaviour
 {
@@ -10,15 +11,23 @@ public class HealthBarScreenLoader : MonoBehaviour
     private ScreenHealthBar healthBar;
     private Damageable damageable;
 
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+        run.OnPlayerAdded += OnPlayerAdded;
+    }
+
     private void Awake()
     {
-        Run.Instance.OnPlayerAdded += OnPlayerAdded;
         healthBar = window.TryGetElement<ScreenHealthBar>("Health Bar");
     }
 
     private void OnPlayerAdded(Player newPlayer)
     {
-        Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+        run.OnPlayerAdded -= OnPlayerAdded;
 
         bool playerHasRequiredComponents = newPlayer.TryGetComponent(out damageable);
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules.Projectiles
@@ -20,6 +21,12 @@ namespace Zeke.Abilities.Modules.Projectiles
             this.speed = speed;
             this.maxRange = maxRange;
             this.data = data;
+        }
+
+        public override void Inject(IObjectResolver resolver)
+        {
+            base.Inject(resolver);
+            projectile.Inject(resolver);
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)

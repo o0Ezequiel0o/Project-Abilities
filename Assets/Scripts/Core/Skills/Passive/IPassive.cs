@@ -1,8 +1,12 @@
+using VContainer;
+
 public interface IPassive
 {
     public PassiveData Data { get; }
 
     public int Level { get; }
+
+    public void Inject(IObjectResolver resolver);
 
     public void Initialize();
 

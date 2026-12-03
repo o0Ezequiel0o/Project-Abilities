@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.UI;
 
 namespace Zeke.Items.UI
@@ -10,14 +11,18 @@ namespace Zeke.Items.UI
 
         private ItemHandler itemHandler;
 
-        private void Awake()
+        private Run run;
+
+        [Inject]
+        public void Construct(Run run)
         {
-            Run.Instance.OnPlayerAdded += OnPlayerAdded;
+            this.run = run;
+            run.OnPlayerAdded += OnPlayerAdded;
         }
 
         private void OnPlayerAdded(Player newPlayer)
         {
-            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+            run.OnPlayerAdded -= OnPlayerAdded;
 
             bool playerHasRequiredComponents = newPlayer.TryGetComponent(out itemHandler);
 

@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Entities;
 using Zeke.InteractionSystem;
+using VContainer;
 
 public class DynamicPlayerController : MonoBehaviour, IEntityController
 {
@@ -35,7 +36,17 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
     private AbilityInput utilityAbilityInput;
     private AbilityInput ultimateAbilityInput;
 
+    private Vector3 mouseWorldPosition;
+
     private bool inputEnabled = false;
+
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
 
     public void SetActiveState(bool state)
     {
@@ -71,14 +82,19 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
         secondaryAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Secondary);
         utilityAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Utility);
         ultimateAbilityInput = new AbilityInput(abilityController.TryUseAbility, AbilityType.Ultimate);
+    }
 
-        Run.Instance.OnPause += UpdateInputState;
-        Run.Instance.OnResume += UpdateInputState;
+    private void Start()
+    {
+        run.OnPause += UpdateInputState;
+        run.OnResume += UpdateInputState;
     }
 
     private void Update()
     {
         if (!inputEnabled) return;
+
+        UpdateMouseWorldPosition();
 
         if (entityAim != null)
         {
@@ -93,9 +109,9 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void UpdateInputState()
     {
-        if (Run.IsNull) return;
+        if (run == null) return;
 
-        bool newInputState = !Run.Instance.IsPaused && enabled;
+        bool newInputState = !run.IsPaused && enabled;
 
         if (inputEnabled != newInputState)
         {
@@ -182,7 +198,13 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void UpdateAimDirection()
     {
-        entityAim.AimTowards(((Vector2)(Run.Instance.MouseWorldPosition - center.position)).normalized);
+        entityAim.AimTowards(((Vector2)(mouseWorldPosition - center.position)).normalized);
+    }
+
+    private void UpdateMouseWorldPosition()
+    {
+        mouseWorldPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPosition.z = 0;
     }
 
     private void UpdateAbilityInputs()

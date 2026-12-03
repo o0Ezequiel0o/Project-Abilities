@@ -46,13 +46,17 @@ namespace Zeke.Items
 
         private readonly Run.PauseID pauseID = new Run.PauseID();
 
+        private Run run;
+        private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
 
         private bool selectionEnabled = false;
 
         [Inject]
-        public void Construct(RunItemRegistry itemRegistry)
+        public void Construct(Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
         {
+            this.run = run;
+            this.screenCanvas = screenCanvas;
             this.itemRegistry = itemRegistry;
         }
 
@@ -78,7 +82,7 @@ namespace Zeke.Items
 
         protected virtual void Start()
         {
-            int newValue = Mathf.FloorToInt(baseCost * Run.Instance.CostMultiplier);
+            int newValue = Mathf.FloorToInt(baseCost * run.CostMultiplier);
 
             if (baseCost >= 1 && newValue <= 0)
             {
@@ -132,7 +136,7 @@ namespace Zeke.Items
 
         private void CreateOptionsUIWindow(List<ItemData> generatedItems, GameObject source)
         {
-            windowInstance = Instantiate(itemSelectionWindow, Run.Instance.ScreenCanvas.transform);
+            windowInstance = Instantiate(itemSelectionWindow, screenCanvas.Root);
             LayoutGroup layoutGroupRoot = windowInstance.TryGetElement<LayoutGroup>("Layout Group");
 
             for (int i = 0; i < generatedItems.Count; i++)
@@ -151,7 +155,7 @@ namespace Zeke.Items
                 spawnedOptionWindows.Add(window);
             }
 
-            Run.Instance.Pause(pauseID);
+            run.Pause(pauseID);
         }
 
         private UIWindow CreateItemOptionUIWindow(Transform root, ItemData generatedItem, GameObject source)
@@ -211,7 +215,7 @@ namespace Zeke.Items
                 spawnedOptionWindows.Clear();
             }
 
-            Run.Instance.Unpause(pauseID);
+            run.Unpause(pauseID);
         }
 
         private void PlayOptionAppearAnimation(GameObject window, float delay)

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Items;
 using Zeke.Modding;
 
@@ -15,13 +16,25 @@ namespace Zeke.TestingGrounds
         [Header("Patching")]
         [SerializeField] private List<GameLevel> removeLevels;
 
+        private LevelRegistry levelRegistry;
+        private ItemRegistry itemRegistry;
+        private EnemyRegistry enemyRegistry;
+
+        [Inject]
+        public void Construct(LevelRegistry levelRegistry, ItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
+        {
+            this.levelRegistry = levelRegistry;
+            this.itemRegistry = itemRegistry;
+            this.enemyRegistry = enemyRegistry;
+        }
+
         public override void Enable()
         {
-            //RunLevelHandler.Instance.RemoveLevels(removeLevels);
-            //RunLevelHandler.Instance.AddLevels(levels);
+            levelRegistry.RemoveLevels(removeLevels);
+            levelRegistry.AddLevels(levels);
 
-            //ItemRegistry.Instance.Add(items);
-            //EnemyRegistry.Instance.Add(enemies);
+            itemRegistry.Add(items);
+            enemyRegistry.Add(enemies);
         }
 
         public override void Disable()

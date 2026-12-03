@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 193892494}
   - component: {fileID: 193892493}
   - component: {fileID: 193892492}
+  - component: {fileID: 193892495}
   m_Layer: 5
   m_Name: World Canvas
   m_TagString: Untagged
@@ -298,6 +299,20 @@ Canvas:
   m_SortingLayerID: 603197301
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &193892495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 193892490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4671b40ec8562044594126c71bba3bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Visual::RunWorldCanvasView
+  <Canvas>k__BackingField: {fileID: 193892494}
+  <Root>k__BackingField: {fileID: 193892491}
 --- !u!1 &333291323
 GameObject:
   m_ObjectHideFlags: 0
@@ -464,6 +479,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eae5fdcd5c5d09045b0550ed2c076f88, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemsMenuInterface
+--- !u!1 &384709294 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4003412520459049665, guid: 529f50574978ad642a12601c86e2db04, type: 3}
+  m_PrefabInstance: {fileID: 1385050093}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &403318020
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,6 +647,123 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cede3105ee7eea44ab36987ea8165668, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &499638167
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 499638168}
+  - component: {fileID: 499638179}
+  - component: {fileID: 499638178}
+  - component: {fileID: 499638177}
+  - component: {fileID: 499638180}
+  m_Layer: 5
+  m_Name: Screen Canvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &499638168
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499638167}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1451325854}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!114 &499638177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499638167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &499638178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499638167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &499638179
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499638167}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!114 &499638180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499638167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5281af457432d7d43855fbc8ed414b77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Visual::RunScreenCanvasView
+  <Canvas>k__BackingField: {fileID: 499638179}
+  <Root>k__BackingField: {fileID: 499638168}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1213,13 +1350,22 @@ MonoBehaviour:
   autoInjectGameObjects:
   - {fileID: 1287713664}
   - {fileID: 1920595091}
+  - {fileID: 1438242283}
+  - {fileID: 1608614819}
+  - {fileID: 519420028}
+  - {fileID: 384709294}
+  - {fileID: 4920790341374160679}
   entitySeparationController: {fileID: 153487547}
   itemRegistry: {fileID: 333291325}
   runLevelHandler: {fileID: 1920595093}
+  run: {fileID: 1967376056}
   damageableEventPool: {fileID: 1942885371}
   abilityIndicatorPool: {fileID: 403318022}
   statusEffectRendererPool: {fileID: 1438242285}
   damageNumbersPool: {fileID: 1880438933}
+  healthBarPool: {fileID: 754233032}
+  runScreenCanvas: {fileID: 499638180}
+  runWorldCanvas: {fileID: 193892495}
 --- !u!1 &754233030
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,7 +1407,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 754233030}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 830b47481211b384da8e84e7dc5ad8ee, type: 3}
+  m_Script: {fileID: 11500000, guid: 963a9b3ec51b5d64f9dab7d02019aefc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarPoolManager
   poolingFramesSpread: 5
@@ -2836,7 +2982,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1933245215693456334, guid: 529f50574978ad642a12601c86e2db04, type: 3}
   m_PrefabInstance: {fileID: 1385050093}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 384709294}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9fdbe9d31f432bc4983a02d617dbbb4c, type: 3}
@@ -2949,6 +3095,7 @@ Transform:
   m_Children:
   - {fileID: 1607927672}
   - {fileID: 1475141182}
+  - {fileID: 499638168}
   - {fileID: 6884330531708459617}
   - {fileID: 193892491}
   m_Father: {fileID: 0}
@@ -3766,7 +3913,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1967376055}
   - component: {fileID: 1967376056}
-  - component: {fileID: 1967376057}
   m_Layer: 0
   m_Name: Run
   m_TagString: Untagged
@@ -3802,23 +3948,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainCamera: {fileID: 519420031}
-  screenCanvas: {fileID: 8001973668159243074}
-  worldCanvas: {fileID: 193892494}
   difficulty: {fileID: 11400000, guid: 2bcb72fbb37161149a2d082d89bddba8, type: 2}
   minCodeFrameRate: 50
---- !u!114 &1967376057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1967376054}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a0b546364080c749ae7fad9f3c2db9b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DifficultyAndTimeScreenRenderer
-  window: {fileID: 1637420355}
 --- !u!1001 &2095912789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4024,6 +4155,7 @@ GameObject:
   - component: {fileID: 8001973668159243080}
   - component: {fileID: 8001973668159243081}
   - component: {fileID: 8001973668159243082}
+  - component: {fileID: 8001973668159243083}
   m_Layer: 5
   m_Name: HUD
   m_TagString: Untagged
@@ -4191,6 +4323,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceScreenLoader
   window: {fileID: 601485343}
+--- !u!114 &8001973668159243083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4920790341374160679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a0b546364080c749ae7fad9f3c2db9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Visual::DifficultyScreenRenderer
+  window: {fileID: 1637420355}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

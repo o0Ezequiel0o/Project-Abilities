@@ -1,7 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Stats;
-using System;
 
 namespace Zeke.Abilities
 {
@@ -83,6 +84,16 @@ namespace Zeke.Abilities
             this.cooldownTime = cooldownTime.DeepCopy();
             this.durationTime = durationTime.DeepCopy();
             this.maxCharges = maxCharges.DeepCopy();
+        }
+
+        public void Inject(IObjectResolver resolver)
+        {
+            resolver.Inject(this);
+
+            for (int i = 0; i < modules.Count; i++)
+            {
+                modules[i].Inject(resolver);
+            }
         }
 
         public void Initialize()

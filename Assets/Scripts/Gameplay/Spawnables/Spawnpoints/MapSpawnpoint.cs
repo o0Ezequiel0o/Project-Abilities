@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
+using VContainer;
 using Zeke.Graph;
 
 public class MapSpawnpoint : Spawnpoint
@@ -18,6 +19,14 @@ public class MapSpawnpoint : Spawnpoint
     private readonly List<Node> blockedNodesStored = new List<Node>(128);
 
     private Node selectedNode = null;
+
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
 
     private void Awake()
     {
@@ -114,9 +123,9 @@ public class MapSpawnpoint : Spawnpoint
 
     private bool InPlayerRange(Node node, float sqrMinDistance)
     {
-        for (int i = 0; i < Run.Instance.Players.Count; i++)
+        for (int i = 0; i < run.Players.Count; i++)
         {
-            float sqrDist = (node.position - (Vector2)Run.Instance.Players[i].transform.position).sqrMagnitude;
+            float sqrDist = (node.position - (Vector2)run.Players[i].transform.position).sqrMagnitude;
 
             if (sqrDist < sqrMinDistance)
             {

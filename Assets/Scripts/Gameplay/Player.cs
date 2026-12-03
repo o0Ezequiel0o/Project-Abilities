@@ -1,22 +1,44 @@
 using UnityEngine;
+using VContainer;
 
 public class Player : MonoBehaviour
 {
     [field: SerializeField] public string Name { get; private set; }
 
-    private void Awake()
+    private Run run;
+
+    private bool ranPlayerSpawned = false;
+    private bool registered = false;
+
+    [Inject]
+    public void Construct(Run run)
     {
-        Run.Instance.PlayerSpawned(this);
+        this.run = run;
+    }
+
+    private void Start()
+    {
+        run.PlayerSpawned(this);
+        ranPlayerSpawned = true;
+        run.AddPlayer(this);
+        registered = true;
     }
 
     private void OnEnable()
     {
-        Run.Instance.AddPlayer(this);
+        if (ranPlayerSpawned && !registered)
+        {
+            run.AddPlayer(this);
+            registered = true;
+        }
     }
 
     private void OnDisable()
     {
-        if (Run.IsNull) return;
-        Run.Instance.RemovePlayer(this);
+        if (run != null && registered)
+        {
+            run.RemovePlayer(this);
+            registered = false;
+        }
     }
 }

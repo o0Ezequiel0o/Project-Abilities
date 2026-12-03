@@ -1,51 +1,55 @@
+using VContainer;
+
 namespace Zeke.Abilities
 {
     public interface IAbility
     {
-        public abstract AbilityData Data { get; }
+        public AbilityData Data { get; }
 
         public int Level { get; }
 
         public int MaxCharges { get; }
         public int Charges { get; }
 
-        public abstract float ChargePercentage { get; }
-        public abstract float DurationPercentage { get; }
+        public float ChargePercentage { get; }
+        public float DurationPercentage { get; }
 
-        public abstract float CooldownTime { get; }
-        public abstract float CooldownTimer { get; }
+        public float CooldownTime { get; }
+        public float CooldownTimer { get; }
 
-        public abstract float DurationTime { get; }
-        public abstract float DurationTimer { get; }
+        public float DurationTime { get; }
+        public float DurationTimer { get; }
 
-        public abstract bool DurationActive { get; }
+        public bool DurationActive { get; }
 
         public bool HasCharges { get; }
 
         public AbilityType Type { get; }
 
-        public abstract void SetCooldownTimer(float amount);
+        public void Inject(IObjectResolver resolver);
 
-        public abstract void SetCharges(int amount);
+        public void SetCooldownTimer(float amount);
 
-        public abstract void SetDuration(int amount);
+        public void SetCharges(int amount);
 
-        public abstract void Initialize();
+        public void SetDuration(int amount);
 
-        public abstract bool CanActivate();
+        public void Initialize();
 
-        public abstract bool TryActivate(bool holding);
+        public bool CanActivate();
 
-        public abstract void Disable();
+        public bool TryActivate(bool holding);
 
-        public abstract void TryDeactivate();
+        public void Disable();
 
-        public abstract void Update();
+        public void TryDeactivate();
 
-        public abstract void LateUpdate();
+        public void Update();
 
-        public abstract void Destroy();
+        public void LateUpdate();
 
-        public abstract void QueueUpgrade(int levels);
+        public void Destroy();
+
+        public void QueueUpgrade(int levels);
     }
 }

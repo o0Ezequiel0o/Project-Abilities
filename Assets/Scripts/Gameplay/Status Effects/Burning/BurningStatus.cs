@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 
@@ -32,6 +33,8 @@ namespace Zeke.StatusEffects
         private readonly int stacksRequired;
         private readonly float increasePerStacksRequired;
 
+        private Run run;
+
         public BurningStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BurningStatusData effectData)
         {
             this.statusEffectHandler = statusEffectHandler;
@@ -48,6 +51,12 @@ namespace Zeke.StatusEffects
 
             stacksRequired = effectData.StacksRequired;
             increasePerStacksRequired = effectData.IncreasePerStacksRequired;
+        }
+
+        [Inject]
+        public void Construct(Run run)
+        {
+            this.run = run;
         }
 
         public override void ApplyOverride(BurningStatusData @override)
@@ -99,7 +108,7 @@ namespace Zeke.StatusEffects
 
             if (timer >= tickTime)
             {
-                float scaledDamage = damage * (1 + Run.Instance.Difficulty);
+                float scaledDamage = damage * (1 + run.Difficulty);
                 DamageInfo damageInfo = new DamageInfo(scaledDamage, 0f, 0f) { hit = false };
                 damageable.DealDamage(damageInfo, source, null);
                 UpdateTicks();

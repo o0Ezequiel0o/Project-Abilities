@@ -4,6 +4,7 @@ using UnityEngine;
 using Zeke.UI;
 using TMPro;
 using Zeke.InteractionSystem;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -35,6 +36,9 @@ namespace Zeke.Items
         private UIWindow windowInstance;
         private SlotData selectedSlot;
 
+        private Run run;
+        private IRunScreenCanvas screenCanvas;
+
         private readonly Run.PauseID pauseID = new Run.PauseID();
 
         private class SlotData
@@ -47,6 +51,13 @@ namespace Zeke.Items
                 this.window = window;
                 this.item = item;
             }
+        }
+
+        [Inject]
+        public void Construct(Run run, IRunScreenCanvas screenCanvas)
+        {
+            this.run = run;
+            this.screenCanvas = screenCanvas;
         }
 
         public bool CanSelect(GameObject source)
@@ -68,9 +79,9 @@ namespace Zeke.Items
 
         private void CreateMenu(GameObject source)
         {
-            Run.Instance.Pause(pauseID);
+            run.Pause(pauseID);
 
-            windowInstance = Instantiate(itemSelectionWindow, Run.Instance.ScreenCanvas.transform);
+            windowInstance = Instantiate(itemSelectionWindow, screenCanvas.Root);
             windowInstance.TryGetElement<Button>("Close Button").onClick.AddListener(OnCloseMenu);
 
             RectTransform root = windowInstance.TryGetElement<GridLayoutGroup>("Layout Group").GetComponent<RectTransform>();
@@ -165,8 +176,7 @@ namespace Zeke.Items
 
             //cache this somehow and then update it for optimization
             Destroy(windowInstance.gameObject);
-
-            Run.Instance.Unpause(pauseID);
+            run.Unpause(pauseID);
         }
     }
 }

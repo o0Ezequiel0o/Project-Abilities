@@ -42,14 +42,16 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private GameObject spawnedItem;
 
+    private Run run;
     private RunItemRegistry itemRegistry;
     private EnemyRegistry enemyRegistry;
 
     private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
 
     [Inject]
-    public void Construct(RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
+    public void Construct(Run run, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
     {
+        this.run = run;
         this.itemRegistry = itemRegistry;
         this.enemyRegistry = enemyRegistry;
     }
@@ -92,7 +94,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     {
         int spawned = 0;
         RandomMode randomMode = useSpawnableWeight ? RandomMode.Weighted : RandomMode.Normal;
-        int points = Mathf.CeilToInt(combatPoints * (1f + Run.Instance.Difficulty));
+        int points = Mathf.CeilToInt(combatPoints * (1f + run.Difficulty));
 
         List<Character> spawnList = new List<Character>();
         FilterUnaffordableSpawnables(available, points);
@@ -194,7 +196,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private void OnSpawnedEntityDeath(Damageable damageable)
     {
-        if (Run.IsNull || ignoreSpawnedDeaths) return;
+        if (run == null || ignoreSpawnedDeaths) return;
 
         spawnedCharacters.Remove(damageable);
 

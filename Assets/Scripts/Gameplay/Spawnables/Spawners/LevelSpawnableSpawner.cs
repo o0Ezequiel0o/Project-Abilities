@@ -31,11 +31,13 @@ public class LevelSpawnableSpawner : MonoBehaviour
     private bool processingSpawnpoints = false;
     private float currentPoints = 0;
 
+    private Run run;
     private EnemyRegistry enemyRegistry;
 
     [Inject]
-    public void Construct(EnemyRegistry enemyRegistry)
+    public void Construct(Run run, EnemyRegistry enemyRegistry)
     {
+        this.run = run;
         this.enemyRegistry = enemyRegistry;
     }
 
@@ -68,7 +70,7 @@ public class LevelSpawnableSpawner : MonoBehaviour
 
     private void UpdatePoints()
     {
-        float points = (basePointGeneration + pointGenerationDifficultyRatio * Run.Instance.Difficulty) * Time.deltaTime;
+        float points = (basePointGeneration + pointGenerationDifficultyRatio * run.Difficulty) * Time.deltaTime;
         currentPoints += points;
     }
 
@@ -169,7 +171,7 @@ public class LevelSpawnableSpawner : MonoBehaviour
     {
         for (int i = cachedCharacters.Count - 1; i >= 0; i--)
         {
-            if (Run.Instance.Difficulty > cachedCharacters[i].MaxDifficulty)
+            if (run.Difficulty > cachedCharacters[i].MaxDifficulty)
             {
                 RemoveCachedCharacter(cachedCharacters[i]);
             }
@@ -179,7 +181,7 @@ public class LevelSpawnableSpawner : MonoBehaviour
 
         for (int i = 0; i < oldIndex; i++)
         {
-            if (Run.Instance.Difficulty >= characters[i].MinDifficulty && Run.Instance.Difficulty < characters[i].MaxDifficulty)
+            if (run.Difficulty >= characters[i].MinDifficulty && run.Difficulty < characters[i].MaxDifficulty)
             {
                 if (!cachedCharactersRef.ContainsValue(characters[i]))
                 {

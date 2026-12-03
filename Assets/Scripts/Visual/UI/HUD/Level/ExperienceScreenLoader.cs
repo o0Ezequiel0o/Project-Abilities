@@ -1,6 +1,7 @@
-using UnityEngine;
-using Zeke.UI;
 using TMPro;
+using UnityEngine;
+using VContainer;
+using Zeke.UI;
 
 namespace Zeke.UpgradeSystem.UI
 {
@@ -10,14 +11,18 @@ namespace Zeke.UpgradeSystem.UI
 
         private LevelHandler levelHandler;
 
-        private void Awake()
+        private Run run;
+
+        [Inject]
+        public void Construct(Run run)
         {
-            Run.Instance.OnPlayerAdded += OnPlayerAdded;
+            this.run = run;
+            run.OnPlayerAdded += OnPlayerAdded;
         }
 
         private void OnPlayerAdded(Player newPlayer)
         {
-            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+            run.OnPlayerAdded -= OnPlayerAdded;
 
             bool playerHasRequiredComponents = newPlayer.TryGetComponent(out levelHandler);
 

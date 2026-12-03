@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Items;
 using Zeke.Stats;
 
@@ -19,6 +20,8 @@ public class HackItemGeneratorsSkill : PassiveBase
 
     private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(8);
 
+    private IRunWorldCanvas worldCanvas;
+
     public HackItemGeneratorsSkill(GameObject source, PassiveController passiveController, HackItemGeneratorsSkillData data, Stat chargeSpeed) : base(passiveController)
     {
         this.source = source;
@@ -27,9 +30,15 @@ public class HackItemGeneratorsSkill : PassiveBase
         this.chargeSpeed = chargeSpeed;
     }
 
+    [Inject]
+    public void Construct(IRunWorldCanvas worldCanvas)
+    {
+        this.worldCanvas = worldCanvas;
+    }
+
     public override void Awake()
     {
-        progressBarInstance = Object.Instantiate(data.ProgressBarPrefab, Run.Instance.WorldCanvas.transform);
+        progressBarInstance = Object.Instantiate(data.ProgressBarPrefab, worldCanvas.Root);
         progressBarInstance.gameObject.SetActive(false);
     }
 

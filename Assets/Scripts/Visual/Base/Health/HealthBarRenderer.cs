@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.DamageSystem;
 
 public class HealthBarRenderer : MonoBehaviour
@@ -23,6 +24,14 @@ public class HealthBarRenderer : MonoBehaviour
     private float oldShield = 0f;
     private float oldHealth = 0f;
 
+    private HealthBarPool pool;
+
+    [Inject]
+    public void Construct(HealthBarPool pool)
+    {
+        this.pool = pool;
+    }
+
     private void Reset()
     {
         damageable = GetComponentInChildren<Damageable>();
@@ -42,36 +51,19 @@ public class HealthBarRenderer : MonoBehaviour
         UpdateHealthBarDurationTimer();
     }
 
-    private void OnDestroy()
-    {
-        if (HealthBarManager.IsNull) return;
-
-        if (healthBar != null)
-        {
-            HealthBarManager.Instance.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
-            healthBar = null;
-        }
-
-        if (pendingHealthBar)
-        {
-            HealthBarManager.Instance.CancelGet(healthBarRequestID);
-            pendingHealthBar = false;
-        }
-    }
-
     private void OnDisable()
     {
-        if (HealthBarManager.IsNull) return;
+        if (pool == null) return;
 
         if (healthBar != null)
         {
-            HealthBarManager.Instance.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
+            pool.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
             healthBar = null;
         }
 
         if (pendingHealthBar)
         {
-            HealthBarManager.Instance.CancelGet(healthBarRequestID);
+            pool.CancelGet(healthBarRequestID);
             pendingHealthBar = false;
         }
     }
@@ -97,7 +89,7 @@ public class HealthBarRenderer : MonoBehaviour
 
     private void RequestHealthBar()
     {
-        healthBarRequestID = HealthBarManager.Instance.StaggeredGet(healthBarPrefab, OnHealthBarReceived);
+        healthBarRequestID = pool.StaggeredGet(healthBarPrefab, OnHealthBarReceived);
         pendingHealthBar = true;
     }
 
@@ -131,7 +123,7 @@ public class HealthBarRenderer : MonoBehaviour
 
     private void HealthBarFollowTargetPosition()
     {
-        healthBar.transform.position = transform.position + offset;
+        healthBar.transform.position = center.position + offset;
     }
 
     private void UpdateHealthBarDurationTimer()
@@ -140,7 +132,7 @@ public class HealthBarRenderer : MonoBehaviour
 
         if (durationTimer >= duration)
         {
-            HealthBarManager.Instance.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
+            pool.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
             healthBar = null;
         }
     }

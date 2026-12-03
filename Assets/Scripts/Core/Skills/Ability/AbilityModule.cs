@@ -1,10 +1,19 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Abilities
 {
     public abstract class AbilityModule
     {
         //add a default implementation for Initialize and move OnInitialization after this
+
+        /// <summary>
+        /// Called when IObjectResolver is injected through dependency injection.
+        /// </summary>
+        public virtual void Inject(IObjectResolver resolver)
+        {
+            resolver.Inject(this);
+        }
 
         /// <summary>
         /// Called when the ability is initiliazed.

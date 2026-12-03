@@ -10,6 +10,7 @@ using Zeke.Entities;
 using Zeke.UpgradeSystem;
 using Zeke.StatusEffects;
 using Zeke.Abilities.UI;
+using VContainer;
 
 public class DebugEnemyViewer : MonoBehaviour
 {
@@ -25,6 +26,14 @@ public class DebugEnemyViewer : MonoBehaviour
     private Bounds targetBounds;
 
     private UIWindow windowInstance;
+
+    private IRunScreenCanvas screenCanvas;
+
+    [Inject]
+    public void Construct(IRunScreenCanvas screenCanvas)
+    {
+        this.screenCanvas = screenCanvas;
+    }
 
     private void Awake()
     {
@@ -106,7 +115,7 @@ public class DebugEnemyViewer : MonoBehaviour
             Destroy(windowInstance.gameObject);
         }
 
-        windowInstance = Instantiate(window, Run.Instance.ScreenCanvas.transform);
+        windowInstance = Instantiate(window, screenCanvas.Root);
 
         windowInstance.TryGetElement<AbilityDisplaySlot>("Primary Ability").gameObject.SetActive(false);
         windowInstance.TryGetElement<AbilityDisplaySlot>("Secondary Ability").gameObject.SetActive(false);

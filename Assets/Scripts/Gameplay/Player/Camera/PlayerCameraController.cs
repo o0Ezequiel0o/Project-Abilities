@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using VContainer;
 
 [RequireComponent (typeof(Camera))]
 public class PlayerCameraController : MonoBehaviour
@@ -9,6 +11,8 @@ public class PlayerCameraController : MonoBehaviour
     [Header("Zooming")]
     [SerializeField] private float minZoom = 0.5f;
     [SerializeField] private float maxZoom = 2f;
+
+    private Vector3 mouseWorldPosition = Vector3.zero;
 
     private Transform target = null;
 
@@ -28,10 +32,16 @@ public class PlayerCameraController : MonoBehaviour
     }
 
     private float zoom = 1f;
-
     private float defaultSize;
 
     private Camera camera;
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
 
     public void SetTarget(Transform target)
     {
@@ -46,21 +56,26 @@ public class PlayerCameraController : MonoBehaviour
 
     private void Update()
     {
-        if (Run.Instance.IsPaused) return;
-
-        if (HasTarget && Run.Instance.MainCamera != null)
+        if (HasTarget && camera != null && !run.IsPaused)
         {
+            UpdateMouseWorldPosition();
             Follow();
         }
     }
 
+    private void UpdateMouseWorldPosition()
+    {
+        mouseWorldPosition = camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPosition.z = 0;
+    }
+
     private void Follow()
     {
-        Vector3 targetPos = (target.position + Run.Instance.MouseWorldPosition) / 2;
+        Vector3 targetPos = (target.position + mouseWorldPosition) / 2;
 
         targetPos.x = Mathf.Clamp(targetPos.x, -threshold.x + target.position.x, threshold.x + target.position.x);
         targetPos.y = Mathf.Clamp(targetPos.y, -threshold.y + target.position.y, threshold.y + target.position.y);
-        targetPos.z = Run.Instance.MainCamera.transform.position.z;
+        targetPos.z = camera.transform.position.z;
 
         transform.position = targetPos;
     }

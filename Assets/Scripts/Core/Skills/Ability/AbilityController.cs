@@ -4,6 +4,7 @@ using System;
 using Zeke.Collections;
 using Zeke.Stats;
 using Zeke.UpgradeSystem;
+using VContainer;
 
 namespace Zeke.Abilities
 {
@@ -30,6 +31,8 @@ namespace Zeke.Abilities
         private readonly Dictionary<AbilityType, AbilityTypeSlot> abilityTypeSlots = new Dictionary<AbilityType, AbilityTypeSlot>();
 
         private int level = 1;
+
+        private IObjectResolver resolver;
 
         public class AbilityTypeSlot
         {
@@ -76,6 +79,12 @@ namespace Zeke.Abilities
 
                 this.overridenRemoved = overridenRemoved;
             }
+        }
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
         }
 
         public List<IAbility> GetAllAbilities()
@@ -158,6 +167,7 @@ namespace Zeke.Abilities
 
         private IAbility AddAbility(IAbility ability, AbilityType abilityType)
         {
+            ability.Inject(resolver);
             ability.Initialize();
             return AddInitializedAbility(ability, abilityType);
         }
@@ -309,7 +319,10 @@ namespace Zeke.Abilities
             {
                 abilityTypeSlots.Add(abilityType, new AbilityTypeSlot(abilityType));
             }
+        }
 
+        private void Start()
+        {
             foreach (AbilityType abilityType in StartAbilities.Keys)
             {
                 AddAbility(StartAbilities[abilityType], abilityType);

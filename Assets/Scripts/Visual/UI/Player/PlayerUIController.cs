@@ -11,7 +11,7 @@ public class PlayerUIController : MonoBehaviour
 
     private void Awake()
     {
-        itemsRenderer = GetComponentInChildren<ItemsScreenLoader>();
+        itemsRenderer = FindAnyObjectByType<ItemsScreenLoader>();
     }
 
     private void OnEnable()

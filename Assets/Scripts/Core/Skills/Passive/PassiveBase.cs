@@ -1,3 +1,5 @@
+using VContainer;
+
 public abstract class PassiveBase : IPassive
 {
     public abstract PassiveData Data { get; }
@@ -9,6 +11,11 @@ public abstract class PassiveBase : IPassive
     public PassiveBase(PassiveController passiveController)
     {
         controller = passiveController;
+    }
+
+    public virtual void Inject(IObjectResolver resolver)
+    {
+        resolver.Inject(this);
     }
 
     public void Initialize()

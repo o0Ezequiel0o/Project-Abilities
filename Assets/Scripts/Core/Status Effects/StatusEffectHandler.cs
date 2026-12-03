@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.Collections;
 
 namespace Zeke.StatusEffects
@@ -24,7 +25,15 @@ namespace Zeke.StatusEffects
         private readonly List<StatusEffect> statusEffects = new List<StatusEffect>();
         private readonly HashSet<ImmunitySourceID> immunitySources = new HashSet<ImmunitySourceID>();
 
+        private IObjectResolver resolver;
+
         public class ImmunitySourceID { }
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
 
         public bool ApplyEffect(StatusEffectData statusEffectData, GameObject source)
         {
@@ -205,7 +214,9 @@ namespace Zeke.StatusEffects
         {
             StatusEffect statusEffect = statusEffectData.CreateEffect(this, gameObject, source);
 
+            statusEffect.Inject(resolver);
             statusEffect.Initialize();
+
             statusEffects.Add(statusEffect);
             onEffectApplied?.Invoke(statusEffect);
 

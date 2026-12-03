@@ -22,7 +22,7 @@ namespace Zeke.Items
         [Inject]
         public void Construct(ItemRegistry itemRegistry)
         {
-            for (int i = 0; i <  itemRegistry.Items.Count; i++)
+            for (int i = 0; i < itemRegistry.Items.Count; i++)
             {
                 Add(itemRegistry.Items[i]);
             }

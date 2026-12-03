@@ -5,6 +5,7 @@ using Zeke.Abilities;
 using System.Collections.Generic;
 using Zeke.Entities;
 using Zeke.InteractionSystem;
+using VContainer;
 
 public class PlayerController : MonoBehaviour, IEntityController
 {
@@ -43,6 +44,15 @@ public class PlayerController : MonoBehaviour, IEntityController
     private readonly Dictionary<AbilityType, AbilityInput> abilityInputs = new Dictionary<AbilityType, AbilityInput>();
 
     private bool gameInputEnabled = false;
+    private Vector3 mouseWorldPosition;
+
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
 
     public void SetActiveState(bool state)
     {
@@ -64,7 +74,9 @@ public class PlayerController : MonoBehaviour, IEntityController
 
     private void OnEnable()
     {
-        if (!Run.Instance.IsPaused)
+        if (run == null) return;
+
+        if (!run.IsPaused)
         {
             EnableGameInput();
         }
@@ -72,9 +84,9 @@ public class PlayerController : MonoBehaviour, IEntityController
 
     private void OnDisable()
     {
-        if (Run.IsNull) return;
+        if (run == null) return;
 
-        if (!Run.Instance.IsPaused)
+        if (!run.IsPaused)
         {
             DisableGameInput();
         }
@@ -86,25 +98,29 @@ public class PlayerController : MonoBehaviour, IEntityController
         abilityInputs.Add(AbilityType.Secondary, new AbilityInput(abilityController.TryUseAbility, AbilityType.Secondary));
         abilityInputs.Add(AbilityType.Utility, new AbilityInput(abilityController.TryUseAbility, AbilityType.Utility));
         abilityInputs.Add(AbilityType.Ultimate, new AbilityInput(abilityController.TryUseAbility, AbilityType.Ultimate));
+    }
 
-        Run.Instance.OnPause += OnPaused;
-        Run.Instance.OnResume += OnResumed;
+    private void Start()
+    {
+        run.OnPause += OnPaused;
+        run.OnResume += OnResumed;
     }
 
     private void OnDestroy()
     {
         DisableGameInput();
 
-        if (Run.IsNull) return;
+        if (run == null) return;
 
-        Run.Instance.OnPause -= OnPaused;
-        Run.Instance.OnResume -= OnResumed;
+        run.OnPause -= OnPaused;
+        run.OnResume -= OnResumed;
     }
 
     private void Update()
     {
         if (!gameInputEnabled) return;
 
+        UpdateMouseWorldPosition();
         UpdateAimDirection();
         UpdateAbilityInputs();
     }
@@ -174,7 +190,13 @@ public class PlayerController : MonoBehaviour, IEntityController
 
     private void UpdateAimDirection()
     {
-        entityAim.AimTowards(((Vector2)(Run.Instance.MouseWorldPosition - center.position)).normalized);
+        entityAim.AimTowards(((Vector2)(mouseWorldPosition - center.position)).normalized);
+    }
+
+    private void UpdateMouseWorldPosition()
+    {
+        mouseWorldPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPosition.z = 0;
     }
 
     private void UpdateAbilityInputs()

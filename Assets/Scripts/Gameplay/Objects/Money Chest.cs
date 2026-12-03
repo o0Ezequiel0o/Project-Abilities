@@ -1,5 +1,6 @@
 using PrimeTween;
 using UnityEngine;
+using VContainer;
 using Zeke.Entities;
 using Zeke.InteractionSystem;
 
@@ -19,8 +20,15 @@ public class MoneyChest : MonoBehaviour, IInteractable, IInteractableTooltipRend
     public string Cost => "No Cost";
 
     private int reward = 0;
-
     private bool used = false;
+
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
 
     public bool CanInteract(GameObject source)
     {
@@ -50,7 +58,7 @@ public class MoneyChest : MonoBehaviour, IInteractable, IInteractableTooltipRend
 
     private void Awake()
     {
-        int newValue = Mathf.FloorToInt(baseReward * Run.Instance.CostMultiplier);
+        int newValue = Mathf.FloorToInt(baseReward * run.CostMultiplier);
 
         if (baseReward >= 1 && newValue <= 0)
         {

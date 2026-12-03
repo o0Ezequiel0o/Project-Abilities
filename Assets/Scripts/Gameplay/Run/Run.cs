@@ -1,15 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Zeke.EventSystem;
 
-public class Run : GameService<Run>
+public class Run : MonoBehaviour
 {
     [Header("Dependency")]
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private Canvas screenCanvas;
-    [SerializeField] private Canvas worldCanvas;
 
     [Header("Dependency")]
     [SerializeField] private GameDifficulty difficulty;
@@ -46,13 +43,7 @@ public class Run : GameService<Run>
     public bool IsPaused => pauseIDs.Count > 0;
     public float RunTimer { get; private set; }
 
-    public Camera MainCamera => Instance.mainCamera;
-    public Vector3 MouseWorldPosition => mouseWorldPosition;
-
-    public Canvas ScreenCanvas => Instance.screenCanvas;
-    public Canvas WorldCanvas => Instance.worldCanvas;
-
-    private Vector3 mouseWorldPosition = Vector3.zero;
+    public Camera MainCamera => mainCamera;
 
     private float difficultyRamp = 0f;
 
@@ -174,12 +165,11 @@ public class Run : GameService<Run>
         Time.timeScale = timeScale;
     }
 
-    protected override void InitializeService()
+    private void Awake()
     {
         Level = 0;
         Time.maximumDeltaTime = 1f / minCodeFrameRate;
 
-        UpdateMouseWorldPosition();
         ResetValuesToDefault();
 
         ClearPauseIDs();
@@ -210,14 +200,7 @@ public class Run : GameService<Run>
     private void Update()
     {
         RunTimer += Time.deltaTime;
-        UpdateMouseWorldPosition();
         UpdateDifficulty();
-    }
-
-    private void UpdateMouseWorldPosition()
-    {
-        mouseWorldPosition = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        mouseWorldPosition.z = 0;
     }
 
     private void UpdateDifficulty()

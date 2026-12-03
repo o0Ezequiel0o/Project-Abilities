@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 
-public class HealthBarManager : GameService<HealthBarManager>
+public class HealthBarPool : MonoBehaviour
 {
     [SerializeField, Min(1)] private int poolingFramesSpread = 10;
 

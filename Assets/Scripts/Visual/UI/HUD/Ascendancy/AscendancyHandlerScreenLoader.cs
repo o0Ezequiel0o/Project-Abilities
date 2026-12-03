@@ -1,10 +1,11 @@
 using PrimeTween;
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using System;
+using VContainer;
 using Zeke.UI;
-using TMPro;
 
 namespace Zeke.Abilities.Ascendancy
 {
@@ -26,14 +27,18 @@ namespace Zeke.Abilities.Ascendancy
 
         private bool interactionEnabled = true;
 
-        private void Awake()
+        private Run run;
+
+        [Inject]
+        public void Construct(Run run)
         {
-            Run.Instance.OnPlayerAdded += OnPlayerAdded;
+            this.run = run;
+            run.OnPlayerAdded += OnPlayerAdded;
         }
 
         private void OnPlayerAdded(Player newPlayer)
         {
-            Run.Instance.OnPlayerAdded -= OnPlayerAdded;
+            run.OnPlayerAdded -= OnPlayerAdded;
 
             bool playerHasRequiredComponents = newPlayer.TryGetComponent(out ascendancyHandler);
 

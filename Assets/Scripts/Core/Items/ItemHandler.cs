@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -26,6 +27,14 @@ namespace Zeke.Items
         private readonly List<ItemData> itemsData = new List<ItemData>();
 
         private readonly Dictionary<ItemData, object> storedItemData = new Dictionary<ItemData, object>();
+
+        private IObjectResolver resolver;
+
+        [Inject]
+        public void Construct(IObjectResolver resolver)
+        {
+            this.resolver = resolver;
+        }
 
         public void AddItems(List<ItemData> itemsData)
         {
@@ -140,7 +149,9 @@ namespace Zeke.Items
             items.Add(item);
             itemsData.Add(itemData);
 
+            item.Inject(resolver);
             item.Initialize();
+
             OnItemAdded?.Invoke(itemData);
             AddItemStacks(item, stacks);
         }

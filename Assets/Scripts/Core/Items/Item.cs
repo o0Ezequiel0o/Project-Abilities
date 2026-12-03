@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Items
 {
@@ -25,6 +26,11 @@ namespace Zeke.Items
         public abstract ItemData Data { get; }
 
         public int stacks;
+
+        public virtual void Inject(IObjectResolver resolver)
+        {
+            resolver.Inject(this);
+        }
 
         public virtual void Initialize() { }
 

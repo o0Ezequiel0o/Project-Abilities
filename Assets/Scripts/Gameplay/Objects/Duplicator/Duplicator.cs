@@ -33,6 +33,8 @@ namespace Zeke.Items
 
         private int cost = 0;
 
+        private Run run;
+        private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
 
         private UIWindow windowInstance;
@@ -41,8 +43,10 @@ namespace Zeke.Items
         private readonly Run.PauseID pauseID = new Run.PauseID();
 
         [Inject]
-        public void Construct(RunItemRegistry itemRegistry)
+        public void Construct(Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
         {
+            this.run = run;
+            this.screenCanvas = screenCanvas;
             this.itemRegistry = itemRegistry;
         }
 
@@ -85,9 +89,9 @@ namespace Zeke.Items
 
         private void CreateMenu(GameObject source)
         {
-            Run.Instance.Pause(pauseID);
+            run.Pause(pauseID);
 
-            windowInstance = Instantiate(duplicatorWindow, Run.Instance.ScreenCanvas.transform);
+            windowInstance = Instantiate(duplicatorWindow, screenCanvas.Root);
 
             LoadCostPanelData();
             LoadRewardPanelData();
@@ -169,8 +173,7 @@ namespace Zeke.Items
         {
             //cache this somehow and then update it for optimization
             Destroy(windowInstance.gameObject);
-
-            Run.Instance.Unpause(pauseID);
+            run.Unpause(pauseID);
         }
     }
 }

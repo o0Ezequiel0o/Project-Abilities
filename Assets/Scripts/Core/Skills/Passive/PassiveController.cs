@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using VContainer;
 using Zeke.UpgradeSystem;
 
 public class PassiveController : MonoBehaviour, IUpgradable
@@ -10,13 +11,23 @@ public class PassiveController : MonoBehaviour, IUpgradable
 
     private readonly List<IPassive> passives = new List<IPassive>();
 
+    private IObjectResolver resolver;
+
+    [Inject]
+    public void Construct(IObjectResolver resolver)
+    {
+        this.resolver = resolver;
+    }
+
     public void AddPassive(PassiveData passiveData)
     {
         if (HasPassive(passiveData)) return;
 
         IPassive passive = passiveData.CreatePassive(gameObject, this);
 
+        passive.Inject(resolver);
         passive.Initialize();
+
         passives.Add(passive);
     }
 
@@ -56,7 +67,7 @@ public class PassiveController : MonoBehaviour, IUpgradable
         }
     }
 
-    private void Awake()
+    private void Start()
     {
         for (int i = 0; i < setPassives.Count; i++)
         {

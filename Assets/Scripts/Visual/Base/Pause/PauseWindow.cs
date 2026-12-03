@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 using Zeke.UI;
 
 [RequireComponent(typeof(UIWindow))]
@@ -8,9 +9,25 @@ public class PauseWindow : MonoBehaviour
 
     private readonly Run.PauseID pauseID = new Run.PauseID();
 
+    private Run run;
+
+    [Inject]
+    public void Construct(Run run)
+    {
+        this.run = run;
+    }
+
     private void Reset()
     {
         uiWindow = GetComponent<UIWindow>();
+    }
+
+    private void Start()
+    {
+        if (!run.IsPaused && uiWindow.IsVisible)
+        {
+            run.Pause(pauseID);
+        }
     }
 
     private void OnEnable()
@@ -27,13 +44,13 @@ public class PauseWindow : MonoBehaviour
 
     private void OnWindowOpened(UIWindow _)
     {
-        if (Run.IsNull) return;
-        Run.Instance.Pause(pauseID);
+        if (run == null) return;
+        run.Pause(pauseID);
     }
 
     private void OnWindowClosed(UIWindow _)
     {
-        if (Run.IsNull) return;
-        Run.Instance.Unpause(pauseID);
+        if (run == null) return;
+        run.Unpause(pauseID);
     }
 }

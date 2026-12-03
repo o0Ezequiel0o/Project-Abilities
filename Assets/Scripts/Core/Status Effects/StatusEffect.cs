@@ -1,3 +1,5 @@
+using VContainer;
+
 namespace Zeke.StatusEffects
 {
     public abstract class StatusEffect
@@ -5,6 +7,11 @@ namespace Zeke.StatusEffects
         public abstract StatusEffectData Data { get; }
 
         public int stacks;
+
+        public virtual void Inject(IObjectResolver resolver)
+        {
+            resolver.Inject(this);
+        }
 
         public virtual void ApplyOverride(StatusEffectData @override) { }
 
