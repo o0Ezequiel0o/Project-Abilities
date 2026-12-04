@@ -8,33 +8,41 @@ public class MoneyScreenLoader : MonoBehaviour
 {
     [SerializeField] private UIWindow window;
 
-    private MoneyHandler moneyHandler;
-
-    private Run run;
+    private IPlayerProvider playerProvider;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(IPlayerProvider playerProvider)
     {
-        this.run = run;
-        run.OnPlayerAdded += OnPlayerAdded;
+        this.playerProvider = playerProvider;
     }
 
-    private void OnPlayerAdded(Player newPlayer)
+    private void Start()
     {
-        run.OnPlayerAdded -= OnPlayerAdded;
+        playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
-        bool playerHasRequiredComponents = newPlayer.TryGetComponent(out moneyHandler);
+        if (playerProvider.LocalPlayer != null)
+        {
+            UpdateInterface(playerProvider.LocalPlayer);
+        }
+    }
 
-        if (!playerHasRequiredComponents) return;
+    private void UpdateInterface(LocalPlayer newPlayer)
+    {
+        MoneyHandler handler = newPlayer.GetComponent<MoneyHandler>();
 
-        moneyHandler.onUsedMoney.Subscribe(UpdateMoney);
-        moneyHandler.onReceivedMoney.Subscribe(UpdateMoney);
+        handler.onUsedMoney.Subscribe(UpdateMoney);
+        handler.onReceivedMoney.Subscribe(UpdateMoney);
 
-        UpdateMoney(moneyHandler.Money);
+        UpdateMoney(handler.Money);
+    }
+
+    private void UpdateMoney(MoneyHandler.MoneyUpdateEvent moneyUpdate)
+    {
+        UpdateMoney(moneyUpdate.money);
     }
 
     private void UpdateMoney(int money)
     {
-        window.TryGetElement<TextMeshProUGUI>("Money").text = $"$ {moneyHandler.Money}";
+        window.TryGetElement<TextMeshProUGUI>("Money").text = $"$ {money}";
     }
 }

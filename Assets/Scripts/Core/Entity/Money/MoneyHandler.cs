@@ -10,33 +10,51 @@ namespace Zeke.Entities
 
         public int Money { get; private set; }
 
-        public readonly OrderedAction<int> onReceiveMoney = new OrderedAction<int>();
-        public readonly OrderedAction<int> onReceivedMoney = new OrderedAction<int>();
+        public readonly OrderedAction<MoneyUpdateEvent> onReceiveMoney = new OrderedAction<MoneyUpdateEvent>();
+        public readonly OrderedAction<MoneyUpdateEvent> onReceivedMoney = new OrderedAction<MoneyUpdateEvent>();
 
-        public readonly OrderedAction<int> onUsedMoney = new OrderedAction<int>();
+        public readonly OrderedAction<MoneyUpdateEvent> onUsedMoney = new OrderedAction<MoneyUpdateEvent>();
 
-        public void GiveMoney(int money)
+        public void GiveMoney(int change)
         {
-            int oldMoney = money;
+            int rawChange = Mathf.Max(0, change);
 
-            money = Mathf.FloorToInt(money * GoldMultiplier.Value);
+            change = Mathf.FloorToInt(rawChange * GoldMultiplier.Value);
 
-            if (oldMoney > 0 && money <= 0 && GoldMultiplier.Value > 0f)
+            if (rawChange > 0 && change <= 0 && GoldMultiplier.Value > 0f)
             {
-                money = 1;
+                change = 1;
             }
 
-            onReceiveMoney?.Invoke(money);
+            onReceiveMoney?.Invoke(new MoneyUpdateEvent(Money, change, rawChange));
 
-            Money += Mathf.FloorToInt(money * GoldMultiplier.Value);
+            Money += change;
 
-            onReceivedMoney?.Invoke(money);
+            onReceivedMoney?.Invoke(new MoneyUpdateEvent(Money, change, rawChange));
         }
 
-        public void UseMoney(int money)
+        public void UseMoney(int change)
         {
-            Money = Mathf.Max(Money - money, 0);
-            onUsedMoney?.Invoke(money);
+            int previousMoney = Money;
+            Money = Mathf.Max(Money - change, 0);
+
+            int changed = Money - previousMoney;
+
+            onUsedMoney?.Invoke(new MoneyUpdateEvent(Money, changed, changed));
+        }
+
+        public readonly struct MoneyUpdateEvent
+        {
+            public readonly int money;
+            public readonly int changed;
+            public readonly int rawChanged;
+
+            public MoneyUpdateEvent(int money, int changed, int rawChanged)
+            {
+                this.money = money;
+                this.changed = changed;
+                this.rawChanged = rawChanged;
+            }
         }
     }
 }

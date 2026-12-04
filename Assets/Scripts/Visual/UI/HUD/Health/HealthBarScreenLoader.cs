@@ -11,13 +11,12 @@ public class HealthBarScreenLoader : MonoBehaviour
     private ScreenHealthBar healthBar;
     private Damageable damageable;
 
-    private Run run;
+    private IPlayerProvider playerProvider;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(IPlayerProvider playerProvider)
     {
-        this.run = run;
-        run.OnPlayerAdded += OnPlayerAdded;
+        this.playerProvider = playerProvider;
     }
 
     private void Awake()
@@ -25,14 +24,19 @@ public class HealthBarScreenLoader : MonoBehaviour
         healthBar = window.TryGetElement<ScreenHealthBar>("Health Bar");
     }
 
-    private void OnPlayerAdded(Player newPlayer)
+    private void Start()
     {
-        run.OnPlayerAdded -= OnPlayerAdded;
+        playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
-        bool playerHasRequiredComponents = newPlayer.TryGetComponent(out damageable);
+        if (playerProvider.LocalPlayer != null)
+        {
+            UpdateInterface(playerProvider.LocalPlayer);
+        }
+    }
 
-        if (!playerHasRequiredComponents) return;
-
+    private void UpdateInterface(LocalPlayer localPlayer)
+    {
+        localPlayer.TryGetComponent(out damageable);
         damageable.OnAnyHealthUpdate += UpdateBar;
 
         UpdateBar();

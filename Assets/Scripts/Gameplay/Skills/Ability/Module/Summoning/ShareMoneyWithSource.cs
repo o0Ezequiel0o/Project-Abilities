@@ -1,11 +1,14 @@
+using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Entities;
+using System;
 
 namespace Zeke.Abilities.Modules.Summoning
 {
     public class ShareMoneyWithSource : SummonModule
     {
         private readonly ShareMoneyWithSourceData data;
+        private readonly Dictionary<GameObject, Action<MoneyHandler.MoneyUpdateEvent>> callbacks = new();
 
         public ShareMoneyWithSource(ShareMoneyWithSourceData data)
         {
@@ -16,15 +19,31 @@ namespace Zeke.Abilities.Modules.Summoning
         {
             if (summon.TryGetComponent(out MoneyHandler summonMoneyHandler) && source.TryGetComponent(out MoneyHandler sourceMoneyHandler))
             {
-                summonMoneyHandler.onReceiveMoney.Subscribe(sourceMoneyHandler.GiveMoney);
+                void Callback(MoneyHandler.MoneyUpdateEvent @event)
+                {
+                    int amountToShare = Mathf.FloorToInt(@event.rawChanged);
+
+                    if (amountToShare > 0)
+                    {
+                        sourceMoneyHandler.GiveMoney(amountToShare);
+                    }
+                }
+
+                callbacks[summon] = Callback;
+                summonMoneyHandler.onReceiveMoney.Subscribe(Callback);
             }
         }
 
         public override void OnDestroy(GameObject summon, GameObject source)
         {
-            if (summon.TryGetComponent(out MoneyHandler summonMoneyHandler) && source.TryGetComponent(out MoneyHandler sourceMoneyHandler))
+            if (callbacks.TryGetValue(summon, out var callback))
             {
-                summonMoneyHandler.onReceiveMoney.Unsubscribe(sourceMoneyHandler.GiveMoney);
+                if (summon != null && summon.TryGetComponent(out MoneyHandler summonMoneyHandler))
+                {
+                    summonMoneyHandler.onReceiveMoney.Unsubscribe(callback);
+                }
+
+                callbacks.Remove(summon);
             }
         }
     }

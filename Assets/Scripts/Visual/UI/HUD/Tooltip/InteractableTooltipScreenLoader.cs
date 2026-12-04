@@ -12,19 +12,26 @@ namespace Zeke.InteractionSystem.UI
 
         private InteractionHandler interactionHandler;
 
-        private Run run;
+        private IPlayerProvider playerProvider;
 
         [Inject]
-        public void Construct(Run run)
+        public void Construct(IPlayerProvider playerProvider)
         {
-            this.run = run;
-            run.OnPlayerAdded += OnPlayerAdded;
+            this.playerProvider = playerProvider;
         }
 
-        private void OnPlayerAdded(Player newPlayer)
+        private void Start()
         {
-            run.OnPlayerAdded -= OnPlayerAdded;
+            playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
+            if (playerProvider.LocalPlayer != null)
+            {
+                UpdateInterface(playerProvider.LocalPlayer);
+            }
+        }
+
+        private void UpdateInterface(LocalPlayer newPlayer)
+        {
             bool playerHasRequiredComponents = newPlayer.TryGetComponent(out interactionHandler);
 
             if (!playerHasRequiredComponents) return;
@@ -33,7 +40,7 @@ namespace Zeke.InteractionSystem.UI
             interactionHandler.OnInteractableUnselected += OnInteractableUnselected;
         }
 
-        public void OnInteractableSelected(GameObject interactable)
+        private void OnInteractableSelected(GameObject interactable)
         {
             if (interactable.TryGetComponent(out IInteractableTooltipRenderer renderer))
             {
@@ -46,7 +53,7 @@ namespace Zeke.InteractionSystem.UI
             }
         }
 
-        public void OnInteractableUnselected(GameObject interactable)
+        private void OnInteractableUnselected(GameObject interactable)
         {
             window.SetGraphicVisibility(false);
         }

@@ -22,15 +22,15 @@ namespace Zeke.Projectiles
         private float anglePerFireball;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
-        private readonly GameObjectPool<FireBallProjectile> fireballsPool = new GameObjectPool<FireBallProjectile>();
-        private readonly HashSet<Projectile> activeFireballs = new HashSet<Projectile>();
 
         private TeamManager teamManager;
+        private ProjectilePool projectilePool;
 
         [Inject]
-        public void Construct(TeamManager teamManager)
+        public void Construct(TeamManager teamManager, ProjectilePool projectilePool)
         {
             this.teamManager = teamManager;
+            this.projectilePool = projectilePool;
         }
 
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float damageRadius, int fireballsAmount, GameObject source, Teams team)
@@ -61,11 +61,6 @@ namespace Zeke.Projectiles
         protected override void OnMaxDistanceReached()
         {
             Explode();
-        }
-
-        protected override void OnDestroy()
-        {
-            fireballsPool.Clear();
         }
 
         private void Explode()
@@ -107,41 +102,15 @@ namespace Zeke.Projectiles
         {
             for (int i = 0; i < fireballsAmount; i++)
             {
-                FireBallProjectile fireball = GetNewFireballProjectile();
+                FireBallProjectile fireball = projectilePool.Get(fireballsPrefab);
 
                 float theta = (i + 1) * anglePerFireball * Mathf.PI / 180;
                 Vector2 direction = new Vector2(Mathf.Cos(theta), Mathf.Sin(theta));
 
                 DamageData fireballProjectileDamageData = new DamageData(Damage * 5f, armorPenetration, procCoefficient);
                 fireball.Launch(TipPosition, Speed * .5f, direction, MaxRange * .5f, fireballProjectileDamageData, damageRadius * .5f, SourceUser, Team);
-                fireball.OnDespawn.AddListener(RemoveFromActiveFireballs);
-                activeFireballs.Add(fireball);
 
                 fireball.gameObject.SetActive(true);
-            }
-        }
-
-        private FireBallProjectile GetNewFireballProjectile()
-        {
-            FireBallProjectile fireball = fireballsPool.Get();
-
-            if (fireball == null)
-            {
-                fireball = Instantiate(fireballsPrefab);
-                fireballsPool.Add(fireball);
-            }
-
-            return fireball;
-        }
-
-        private void RemoveFromActiveFireballs(Projectile projectile)
-        {
-            projectile.OnDespawn.RemoveListener(RemoveFromActiveFireballs);
-            activeFireballs.Remove(projectile);
-
-            if (activeFireballs.Count <= 0)
-            {
-                InvokePoolableReady();
             }
         }
     }

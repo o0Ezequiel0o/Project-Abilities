@@ -75,13 +75,14 @@ namespace Zeke.TeamSystem
 
         public GameObject GetRandomEnemy(GameObject obj)
         {
-            entitiesWithTeam.TryGetValue(obj, out TeamIdentifier identifier);
-
-            List<GameObject> enemies = GetEnemies(identifier);
+            Teams team = GetTeam(obj);
+            List<GameObject> enemies = GetEnemies(team);
 
             int randomRoll = UnityEngine.Random.Range(0, enemies.Count);
 
-            if (identifier.Team == Teams.IgnoreTeam)
+            if (enemies.Count == 0) return null;
+
+            if (team == Teams.IgnoreTeam)
             {
                 if (enemies.Count <= 1) return null;
 
@@ -96,51 +97,64 @@ namespace Zeke.TeamSystem
                         return enemies[randomRoll - 1];
                     }
                 }
-
-                return enemies[randomRoll];
-            }
-            else if (enemies.Count > 0)
-            {
-                return enemies[randomRoll];
             }
 
-            return null;
+            return enemies[randomRoll];
         }
 
-        public List<GameObject> GetEnemies(TeamIdentifier identifier)
+        public List<GameObject> GetEnemies(Teams team)
         {
-            if (identifier != null) return targeteables[identifier.Team];
-            return targeteables[Teams.IgnoreTeam];
+            return targeteables[team];
         }
 
         public List<GameObject> GetEnemies(GameObject obj)
         {
-            if (entitiesWithTeam.TryGetValue(obj, out TeamIdentifier identifier))
-            {
-                return targeteables[identifier.Team];
-            }
-
-            return targeteables[Teams.IgnoreTeam];
+            return targeteables[GetTeam(obj)];
         }
 
         public bool IsEnemy(GameObject obj1, GameObject obj2)
         {
-            return !IsAlly(obj1, obj2);
+            if (obj1 == null || obj2 == null)
+            {
+                return false;
+            }
+
+            if (!entitiesWithTeam.TryGetValue(obj1, out TeamIdentifier id1) || !entitiesWithTeam.TryGetValue(obj2, out TeamIdentifier id2))
+            {
+                return false;
+            }
+
+            if (id1.Team == Teams.IgnoreTeam || id2.Team == Teams.IgnoreTeam)
+            {
+                return obj1 != obj2;
+            }
+
+            return id1.Team != id2.Team;
         }
 
-        public bool IsEnemy(Teams team, GameObject obj1)
-        {
-            return !IsAlly(obj1, team);
-        }
+        public bool IsEnemy(Teams team, GameObject obj1) => IsEnemy(obj1, team);
 
         public bool IsEnemy(GameObject obj1, Teams team)
         {
-            return !IsAlly(obj1, team);
+            if (obj1 == null || !entitiesWithTeam.TryGetValue(obj1, out TeamIdentifier id1))
+            {
+                return false;
+            }
+
+            if (id1.Team == Teams.IgnoreTeam || team == Teams.IgnoreTeam)
+            {
+                return true;
+            }
+
+            return id1.Team != team;
         }
 
         public bool IsAlly(GameObject obj1, GameObject obj2)
         {
-            if (obj1 == null || obj2 == null) return false;
+            if (obj1 == null || obj2 == null)
+            {
+                return false;
+            }
 
             if (entitiesWithTeam.TryGetValue(obj1, out TeamIdentifier sourceTeam) && entitiesWithTeam.TryGetValue(obj2, out TeamIdentifier receiverTeam))
             {
@@ -148,22 +162,21 @@ namespace Zeke.TeamSystem
                 {
                     return false;
                 }
-                if (sourceTeam.Team == receiverTeam.Team)
-                {
-                    return true;
-                }
+
+                return sourceTeam.Team == receiverTeam.Team;
             }
+
             return false;
         }
 
-        public bool IsAlly(Teams team, GameObject obj1)
-        {
-            return IsAlly(obj1, team);
-        }
+        public bool IsAlly(Teams team, GameObject obj1) => IsAlly(obj1, team);
 
         public bool IsAlly(GameObject obj1, Teams team)
         {
-            if (obj1 == null || team == Teams.IgnoreTeam) return false;
+            if (obj1 == null || team == Teams.IgnoreTeam)
+            {
+                return false;
+            }
 
             if (entitiesWithTeam.TryGetValue(obj1, out TeamIdentifier sourceTeam))
             {
@@ -171,10 +184,8 @@ namespace Zeke.TeamSystem
                 {
                     return false;
                 }
-                if (sourceTeam.Team == team)
-                {
-                    return true;
-                }
+
+                return sourceTeam.Team == team;
             }
 
             return false;

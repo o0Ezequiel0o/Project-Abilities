@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.EventSystem;
+using UnityEngine.SceneManagement;
 
 public class RunLevelHandler : MonoBehaviour
 {
@@ -59,7 +60,7 @@ public class RunLevelHandler : MonoBehaviour
         if (level == null) return;
 
         DestroyNonPlayerSpawnables();
-        Destroy(level.gameObject);
+        CurrentLevel.Scene.Unload();
 
         CurrentLevel = null;
         CurrentLevelInstance = null;
@@ -70,13 +71,25 @@ public class RunLevelHandler : MonoBehaviour
     private void LoadLevel(GameLevel level)
     {
         GlobalEventBus.Invoke(new LevelLoadEvent(level));
+        level.Scene.LoadAsync(LoadSceneMode.Additive, (scene) => OnLevelLoaded(scene, level));
+    }
 
-        CurrentLevelInstance = level.CreateInstance();
+    private void OnLevelLoaded(Scene scene, GameLevel level)
+    {
+        GameObject[] root = scene.GetRootGameObjects();
+
+        for (int i = 0; i < root.Length; i++)
+        {
+            CurrentLevelInstance = root[i].GetComponentInChildren<GameLevelInstance>();
+            if (CurrentLevelInstance != null) break;
+        }
+
+        if (CurrentLevelInstance == null)
+        {
+            throw new System.Exception($"'{scene.name}' is loaded as a level, but does not implement '{nameof(GameLevelInstance)}'.");
+        }
+
         CurrentLevel = level;
-
-        //use scene loaded callack when turned into a scene
-
-        //call levelLoaded and all that from children or add a callback to LoadScene();
 
         GlobalEventBus.Invoke(new LevelLoadedEvent(CurrentLevelInstance, CurrentLevel));
         GlobalEventBus.Invoke(new LevelStartEvent());
@@ -88,7 +101,7 @@ public class RunLevelHandler : MonoBehaviour
 
         for (int i = 0; i < entitiesInLevelCopy.Count; i++)
         {
-            if (!entitiesInLevelCopy[i].TryGetComponent(out Player _))
+            if (!entitiesInLevelCopy[i].TryGetComponent(out LocalPlayer _))
             {
                 Destroy(entitiesInLevelCopy[i]);
             }  

@@ -132,7 +132,7 @@ public class DebugEnemyViewer : MonoBehaviour
     {
         if (currentObj == null) return;
 
-        Player player = currentObj.GetComponent<Player>();
+        LocalPlayer player = currentObj.GetComponent<LocalPlayer>();
         EntityAim entityAim = currentObj.GetComponent<EntityAim>();
         Damageable damageable = currentObj.GetComponent<Damageable>();
         EntityMove entityMove = currentObj.GetComponent<EntityMove>();

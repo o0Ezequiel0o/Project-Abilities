@@ -20,12 +20,12 @@ public class MapSpawnpoint : Spawnpoint
 
     private Node selectedNode = null;
 
-    private Run run;
+    private IPlayerProvider playerProvider;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(IPlayerProvider playerProvider)
     {
-        this.run = run;
+        this.playerProvider = playerProvider;
     }
 
     private void Awake()
@@ -123,16 +123,7 @@ public class MapSpawnpoint : Spawnpoint
 
     private bool InPlayerRange(Node node, float sqrMinDistance)
     {
-        for (int i = 0; i < run.Players.Count; i++)
-        {
-            float sqrDist = (node.position - (Vector2)run.Players[i].transform.position).sqrMagnitude;
-
-            if (sqrDist < sqrMinDistance)
-            {
-                return true;
-            }
-        }
-
-        return false;
+        if (playerProvider.LocalPlayer == null) return false;
+        return (node.position - (Vector2)playerProvider.LocalPlayer.transform.position).sqrMagnitude < sqrMinDistance;
     }
 }

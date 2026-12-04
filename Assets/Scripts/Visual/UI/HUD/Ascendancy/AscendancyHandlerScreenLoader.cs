@@ -29,24 +29,28 @@ namespace Zeke.Abilities.Ascendancy
         private bool interactionEnabled = true;
 
         private IObjectResolver resolver;
-        private Run run;
+        private IPlayerProvider playerProvider;
 
         [Inject]
-        public void Construct(IObjectResolver resolver, Run run)
+        public void Construct(IObjectResolver resolver, IPlayerProvider playerProvider)
         {
             this.resolver = resolver;
-            this.run = run;
-            run.OnPlayerAdded += OnPlayerAdded;
+            this.playerProvider = playerProvider;
         }
 
-        private void OnPlayerAdded(Player newPlayer)
+        private void Start()
         {
-            run.OnPlayerAdded -= OnPlayerAdded;
+            playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
-            bool playerHasRequiredComponents = newPlayer.TryGetComponent(out ascendancyHandler);
+            if (playerProvider.LocalPlayer != null)
+            {
+                UpdateInterface(playerProvider.LocalPlayer);
+            }
+        }
 
-            if (!playerHasRequiredComponents) return;
-
+        private void UpdateInterface(LocalPlayer localPlayer)
+        {
+            ascendancyHandler = localPlayer.GetComponent<AscendancyHandler>();
             ascendancyHandler.OnAscendancyReady += OnAscendancyReady;
         }
 
@@ -156,8 +160,20 @@ namespace Zeke.Abilities.Ascendancy
 
             interactionEnabled = false;
 
-            ascendancyHandler.ApplyAscension(key, option);
+            if (ascendancyHandler != null)
+            {
+                ascendancyHandler.ApplyAscension(key, option);
+                PlaySpawnedOptionsAnimations(selectedWindow);
+                ascendancyHandler.CheckForReadyAscendancies();
+            }
+            else
+            {
+                PlaySpawnedOptionsAnimations(null);
+            }
+        }
 
+        private void PlaySpawnedOptionsAnimations(UIWindow selectedWindow)
+        {
             for (int i = 0; i < spawnedOptionWindows.Count; i++)
             {
                 UIWindow window = spawnedOptionWindows[i];
@@ -177,8 +193,6 @@ namespace Zeke.Abilities.Ascendancy
                     PlayOptionDisappearAnimation(window.gameObject);
                 }
             }
-
-            ascendancyHandler.CheckForReadyAscendancies();
         }
 
         private void PlayOptionAppearAnimation(GameObject window, float delay)

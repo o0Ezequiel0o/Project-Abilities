@@ -15,12 +15,30 @@ namespace Zeke.UpgradeSystem
         public int ExperienceRequired => experienceRequired;
 
         public readonly OrderedAction<LevelUpInfo> onLevelUp = new OrderedAction<LevelUpInfo>();
-        public readonly OrderedAction<int> onReceiveExperience = new OrderedAction<int>();
+        public readonly OrderedAction<ExperienceUpdate> onReceiveExperience = new OrderedAction<ExperienceUpdate>();
+        public readonly OrderedAction<ExperienceUpdate> onReceivedExperience = new OrderedAction<ExperienceUpdate>();
 
         private int experience = 0;
         private int experienceRequired = 0;
 
         private IUpgradable[] upgradableComponents;
+
+        public readonly struct ExperienceUpdate
+        {
+            public readonly int change;
+            public readonly int rawChanged;
+
+            public readonly int experience;
+            public readonly int experienceRequired;
+
+            public ExperienceUpdate(int changed, int rawChanged, int experience, int experienceRequired)
+            {
+                this.change = changed;
+                this.rawChanged = rawChanged;
+                this.experience = experience;
+                this.experienceRequired = experienceRequired;
+            }
+        }
 
         public readonly struct LevelUpInfo
         {
@@ -39,9 +57,16 @@ namespace Zeke.UpgradeSystem
 
         public void GiveExperience(int experienceGained)
         {
-            int experienceReceived = Mathf.FloorToInt(experienceGained * ExperienceMultiplier.Value);
+            int rawChanged = Mathf.Max(0, experienceGained);
+            int experienceReceived = Mathf.FloorToInt(rawChanged * ExperienceMultiplier.Value);
+
+            if (experienceReceived <= 0 && rawChanged > 0 && ExperienceMultiplier.Value > 0)
+            {
+                experienceReceived = 1;
+            }
+
             experience += experienceReceived;
-            onReceiveExperience?.Invoke(experienceReceived);
+            onReceiveExperience?.Invoke(new ExperienceUpdate(experienceReceived, rawChanged, experience, experienceRequired));
 
             int levelsToGain = CalculateLevelsToGain();
 
@@ -50,6 +75,8 @@ namespace Zeke.UpgradeSystem
                 experience -= CalculateExperienceForLevels(levelsToGain);
                 IncreaseLevel(levelsToGain);
             }
+
+            onReceivedExperience?.Invoke(new ExperienceUpdate(experienceReceived, rawChanged, experience, experienceRequired));
         }
 
         private int CalculateLevelsToGain()
@@ -78,7 +105,9 @@ namespace Zeke.UpgradeSystem
             CalculateNextLevelExperience();
             UpgradeComponents(levels);
 
-            onLevelUp?.Invoke(new LevelUpInfo(Level - levels, Level, levels));
+            int previousLevel = Level - levels;
+
+            onLevelUp?.Invoke(new LevelUpInfo(previousLevel, Level, levels));
         }
 
         private void Awake()

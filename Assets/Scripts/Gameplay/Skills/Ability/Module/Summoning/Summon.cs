@@ -82,7 +82,9 @@ namespace Zeke.Abilities.Modules.Summoning
         private void SpawnSummon(Vector3 position, Quaternion rotation)
         {
             if (data.FixedRotation) rotation = Quaternion.identity;
-            GameObject summonInstance = resolver.Instantiate(data.Summon, position, rotation);
+
+            InstantiateParameters instantiateParams = new InstantiateParameters() { worldSpace = true, scene = source.scene };
+            GameObject summonInstance = resolver.Instantiate(data.Summon, position, rotation, instantiateParams);
 
             for (int i = 0; i < modules.Count; i++)
             {

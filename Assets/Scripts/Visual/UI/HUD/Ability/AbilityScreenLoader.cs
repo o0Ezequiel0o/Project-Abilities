@@ -10,43 +10,43 @@ namespace Zeke.Abilities.UI
 
         private AbilityController abilityController;
 
-        private bool playerHasRequiredComponents = false;
-
-        private Run run;
+        private IPlayerProvider playerProvider;
 
         [Inject]
-        public void Construct(Run run)
+        public void Construct(IPlayerProvider playerProvider)
         {
-            this.run = run;
-            run.OnPlayerAdded += OnPlayerAdded;
+            this.playerProvider = playerProvider;;
         }
 
-        private void OnPlayerAdded(Player newPlayer)
+        private void Start()
         {
-            run.OnPlayerAdded -= OnPlayerAdded;
+            playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
-            playerHasRequiredComponents = newPlayer.TryGetComponent(out abilityController);
+            if (playerProvider.LocalPlayer != null)
+            {
+                UpdateInterface(playerProvider.LocalPlayer);
+            }
+        }
 
-            if (!playerHasRequiredComponents) return;
+        private void UpdateInterface(LocalPlayer localPlayer)
+        {
+            localPlayer.TryGetComponent(out abilityController);
+
+            if (abilityController != null)
+            {
+                window.LoadData(abilityController.AbilityTypeSlots);
+            }
 
             SubscribeToEvents();
             LoadInterfaceData();
         }
 
-        private void Start()
+        private void Update()
         {
             if (abilityController != null)
             {
-                window.LoadData(abilityController.AbilityTypeSlots);
-            }
-        }
-
-        private void Update()
-        {
-            if (playerHasRequiredComponents)
-            {
                 UpdateSkillsInterface();
-            }
+            }    
         }
 
         private void SubscribeToEvents()

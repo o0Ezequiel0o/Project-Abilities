@@ -6,50 +6,21 @@ using Zeke.EventSystem;
 public class Run : MonoBehaviour
 {
     [Header("Dependency")]
-    [SerializeField] private Camera mainCamera;
-
-    [Header("Dependency")]
     [SerializeField] private GameDifficulty difficulty;
-
-    [Header("Framerate")]
-    [SerializeField, Min(1)] private float minCodeFrameRate = 60;
 
     public int Level { get; set; } = 0;
     public float Difficulty { get; set; } = 0f;
     public float CostMultiplier { get; set; } = 1f;
 
-    public IReadOnlyList<Player> Players => players;
-
-    public Player RandomPlayer
-    {
-        get
-        {
-            if (players.Count <= 0) return null;
-            else
-            {
-                return players[UnityEngine.Random.Range(0, players.Count)];
-            }
-        }
-    }
-
     public event Action OnPause;
     public event Action OnResume;
-
-    public event Action<Player> OnPlayerSpawned;
-
-    public event Action<Player> OnPlayerAdded;
-    public event Action<Player> OnPlayerRemoved;
 
     public bool IsPaused => pauseIDs.Count > 0;
     public float RunTimer { get; private set; }
 
-    public Camera MainCamera => mainCamera;
-
     private float difficultyRamp = 0f;
 
     private int currentID = int.MinValue;
-
-    private readonly List<Player> players = new List<Player>();
 
     private readonly List<GameSpeedModifier> timeScaleModifiers = new List<GameSpeedModifier>();
     private readonly HashSet<PauseID> pauseIDs = new HashSet<PauseID>();
@@ -64,26 +35,6 @@ public class Run : MonoBehaviour
         {
             Modifier = modifier;
         }
-    }
-
-    public void PlayerSpawned(Player player)
-    {
-        OnPlayerSpawned?.Invoke(player);
-    }
-
-    public void AddPlayer(Player player)
-    {
-        if (!players.Contains(player))
-        {
-            players.Add(player);
-            OnPlayerAdded?.Invoke(player);
-        }
-    }
-
-    public void RemovePlayer(Player player)
-    {
-        players.Remove(player);
-        OnPlayerRemoved?.Invoke(player);
     }
 
     public int GetUniqueID()
@@ -168,7 +119,6 @@ public class Run : MonoBehaviour
     private void Awake()
     {
         Level = 0;
-        Time.maximumDeltaTime = 1f / minCodeFrameRate;
 
         ResetValuesToDefault();
 

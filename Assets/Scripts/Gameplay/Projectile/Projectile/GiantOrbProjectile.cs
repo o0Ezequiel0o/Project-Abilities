@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
-using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
@@ -21,8 +20,6 @@ namespace Zeke.Projectiles
         [SerializeField] private LayerMask findTargetLayer;
         [SerializeField] private LayerMask findTargetBlockLayer;
 
-        private readonly GameObjectPool<HomingOrbProjectile> homingOrbs = new GameObjectPool<HomingOrbProjectile>();
-
         private float homingOrbSpeed = 0f;
         private float homingOrbDamage = 0f;
         private float homingOrbRange = 0f;
@@ -33,11 +30,13 @@ namespace Zeke.Projectiles
         private readonly List<RaycastHit2D> closeTargets = new List<RaycastHit2D>();
 
         private TeamManager teamManager;
+        private ProjectilePool projectilePool;
 
         [Inject]
-        public void Construct(TeamManager teamManager)
+        public void Construct(TeamManager teamManager, ProjectilePool projectilePool)
         {
             this.teamManager = teamManager;
+            this.projectilePool = projectilePool;
         }
 
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float smallOrbDamage,
@@ -95,7 +94,7 @@ namespace Zeke.Projectiles
 
         private void FireHomingOrb(Vector2 launchDirection)
         {
-            HomingOrbProjectile homingOrb = homingOrbs.Get(homingOrbPrefab);
+            HomingOrbProjectile homingOrb = projectilePool.Get(homingOrbPrefab);
             Transform target = GetClosestTarget(homingOrb.transform.position, launchDirection);
 
             DamageData homingOrbDamageData = new DamageData(homingOrbDamage, armorPenetration, procCoefficient);
@@ -125,7 +124,6 @@ namespace Zeke.Projectiles
         protected override void OnDestroy()
         {
             base.OnDestroy();
-            homingOrbs.Clear();
         }
     }
 }

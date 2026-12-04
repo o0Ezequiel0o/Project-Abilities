@@ -9,37 +9,41 @@ namespace Zeke.Items.UI
         [SerializeField] private ItemsHUDInterface window;
         [SerializeField] private ItemsMenuInterface menuWindow;
 
-        private ItemHandler itemHandler;
-        private Run run;
+        private IPlayerProvider playerProvider;
 
         [Inject]
-        public void Construct(Run run)
+        public void Construct(IPlayerProvider playerProvider)
         {
-            this.run = run;
-            run.OnPlayerAdded += OnPlayerAdded;
+            this.playerProvider = playerProvider;
         }
 
-        private void OnPlayerAdded(Player newPlayer)
+        private void Start()
         {
-            run.OnPlayerAdded -= OnPlayerAdded;
+            playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
-            bool playerHasRequiredComponents = newPlayer.TryGetComponent(out itemHandler);
+            if (playerProvider.LocalPlayer != null)
+            {
+                UpdateInterface(playerProvider.LocalPlayer);
+            }
+        }
 
-            if (!playerHasRequiredComponents) return;
+        private void UpdateInterface(LocalPlayer newPlayer)
+        {
+            ItemHandler handler = newPlayer.GetComponent<ItemHandler>();
 
-            window.AddMissingItems(itemHandler);
-            SubscribeToEvents();
+            window.AddMissingItems(handler);
+            SubscribeToEvents(handler);
         }
 
         public void SetGraphicVisibility(bool state) => menuWindow.Window.SetGraphicVisibility(state);
         public void ToggleGraphicVisibility() => menuWindow.Window.ToggleGraphicVisibility();
 
-        private void SubscribeToEvents()
+        private void SubscribeToEvents(ItemHandler handler)
         {
-            itemHandler.OnItemAdded += OnItemAdded;
-            itemHandler.OnItemRemoved += OnItemRemoved;
-            itemHandler.OnStacksAdded += UpdateItemStacks;
-            itemHandler.OnStacksRemoved += UpdateItemStacks;
+            handler.OnItemAdded += OnItemAdded;
+            handler.OnItemRemoved += OnItemRemoved;
+            handler.OnStacksAdded += UpdateItemStacks;
+            handler.OnStacksRemoved += UpdateItemStacks;
         }
 
         private void OnItemAdded(ItemData itemData)

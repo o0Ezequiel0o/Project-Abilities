@@ -69,13 +69,13 @@ namespace Zeke.Items
 
                 if (source.TryGetComponent(out LevelHandler sourceLevelHandler))
                 {
-                    levelHandler.onReceiveExperience.Subscribe(sourceLevelHandler.GiveExperience);
+                    //levelHandler.onReceiveExperience.Subscribe(sourceLevelHandler.GiveExperience);
                 }
             }
 
             if (summon.TryGetComponent(out MoneyHandler wallet) && source.TryGetComponent(out MoneyHandler sourceWallet))
             {
-                wallet.onReceiveMoney.Subscribe(sourceWallet.GiveMoney);
+                //wallet.onReceiveMoney.Subscribe(sourceWallet.GiveMoney);
             }
         }
     }

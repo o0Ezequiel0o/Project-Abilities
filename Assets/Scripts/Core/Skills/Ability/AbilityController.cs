@@ -228,6 +228,7 @@ namespace Zeke.Abilities
 
                 IAbility newAbility = newAbilityData.CreateModularAbility(this, spawn, gameObject, replaceAbility.Type);
 
+                newAbility.Inject(resolver);
                 newAbility.Initialize();
 
                 abilityTypeSlot.Abilities[index] = newAbility;

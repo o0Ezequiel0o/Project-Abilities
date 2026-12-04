@@ -1292,6 +1292,7 @@ Transform:
   - {fileID: 1920595092}
   - {fileID: 1330147969}
   - {fileID: 333291324}
+  - {fileID: 1268957251}
   - {fileID: 786529973}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1352,6 +1353,7 @@ MonoBehaviour:
   runLevelHandler: {fileID: 1920595093}
   run: {fileID: 1967376056}
   teamManager: {fileID: 1330147970}
+  playerProvider: {fileID: 1268957252}
   damageableEventPool: {fileID: 1942885371}
   abilityIndicatorPool: {fileID: 403318022}
   statusEffectRendererPool: {fileID: 1438242285}
@@ -2364,6 +2366,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fdbe9d31f432bc4983a02d617dbbb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.UI.UIWindow
+--- !u!1 &1268957250
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1268957251}
+  - component: {fileID: 1268957252}
+  m_Layer: 0
+  m_Name: Player Provider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1268957251
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268957250}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 647422456}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1268957252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1268957250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4565c57c8a9af3e4cad4a2bf2d735cbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Gameplay::PlayerProvider
 --- !u!1 &1287713664
 GameObject:
   m_ObjectHideFlags: 0
@@ -3987,9 +4033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d83ec430b1b34c546a1f531e5c7ea52d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainCamera: {fileID: 519420031}
   difficulty: {fileID: 11400000, guid: 2bcb72fbb37161149a2d082d89bddba8, type: 2}
-  minCodeFrameRate: 50
 --- !u!1001 &2095912789
 PrefabInstance:
   m_ObjectHideFlags: 0

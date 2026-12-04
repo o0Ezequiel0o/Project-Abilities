@@ -9,43 +9,58 @@ namespace Zeke.UpgradeSystem.UI
     {
         [SerializeField] private UIWindow window;
 
-        private LevelHandler levelHandler;
-
-        private Run run;
+        private IPlayerProvider playerProvider;
 
         [Inject]
-        public void Construct(Run run)
+        public void Construct(IPlayerProvider playerProvider)
         {
-            this.run = run;
-            run.OnPlayerAdded += OnPlayerAdded;
+            this.playerProvider = playerProvider;
         }
 
-        private void OnPlayerAdded(Player newPlayer)
+        private void Start()
         {
-            run.OnPlayerAdded -= OnPlayerAdded;
+            playerProvider.OnLocalPlayerSpawned += UpdateInterface;
 
-            bool playerHasRequiredComponents = newPlayer.TryGetComponent(out levelHandler);
-
-            if (!playerHasRequiredComponents) return;
-
-            levelHandler.onReceiveExperience.Subscribe(OnReceiveExperience);
-            levelHandler.onLevelUp.Subscribe(OnLevelUp);
-
-            window.TryGetElement<TextMeshProUGUI>("Level Text").SetText(GetLevelText(levelHandler.Level));
-            window.TryGetElement<StatusBar>("Bar").UpdateBar(levelHandler.Experience / Mathf.Max(float.Epsilon, levelHandler.ExperienceRequired));
+            if (playerProvider.LocalPlayer != null)
+            {
+                UpdateInterface(playerProvider.LocalPlayer);
+            }
         }
 
-        private void OnReceiveExperience(int experience)
+        private void UpdateInterface(LocalPlayer localPlayer)
         {
-            window.TryGetElement<StatusBar>("Bar").UpdateBar((float)levelHandler.Experience / levelHandler.ExperienceRequired);
+            LevelHandler handler = localPlayer.GetComponent<LevelHandler>();
+
+            handler.onReceivedExperience.Subscribe(OnReceivedExperience);
+            handler.onLevelUp.Subscribe(OnLevelUp);
+
+            UpdateLevel(handler.Level);
+            UpdateExperience(handler.Experience, handler.ExperienceRequired);
+
+            window.TryGetElement<TextMeshProUGUI>("Level Text").SetText(GetLevelText(handler.Level));
+            window.TryGetElement<StatusBar>("Bar").UpdateBar(handler.Experience / Mathf.Max(float.Epsilon, handler.ExperienceRequired));
+        }
+
+        private void OnReceivedExperience(LevelHandler.ExperienceUpdate experienceUpdate)
+        {
+            UpdateExperience(experienceUpdate.experience, experienceUpdate.experienceRequired);
         }
 
         private void OnLevelUp(LevelHandler.LevelUpInfo levelUpInfo)
         {
-            window.TryGetElement<TextMeshProUGUI>("Level Text").SetText(GetLevelText(levelHandler.Level));
-            window.TryGetElement<StatusBar>("Bar").UpdateBar((float)levelHandler.Experience / levelHandler.ExperienceRequired);
+            UpdateLevel(levelUpInfo.newLevel);
         }
 
         private string GetLevelText(int level) => $"Level {level}";
+
+        private void UpdateLevel(int level)
+        {
+            window.TryGetElement<TextMeshProUGUI>("Level Text").SetText(GetLevelText(level));
+        }
+
+        private void UpdateExperience(int current, int required)
+        {
+            window.TryGetElement<StatusBar>("Bar").UpdateBar((float)current / required);
+        }
     }
 }

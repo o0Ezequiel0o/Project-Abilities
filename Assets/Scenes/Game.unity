@@ -205,6 +205,7 @@ GameObject:
   m_Component:
   - component: {fileID: 166595236}
   - component: {fileID: 166595237}
+  - component: {fileID: 166595238}
   m_Layer: 0
   m_Name: Settings Loader
   m_TagString: Untagged
@@ -240,6 +241,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Zeke.Core::Zeke.SaveSystem.SettingsLoader
   settingsDatabase: {fileID: 11400000, guid: 23fb2f404b04a5646a32c0512fe0d1b2, type: 2}
+--- !u!114 &166595238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166595235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3697fac8f0bc1ca4db2629d0f9f06f95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::ApplicationSettings
+  minCodeFrameRate: 50
 --- !u!1 &313431446
 GameObject:
   m_ObjectHideFlags: 0

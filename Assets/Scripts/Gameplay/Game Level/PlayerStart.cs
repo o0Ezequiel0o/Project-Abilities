@@ -3,49 +3,42 @@ using VContainer;
 
 public class PlayerStart : MonoBehaviour
 {
-    private Run run;
-
-    private bool subscribed = false;
+    private IPlayerProvider playerProvider;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(IPlayerProvider playerProvider)
     {
-        this.run = run;
-        TrySubscribe();
+        this.playerProvider = playerProvider;
     }
 
     private void Start()
     {
-        Player[] players = FindObjectsByType<Player>(FindObjectsInactive.Include);
+        playerProvider.OnLocalPlayerSpawned += MovePlayerToPoint;
 
-        for (int i = 0; i < players.Length; i++)
+        if (playerProvider.LocalPlayer != null)
         {
-            MovePlayerToPoint(players[i]);
+            MovePlayerToPoint(playerProvider.LocalPlayer);
         }
     }
 
     private void OnEnable()
     {
-        TrySubscribe();
+        if (didStart)
+        {
+            playerProvider.OnLocalPlayerSpawned += MovePlayerToPoint;
+        }
     }
 
     private void OnDisable()
     {
-        if (run == null || !subscribed) return;
-        run.OnPlayerSpawned -= MovePlayerToPoint;
+        if (playerProvider != null)
+        {
+            playerProvider.OnLocalPlayerSpawned -= MovePlayerToPoint;
+        }
     }
 
-    private void MovePlayerToPoint(Player player)
+    private void MovePlayerToPoint(LocalPlayer player)
     {
         player.transform.position = transform.position;
-    }
-
-    private void TrySubscribe()
-    {
-        if (!subscribed && isActiveAndEnabled && run != null)
-        {
-            run.OnPlayerSpawned += MovePlayerToPoint;
-            subscribed = true;
-        }
     }
 }

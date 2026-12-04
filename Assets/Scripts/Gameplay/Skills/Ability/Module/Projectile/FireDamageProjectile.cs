@@ -23,7 +23,7 @@ namespace Zeke.Abilities.Modules.Projectiles
         }
 
         [Inject]
-        public void Construct(IObjectResolver resolver, ProjectilePool projectilePool, TeamManager teamManager)
+        public void Construct(ProjectilePool projectilePool, TeamManager teamManager)
         {
             this.teamManager = teamManager;
             this.projectilePool = projectilePool;

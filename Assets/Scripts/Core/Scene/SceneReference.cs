@@ -52,6 +52,10 @@ namespace Zeke.Scenes
                     op.completed += _ => onLoaded.Invoke(SceneManager.GetSceneByName(Name));
                 }
             }
+            else
+            {
+                onLoaded?.Invoke(scene);
+            }
         }
 
         public void Unload()
@@ -70,6 +74,10 @@ namespace Zeke.Scenes
                 {
                     op.completed += _ => onUnloaded.Invoke();
                 }
+            }
+            else
+            {
+                onUnloaded?.Invoke();
             }
         }
 

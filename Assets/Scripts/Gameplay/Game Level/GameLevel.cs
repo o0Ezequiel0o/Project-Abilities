@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Zeke.Scenes;
 
 [CreateAssetMenu(fileName = "Game Level", menuName = "new Game Level", order = 1)]
 public class GameLevel : ScriptableObject
 {
     [Header("Instance")]
-    [field: SerializeField] public GameLevelInstance Prefab { get; private set; }
+    [field: SerializeField] public SceneReference Scene { get; private set; }
 
     [Header("Progression")]
     [SerializeField] private List<GameLevel> nextLevelPool = new List<GameLevel>();
@@ -22,15 +23,5 @@ public class GameLevel : ScriptableObject
     public string GetNextLevel()
     {
         return nextLevelPool[Random.Range(0, nextLevelPool.Count)].ID;
-    }
-
-    public GameLevelInstance CreateInstance()
-    {
-        return Instantiate(Prefab, Vector3.zero, Quaternion.identity);
-    }
-
-    public GameLevelInstance CreateInstance(Transform parent)
-    {
-        return Instantiate(Prefab, Vector3.zero, Quaternion.identity, parent);
     }
 }

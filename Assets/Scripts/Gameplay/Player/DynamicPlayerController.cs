@@ -90,6 +90,15 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
         run.OnResume += UpdateInputState;
     }
 
+    private void OnDestroy()
+    {
+        if (run != null)
+        {
+            run.OnPause -= UpdateInputState;
+            run.OnResume -= UpdateInputState;
+        }
+    }
+
     private void Update()
     {
         if (!inputEnabled) return;

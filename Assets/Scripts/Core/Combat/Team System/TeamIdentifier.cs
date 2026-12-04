@@ -11,11 +11,18 @@ namespace Zeke.TeamSystem
         public Teams Team => team;
 
         private TeamManager teamManager;
+        private bool registered = false;
 
         [Inject]
         public void Construct(TeamManager teamManager)
         {
             this.teamManager = teamManager;
+
+            if (isActiveAndEnabled)
+            {
+                teamManager.Add(gameObject, this);
+                registered = true;
+            }
         }
 
         public void ChangeTeam(Teams team)
@@ -24,22 +31,22 @@ namespace Zeke.TeamSystem
             this.team = team;
         }
 
-        private void Start()
-        {
-            teamManager.Add(gameObject, this);
-        }
-
         private void OnEnable()
         {
-            if (didStart)
+            if (!registered && teamManager != null)
             {
                 teamManager.Add(gameObject, this);
+                registered = true;
             }
         }
 
         private void OnDisable()
         {
-            teamManager.Remove(gameObject, this);
+            if (registered && teamManager != null)
+            {
+                teamManager.Remove(gameObject, this);
+                registered = false;
+            }
         }
     }
 
