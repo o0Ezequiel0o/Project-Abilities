@@ -1,11 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-using VContainer;
-using Zeke.EventSystem;
 using UnityEngine.SceneManagement;
+using VContainer;
+using VContainer.Unity;
+using Zeke.EventSystem;
 
 public class RunLevelHandler : MonoBehaviour
 {
+    [SerializeField] private LifetimeScope scope;
+
     public GameLevel CurrentLevel { get; private set; }
     public GameLevelInstance CurrentLevelInstance { get; private set; }
 
@@ -76,23 +79,69 @@ public class RunLevelHandler : MonoBehaviour
 
     private void OnLevelLoaded(Scene scene, GameLevel level)
     {
-        GameObject[] root = scene.GetRootGameObjects();
+        if (this == null || !scene.IsValid() || !scene.isLoaded) return;
 
-        for (int i = 0; i < root.Length; i++)
+        GameObject[] rootGameObjects = scene.GetRootGameObjects();
+
+        bool hasChildScope = false;
+
+        bool FinishedBuildingLevel() => hasChildScope && CurrentLevelInstance != null;
+
+        for (int i = 0; i < rootGameObjects.Length; i++)
         {
-            CurrentLevelInstance = root[i].GetComponentInChildren<GameLevelInstance>();
-            if (CurrentLevelInstance != null) break;
+            if (CurrentLevelInstance == null)
+            {
+                CurrentLevelInstance = rootGameObjects[i].GetComponentInChildren<GameLevelInstance>();
+            }
+
+            if (rootGameObjects[i].TryGetComponent(out LifetimeScope childScope))
+            {
+                hasChildScope = true;
+
+                using (LifetimeScope.EnqueueParent(scope))
+                {
+                    childScope.Build();
+                }
+            }
+
+            if (FinishedBuildingLevel())
+            {
+                break;
+            }
         }
 
         if (CurrentLevelInstance == null)
         {
             throw new System.Exception($"'{scene.name}' is loaded as a level, but does not implement '{nameof(GameLevelInstance)}'.");
         }
+        if (!hasChildScope)
+        {
+            throw new System.Exception($"'{scene.name}' does not implement {nameof(LifetimeScope)}");
+        }
 
         CurrentLevel = level;
 
         GlobalEventBus.Invoke(new LevelLoadedEvent(CurrentLevelInstance, CurrentLevel));
         GlobalEventBus.Invoke(new LevelStartEvent());
+    }
+
+    private static void BuildChildScope(Scene scene, LifetimeScope parentScope)
+    {
+        if (parentScope == null) return;
+
+        GameObject[] roots = scene.GetRootGameObjects();
+
+        for (int i = 0; i < roots.Length; i++)
+        {
+            if (roots[i].TryGetComponent(out LifetimeScope childScope))
+            {
+                using (LifetimeScope.EnqueueParent(parentScope))
+                {
+                    childScope.Build();
+                }
+                break;
+            }
+        }
     }
 
     private void DestroyNonPlayerSpawnables()

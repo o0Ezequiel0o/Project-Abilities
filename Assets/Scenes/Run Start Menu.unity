@@ -245,8 +245,8 @@ GameObject:
   - component: {fileID: 91120671}
   - component: {fileID: 91120670}
   - component: {fileID: 91120669}
-  - component: {fileID: 91120672}
   - component: {fileID: 91120673}
+  - component: {fileID: 91120674}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -330,9 +330,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 91120672}
-        m_TargetAssemblyTypeName: Zeke.Scenes.LoadScene, Assembly-CSharp
-        m_MethodName: Load
+      - m_Target: {fileID: 91120674}
+        m_TargetAssemblyTypeName: Zeke.Scenes.LoadSceneOnScope, Zeke.Core
+        m_MethodName: LoadAsyncEvent
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -380,20 +380,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 91120667}
   m_CullTransparentMesh: 1
---- !u!114 &91120672
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 91120667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c250412bb530b41ab1e042ad2444de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Scenes.LoadScene
-  sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
-  loadSceneMode: 1
 --- !u!114 &91120673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,7 +392,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 13b460a7658456d41a285c7d4af3b2f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.UnloadScene
+  executeIn: 0
   sceneReference: {fileID: 11400000, guid: 04e7ada90abc26c409e2b75de52ee723, type: 2}
+--- !u!114 &91120674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 91120667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.LoadSceneOnScope
+  parentMode: 1
+  scope: {fileID: 159399484}
+  executeIn: 0
+  sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
+  loadSceneMode: 1
 --- !u!1 &117879735
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,6 +503,54 @@ MonoBehaviour:
   aoeBar: {fileID: 1626751951}
   effectBar: {fileID: 449094110}
   skillWindowPrefab: {fileID: 6830580980071300890, guid: 61961298e4ae56948894c3a873ed82a3, type: 3}
+--- !u!1 &159399482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 159399483}
+  - component: {fileID: 159399484}
+  m_Layer: 0
+  m_Name: Lifetime Scope
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &159399483
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159399482}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 350.30698, y: -261.9663, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &159399484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159399482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b2c62ac3bcd44fb9e09835581422057, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: VContainer::VContainer.Unity.LifetimeScope
+  parentReference:
+    TypeName: 
+  autoRun: 0
+  autoInjectGameObjects: []
 --- !u!224 &160157775 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1397965188046554239, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
@@ -4412,5 +4464,6 @@ Canvas:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 159399483}
   - {fileID: 1921030201}
   - {fileID: 1451325854}

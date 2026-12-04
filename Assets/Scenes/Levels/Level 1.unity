@@ -210,7 +210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelLifetimeScope
   parentReference:
     TypeName: GameInstanceLifetimeScope
-  autoRun: 1
+  autoRun: 0
   autoInjectGameObjects:
   - {fileID: 6177327904398266571}
   - {fileID: 3111260595225795972}
@@ -346,7 +346,7 @@ GameObject:
   - component: {fileID: 5916916834553976554}
   - component: {fileID: 910372319519370782}
   m_Layer: 0
-  m_Name: Level Scope
+  m_Name: Lifetime Scope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

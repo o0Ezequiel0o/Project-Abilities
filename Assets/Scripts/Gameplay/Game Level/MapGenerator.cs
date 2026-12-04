@@ -44,7 +44,7 @@ public class MapGenerator : MonoBehaviour
         this.resolver = resolver;
     }
 
-    private void Awake()
+    private void Start()
     {
         currentSpawnCredits = spawnCredits;
 

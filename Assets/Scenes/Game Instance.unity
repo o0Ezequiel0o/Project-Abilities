@@ -1307,7 +1307,7 @@ GameObject:
   - component: {fileID: 673986456}
   - component: {fileID: 673986457}
   m_Layer: 0
-  m_Name: Game Instance Scope
+  m_Name: Lifetime Scope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1342,7 +1342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameInstanceLifetimeScope
   parentReference:
     TypeName: GameLifetimeScope
-  autoRun: 1
+  autoRun: 0
   autoInjectGameObjects:
   - {fileID: 1921030200}
   - {fileID: 1451325853}
@@ -3913,6 +3913,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e06521e4a56bc64197dfe44ecd2febc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLevelHandler
+  scope: {fileID: 673986457}
 --- !u!1 &1921030200
 GameObject:
   m_ObjectHideFlags: 0
