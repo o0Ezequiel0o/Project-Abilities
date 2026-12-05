@@ -4094,6 +4094,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a91918a462263a0479e4224a3bc1ab85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  run: {fileID: 1967376056}
+  runLevelHandler: {fileID: 1920595093}
   startingPoints: 10
   basePointGeneration: 0.75
   pointGenerationDifficultyRatio: 0.04
