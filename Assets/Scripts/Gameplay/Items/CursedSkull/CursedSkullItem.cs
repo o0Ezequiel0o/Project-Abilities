@@ -1,8 +1,6 @@
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
-using Zeke.Entities;
-using Zeke.UpgradeSystem;
 using VContainer;
 using VContainer.Unity;
 
@@ -51,32 +49,7 @@ namespace Zeke.Items
 
         private void OnKill(Damageable.IKillEvent damageEvent)
         {
-            if (!RollProc(data.Chance, 1f, itemHandler.Luck.ValueInt)) return;
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
-
-            GameObject summon = resolver.Instantiate(data.Prefab, damageEvent.Receiver.transform.position, Quaternion.identity);
-
-            if (summon.TryGetComponent(out TeamIdentifier teamIdentifier))
-            {
-                teamIdentifier.ChangeTeam(teamManager.GetTeam(source));
-            }
-
-            int extraLevels = Mathf.FloorToInt(data.ExtraLevels.GetValue(stacks));
-
-            if (summon.TryGetComponent(out LevelHandler levelHandler))
-            {
-                levelHandler.IncreaseLevel(extraLevels);
-
-                if (source.TryGetComponent(out LevelHandler sourceLevelHandler))
-                {
-                    //levelHandler.onReceiveExperience.Subscribe(sourceLevelHandler.GiveExperience);
-                }
-            }
-
-            if (summon.TryGetComponent(out MoneyHandler wallet) && source.TryGetComponent(out MoneyHandler sourceWallet))
-            {
-                //wallet.onReceiveMoney.Subscribe(sourceWallet.GiveMoney);
-            }
+            throw new System.NotImplementedException();
         }
     }
 }
