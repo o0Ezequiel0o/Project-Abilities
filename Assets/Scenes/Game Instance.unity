@@ -1482,6 +1482,7 @@ MonoBehaviour:
   teamManager: {fileID: 1330147970}
   playerProvider: {fileID: 1268957252}
   enemySpawnDirector: {fileID: 7442223092809947319}
+  playerCameraController: {fileID: 519420033}
   damageableEventPool: {fileID: 1942885371}
   abilityIndicatorPool: {fileID: 403318022}
   statusEffectRendererPool: {fileID: 1438242285}

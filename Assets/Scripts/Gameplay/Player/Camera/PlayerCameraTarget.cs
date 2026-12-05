@@ -1,21 +1,23 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using VContainer;
 
 public class PlayerCameraTarget : MonoBehaviour
 {
     [SerializeField] private InputActionReference zoomInput;
     [SerializeField] private float zoomAmount = 0.1f;
 
-    private PlayerCameraController cameraController;
+    private IPlayerCamera playerCamera;
 
-    private void Awake()
+    [Inject]
+    public void Construct(IPlayerCamera playerCamera)
     {
-        cameraController = FindAnyObjectByType<PlayerCameraController>();
+        this.playerCamera = playerCamera;
+    }
 
-        if (cameraController != null)
-        {
-            cameraController.SetTarget(transform);
-        }
+    private void Start()
+    {
+        playerCamera.SetTarget(transform);
     }
 
     private void OnEnable()
@@ -32,9 +34,9 @@ public class PlayerCameraTarget : MonoBehaviour
 
     private void OnZoomInput(InputAction.CallbackContext ctx)
     {
-        if (cameraController == null) return;
+        if (playerCamera == null) return;
 
         Vector2 value = ctx.ReadValue<Vector2>();
-        cameraController.Zoom += -value.y * zoomAmount;
+        playerCamera.Zoom += -value.y * zoomAmount;
     }
 }

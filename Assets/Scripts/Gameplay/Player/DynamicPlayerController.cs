@@ -41,11 +41,13 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
     private bool inputEnabled = false;
 
     private Run run;
+    private IPlayerCamera playerCamera;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(Run run, IPlayerCamera playerCamera)
     {
         this.run = run;
+        this.playerCamera = playerCamera;
     }
 
     public void SetActiveState(bool state)
@@ -218,7 +220,7 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void UpdateMouseWorldPosition()
     {
-        mouseWorldPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPosition = playerCamera.Camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         mouseWorldPosition.z = 0;
     }
 

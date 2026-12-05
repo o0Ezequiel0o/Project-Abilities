@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using VContainer;
 
-[RequireComponent (typeof(Camera))]
-public class PlayerCameraController : MonoBehaviour
+[RequireComponent(typeof(Camera))]
+public class PlayerCameraController : MonoBehaviour, IPlayerCamera
 {
     [Header("Panning")]
     [SerializeField] private Vector2 threshold;
@@ -11,6 +11,8 @@ public class PlayerCameraController : MonoBehaviour
     [Header("Zooming")]
     [SerializeField] private float minZoom = 0.5f;
     [SerializeField] private float maxZoom = 2f;
+
+    public Camera Camera => camera;
 
     private Vector3 mouseWorldPosition = Vector3.zero;
 

@@ -47,11 +47,13 @@ public class PlayerController : MonoBehaviour, IEntityController
     private Vector3 mouseWorldPosition;
 
     private Run run;
+    private IPlayerCamera playerCamera;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(Run run, IPlayerCamera playerCamera)
     {
         this.run = run;
+        this.playerCamera = playerCamera;
     }
 
     public void SetActiveState(bool state)
@@ -200,7 +202,7 @@ public class PlayerController : MonoBehaviour, IEntityController
 
     private void UpdateMouseWorldPosition()
     {
-        mouseWorldPosition = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        mouseWorldPosition = playerCamera.Camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
         mouseWorldPosition.z = 0;
     }
 
