@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.EventSystem;
 using Zeke.DamageSystem;
 using Zeke.InteractionSystem;
 using VContainer;
 using VContainer.Unity;
+using Zeke.EventSystem;
 
 public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
@@ -22,16 +22,19 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
     private bool activated = false;
 
     private RunLevelHandler runLevelHandler;
-    private EnemyRegistry enemyRegistry;
+    private RunEventBus runEventBus;
 
+    private EnemyRegistry enemyRegistry;
     private IObjectResolver resolver;
 
     private readonly List<Damageable> tracked = new List<Damageable>();
 
     [Inject]
-    public void Construct(IObjectResolver resolver, RunLevelHandler runLevelHandler, EnemyRegistry enemyRegistry)
+    public void Construct(IObjectResolver resolver, RunLevelHandler runLevelHandler, RunEventBus runEventBus, EnemyRegistry enemyRegistry)
     {
         this.runLevelHandler = runLevelHandler;
+        this.runEventBus = runEventBus;
+
         this.enemyRegistry = enemyRegistry;
         this.resolver = resolver;
     }
@@ -59,6 +62,13 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
         if (whitelist.Count == 0)
         {
             throw new System.Exception($"Can't spawn boss, {nameof(whitelist)} is empty (before filter: {level.BossWhitelist.Count}).");
+        }
+
+        runEventBus.Invoke(new BossSpawnEvent(runLevelHandler.CurrentGameLevel, runLevelHandler.CurrentLevelInstance, runLevelHandler.CurrentLevel, whitelist));
+
+        if (whitelist.Count == 0)
+        {
+            throw new System.Exception($"Can't spawn boss, {nameof(whitelist)} is empty after event '{nameof(BossSpawnEvent)}' (before event: {level.BossWhitelist.Count}).");
         }
 
         Character character = whitelist[Random.Range(0, whitelist.Count)];
@@ -96,5 +106,23 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
         }
 
         tracked.Clear();
+    }
+
+    private readonly struct BossSpawnEvent : IEvent
+    {
+        public readonly GameLevel gameLevel;
+        public readonly GameLevelInstance levelInstance;
+
+        public readonly int level;
+        public readonly List<Character> whitelist;
+
+        public BossSpawnEvent(GameLevel gameLevel, GameLevelInstance levelInstance, int level, List<Character> whitelist)
+        {
+            this.gameLevel = gameLevel;
+            this.levelInstance = levelInstance;
+            this.level = level;
+
+            this.whitelist = whitelist;
+        }
     }
 }

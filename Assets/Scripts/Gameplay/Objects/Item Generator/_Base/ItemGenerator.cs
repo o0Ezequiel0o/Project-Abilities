@@ -50,17 +50,19 @@ namespace Zeke.Items
         private IObjectResolver resolver;
 
         private Run run;
+        private RunEventBus runEventBus;
         private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
 
         private bool selectionEnabled = false;
 
         [Inject]
-        public void Construct(IObjectResolver resolver, Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
+        public void Construct(IObjectResolver resolver, Run run, RunEventBus runEventBus, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
         {
             this.resolver = resolver;
 
             this.run = run;
+            this.runEventBus = runEventBus;
             this.screenCanvas = screenCanvas;
             this.itemRegistry = itemRegistry;
         }
@@ -101,7 +103,7 @@ namespace Zeke.Items
         {
             List<ItemData> generatedItems = RollItems(amount);
 
-            GlobalEventBus.Invoke(new OnOptionGeneratedEvent(this, generatedItems));
+            runEventBus.Invoke(new OnOptionGeneratedEvent(this, generatedItems));
 
             CreateOptionsUIWindow(generatedItems, source);
         }
@@ -197,7 +199,7 @@ namespace Zeke.Items
 
                 if (window == selectedWindow)
                 {
-                    GlobalEventBus.Invoke(new OnItemSelectedEvent(this, generatedItem));
+                    runEventBus.Invoke(new OnItemSelectedEvent(this, generatedItem));
 
                     PlayOptionSelectAnimation(window.gameObject, () =>
                     {
@@ -280,7 +282,7 @@ namespace Zeke.Items
                 .ChainCallback(() => onAnimationFinish?.Invoke());
         }
 
-        public readonly struct OnOptionGeneratedEvent : IGlobalEvent
+        public readonly struct OnOptionGeneratedEvent : IEvent
         {
             public readonly ItemGenerator itemGenerator;
             public readonly List<ItemData> generatedItems;
@@ -292,7 +294,7 @@ namespace Zeke.Items
             }
         }
 
-        public readonly struct OnItemSelectedEvent : IGlobalEvent
+        public readonly struct OnItemSelectedEvent : IEvent
         {
             public readonly ItemGenerator itemGenerator;
             public readonly ItemData itemData;

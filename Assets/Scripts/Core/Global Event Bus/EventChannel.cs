@@ -3,7 +3,7 @@ using System;
 
 namespace Zeke.EventSystem
 {
-    internal static class EventChannel<T> where T : IGlobalEvent
+    internal static class GlobalEventChannel<T> where T : IGlobalEvent
     {
         private readonly struct Entry
         {

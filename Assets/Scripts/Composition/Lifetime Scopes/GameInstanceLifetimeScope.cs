@@ -48,6 +48,8 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(playerProvider).AsImplementedInterfaces();
         builder.RegisterComponent(enemySpawnDirector);
 
+        builder.Register<RunEventBus>(Lifetime.Scoped);
+
         builder.RegisterComponent(damageableEventPool);
         builder.RegisterComponent(abilityIndicatorPool);
         builder.RegisterComponent(statusEffectRendererPool);

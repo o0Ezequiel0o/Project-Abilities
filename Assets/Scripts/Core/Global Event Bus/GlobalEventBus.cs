@@ -8,22 +8,22 @@ namespace Zeke.EventSystem
     {
         public static void Subscribe<T>(Action<T> callback) where T : IGlobalEvent
         {
-            EventChannel<T>.Subscribe(callback, 0);
+            GlobalEventChannel<T>.Subscribe(callback, 0);
         }
 
         public static void Subscribe<T>(Action<T> callback, int priority) where T : IGlobalEvent
         {
-            EventChannel<T>.Subscribe(callback, priority);
+            GlobalEventChannel<T>.Subscribe(callback, priority);
         }
 
         public static void Unsubscribe<T>(Action<T> callback) where T : IGlobalEvent
         {
-            EventChannel<T>.Unsubscribe(callback);
+            GlobalEventChannel<T>.Unsubscribe(callback);
         }
 
         public static void Invoke<T>(T eventData) where T : IGlobalEvent
         {
-            EventChannel<T>.Invoke(eventData);
+            GlobalEventChannel<T>.Invoke(eventData);
         }
     }
 }

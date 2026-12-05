@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.UI;
 using System;
-using Zeke.EventSystem;
 
 namespace Zeke.InteractionSystem
 {
@@ -35,12 +34,7 @@ namespace Zeke.InteractionSystem
         public void TryInteractWithClose()
         {
             currentInteractable = GetClosestUsableInteractable();
-
-            if (currentInteractable != null)
-            {
-                bool success = currentInteractable.interactable.Interact(gameObject);
-                GlobalEventBus.Invoke(new InteractionEvent(currentInteractable.gameObject, success));
-            }
+            currentInteractable?.interactable.Interact(gameObject);
         }
 
         private void Awake()
