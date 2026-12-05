@@ -46,9 +46,9 @@ namespace Zeke.TeamSystem
 
         public void ChangeTeams(GameObject obj, Teams newTeam)
         {
-            if (!HasTeamIdentifier(obj)) return;
+            if (!obj.TryGetComponent(out TeamIdentifier identifier)) return;
 
-            Teams oldTeam = GetTeam(obj);
+            Teams oldTeam = identifier.Team;
 
             if (oldTeam == newTeam) return;
 
@@ -61,6 +61,8 @@ namespace Zeke.TeamSystem
             {
                 enemiesList.Remove(obj);
             }
+
+            identifier.Team = newTeam;
         }
 
         public Teams GetTeam(GameObject obj)

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
-using Zeke.PoolableGameObjects;
 using Zeke.Projectiles;
 using Zeke.TeamSystem;
 
@@ -20,9 +19,9 @@ namespace Zeke.Items
 
         private float accumulatedDistance = 0f;
 
-        private readonly GameObjectPool<HomingOrbProjectile> homingOrbs = new GameObjectPool<HomingOrbProjectile>();
         private readonly List<RaycastHit2D> rayHits = new List<RaycastHit2D>();
-        
+
+        private ProjectilePool projectilePool;
         private TeamManager teamManager;
 
         public MagneticBootsItem(MagneticBootsItemData data, ItemHandler itemHandler, GameObject source)
@@ -33,19 +32,15 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(TeamManager teamManager)
+        public void Construct(ProjectilePool projectilePool, TeamManager teamManager)
         {
+            this.projectilePool = projectilePool;
             this.teamManager = teamManager;
         }
 
         public override void Initialize()
         {
             lastPosition = source.transform.position;
-        }
-
-        public override void OnRemoved()
-        {
-            homingOrbs.Clear();
         }
 
         public override void OnUpdate()
@@ -63,7 +58,7 @@ namespace Zeke.Items
 
         private void FireHomingOrb()
         {
-            HomingOrbProjectile homingOrb = homingOrbs.Get(data.Prefab);
+            HomingOrbProjectile homingOrb = projectilePool.Get(data.Prefab);
             DamageData damageData = new DamageData(data.OrbDamage.GetValue(stacks), data.ArmorPenetration, data.ProcCoefficient);
             homingOrb.Launch(source.transform.position, data.OrbSpeed, -source.transform.up, data.OrbRange, damageData, data.OrbPierce, source, teamManager.GetTeam(source));
 

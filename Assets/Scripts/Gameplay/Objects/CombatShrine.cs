@@ -2,7 +2,6 @@ using PrimeTween;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.EventSystem;
 using Zeke.Items;
 using Zeke.DamageSystem;
 using Zeke.InteractionSystem;
@@ -177,14 +176,6 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
                 );
 
             GameObject enemy = resolver.Instantiate(characters[i].Prefab, spawnPosition, Quaternion.identity);
-
-            if (!enemy.TryGetComponent(out DestroyEventTracker destroyEventTracker))
-            {
-                destroyEventTracker = enemy.AddComponent<DestroyEventTracker>();
-            }
-
-            GlobalEventBus.Invoke(new SpawnableSpawnedEvent(enemy));
-            destroyEventTracker.OnDestroyed += (_) => GlobalEventBus.Invoke(new SpawnableDestroyEvent(enemy));
 
             if (enemy.TryGetComponent(out Damageable damageable))
             {

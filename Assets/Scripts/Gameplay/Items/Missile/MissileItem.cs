@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
-using Zeke.PoolableGameObjects;
 using Zeke.Projectiles;
 using Zeke.TeamSystem;
 
@@ -16,8 +15,7 @@ namespace Zeke.Items
         private readonly GameObject source;
         private readonly ItemHandler itemHandler;
 
-        private readonly GameObjectPool<MissileItemProjectile> missilePool = new GameObjectPool<MissileItemProjectile>();
-        
+        private ProjectilePool projectilePool;
         private TeamManager teamManager;
 
         public MissileItem(MissileItemData data, ItemHandler itemHandler, GameObject source)
@@ -28,8 +26,9 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(TeamManager teamManager)
+        public void Construct(ProjectilePool projectilePool, TeamManager teamManager)
         {
+            this.projectilePool = projectilePool;
             this.teamManager = teamManager;
         }
 
@@ -47,8 +46,6 @@ namespace Zeke.Items
             {
                 eventListener.OnHit.Unsubscribe(OnHit);
             }
-
-            missilePool.Clear();
         }
 
         private void OnHit(Damageable.IHitDamageEvent damageEvent)
@@ -62,7 +59,7 @@ namespace Zeke.Items
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
 
-            MissileItemProjectile missile = missilePool.Get(data.MissilePrefab);
+            MissileItemProjectile missile = projectilePool.Get(data.MissilePrefab);
             DamageData damageData = new DamageData(damage, data.ArmorPenetration, data.ProcCoefficient);
             missile.Launch(source.transform.position, data.Speed, direction, data.MaxRange, damageData, data.Knockback, source, teamManager.GetTeam(source), newProcChainBranch);
 

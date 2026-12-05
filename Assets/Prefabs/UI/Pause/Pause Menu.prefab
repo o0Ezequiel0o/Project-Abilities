@@ -428,8 +428,6 @@ GameObject:
   - component: {fileID: 8290155802049231800}
   - component: {fileID: 7213999398059357582}
   - component: {fileID: 4379872252048447169}
-  - component: {fileID: 2250646968581383218}
-  - component: {fileID: 2271401669005403292}
   m_Layer: 5
   m_Name: Button_03
   m_TagString: Untagged
@@ -539,19 +537,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2250646968581383218}
-        m_TargetAssemblyTypeName: Zeke.Scenes.UnloadScene, Zeke.Core
-        m_MethodName: Unload
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2271401669005403292}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Zeke.Scenes.LoadSceneOnScope, Zeke.Core
         m_MethodName: LoadAsyncEvent
         m_Mode: 1
@@ -563,37 +549,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2250646968581383218
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2671147534250180192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13b460a7658456d41a285c7d4af3b2f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.UnloadScene
-  executeIn: 0
-  sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
---- !u!114 &2271401669005403292
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2671147534250180192}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.LoadSceneOnScope
-  parentMode: 1
-  scope: {fileID: 0}
-  executeIn: 0
-  sceneReference: {fileID: 11400000, guid: 04e7ada90abc26c409e2b75de52ee723, type: 2}
-  loadSceneMode: 1
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: Zeke.Scenes.UnloadScene, Zeke.Core
+        m_MethodName: Unload
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2734554886190108653
 GameObject:
   m_ObjectHideFlags: 0

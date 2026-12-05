@@ -254,6 +254,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Zeke.Core::ApplicationSettings
   minCodeFrameRate: 50
+--- !u!1 &202883309
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 202883310}
+  - component: {fileID: 202883311}
+  m_Layer: 0
+  m_Name: Transition Handler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &202883310
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202883309}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 361.65967, y: 235.8017, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1453452335}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &202883311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 202883309}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f269fcd8b5db094a968083d92aa9719, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::GameInstanceTransitions
+  activeTransitions: []
 --- !u!1 &313431446
 GameObject:
   m_ObjectHideFlags: 0
@@ -321,9 +366,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 858044913}
-  - component: {fileID: 858044915}
-  - component: {fileID: 858044916}
-  - component: {fileID: 858044917}
+  - component: {fileID: 858044914}
   m_Layer: 0
   m_Name: Scene Loader
   m_TagString: Untagged
@@ -346,41 +389,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 959223854}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &858044915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 858044912}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.LoadSceneOnScope
-  parentMode: 0
-  scope: {fileID: 1127344325}
-  executeIn: 2
-  sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
-  loadSceneMode: 1
---- !u!114 &858044916
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 858044912}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.LoadSceneOnScope
-  parentMode: 0
-  scope: {fileID: 1127344325}
-  executeIn: 2
-  sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
-  loadSceneMode: 1
---- !u!114 &858044917
+--- !u!114 &858044914
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -389,14 +398,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 858044912}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
+  m_Script: {fileID: 11500000, guid: 4050725772b747249ab1c708075285c7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.LoadSceneOnScope
-  parentMode: 0
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
   scope: {fileID: 1127344325}
-  executeIn: 2
+  handler: {fileID: 202883311}
   sceneReference: {fileID: 11400000, guid: 04e7ada90abc26c409e2b75de52ee723, type: 2}
-  loadSceneMode: 1
+  loadOnStart: 1
 --- !u!1 &959223853
 GameObject:
   m_ObjectHideFlags: 0
@@ -509,6 +517,7 @@ MonoBehaviour:
   autoRun: 1
   autoInjectGameObjects:
   - {fileID: 1074700487}
+  transitionHandler: {fileID: 202883311}
   menuManager: {fileID: 313431448}
   wwiseCuePlayer: {fileID: 1833120351}
   itemRegistry: {fileID: 1439954860}
@@ -659,6 +668,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 202883310}
   - {fileID: 313431447}
   - {fileID: 1833120348}
   - {fileID: 1074700488}
@@ -890,6 +900,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8510718e4e530e479fbf79da6df1765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zeke.Gameplay::LevelRegistry
+--- !u!1 &2128931080
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2128931081}
+  m_Layer: 0
+  m_Name: TRANSITIONS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2128931081
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2128931080}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 316.70593, y: -228.83032, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -897,5 +938,6 @@ SceneRoots:
   - {fileID: 1127344326}
   - {fileID: 1372773158}
   - {fileID: 959223854}
+  - {fileID: 2128931081}
   - {fileID: 54836247}
   - {fileID: 1453452335}

@@ -1,18 +1,20 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
+using Zeke.Scenes.Transitions;
 
 public class RunLevelHandler : MonoBehaviour
 {
-    [SerializeField] private LifetimeScope scope;
     [SerializeField] private GameDifficulty difficulty;
 
     public int CurrentLevel { get; private set; }
-    public Scene CurrentLevelScene { get; private set; }
     public GameLevel CurrentGameLevel { get; private set; }
     public GameLevelInstance CurrentLevelInstance { get; private set; }
+
+    public bool IsTransitioning { get; private set; }
 
     public event Action<LevelUnloadEvent> OnUnloadLevel;
     public event Action<LevelUnloadedEvent> OnUnloadedLevel;
@@ -23,22 +25,16 @@ public class RunLevelHandler : MonoBehaviour
     public event Action<LevelEndEvent> OnLevelEnd;
     public event Action<LevelStartEvent> OnLevelStart;
 
-    public bool HasActiveLevel => CurrentLevelScene.IsValid() && CurrentLevelScene.isLoaded;
-
-    private AsyncOperation currentLoadOp;
-    private Action pendingExitCallback;
-
     private Run run;
     private LevelRegistry levelRegistry;
-
-    private bool isLoadingLevel = false;
-    private bool isExitingRun = false;
+    private GameInstanceTransitionHandler gameInstanceTransitionHandler;
 
     [Inject]
-    public void Construct(Run run, LevelRegistry levelRegistry)
+    public void Construct(Run run, LevelRegistry levelRegistry, GameInstanceTransitionHandler gameInstanceTransitionHandler)
     {
         this.run = run;
         this.levelRegistry = levelRegistry;
+        this.gameInstanceTransitionHandler = gameInstanceTransitionHandler;
     }
 
     private void Start()
@@ -46,84 +42,51 @@ public class RunLevelHandler : MonoBehaviour
         LoadLevel(levelRegistry.GetRandomStartLevel());
     }
 
-    private void OnDestroy()
+    public void LoadNextLevel()
     {
-        isExitingRun = true;
-    }
+        if (IsTransitioning || CurrentGameLevel == null) return;
 
-    public bool LoadNextLevel()
-    {
-        if (this == null || isExitingRun || CurrentGameLevel == null) return false;
-
-        if (!LoadNewLevel(CurrentGameLevel.GetNextLevel()))
+        string nextLevelID = CurrentGameLevel.GetNextLevel();
+        LoadNewLevel(nextLevelID, onCompleted: () =>
         {
-            return false;
-        }
-
-        CurrentLevel += 1;
-        UpdateDifficulty();
-
-        return true;
+            CurrentLevel += 1;
+            UpdateDifficulty();
+        });
     }
 
-    public bool LoadNewLevel(GameLevel level)
+    public void LoadNewLevel(GameLevel level)
     {
-        return level != null && LoadNewLevel(level.ID);
+        if (level == null) return;
+        LoadNewLevel(level.ID);
+    }
+
+    public void UnloadLevel(Action onUnloaded = null)
+    {
+        if (IsTransitioning || CurrentLevelInstance == null) return;
+
+        IsTransitioning = true;
+        TransitionHandler handler = gameInstanceTransitionHandler.Handler;
+
+        List<ISceneTransition> steps = new List<ISceneTransition>
+        {
+            CreateUnloadStep(handler, CurrentLevelInstance, () =>
+            {
+                IsTransitioning = false;
+                onUnloaded?.Invoke();
+            })
+        };
+
+        handler.ExecuteTransition(steps);
+    }
+
+    public void UnloadCurrentLevelForExit(Action onUnloaded = null)
+    {
+        UnloadLevel(onUnloaded);
     }
 
     public void EndLevel()
     {
-        if (this == null || isExitingRun) return;
-
         OnLevelEnd?.Invoke(new LevelEndEvent());
-    }
-
-    public void UnloadLevel()
-    {
-        if (CurrentLevelInstance != null)
-        {
-            UnloadLevel(CurrentLevelInstance);
-        }
-    }
-
-    public void UnloadLevel(Action onUnloaded)
-    {
-        if (CurrentLevelInstance != null)
-        {
-            UnloadLevel(CurrentLevelInstance, onUnloaded);
-        }
-        else
-        {
-            onUnloaded?.Invoke();
-        }
-    }
-
-    public void UnloadCurrentLevelForExit(Action onUnloaded)
-    {
-        isExitingRun = true;
-
-        if (currentLoadOp != null && !currentLoadOp.isDone)
-        {
-            pendingExitCallback = onUnloaded;
-            return;
-        }
-
-        if (HasActiveLevel)
-        {
-            if (CurrentLevelInstance != null && CurrentGameLevel != null)
-            {
-                UnloadLevel(CurrentLevelInstance, onUnloaded);
-            }
-            else
-            {
-                Scene sceneToUnload = CurrentLevelScene;
-                CurrentLevelScene = default;
-                SceneManager.UnloadSceneAsync(sceneToUnload).completed += _ => onUnloaded?.Invoke();
-            }
-            return;
-        }
-
-        onUnloaded?.Invoke();
     }
 
     private void UpdateDifficulty()
@@ -131,136 +94,79 @@ public class RunLevelHandler : MonoBehaviour
         run.Difficulty += difficulty.DifficultyPerLevel * CurrentLevel;
     }
 
-    private bool LoadNewLevel(string levelID)
+    private void LoadNewLevel(string levelID, Action onCompleted = null)
     {
-        if (this == null || isExitingRun || isLoadingLevel)
-        {
-            return false;
-        }
+        if (IsTransitioning) return;
 
         GameLevel nextLevel = levelRegistry.GetLevel(levelID);
-        if (nextLevel == null) return false;
+        if (nextLevel == null) return;
 
-        isLoadingLevel = true;
+        IsTransitioning = true;
+        TransitionHandler handler = gameInstanceTransitionHandler.Handler;
+        var steps = new List<ISceneTransition>();
 
-        if (CurrentLevelInstance != null || HasActiveLevel)
+        if (CurrentLevelInstance != null)
         {
-            UnloadLevel(CurrentLevelInstance, () =>
-            {
-                if (this == null || isExitingRun)
-                {
-                    isLoadingLevel = false;
-                    return;
-                }
-
-                LoadLevel(nextLevel);
-            });
-        }
-        else
-        {
-            LoadLevel(nextLevel);
+            steps.Add(CreateUnloadStep(handler, CurrentLevelInstance));
         }
 
-        return true;
-    }
-
-    private void UnloadLevel(GameLevelInstance levelInstance)
-    {
-        UnloadLevel(levelInstance, null);
-    }
-
-    private void UnloadLevel(GameLevelInstance levelInstance, Action onUnloaded)
-    {
-        OnUnloadLevel?.Invoke(new LevelUnloadEvent(levelInstance));
-
-        if (levelInstance == null && !HasActiveLevel)
+        steps.Add(CreateLoadStep(handler, nextLevel, () =>
         {
-            onUnloaded?.Invoke();
-            return;
-        }
+            IsTransitioning = false;
+            onCompleted?.Invoke();
+        }));
 
-        Scene sceneToUnload = CurrentLevelScene.IsValid() ? CurrentLevelScene : levelInstance.Scene;
-        GameLevel previousGameLevel = CurrentGameLevel;
-
-        CurrentLevelScene = default;
-        CurrentGameLevel = null;
-        CurrentLevelInstance = null;
-
-        void HandleUnloaded()
-        {
-            OnUnloadedLevel?.Invoke(new LevelUnloadedEvent(levelInstance));
-            onUnloaded?.Invoke();
-        }
-
-        if (previousGameLevel != null)
-        {
-            previousGameLevel.Scene.Unload(sceneToUnload, HandleUnloaded);
-        }
-        else if (sceneToUnload.IsValid() && sceneToUnload.isLoaded)
-        {
-            SceneManager.UnloadSceneAsync(sceneToUnload).completed += _ => HandleUnloaded();
-        }
-        else
-        {
-            HandleUnloaded();
-        }
+        handler.ExecuteTransition(steps);
     }
 
     private void LoadLevel(GameLevel level)
     {
-        if (this == null || isExitingRun)
-        {
-            isLoadingLevel = false;
-            return;
-        }
+        if (IsTransitioning || level == null) return;
 
-        isLoadingLevel = true;
-        OnLoadLevel?.Invoke(new LevelLoadEvent(level));
-        currentLoadOp = level.Scene.LoadAsync(LoadSceneMode.Additive, (scene) => OnLevelLoaded(scene, level));
+        IsTransitioning = true;
+        TransitionHandler handler = gameInstanceTransitionHandler.Handler;
+
+        var steps = new List<ISceneTransition>
+        {
+            CreateLoadStep(handler, level, () => IsTransitioning = false)
+        };
+
+        handler.ExecuteTransition(steps);
     }
 
-    private void OnLevelLoaded(Scene scene, GameLevel level)
+    private ISceneTransition CreateUnloadStep(TransitionHandler handler, GameLevelInstance levelInstance, Action onStepFinished = null)
     {
-        currentLoadOp = null;
-        isLoadingLevel = false;
+        OnUnloadLevel?.Invoke(new LevelUnloadEvent(levelInstance));
 
-        if (this == null)
+        return new UnloadScene(handler, levelInstance.gameObject.scene, _ =>
         {
-            if (scene.IsValid() && scene.isLoaded)
-            {
-                level.Scene.Unload(scene, null);
-            }
-            return;
-        }
+            CurrentGameLevel = null;
+            CurrentLevelInstance = null;
 
-        if (!scene.IsValid() || !scene.isLoaded)
+            OnUnloadedLevel?.Invoke(new LevelUnloadedEvent(levelInstance));
+            onStepFinished?.Invoke();
+        });
+    }
+
+    private ISceneTransition CreateLoadStep(TransitionHandler handler, GameLevel level, Action onStepFinished = null)
+    {
+        OnLoadLevel?.Invoke(new LevelLoadEvent(level));
+
+        return new LoadScene(handler, level.Scene.Name, result =>
         {
-            if (isExitingRun)
-            {
-                pendingExitCallback?.Invoke();
-                pendingExitCallback = null;
-            }
-            return;
-        }
+            OnLevelLoaded(result, level);
+            onStepFinished?.Invoke();
+        });
+    }
 
-        if (isExitingRun)
-        {
-            level.Scene.Unload(scene, () =>
-            {
-                pendingExitCallback?.Invoke();
-                pendingExitCallback = null;
-            });
-            return;
-        }
+    private void OnLevelLoaded(TransitionHandler.AsyncResult result, GameLevel level)
+    {
+        if (this == null || !result.completed || !result.scene.IsValid() || !result.scene.isLoaded) return;
 
-        CurrentLevelScene = scene;
-        CurrentLevelInstance = null;
-
+        Scene scene = result.scene;
         GameObject[] rootGameObjects = scene.GetRootGameObjects();
 
-        bool hasChildScope = false;
-
-        bool FinishedBuildingLevel() => hasChildScope && CurrentLevelInstance != null;
+        LifetimeScope childScope = null;
 
         for (int i = 0; i < rootGameObjects.Length; i++)
         {
@@ -269,17 +175,12 @@ public class RunLevelHandler : MonoBehaviour
                 CurrentLevelInstance = rootGameObjects[i].GetComponentInChildren<GameLevelInstance>();
             }
 
-            if (!hasChildScope && rootGameObjects[i].TryGetComponent(out LifetimeScope childScope))
+            if (childScope == null)
             {
-                hasChildScope = true;
-
-                using (LifetimeScope.EnqueueParent(scope))
-                {
-                    childScope.Build();
-                }
+                rootGameObjects[i].TryGetComponent(out childScope);
             }
 
-            if (FinishedBuildingLevel())
+            if (childScope != null && CurrentLevelInstance != null)
             {
                 break;
             }
@@ -289,10 +190,12 @@ public class RunLevelHandler : MonoBehaviour
         {
             throw new Exception($"'{scene.name}' is loaded as a level, but does not implement '{nameof(GameLevelInstance)}'.");
         }
-        if (!hasChildScope)
+        if (childScope == null)
         {
             throw new Exception($"'{scene.name}' does not implement {nameof(LifetimeScope)}");
         }
+
+        gameInstanceTransitionHandler.BuildChildScope(result);
 
         CurrentGameLevel = level;
 

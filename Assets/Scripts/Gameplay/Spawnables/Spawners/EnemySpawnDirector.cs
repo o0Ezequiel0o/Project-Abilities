@@ -202,7 +202,7 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private void SpawnSpawnable(CachedCharacterData cachedCharacter, Spawnpoint spawnpoint)
     {
-        GameObject characterInstance = spawnpoint.Spawn(cachedCharacter.Prefab, transform);
+        GameObject characterInstance = spawnpoint.Spawn(cachedCharacter.Prefab, spawnpoint.transform);
 
         if (!characterInstance.TryGetComponent(out DestroyEventTracker destroyEventTracker))
         {
@@ -212,14 +212,11 @@ public class EnemySpawnDirector : MonoBehaviour
         destroyEventTracker.OnDestroyed += OnSpawnableDeath;
         aliveCharacters.Add(characterInstance);
         currentPoints -= cachedCharacter.Cost;
-
-        GlobalEventBus.Invoke(new SpawnableSpawnedEvent(characterInstance));
     }
 
     private void OnSpawnableDeath(GameObject spawnableInstance)
     {
         aliveCharacters.Remove(spawnableInstance);
-        GlobalEventBus.Invoke(new SpawnableDestroyEvent(spawnableInstance));
     }
 
     private void UpdateCachedCharactersByDifficulty()

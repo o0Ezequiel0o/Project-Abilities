@@ -8,7 +8,11 @@ namespace Zeke.TeamSystem
     {
         [SerializeField] private Teams team;
 
-        public Teams Team => team;
+        public Teams Team
+        {
+            get => team;
+            set => team = value;
+        }
 
         private TeamManager teamManager;
         private bool registered = false;

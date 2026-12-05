@@ -7,12 +7,14 @@ using Zeke.DamageSystem.VFX;
 using Zeke.Entities;
 using Zeke.Items;
 using Zeke.Projectiles;
+using Zeke.Scenes.Transitions;
 using Zeke.StatusEffects;
 using Zeke.TeamSystem;
 
 public class GameInstanceLifetimeScope : LifetimeScope
 {
     [Header("Managers")]
+    [SerializeField] private TransitionHandler transitionHandler;
     [SerializeField] private EntitySeparationController entitySeparationController;
     [SerializeField] private RunItemRegistry itemRegistry;
     [SerializeField] private RunLevelHandler runLevelHandler;
@@ -36,6 +38,8 @@ public class GameInstanceLifetimeScope : LifetimeScope
 
     protected override void Configure(IContainerBuilder builder)
     {
+        builder.RegisterInstance(new GameInstanceTransitionHandler(transitionHandler, this));
+
         builder.RegisterComponent(entitySeparationController);
         builder.RegisterComponent(itemRegistry);
         builder.RegisterComponent(runLevelHandler);
