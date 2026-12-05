@@ -1,42 +1,44 @@
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
-using Zeke.EventSystem;
 
 public class RunLevelHandler : MonoBehaviour
 {
     [SerializeField] private LifetimeScope scope;
+    [SerializeField] private GameDifficulty difficulty;
 
-    public GameLevel CurrentLevel { get; private set; }
+    public int CurrentLevel { get; private set; }
+    public Scene CurrentLevelScene { get; private set; }
+    public GameLevel CurrentGameLevel { get; private set; }
     public GameLevelInstance CurrentLevelInstance { get; private set; }
 
-    private readonly List<GameObject> entitiesInLevel = new List<GameObject>(1024);
-    private readonly List<GameObject> entitiesInLevelCopy = new List<GameObject>(1024);
+    public event Action<LevelUnloadEvent> OnUnloadLevel;
+    public event Action<LevelUnloadedEvent> OnUnloadedLevel;
 
+    public event Action<LevelLoadEvent> OnLoadLevel;
+    public event Action<LevelLoadedEvent> OnLoadedLevel;
+
+    public event Action<LevelEndEvent> OnLevelEnd;
+    public event Action<LevelStartEvent> OnLevelStart;
+
+    public bool HasActiveLevel => CurrentLevelScene.IsValid() && CurrentLevelScene.isLoaded;
+
+    private AsyncOperation currentLoadOp;
+    private Action pendingExitCallback;
+
+    private Run run;
     private LevelRegistry levelRegistry;
 
+    private bool isLoadingLevel = false;
+    private bool isExitingRun = false;
+
     [Inject]
-    public void Construct(LevelRegistry levelRegistry)
+    public void Construct(Run run, LevelRegistry levelRegistry)
     {
+        this.run = run;
         this.levelRegistry = levelRegistry;
-    }
-
-    public void LoadNextLevel()
-    {
-        LoadNewLevel(CurrentLevel.GetNextLevel());
-    }
-
-    public void LoadNewLevel(GameLevel level)
-    {
-        LoadNewLevel(level.ID);
-    }
-
-    private void Awake()
-    {
-        GlobalEventBus.Subscribe<SpawnableSpawnedEvent>(OnSpawnableSpawned);
-        GlobalEventBus.Subscribe<SpawnableDestroyEvent>(OnSpawnableDestroyed);
     }
 
     private void Start()
@@ -46,40 +48,213 @@ public class RunLevelHandler : MonoBehaviour
 
     private void OnDestroy()
     {
+        isExitingRun = true;
+    }
+
+    public bool LoadNextLevel()
+    {
+        if (this == null || isExitingRun || CurrentGameLevel == null) return false;
+
+        if (!LoadNewLevel(CurrentGameLevel.GetNextLevel()))
+        {
+            return false;
+        }
+
+        CurrentLevel += 1;
+        UpdateDifficulty();
+
+        return true;
+    }
+
+    public bool LoadNewLevel(GameLevel level)
+    {
+        return level != null && LoadNewLevel(level.ID);
+    }
+
+    public void EndLevel()
+    {
+        if (this == null || isExitingRun) return;
+
+        OnLevelEnd?.Invoke(new LevelEndEvent());
+    }
+
+    public void UnloadLevel()
+    {
         if (CurrentLevelInstance != null)
         {
             UnloadLevel(CurrentLevelInstance);
         }
     }
 
-    private void LoadNewLevel(string levelID)
+    public void UnloadLevel(Action onUnloaded)
     {
-        UnloadLevel(CurrentLevelInstance);
-        LoadLevel(levelRegistry.GetLevel(levelID));
+        if (CurrentLevelInstance != null)
+        {
+            UnloadLevel(CurrentLevelInstance, onUnloaded);
+        }
+        else
+        {
+            onUnloaded?.Invoke();
+        }
     }
 
-    private void UnloadLevel(GameLevelInstance level)
+    public void UnloadCurrentLevelForExit(Action onUnloaded)
     {
-        if (level == null) return;
+        isExitingRun = true;
 
-        DestroyNonPlayerSpawnables();
-        CurrentLevel.Scene.Unload();
+        if (currentLoadOp != null && !currentLoadOp.isDone)
+        {
+            pendingExitCallback = onUnloaded;
+            return;
+        }
 
-        CurrentLevel = null;
+        if (HasActiveLevel)
+        {
+            if (CurrentLevelInstance != null && CurrentGameLevel != null)
+            {
+                UnloadLevel(CurrentLevelInstance, onUnloaded);
+            }
+            else
+            {
+                Scene sceneToUnload = CurrentLevelScene;
+                CurrentLevelScene = default;
+                SceneManager.UnloadSceneAsync(sceneToUnload).completed += _ => onUnloaded?.Invoke();
+            }
+            return;
+        }
+
+        onUnloaded?.Invoke();
+    }
+
+    private void UpdateDifficulty()
+    {
+        run.Difficulty += difficulty.DifficultyPerLevel * CurrentLevel;
+    }
+
+    private bool LoadNewLevel(string levelID)
+    {
+        if (this == null || isExitingRun || isLoadingLevel)
+        {
+            return false;
+        }
+
+        GameLevel nextLevel = levelRegistry.GetLevel(levelID);
+        if (nextLevel == null) return false;
+
+        isLoadingLevel = true;
+
+        if (CurrentLevelInstance != null || HasActiveLevel)
+        {
+            UnloadLevel(CurrentLevelInstance, () =>
+            {
+                if (this == null || isExitingRun)
+                {
+                    isLoadingLevel = false;
+                    return;
+                }
+
+                LoadLevel(nextLevel);
+            });
+        }
+        else
+        {
+            LoadLevel(nextLevel);
+        }
+
+        return true;
+    }
+
+    private void UnloadLevel(GameLevelInstance levelInstance)
+    {
+        UnloadLevel(levelInstance, null);
+    }
+
+    private void UnloadLevel(GameLevelInstance levelInstance, Action onUnloaded)
+    {
+        OnUnloadLevel?.Invoke(new LevelUnloadEvent(levelInstance));
+
+        if (levelInstance == null && !HasActiveLevel)
+        {
+            onUnloaded?.Invoke();
+            return;
+        }
+
+        Scene sceneToUnload = CurrentLevelScene.IsValid() ? CurrentLevelScene : levelInstance.Scene;
+        GameLevel previousGameLevel = CurrentGameLevel;
+
+        CurrentLevelScene = default;
+        CurrentGameLevel = null;
         CurrentLevelInstance = null;
 
-        GlobalEventBus.Invoke(new LevelUnloadedEvent(level));
+        void HandleUnloaded()
+        {
+            OnUnloadedLevel?.Invoke(new LevelUnloadedEvent(levelInstance));
+            onUnloaded?.Invoke();
+        }
+
+        if (previousGameLevel != null)
+        {
+            previousGameLevel.Scene.Unload(sceneToUnload, HandleUnloaded);
+        }
+        else if (sceneToUnload.IsValid() && sceneToUnload.isLoaded)
+        {
+            SceneManager.UnloadSceneAsync(sceneToUnload).completed += _ => HandleUnloaded();
+        }
+        else
+        {
+            HandleUnloaded();
+        }
     }
 
     private void LoadLevel(GameLevel level)
     {
-        GlobalEventBus.Invoke(new LevelLoadEvent(level));
-        level.Scene.LoadAsync(LoadSceneMode.Additive, (scene) => OnLevelLoaded(scene, level));
+        if (this == null || isExitingRun)
+        {
+            isLoadingLevel = false;
+            return;
+        }
+
+        isLoadingLevel = true;
+        OnLoadLevel?.Invoke(new LevelLoadEvent(level));
+        currentLoadOp = level.Scene.LoadAsync(LoadSceneMode.Additive, (scene) => OnLevelLoaded(scene, level));
     }
 
     private void OnLevelLoaded(Scene scene, GameLevel level)
     {
-        if (this == null || !scene.IsValid() || !scene.isLoaded) return;
+        currentLoadOp = null;
+        isLoadingLevel = false;
+
+        if (this == null)
+        {
+            if (scene.IsValid() && scene.isLoaded)
+            {
+                level.Scene.Unload(scene, null);
+            }
+            return;
+        }
+
+        if (!scene.IsValid() || !scene.isLoaded)
+        {
+            if (isExitingRun)
+            {
+                pendingExitCallback?.Invoke();
+                pendingExitCallback = null;
+            }
+            return;
+        }
+
+        if (isExitingRun)
+        {
+            level.Scene.Unload(scene, () =>
+            {
+                pendingExitCallback?.Invoke();
+                pendingExitCallback = null;
+            });
+            return;
+        }
+
+        CurrentLevelScene = scene;
+        CurrentLevelInstance = null;
 
         GameObject[] rootGameObjects = scene.GetRootGameObjects();
 
@@ -94,7 +269,7 @@ public class RunLevelHandler : MonoBehaviour
                 CurrentLevelInstance = rootGameObjects[i].GetComponentInChildren<GameLevelInstance>();
             }
 
-            if (rootGameObjects[i].TryGetComponent(out LifetimeScope childScope))
+            if (!hasChildScope && rootGameObjects[i].TryGetComponent(out LifetimeScope childScope))
             {
                 hasChildScope = true;
 
@@ -112,78 +287,34 @@ public class RunLevelHandler : MonoBehaviour
 
         if (CurrentLevelInstance == null)
         {
-            throw new System.Exception($"'{scene.name}' is loaded as a level, but does not implement '{nameof(GameLevelInstance)}'.");
+            throw new Exception($"'{scene.name}' is loaded as a level, but does not implement '{nameof(GameLevelInstance)}'.");
         }
         if (!hasChildScope)
         {
-            throw new System.Exception($"'{scene.name}' does not implement {nameof(LifetimeScope)}");
+            throw new Exception($"'{scene.name}' does not implement {nameof(LifetimeScope)}");
         }
 
-        CurrentLevel = level;
+        CurrentGameLevel = level;
 
-        GlobalEventBus.Invoke(new LevelLoadedEvent(CurrentLevelInstance, CurrentLevel));
-        GlobalEventBus.Invoke(new LevelStartEvent());
+        OnLoadedLevel?.Invoke(new LevelLoadedEvent(CurrentLevelInstance, CurrentGameLevel));
+        OnLevelStart?.Invoke(new LevelStartEvent());
     }
 
-    private static void BuildChildScope(Scene scene, LifetimeScope parentScope)
+    public readonly struct LevelEndEvent { }
+
+    public readonly struct LevelStartEvent { }
+
+    public struct LevelLoadEvent
     {
-        if (parentScope == null) return;
+        public GameLevel GameLevel { get; private set; }
 
-        GameObject[] roots = scene.GetRootGameObjects();
-
-        for (int i = 0; i < roots.Length; i++)
+        public LevelLoadEvent(GameLevel gameLevel)
         {
-            if (roots[i].TryGetComponent(out LifetimeScope childScope))
-            {
-                using (LifetimeScope.EnqueueParent(parentScope))
-                {
-                    childScope.Build();
-                }
-                break;
-            }
+            GameLevel = gameLevel;
         }
     }
 
-    private void DestroyNonPlayerSpawnables()
-    {
-        entitiesInLevelCopy.AddRange(entitiesInLevel);
-
-        for (int i = 0; i < entitiesInLevelCopy.Count; i++)
-        {
-            if (!entitiesInLevelCopy[i].TryGetComponent(out LocalPlayer _))
-            {
-                Destroy(entitiesInLevelCopy[i]);
-            }  
-        }
-
-        entitiesInLevelCopy.Clear();
-    }
-
-    private void OnSpawnableSpawned(SpawnableSpawnedEvent @event)
-    {
-        entitiesInLevel.Add(@event.spawnable);
-    }
-
-    private void OnSpawnableDestroyed(SpawnableDestroyEvent @event)
-    {
-        entitiesInLevel.Remove(@event.spawnable);
-    }
-
-    public readonly struct LevelEndEvent : IGlobalEvent { }
-
-    public readonly struct LevelStartEvent : IGlobalEvent { }
-
-    public struct LevelLoadEvent : IGlobalEvent
-    {
-        public GameLevel Level { get; private set; }
-
-        public LevelLoadEvent(GameLevel level)
-        {
-            Level = level;
-        }
-    }
-
-    public readonly struct LevelLoadedEvent : IGlobalEvent
+    public readonly struct LevelLoadedEvent
     {
         public readonly GameLevelInstance levelInstance;
         public readonly GameLevel gameLevel;
@@ -195,13 +326,23 @@ public class RunLevelHandler : MonoBehaviour
         }
     }
 
-    public readonly struct LevelUnloadedEvent : IGlobalEvent
+    public readonly struct LevelUnloadEvent
     {
-        public readonly GameLevelInstance level;
+        public readonly GameLevelInstance levelInstance;
 
-        public LevelUnloadedEvent(GameLevelInstance level)
+        public LevelUnloadEvent(GameLevelInstance levelInstance)
         {
-            this.level = level;
+            this.levelInstance = levelInstance;
+        }
+    }
+
+    public readonly struct LevelUnloadedEvent
+    {
+        public readonly GameLevelInstance levelInstance;
+
+        public LevelUnloadedEvent(GameLevelInstance levelInstance)
+        {
+            this.levelInstance = levelInstance;
         }
     }
 }

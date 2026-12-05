@@ -323,6 +323,7 @@ GameObject:
   - component: {fileID: 858044913}
   - component: {fileID: 858044915}
   - component: {fileID: 858044916}
+  - component: {fileID: 858044917}
   m_Layer: 0
   m_Name: Scene Loader
   m_TagString: Untagged
@@ -352,7 +353,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 858044912}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
   m_Name: 
@@ -369,7 +370,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 858044912}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
   m_Name: 
@@ -378,6 +379,23 @@ MonoBehaviour:
   scope: {fileID: 1127344325}
   executeIn: 2
   sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
+  loadSceneMode: 1
+--- !u!114 &858044917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 858044912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d161322b992d82f47bbf1fe524c5ab55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.LoadSceneOnScope
+  parentMode: 0
+  scope: {fileID: 1127344325}
+  executeIn: 2
+  sceneReference: {fileID: 11400000, guid: 04e7ada90abc26c409e2b75de52ee723, type: 2}
   loadSceneMode: 1
 --- !u!1 &959223853
 GameObject:

@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Zeke.Scenes
 {
@@ -11,7 +13,7 @@ namespace Zeke.Scenes
         {
             if (executeIn == ExecuteIn.Awake)
             {
-                sceneReference.Unload();
+                sceneReference.Unload(gameObject.scene);
             }
         }
 
@@ -19,13 +21,23 @@ namespace Zeke.Scenes
         {
             if (executeIn == ExecuteIn.Start)
             {
-                sceneReference.Unload();
+                sceneReference.Unload(gameObject.scene);
             }
         }
 
         public void Unload()
         {
-            sceneReference.Unload();
+            sceneReference.Unload(gameObject.scene);
+        }
+
+        public void Unload(Scene scene)
+        {
+            sceneReference.Unload(scene);
+        }
+
+        public void Unload(Scene scene, Action onUnloaded)
+        {
+            sceneReference.Unload(scene, onUnloaded);
         }
     }
 }

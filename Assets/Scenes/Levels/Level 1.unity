@@ -209,12 +209,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelLifetimeScope
   parentReference:
-    TypeName: GameInstanceLifetimeScope
+    TypeName: 
   autoRun: 0
   autoInjectGameObjects:
-  - {fileID: 6177327904398266571}
-  - {fileID: 3111260595225795972}
-  - {fileID: 4932997173729109903}
+  - {fileID: 783862131482639283}
 --- !u!4 &1237804502196537764
 Transform:
   m_ObjectHideFlags: 0
@@ -329,7 +327,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3147586474804006498}
-  - {fileID: 4736051395343437045}
   - {fileID: 2257835444271473172}
   - {fileID: 5029004736679349565}
   - {fileID: 4666755456369851917}
@@ -368,39 +365,6 @@ Transform:
   - {fileID: 1237804502196537764}
   m_Father: {fileID: 4567774303851746405}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!4 &4736051395343437045
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4932997173729109903}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4567774303851746405}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &4932997173729109903
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4736051395343437045}
-  - component: {fileID: 7442223092809947319}
-  - component: {fileID: 5493016600630874395}
-  m_Layer: 0
-  m_Name: Enemy Spawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
 --- !u!4 &5029004736679349565
 Transform:
   m_ObjectHideFlags: 0
@@ -463,42 +427,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &5493016600630874395
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4932997173729109903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01d1b0e8f664c37469fb333584e968c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameLevelEventListener
-  onLevelLoaded:
-    m_PersistentCalls:
-      m_Calls: []
-  onLevelUnloaded:
-    m_PersistentCalls:
-      m_Calls: []
-  onLevelStarted:
-    m_PersistentCalls:
-      m_Calls: []
-  onLevelEnded:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7442223092809947319}
-        m_TargetAssemblyTypeName: SpawnableSpawner, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!114 &5742243308131310052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -661,30 +589,6 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: 5010030381157843030
---- !u!114 &7442223092809947319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4932997173729109903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a91918a462263a0479e4224a3bc1ab85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  startingPoints: 10
-  basePointGeneration: 0.75
-  pointGenerationDifficultyRatio: 0.04
-  maxAliveSpawnables: 5000
-  spawnpoints:
-  - {fileID: 1734067509905108097}
-  whitelist:
-  - {fileID: 11400000, guid: fa3852c4fe243bb469d69fd771adec38, type: 2}
-  - {fileID: 11400000, guid: 9a75e6230f821894db61bb1f0a9028eb, type: 2}
-  - {fileID: 11400000, guid: 89a68d08392e1c144a1a684dbb86a06e, type: 2}
-  - {fileID: 11400000, guid: 19e0e50a8dcb6e2489d300ed1f1246e1, type: 2}
-  - {fileID: 11400000, guid: 5ab543b31e912e545b05dfed3b2b3047, type: 2}
 --- !u!1 &7589738106559840866
 GameObject:
   m_ObjectHideFlags: 0
@@ -855,6 +759,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLevelInstance
   <BoundsCollider>k__BackingField: {fileID: 7960438754825292285}
+  spawnpoints:
+  - {fileID: 1734067509905108097}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

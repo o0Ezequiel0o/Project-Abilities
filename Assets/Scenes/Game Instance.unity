@@ -1012,6 +1012,37 @@ MonoBehaviour:
     <Canceled>k__BackingField:
       m_PersistentCalls:
         m_Calls: []
+--- !u!1 &562271553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 562271554}
+  m_Layer: 0
+  m_Name: TRANSITIONS
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &562271554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562271553}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 316.70593, y: -228.83032, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &580556317
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,6 +1324,7 @@ Transform:
   - {fileID: 1330147969}
   - {fileID: 333291324}
   - {fileID: 1268957251}
+  - {fileID: 4736051395343437045}
   - {fileID: 786529973}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1341,11 +1373,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInstanceLifetimeScope
   parentReference:
-    TypeName: GameLifetimeScope
+    TypeName: 
   autoRun: 0
   autoInjectGameObjects:
   - {fileID: 1921030200}
   - {fileID: 1451325853}
+  - {fileID: 562271553}
   - {fileID: 1608614819}
   - {fileID: 1287713664}
   entitySeparationController: {fileID: 153487547}
@@ -1354,6 +1387,7 @@ MonoBehaviour:
   run: {fileID: 1967376056}
   teamManager: {fileID: 1330147970}
   playerProvider: {fileID: 1268957252}
+  enemySpawnDirector: {fileID: 7442223092809947319}
   damageableEventPool: {fileID: 1942885371}
   abilityIndicatorPool: {fileID: 403318022}
   statusEffectRendererPool: {fileID: 1438242285}
@@ -2870,14 +2904,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 353058994931375093, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_fontSize
-      value: 51.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 2185009406885620219, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: loadSceneMode
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 2271401669005403292, guid: 529f50574978ad642a12601c86e2db04, type: 3}
+      propertyPath: scope
+      value: 
+      objectReference: {fileID: 673986457}
     - target: {fileID: 2429957808930646988, guid: 529f50574978ad642a12601c86e2db04, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -2901,10 +2931,6 @@ PrefabInstance:
     - target: {fileID: 3050608868307691694, guid: 529f50574978ad642a12601c86e2db04, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3716104165847041996, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_fontSize
-      value: 51.35
       objectReference: {fileID: 0}
     - target: {fileID: 3951567953391438812, guid: 529f50574978ad642a12601c86e2db04, type: 3}
       propertyPath: m_AnchorMax.y
@@ -2930,46 +2956,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pause Menu
       objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1385050097}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 1385050098}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Unload
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: Load
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Zeke.Scenes.UnloadScene, Zeke.Core
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: Zeke.Scenes.LoadScene, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 4379872252048447169, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 4869894804719667628, guid: 529f50574978ad642a12601c86e2db04, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2990,26 +2976,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4946503161664472693, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_fontSize
-      value: 51.35
-      objectReference: {fileID: 0}
     - target: {fileID: 5843733162129869640, guid: 529f50574978ad642a12601c86e2db04, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1147547549}
-    - target: {fileID: 6427915419749136094, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_fontSize
-      value: 51.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 7457840847913105654, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_fontSize
-      value: 51.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 8653146342353095716, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      propertyPath: m_fontSize
-      value: 90
-      objectReference: {fileID: 0}
     - target: {fileID: 8660349317513680210, guid: 529f50574978ad642a12601c86e2db04, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3053,10 +3023,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2671147534250180192, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-      insertIndex: 4
-      addedObject: {fileID: 1385050097}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 529f50574978ad642a12601c86e2db04, type: 3}
 --- !u!224 &1385050094 stripped
 RectTransform:
@@ -3074,36 +3041,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fdbe9d31f432bc4983a02d617dbbb4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.UI.UIWindow
---- !u!1 &1385050096 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2671147534250180192, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-  m_PrefabInstance: {fileID: 1385050093}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1385050097
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1385050096}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13b460a7658456d41a285c7d4af3b2f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Zeke.Core::Zeke.Scenes.UnloadScene
-  executeIn: 0
-  sceneReference: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
---- !u!114 &1385050098 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2185009406885620219, guid: 529f50574978ad642a12601c86e2db04, type: 3}
-  m_PrefabInstance: {fileID: 1385050093}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1385050096}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c250412bb530b41ab1e042ad2444de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Scenes.LoadScene
 --- !u!1 &1438242283
 GameObject:
   m_ObjectHideFlags: 0
@@ -3914,6 +3851,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLevelHandler
   scope: {fileID: 673986457}
+  difficulty: {fileID: 11400000, guid: 2bcb72fbb37161149a2d082d89bddba8, type: 2}
 --- !u!1 &1921030200
 GameObject:
   m_ObjectHideFlags: 0
@@ -4220,6 +4158,21 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!4 &4736051395343437045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932997173729109903}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 329.4738, y: -229.35191, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 647422456}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4920790341374160679
 GameObject:
   m_ObjectHideFlags: 0
@@ -4243,6 +4196,23 @@ GameObject:
   - component: {fileID: 8001973668159243083}
   m_Layer: 5
   m_Name: HUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &4932997173729109903
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4736051395343437045}
+  - component: {fileID: 7442223092809947319}
+  m_Layer: 0
+  m_Name: Enemy Spawn Director
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4277,6 +4247,28 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &7442223092809947319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4932997173729109903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a91918a462263a0479e4224a3bc1ab85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
+  startingPoints: 10
+  basePointGeneration: 0.75
+  pointGenerationDifficultyRatio: 0.04
+  maxAliveSpawnables: 5000
+  whitelist:
+  - {fileID: 11400000, guid: fa3852c4fe243bb469d69fd771adec38, type: 2}
+  - {fileID: 11400000, guid: 9a75e6230f821894db61bb1f0a9028eb, type: 2}
+  - {fileID: 11400000, guid: 89a68d08392e1c144a1a684dbb86a06e, type: 2}
+  - {fileID: 11400000, guid: 19e0e50a8dcb6e2489d300ed1f1246e1, type: 2}
+  - {fileID: 11400000, guid: 5ab543b31e912e545b05dfed3b2b3047, type: 2}
 --- !u!223 &8001973668159243074
 Canvas:
   m_ObjectHideFlags: 0
@@ -4427,6 +4419,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 673986456}
   - {fileID: 1921030201}
+  - {fileID: 562271554}
   - {fileID: 647422456}
   - {fileID: 54836247}
   - {fileID: 1451325854}

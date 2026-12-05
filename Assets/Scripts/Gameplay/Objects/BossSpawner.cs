@@ -43,7 +43,7 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
     {
         activated = true;
 
-        GameLevel level = runLevelHandler.CurrentLevel;
+        GameLevel level = runLevelHandler.CurrentGameLevel;
         GameLevelInstance levelInstance = runLevelHandler.CurrentLevelInstance;
 
         List<Character> filter = new List<Character>(level.BossWhitelist);
@@ -61,13 +61,6 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
             throw new System.Exception($"Can't spawn boss, {nameof(whitelist)} is empty (before filter: {level.BossWhitelist.Count}).");
         }
 
-        GlobalEventBus.Invoke(new SpawnBossEvent(level, levelInstance, whitelist));
-
-        if (whitelist.Count == 0)
-        {
-            throw new System.Exception($"Can't spawn boss, {nameof(whitelist)} was emptied after {nameof(SpawnBossEvent)} event.");
-        }
-
         Character character = whitelist[Random.Range(0, whitelist.Count)];
         GameObject boss = resolver.Instantiate(character.Prefab, transform.position, Quaternion.identity);
 
@@ -76,8 +69,6 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
             damageable.OnDespawn += OnSpawnableDeath;
             tracked.Add(damageable);
         }
-
-        GlobalEventBus.Invoke(new SpawnedBossEvent(level, levelInstance, character, boss));
 
         return true;
     }
@@ -92,7 +83,7 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
         if (tracked.Count == 0)
         {
             resolver.Instantiate(portalPrefab, portalSpawn.position, Quaternion.identity);
-            GlobalEventBus.Invoke(new RunLevelHandler.LevelEndEvent());
+            runLevelHandler.EndLevel();
         }
     }
 
@@ -105,36 +96,5 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
         }
 
         tracked.Clear();
-    }
-
-    public readonly struct SpawnBossEvent : IGlobalEvent
-    {
-        public readonly GameLevel level;
-        public readonly GameLevelInstance levelInstance;
-        public readonly List<Character> whitelistedBosses;
-
-        public SpawnBossEvent(GameLevel level, GameLevelInstance levelInstance, List<Character> whitelistedBosses)
-        {
-            this.level = level;
-            this.levelInstance = levelInstance;
-            this.whitelistedBosses = whitelistedBosses;
-        }
-    }
-
-    public readonly struct SpawnedBossEvent : IGlobalEvent
-    {
-        public readonly GameLevel level;
-        public readonly GameLevelInstance levelInstance;
-
-        public readonly Character character;
-        public readonly GameObject characterInstance;
-
-        public SpawnedBossEvent(GameLevel level, GameLevelInstance levelInstance, Character character, GameObject characterInstance)
-        {
-            this.level = level;
-            this.levelInstance = levelInstance;
-            this.character = character;
-            this.characterInstance = characterInstance;
-        }
     }
 }

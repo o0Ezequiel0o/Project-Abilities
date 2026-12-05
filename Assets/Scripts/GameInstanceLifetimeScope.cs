@@ -19,6 +19,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private Run run;
     [SerializeField] private TeamManager teamManager;
     [SerializeField] private PlayerProvider playerProvider;
+    [SerializeField] private EnemySpawnDirector enemySpawnDirector;
 
     [Header("Pools")]
     [SerializeField] private DamageableEventPool damageableEventPool;
@@ -41,6 +42,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(run);
         builder.RegisterComponent(teamManager);
         builder.RegisterComponent(playerProvider).AsImplementedInterfaces();
+        builder.RegisterComponent(enemySpawnDirector);
 
         builder.RegisterComponent(damageableEventPool);
         builder.RegisterComponent(abilityIndicatorPool);

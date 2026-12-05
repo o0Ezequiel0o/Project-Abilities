@@ -1,14 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.EventSystem;
 
 public class Run : MonoBehaviour
 {
     [Header("Dependency")]
     [SerializeField] private GameDifficulty difficulty;
 
-    public int Level { get; set; } = 0;
     public float Difficulty { get; set; } = 0f;
     public float CostMultiplier { get; set; } = 1f;
 
@@ -118,33 +116,15 @@ public class Run : MonoBehaviour
 
     private void Awake()
     {
-        Level = 0;
-
         ResetValuesToDefault();
 
         ClearPauseIDs();
         ClearTimeScaleModifiers();
     }
 
-    private void OnEnable()
-    {
-        GlobalEventBus.Subscribe<RunLevelHandler.LevelLoadedEvent>(OnLevelLoaded);
-    }
-
-    private void OnDisable()
-    {
-        GlobalEventBus.Unsubscribe<RunLevelHandler.LevelLoadedEvent>(OnLevelLoaded);
-    }
-
     private void OnDestroy()
     {
         Time.timeScale = 1f;
-    }
-
-    private void OnLevelLoaded(RunLevelHandler.LevelLoadedEvent @event)
-    {
-        Difficulty += difficulty.DifficultyPerLevel * Level;
-        Level += 1;
     }
 
     private void Update()

@@ -46,17 +46,19 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     private IObjectResolver resolver;
 
     private Run run;
+    private RunLevelHandler runLevelHandler;
     private RunItemRegistry itemRegistry;
     private EnemyRegistry enemyRegistry;
 
     private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
 
     [Inject]
-    public void Construct(IObjectResolver resolver, Run run, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
+    public void Construct(IObjectResolver resolver, Run run, RunLevelHandler runLevelHandler, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
     {
         this.resolver = resolver;
 
         this.run = run;
+        this.runLevelHandler = runLevelHandler;
         this.itemRegistry = itemRegistry;
         this.enemyRegistry = enemyRegistry;
     }
@@ -83,17 +85,17 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
         return true;
     }
 
-    private void Awake()
+    private void Start()
     {
         if (maxSpawnRadius < minSpawnRadius)
         {
             throw new System.Exception($"{nameof(maxSpawnRadius)} can't be smaller than {nameof(minSpawnRadius)}.");
         }
 
-        GlobalEventBus.Subscribe<RunLevelHandler.LevelLoadEvent>(OnLoadLevel);
+        runLevelHandler.OnUnloadLevel += OnUnloadLevel;
     }
 
-    private void OnLoadLevel(RunLevelHandler.LevelLoadEvent _) => ignoreSpawnedDeaths = true;
+    private void OnUnloadLevel(RunLevelHandler.LevelUnloadEvent _) => ignoreSpawnedDeaths = true;
 
     private List<Character> CreateEnemySpawnList(List<Character> available)
     {
@@ -222,7 +224,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private void OnDestroy()
     {
-        GlobalEventBus.Unsubscribe<RunLevelHandler.LevelLoadEvent>(OnLoadLevel);
+        runLevelHandler.OnUnloadLevel -= OnUnloadLevel;
 
         if (spawnCoroutine != null)
         {

@@ -8,14 +8,12 @@ public class ClampToLevelBounds : MonoBehaviour
     [SerializeField] private Rigidbody2D rigidBody;
 
     private GameLevelInstance levelInstance;
+    private RunLevelHandler runLevelHandler;
 
     [Inject]
     public void Construct(RunLevelHandler runLevelHandler)
     {
-        if (levelInstance == null && runLevelHandler != null)
-        {
-            levelInstance = runLevelHandler.CurrentLevelInstance;
-        }
+        this.runLevelHandler = runLevelHandler;
     }
 
     private void Reset()
@@ -23,14 +21,22 @@ public class ClampToLevelBounds : MonoBehaviour
         rigidBody = GetComponent<Rigidbody2D>();
     }
 
-    private void Awake()
+    private void Start()
     {
-        GlobalEventBus.Subscribe<RunLevelHandler.LevelLoadedEvent>(OnLevelLoaded);
+        runLevelHandler.OnLoadedLevel += OnLevelLoaded;
+
+        if (levelInstance == null)
+        {
+            levelInstance = runLevelHandler.CurrentLevelInstance;
+        }
     }
 
     private void OnDestroy()
     {
-        GlobalEventBus.Unsubscribe<RunLevelHandler.LevelLoadedEvent>(OnLevelLoaded);
+        if (runLevelHandler != null)
+        {
+            runLevelHandler.OnLoadedLevel -= OnLevelLoaded;
+        }
     }
 
     private void FixedUpdate()

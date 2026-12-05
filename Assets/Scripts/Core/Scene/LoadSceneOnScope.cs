@@ -54,11 +54,13 @@ namespace Zeke.Scenes
 
         private static void BuildChildScope(Scene scene, LifetimeScope parentScope)
         {
-            if (parentScope == null) return;
+            if (parentScope == null)
+            {
+                Debug.LogWarning($"Building scope for {scene} failed, scope is null. Make sure it was not destroyed.");
+                return;
+            }
 
             GameObject[] roots = scene.GetRootGameObjects();
-
-            Debug.Log("test", roots[0]);
 
             for (int i = 0; i < roots.Length; i++)
             {
