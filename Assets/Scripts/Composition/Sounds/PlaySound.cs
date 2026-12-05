@@ -2,7 +2,7 @@ using UnityEngine;
 using Zeke.EventSystem;
 using Zeke.SoundSystem;
 
-public class PlayAudioCueTest : MonoBehaviour
+public class PlaySound : MonoBehaviour
 {
     [SerializeField] private AudioCue cue;
 
