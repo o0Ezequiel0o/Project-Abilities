@@ -1,4 +1,5 @@
 using UnityEngine;
+using VContainer;
 
 namespace Zeke.Tooltips
 {
@@ -10,6 +11,14 @@ namespace Zeke.Tooltips
         private ILinkHoverHandler linkHoverEvents;
 
         private bool inside = false;
+
+        private Tooltip tooltip;
+
+        [Inject]
+        public void Construct(Tooltip tooltip)
+        {
+            this.tooltip = tooltip;
+        }
 
         private void Awake()
         {
@@ -29,7 +38,7 @@ namespace Zeke.Tooltips
 
             if (inside)
             {
-                Tooltip.Instance.Hide();
+                tooltip.Hide();
             }
         }
 
@@ -39,7 +48,7 @@ namespace Zeke.Tooltips
 
             if (tooltipLinksDB.TryGetValue(linkHoverEventInfo.id, out TooltipLinksDB.TooltipInfo toolTipInfo))
             {
-                Tooltip.Instance.Show(toolTipInfo.description);
+                tooltip.Show(toolTipInfo.description);
             }
 
             inside = true;
@@ -49,7 +58,7 @@ namespace Zeke.Tooltips
         {
             if (!inside) return;
 
-            Tooltip.Instance.Hide();
+            tooltip.Hide();
             inside = false;
         }
     }

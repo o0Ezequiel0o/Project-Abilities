@@ -1,10 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
-using Zeke.EventSystem;
 
 public class EnemySpawnDirector : MonoBehaviour
 {
+    [Header("Dependency")]
+    [SerializeField] private Run run;
+    [SerializeField] private RunLevelHandler runLevelHandler;
+
     [Header("Settings")]
     [SerializeField] private float startingPoints = 1f;
 
@@ -31,17 +34,13 @@ public class EnemySpawnDirector : MonoBehaviour
     private bool processingSpawnpoints = false;
     private float currentPoints = 0;
 
-    private Run run;
-    private RunLevelHandler runLevelHandler;
     private EnemyRegistry enemyRegistry;
 
     private bool spawn = false;
 
     [Inject]
-    public void Construct(Run run, RunLevelHandler runLevelHandler, EnemyRegistry enemyRegistry)
+    public void Construct(EnemyRegistry enemyRegistry)
     {
-        this.run = run;
-        this.runLevelHandler = runLevelHandler;
         this.enemyRegistry = enemyRegistry;
     }
 

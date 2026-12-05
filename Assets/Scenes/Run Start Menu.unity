@@ -507,6 +507,7 @@ MonoBehaviour:
   autoRun: 0
   autoInjectGameObjects:
   - {fileID: 505416002}
+  - {fileID: 1451325853}
 --- !u!224 &160157775 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1397965188046554239, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
@@ -1478,7 +1479,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Composition::StartRunTransition
   runScene: {fileID: 11400000, guid: 9efabfe385216df4d92655463dec4602, type: 2}
-  executeOnStartDebug: 0
 --- !u!1 &639172580
 GameObject:
   m_ObjectHideFlags: 0

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.Tooltips
 {
-    public class Tooltip : GameService<Tooltip>
+    public class Tooltip : MonoBehaviour
     {
         [Header("Dependency")]
         [SerializeField] private RectTransform tooltipBounds;
@@ -43,20 +43,20 @@ namespace Zeke.Tooltips
 
         public void SetText(string text)
         {
-            Instance.tooltipText.text = text;
+            tooltipText.text = text;
         }
 
         public void Show(string text)
         {
             SetText(text);
-            Instance.state = State.Show;
+            state = State.Show;
         }
 
         public void Hide()
         {
-            Instance.timer = 0f;
-            Instance.state = State.Hide;
-            Instance.tooltip.gameObject.SetActive(false);
+            timer = 0f;
+            state = State.Hide;
+            tooltip.gameObject.SetActive(false);
         }
 
         private void Awake()

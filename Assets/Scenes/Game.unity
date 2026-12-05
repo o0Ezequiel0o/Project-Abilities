@@ -518,6 +518,7 @@ MonoBehaviour:
   autoInjectGameObjects:
   - {fileID: 1074700487}
   transitionHandler: {fileID: 202883311}
+  tooltip: {fileID: 1679210888}
   menuManager: {fileID: 313431448}
   wwiseCuePlayer: {fileID: 1833120351}
   itemRegistry: {fileID: 1439954860}
@@ -1065,6 +1066,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1397965188046554239, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
   m_PrefabInstance: {fileID: 1679210885}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1679210888 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 132186337233878618, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
+  m_PrefabInstance: {fileID: 1679210885}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6743e94cdbaf872468713509ca0ccb5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tooltip
 --- !u!1 &1833120347
 GameObject:
   m_ObjectHideFlags: 0

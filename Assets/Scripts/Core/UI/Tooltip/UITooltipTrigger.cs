@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using VContainer;
 
 namespace Zeke.Tooltips
 {
@@ -10,11 +11,19 @@ namespace Zeke.Tooltips
 
         private bool inside = false;
 
+        private Tooltip tooltip;
+
+        [Inject]
+        public void Construct(Tooltip tooltip)
+        {
+            this.tooltip = tooltip;
+        }
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (!inside)
             {
-                Tooltip.Instance.Show(description?.Invoke());
+                tooltip.Show(description?.Invoke());
                 inside = true;
             }
         }
@@ -23,14 +32,14 @@ namespace Zeke.Tooltips
         {
             if (inside)
             {
-                Tooltip.Instance.Hide();
+                tooltip.Hide();
                 inside = false;
             }
         }
 
         private void OnDisable()
         {
-            if (inside) Tooltip.Instance.Hide();
+            if (inside) tooltip.Hide();
         }
     }
 }

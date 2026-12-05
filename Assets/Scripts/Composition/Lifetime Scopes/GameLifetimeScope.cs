@@ -4,11 +4,13 @@ using VContainer.Unity;
 using Zeke.Items;
 using Zeke.Scenes.Transitions;
 using Zeke.SoundSystem;
+using Zeke.Tooltips;
 using Zeke.UI.MenuManagment;
 
 public class GameLifetimeScope : LifetimeScope
 {
     [SerializeField] private TransitionHandler transitionHandler;
+    [SerializeField] private Tooltip tooltip;
     [SerializeField] private MenuManager menuManager;
     [SerializeField] private WwiseCuePlayer wwiseCuePlayer;
     [SerializeField] private ItemRegistry itemRegistry;
@@ -19,6 +21,7 @@ public class GameLifetimeScope : LifetimeScope
     {
         builder.RegisterInstance(new GameTransitionHandler(transitionHandler, this));
 
+        builder.RegisterComponent(tooltip);
         builder.RegisterComponent(menuManager);
         builder.RegisterComponent(wwiseCuePlayer);
         builder.RegisterComponent(itemRegistry);

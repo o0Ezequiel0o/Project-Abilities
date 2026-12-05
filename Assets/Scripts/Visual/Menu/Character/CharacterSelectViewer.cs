@@ -3,6 +3,8 @@ using UnityEngine;
 using Zeke.UI;
 using TMPro;
 using Zeke.Abilities;
+using VContainer;
+using VContainer.Unity;
 
 public class CharacterSelectViewer : MonoBehaviour
 {
@@ -27,6 +29,14 @@ public class CharacterSelectViewer : MonoBehaviour
 
     [Header("Elements")]
     [SerializeField] private UIWindow skillWindowPrefab;
+
+    private IObjectResolver resolver;
+
+    [Inject]
+    public void Construct(IObjectResolver resolver)
+    {
+        this.resolver = resolver;
+    }
 
     private void Start()
     {
@@ -67,7 +77,7 @@ public class CharacterSelectViewer : MonoBehaviour
 
     private void CreateAbilityWindow(AbilityData abilityData, AbilityType abilityType)
     {
-        UIWindow abilityWindow = Instantiate(skillWindowPrefab, root);
+        UIWindow abilityWindow = resolver.Instantiate(skillWindowPrefab, root);
 
         abilityWindow.TryGetElement<Image>("Icon").sprite = abilityData.Icon;
         abilityWindow.TryGetElement<TextMeshProUGUI>("Name").text = abilityData.Name;
@@ -81,7 +91,7 @@ public class CharacterSelectViewer : MonoBehaviour
 
     private void CreatePassiveWindow(PassiveData passiveData, int index)
     {
-        UIWindow abilityWindow = Instantiate(skillWindowPrefab, root);
+        UIWindow abilityWindow = resolver.Instantiate(skillWindowPrefab, root);
 
         abilityWindow.TryGetElement<Image>("Icon").sprite = passiveData.Icon;
         abilityWindow.TryGetElement<TextMeshProUGUI>("Name").text = passiveData.Name;
