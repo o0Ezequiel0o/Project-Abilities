@@ -4,6 +4,7 @@ using Zeke.Abilities;
 using Zeke.Entities;
 using Zeke.InteractionSystem;
 using VContainer;
+using System;
 
 public class DynamicPlayerController : MonoBehaviour, IEntityController
 {
@@ -257,5 +258,54 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
     private void OnExitVehicleInputPerformed(InputAction.CallbackContext context)
     {
         vehicleHandler.ExitVehicle();
+    }
+
+    public class AbilityInput
+    {
+        private readonly Action<AbilityType, bool> action;
+        private readonly AbilityType abilityType;
+
+        private bool pressedThisFrame = false;
+        private bool held = false;
+
+        public AbilityInput(Action<AbilityType, bool> action, AbilityType abilityType)
+        {
+            this.action = action;
+            this.abilityType = abilityType;
+        }
+
+        public void ResetInputState()
+        {
+            pressedThisFrame = false;
+            held = false;
+        }
+
+        public void OnButtonPressed(InputAction.CallbackContext _)
+        {
+            pressedThisFrame = true;
+            action?.Invoke(abilityType, false);
+        }
+
+        public void OnButtonReleased(InputAction.CallbackContext _) => OnButtonReleased();
+
+        public void OnButtonReleased()
+        {
+            held = false;
+        }
+
+        public void Update()
+        {
+            if (pressedThisFrame)
+            {
+                pressedThisFrame = false;
+                held = true;
+                return;
+            }
+
+            if (held)
+            {
+                action?.Invoke(abilityType, true);
+            }
+        }
     }
 }
