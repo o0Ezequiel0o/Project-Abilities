@@ -120,6 +120,7 @@ namespace Zeke.Items
                 if (reserveHealth == 0f) return;
 
                 statusEffectHandler.ApplyEffect(data.IndicatorEffect, source, 1);
+                statusEffectHandler.TryGetActiveStatusEffect(data.IndicatorEffect, out statusEffect);
             }
 
             int stacks = statusEffect.stacks;

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
-using VContainer.Unity;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules.Summoning

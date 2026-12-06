@@ -15,8 +15,9 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private readonly GameObjectPool<DamageAreaEffect> pool = new GameObjectPool<DamageAreaEffect>();
-        
+        private GameObjectPool<DamageAreaEffect> pool;
+
+        private IObjectResolver resolver;
         private TeamManager teamManager;
 
         public FacilityMushroomItem(FacilityMushroomItemData data, ItemHandler itemHandler, GameObject source)
@@ -27,8 +28,9 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(TeamManager teamManager)
+        public void Construct(IObjectResolver resolver, TeamManager teamManager)
         {
+            this.resolver = resolver;
             this.teamManager = teamManager;
         }
 
@@ -38,6 +40,8 @@ namespace Zeke.Items
             {
                 abilityController.onAbilityUsed.Subscribe(OnAbilityUsed, data.ProcPriority);
             }
+
+            pool = resolver.CreatePool<DamageAreaEffect>();
         }
 
         public override void OnRemoved()

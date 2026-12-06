@@ -16,7 +16,7 @@ namespace Zeke.Items
 
         private float flatModifier = 0f;
 
-        private bool hasRequiredComponents = false;
+        private bool hasRequiredComponents = true;
 
         public WreckingBallItem(WreckingBallItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -27,14 +27,13 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            if (!source.TryGetComponent(out physics)) return;
-            if (!source.TryGetComponent(out damageable)) return;
-
-            hasRequiredComponents = true;
+            if (!source.TryGetComponent(out physics)) hasRequiredComponents = false;
+            if (!source.TryGetComponent(out damageable)) hasRequiredComponents = false;
         }
 
         public override void OnRemoved()
         {
+            if (!hasRequiredComponents) return;
             damageable.Armor.ApplyFlatModifier(-flatModifier);
         }
 
