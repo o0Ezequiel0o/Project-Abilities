@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
+  m_Name: Novia
+  m_EditorClassIdentifier: Zeke.Gameplay::Character
+  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  <Name>k__BackingField: Novia
+  <Description>k__BackingField: La chica mas preciosa de todo el mundo, mi amada novia y futura esposa <3
+  <Prefab>k__BackingField: {fileID: 5218312312708394220, guid: 11f1ea5eea194dc4d87b96950edc144a, type: 3}
+  <MinDifficulty>k__BackingField: 0
+  <MaxDifficulty>k__BackingField: Infinity
+  <Weight>k__BackingField: 1
+  <Cost>k__BackingField: 999
+  <DurabilityRating>k__BackingField: 100
+  <OffensiveRating>k__BackingField: 100
+  <DefensiveRating>k__BackingField: 100
+  <MobilityRating>k__BackingField: 100
+  <AoeRating>k__BackingField: 100
+  <EffectRating>k__BackingField: 100
+  <IsBoss>k__BackingField: 0
