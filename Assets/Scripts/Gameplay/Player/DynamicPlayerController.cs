@@ -220,8 +220,15 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void UpdateMouseWorldPosition()
     {
-        mouseWorldPosition = playerCamera.Camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-        mouseWorldPosition.z = 0;
+        Vector2 mouseScreenPos = Mouse.current.position.ReadValue();
+        Ray ray = playerCamera.Camera.ScreenPointToRay(mouseScreenPos);
+
+        Plane gamePlane = new Plane(Vector3.forward, new Vector3(0, 0, center.position.z));
+
+        if (gamePlane.Raycast(ray, out float distance))
+        {
+            mouseWorldPosition = ray.GetPoint(distance);
+        }
     }
 
     private void UpdateAbilityInputs()
