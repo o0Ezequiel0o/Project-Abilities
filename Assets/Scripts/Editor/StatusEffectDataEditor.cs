@@ -23,10 +23,10 @@ namespace Zeke.StatusEffects
             VisualElement root = new VisualElement();
             StatusEffectData data = (StatusEffectData)target;
 
-            HelpBox hierarchyWarningBox = new HelpBox(string.Empty, HelpBoxMessageType.Warning);
-            hierarchyWarningBox.style.display = DisplayStyle.None;
-            hierarchyWarningBox.style.marginBottom = 6;
-            root.Add(hierarchyWarningBox);
+            HelpBox hierarchyHelpBox = new HelpBox(string.Empty, HelpBoxMessageType.Info);
+            hierarchyHelpBox.style.display = DisplayStyle.None;
+            hierarchyHelpBox.style.marginBottom = 6;
+            root.Add(hierarchyHelpBox);
 
             VisualElement baseFieldsContainer = new VisualElement();
             VisualElement childFieldsContainer = new VisualElement();
@@ -35,7 +35,7 @@ namespace Zeke.StatusEffects
             {
                 if (baseProp == null || baseProp.objectReferenceValue == null)
                 {
-                    hierarchyWarningBox.style.display = DisplayStyle.None;
+                    hierarchyHelpBox.style.display = DisplayStyle.None;
                     return;
                 }
 
@@ -43,7 +43,7 @@ namespace Zeke.StatusEffects
 
                 if (assignedObj == data)
                 {
-                    hierarchyWarningBox.style.display = DisplayStyle.None;
+                    hierarchyHelpBox.style.display = DisplayStyle.None;
                     return;
                 }
 
@@ -54,12 +54,10 @@ namespace Zeke.StatusEffects
                 {
                     if (!visited.Add(current))
                     {
-                        hierarchyWarningBox.messageType = HelpBoxMessageType.Error;
-
-                        hierarchyWarningBox.text = $"Circular base dependency detected involving '{current.name}'. " +
+                        hierarchyHelpBox.messageType = HelpBoxMessageType.Error;
+                        hierarchyHelpBox.text = $"Circular base dependency detected involving '{current.name}'. " +
                             $"Break the loop by setting one asset's Base Effect Data to null or itself.";
-
-                        hierarchyWarningBox.style.display = DisplayStyle.Flex;
+                        hierarchyHelpBox.style.display = DisplayStyle.Flex;
                         return;
                     }
 
@@ -83,15 +81,18 @@ namespace Zeke.StatusEffects
                         parentBaseProp.objectReferenceValue != null &&
                         parentBaseProp.objectReferenceValue != assignedObj)
                     {
-                        hierarchyWarningBox.text = $"Multi-level inheritance detected: '{assignedObj.name}' already inherits from '{parentBaseProp.objectReferenceValue.name}'." +
+                        hierarchyHelpBox.messageType = HelpBoxMessageType.Warning;
+                        hierarchyHelpBox.text = $"Multi-level inheritance detected: '{assignedObj.name}' already inherits from '{parentBaseProp.objectReferenceValue.name}'." +
                             $" Only 1 level of BaseEffectData inheritance is allowed, this effect will inherit directly from '{assignedObj.name}' instead of the root.";
-
-                        hierarchyWarningBox.style.display = DisplayStyle.Flex;
+                        hierarchyHelpBox.style.display = DisplayStyle.Flex;
                         return;
                     }
                 }
 
-                hierarchyWarningBox.style.display = DisplayStyle.None;
+                // Valid inheritance: show info message
+                hierarchyHelpBox.messageType = HelpBoxMessageType.Info;
+                hierarchyHelpBox.text = $"Base fields are being overwritten by '{assignedObj.name}'.";
+                hierarchyHelpBox.style.display = DisplayStyle.Flex;
             }
 
             SerializedProperty scriptProp = serializedObject.FindProperty("m_Script");
