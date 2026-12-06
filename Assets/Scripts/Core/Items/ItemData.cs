@@ -28,6 +28,14 @@ namespace Zeke.Items
 
         public abstract Item CreateItem(ItemHandler itemHandler, GameObject source);
 
+        public virtual string GetLocalizedDescription()
+        {
+            if (LocalizedDescription == null || LocalizedDescription.IsEmpty)
+                return Description;
+
+            return LocalizedDescription.GetLocalizedString();
+        }
+
         public virtual string GetDetailedStatDescription(int stacks)
         {
             return $"<style=\"Scaled Stat\">{stacks}</style> stacks: " + $"{GenerateDetailedStatDescription(stacks)}";

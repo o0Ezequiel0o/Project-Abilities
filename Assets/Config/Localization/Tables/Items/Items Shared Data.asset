@@ -15,16 +15,32 @@ MonoBehaviour:
   m_TableCollectionName: Items
   m_TableCollectionNameGuidString: f785af07117dc4f4a9b5fa9274496d63
   m_Entries:
+  - m_Id: 47791183978496
+    m_Key: core.item.drill.name
+    m_Metadata:
+      m_Items: []
   - m_Id: 1597338509312
-    m_Key: core.item.drill.desciption
+    m_Key: core.item.drill.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47791192367104
+    m_Key: core.item.basicMagicBook.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 41809930313729
+    m_Key: core.item.basicMagicBook.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 47791192367105
+    m_Key: core.item.adredaline.name
     m_Metadata:
       m_Items: []
   - m_Id: 41809930313728
     m_Key: core.item.adredaline.description
     m_Metadata:
       m_Items: []
-  - m_Id: 41809930313729
-    m_Key: core.item.basicMagicBook.description
+  - m_Id: 47791192367106
+    m_Key: core.item.blackIchor.name
     m_Metadata:
       m_Items: []
   m_Metadata:

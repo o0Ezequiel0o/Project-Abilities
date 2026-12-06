@@ -9,6 +9,18 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatMultDamage { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MaxStacks { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                flatMultDamage = $"{FlatMultDamage.GetValue(1) * 100f:0.##}%",
+                maxStacks = $"{MaxStacks.GetValue(1)}",
+
+                flatMultPerStack = $"+{FlatMultDamage.Increase * 100f:0.##}%",
+                maxStacksPerStack = $"+{MaxStacks.Increase}"
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new DrillItem(this, itemHandler, source);
