@@ -1,0 +1,15 @@
+Event	ID	Name			Wwise Object Path	Notes
+	2837384057	Stop_Music			\Default Work Unit\Stop_Music	
+	2932040671	Play_Music			\Default Work Unit\Play_Music	
+
+Game Parameter	ID	Name			Wwise Object Path	Notes
+	4179668880	Master_Volume			\Default Work Unit\Sound\Master_Volume	
+
+Audio Bus	ID	Name			Wwise Object Path	Notes
+	623086306	Sound			\Default Work Unit\Main Audio Bus\Master\Sound	
+	3991942870	Music			\Default Work Unit\Main Audio Bus\Master\Music	
+	4056684167	Master			\Default Work Unit\Main Audio Bus\Master	
+
+In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	554078192	Test Music	.cache\08\{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem		\Containers\Default Work Unit\Music\Test Music		42605184
+

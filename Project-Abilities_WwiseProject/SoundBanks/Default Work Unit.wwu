@@ -8,6 +8,7 @@
 						<ObjectRef Name="Music" ID="{9423495A-1D65-40E9-8D1E-6E0BE34A8341}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Master" ID="{36345BAB-AF50-423A-BBA2-7BB55DFC8A5F}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Play_Music" ID="{63C514BC-8D34-430F-9D8E-8513D6A52DAE}" WorkUnitID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}" Origin="Manual" Filter="7"/>
+						<ObjectRef Name="Test Music" ID="{2041DAAF-1438-44B0-BF32-A5347B159410}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Stop_Music" ID="{5C73C3FF-701A-4A05-9BCD-6A49C2B947D5}" WorkUnitID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}" Origin="Manual" Filter="7"/>
 						<ObjectRef Name="Sound" ID="{C886264B-75B1-4BAC-A2D5-0FBB1B4D4337}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}" Origin="Manual" Filter="7"/>
 					</ObjectInclusionList>

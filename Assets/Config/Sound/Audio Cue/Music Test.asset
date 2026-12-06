@@ -10,5 +10,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ec3dafe7a95c56c45ae218626f186e76, type: 3}
-  m_Name: TestSFX
+  m_Name: Music Test
   m_EditorClassIdentifier: Zeke.Core::Zeke.SoundSystem.AudioCue

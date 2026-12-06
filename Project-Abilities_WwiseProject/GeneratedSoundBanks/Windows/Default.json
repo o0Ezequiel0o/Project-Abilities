@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{C29CAE8D-6064-34CC-9444-9A6B77200610}",
+    "Hash": "{0BDD8280-9381-793E-D211-E537A2E32271}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "even-now-Øraeth-Royalty-Free-Music-No-Copyright-Background-Music-For-Videos-Ambient-Chill.wav",
-      "CachePath": "31/{310A9EE4-BEB1-6A32-28A9-65A499228ED2}.wem"
+      "CachePath": "08/{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem"
      }
     ],
     "Events": [
@@ -30,9 +30,7 @@
       "Name": "Play_Music",
       "ObjectPath": "\\Events\\Default Work Unit\\Play_Music",
       "GUID": "{63C514BC-8D34-430F-9D8E-8513D6A52DAE}",
-      "DurationType": "OneShot",
-      "DurationMin": "221.9015",
-      "DurationMax": "221.9015",
+      "DurationType": "Infinite",
       "MediaRefs": [
        {
         "Id": "554078192"
@@ -47,7 +45,12 @@
       "MaxAttenuation": "0",
       "DurationType": "OneShot",
       "DurationMin": "0",
-      "DurationMax": "0"
+      "DurationMax": "0",
+      "MediaRefs": [
+       {
+        "Id": "554078192"
+       }
+      ]
      }
     ],
     "Busses": [
@@ -89,6 +92,6 @@
     ]
    }
   ],
-  "FileHash": "{165E77EC-50AF-AB0F-B801-BA388762BBB1}"
+  "FileHash": "{19819CF3-1D61-83DC-501E-A734C7D3D8F8}"
  }
 }
