@@ -143,27 +143,5 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5218312312708394220, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 5836935993756907432}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
---- !u!1 &7694738635700263166 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5218312312708394220, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
-  m_PrefabInstance: {fileID: 2495591656840279058}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &5836935993756907432
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7694738635700263166}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dd1edea9b523d04dbc6923470852b44, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AddItem
-  item: {fileID: 0}
-  stacks: 500
