@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Zeke.Items
 {
@@ -18,6 +19,7 @@ namespace Zeke.Items
 
         [field: SerializeField] public string Name { get; private set; }
         [field: SerializeField, TextArea(3, 10)] public string Description { get; private set; }
+        [field: SerializeField] public LocalizedString LocalizedDescription { get; private set; }
         [field: SerializeField] public ItemRarity Rarity { get; private set; }
 
         [field: Space]

@@ -17,7 +17,16 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: -3010401151903113755, guid: b5970bee821a98240ad4486910818953, type: 3}
   <Outline>k__BackingField: {fileID: -4556558838227070352, guid: b5970bee821a98240ad4486910818953, type: 3}
   <Name>k__BackingField: Drill
-  <Description>k__BackingField: '<style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by 1% flat <style="Level Modifier">(+1% flat per stack)</style> up to 5 <style="Level Modifier">(+1 per stack)<style="Level Modifier"> stacks. '
+  <Description>k__BackingField: '<style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by 1% flat <style="Level Modifier">(+1% flat per stack)</style> up to 5 <style="Level Modifier">(+1 per stack)</style="Level Modifier"> stacks. '
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 1597338509312
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
   <FlatMultDamage>k__BackingField:
