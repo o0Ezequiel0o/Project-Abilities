@@ -29,6 +29,32 @@
 						</Sound>
 					</ChildrenList>
 				</Folder>
+				<Folder Name="Music" ID="{16B945EB-87E3-4E42-AF45-047B16FA61EC}" ShortID="701917555">
+					<ChildrenList>
+						<Sound Name="Test Music" ID="{2041DAAF-1438-44B0-BF32-A5347B159410}" ShortID="490241078">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Music" ID="{9423495A-1D65-40E9-8D1E-6E0BE34A8341}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="even-now-Øraeth-Royalty-Free-Music-No-Copyright-Background-Music-For-Videos-Ambient-Chill" ID="{FED114DE-2D95-44DC-915B-3E8D5FAFEBD5}">
+									<Language>SFX</Language>
+									<AudioFile>even-now-Øraeth-Royalty-Free-Music-No-Copyright-Background-Music-For-Videos-Ambient-Chill.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="554078192"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="even-now-Øraeth-Royalty-Free-Music-No-Copyright-Background-Music-For-Videos-Ambient-Chill" ID="{FED114DE-2D95-44DC-915B-3E8D5FAFEBD5}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</Folder>
 			</ChildrenList>
 		</WorkUnit>
 	</Containers>

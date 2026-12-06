@@ -3,7 +3,7 @@
 	<Events>
 		<WorkUnit Name="Default Work Unit" ID="{F9EC4AF8-7A26-44D5-8E39-AB15CCEE89D7}" PersistMode="Standalone">
 			<ChildrenList>
-				<Event Name="Play_Test" ID="{63C514BC-8D34-430F-9D8E-8513D6A52DAE}">
+				<Event Name="Play_Music" ID="{63C514BC-8D34-430F-9D8E-8513D6A52DAE}">
 					<PropertyList>
 						<Property Name="LimitScope" Type="int16">
 							<ValueList>
@@ -15,13 +15,13 @@
 						<Action Name="" ID="{4FD448BC-0AE5-45B1-9ED2-DE66F7294D9E}" ShortID="692180651">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Police_siren" ID="{7A56E6A9-3FDB-4C32-BB17-D848ABFECDEF}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+									<ObjectRef Name="Test Music" ID="{2041DAAF-1438-44B0-BF32-A5347B159410}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
 					</ChildrenList>
 				</Event>
-				<Event Name="Stop_Test" ID="{5C73C3FF-701A-4A05-9BCD-6A49C2B947D5}">
+				<Event Name="Stop_Music" ID="{5C73C3FF-701A-4A05-9BCD-6A49C2B947D5}">
 					<PropertyList>
 						<Property Name="LimitScope" Type="int16">
 							<ValueList>
@@ -36,7 +36,7 @@
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Police_siren" ID="{7A56E6A9-3FDB-4C32-BB17-D848ABFECDEF}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+									<ObjectRef Name="Test Music" ID="{2041DAAF-1438-44B0-BF32-A5347B159410}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

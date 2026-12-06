@@ -6,7 +6,7 @@ public class PlaySound : MonoBehaviour
 {
     [SerializeField] private AudioCue cue;
 
-    private void OnEnable()
+    private void Start()
     {
         GlobalEventBus.Invoke(new CueStartEvent(cue, gameObject));
     }
