@@ -13,7 +13,7 @@ namespace Zeke.SaveSystem
         [field: SerializeField] public float MinValue { get; private set; } = 0f;
         [field: SerializeField] public float MaxValue { get; private set; } = 1f;
 
-        [SerializeField] private float currentValue;
+        [NonSerialized] private float currentValue;
         [NonSerialized] private Action<float> onValueChanged;
 
         public event Action<float> OnValueChanged
