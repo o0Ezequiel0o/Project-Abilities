@@ -18,7 +18,7 @@ namespace Zeke.Items
         [field: Space]
 
         [field: SerializeField] public string Name { get; private set; }
-        [field: SerializeField, TextArea(3, 10)] public string Description { get; private set; }
+        [field: SerializeField, TextArea(3, 10)] public string Description { get; private set; } //TODO: make private
         [field: SerializeField] public LocalizedString LocalizedDescription { get; private set; }
         [field: SerializeField] public ItemRarity Rarity { get; private set; }
 

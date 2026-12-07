@@ -25,7 +25,7 @@ MonoBehaviour:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 41809930313728
-    m_Localized: <style="Healing">Heal</style> {healing} <style="Level Modifier">({healingPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Health">health</style> every {cooldown} second/s and gain {healReceivedExtraMultPerStack:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStackPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Healing Received">healing received</style> for every {missingHealthRatioPerStack:0.##%} missing <style="Health">health</style>.
+    m_Localized: <style="Healing">Heal</style> {healing} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} per stack)</style> <style="Health">health</style> every {cooldown} second/s and gain {healReceivedExtraMultPerStack:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStackPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Healing Received">healing received</style> for every {missingHealthRatioPerStack:0.##%} missing <style="Health">health</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -35,7 +35,7 @@ MonoBehaviour:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 47791183978496
-    m_Localized: Drill
+    m_Localized: Space Drill
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367104
@@ -60,23 +60,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 115538853060608
-    m_Localized: Taking <style="Damage">damage</style> <style="Healing">heals</style> you by {healing} <style="Level Modifier">({healingPerStack} per stack)</style>.
+    m_Localized: Taking <style="Damage">damage</style> <style="Healing">heals</style> you by {healing} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 115538853060609
     m_Localized: Blood Tank
     m_Metadata:
       m_Items: []
   - m_Id: 115538853060610
-    m_Localized: '{damageReductionRatio} of <style="Damage">damage</style> taken is absorbed by a second damage pool equal to {healthInheritRatio} <style="Level Modifier">({healthInheritRatioPerStack} per stack)</style> of your <style="Max Health">max health</style>.'
+    m_Localized: '{damageReductionRatio:0.##%} of <style="Damage">damage</style> taken is absorbed by a second damage pool equal to {healthInheritRatio:0.##%} <style="Level Modifier">({healthInheritRatioPerStack:+0.##%;-0.##%;0%} per stack)</style> of your <style="Max Health">max health</style>.'
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 115538853060611
     m_Localized: Bloodthirsty Dagger
     m_Metadata:
       m_Items: []
   - m_Id: 115538853060612
-    m_Localized: Deal {damageMultiplier} <style="Level Modifier">({damageMultiplierPerStack} per stack)</style> <style="Damage">damage</style> to enemies lower than {healthRatioRequired} <style="Health">health</style>.
+    m_Localized: Deal {damageMultiplier:0.##%} <style="Level Modifier">({damageMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style> to enemies below {healthRatioRequired:0.##%} <style="Health">health</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
+  - m_Id: 126580089905152
+    m_Localized: Bomb Bandolier
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
+  - m_Id: 126580127653888
+    m_Localized: Every 5 seconds, after you use your utility skill spawn a bomb that deals 50 <style="Level Modifier">(+50 per stack)</style> <style="Damage">damage</style>.
     m_Metadata:
       m_Items: []
   references:
@@ -91,3 +103,7 @@ MonoBehaviour:
         - id: 41809930313729
         - id: 41809930313728
         - id: 80849639530496
+        - id: 115538853060608
+        - id: 115538853060610
+        - id: 115538853060612
+        - id: 126580089905152

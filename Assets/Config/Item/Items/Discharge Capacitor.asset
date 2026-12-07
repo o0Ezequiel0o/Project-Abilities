@@ -10,14 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0065be3c6f69d464da30fb272af2492e, type: 3}
-  m_Name: Dead Man's Switch
+  m_Name: Discharge Capacitor
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.DeadMansSwitchItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Dead Man's Switch
+  <Name>k__BackingField: Discharge Capacitor
   <Description>k__BackingField: 'Killing an enemy deals <style="Damage">damage</style> in a 3 <style="Level Modifier">(+3 per stack)</style> meter radius around it equal to the <style="Overflow Damage">overflow damage</style>, <style="Value Cap">minimum 25</style> <style="Level Modifier">(+12 per stack)</style> <style="Damage">damage</style>. '
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 2
   <ProcPriority>k__BackingField: 0
   <ArmorPenetration>k__BackingField: 0

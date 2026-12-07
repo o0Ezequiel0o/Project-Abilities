@@ -19,9 +19,9 @@ namespace Zeke.Items
         {
             return LocalizedDescription.GetLocalizedString(new
             {
-                damageReductionRatio = $"{DamageReductionRatio * 100f:0.##}%",
-                healthInheritRatio = $"{HealthInheritRatio.GetValue(1) * 100f:0.##}%",
-                healthInheritRatioPerStack = $"+{HealthInheritRatio.Increase * 100f:0.##}%",
+                damageReductionRatio = DamageReductionRatio,
+                healthInheritRatio = HealthInheritRatio.GetValue(1),
+                healthInheritRatioPerStack = HealthInheritRatio.Increase,
             });
         }
 

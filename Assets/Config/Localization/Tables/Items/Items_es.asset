@@ -25,12 +25,12 @@ MonoBehaviour:
       m_Items:
       - rid: 5010030437604786436
   - m_Id: 41809930313728
-    m_Localized: Te <style="Healing">curas</style> {healing} <style="Level Modifier">({healingPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Health">vida</style> cada {cooldown} segundo/s y ganas {healReceivedExtraMultPerStack:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStackPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Healing Received">curacion recibida</style> por cada {missingHealthRatioPerStack:0.##%} de tu <style="Health">vida</style> perdida.
+    m_Localized: Te <style="Healing">curas</style> {healing} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} por stack)</style> de <style="Health">vida</style> cada {cooldown} segundo/s y ganas {healReceivedExtraMultPerStack:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStackPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Healing Received">curacion recibida</style> por cada {missingHealthRatioPerStack:0.##%} de tu <style="Health">vida</style> perdida.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
   - m_Id: 47791183978496
-    m_Localized: Taladro
+    m_Localized: Taladro Espacial
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367104
@@ -60,25 +60,33 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 115538853060608
-    m_Localized: "Tomar <style=\"Damage\">da\xF1o</style> te <style=\"Healing\">cura</style> {healing} <style=\"Level Modifier\">({healingPerStack} por stack)</style> de vida."
+    m_Localized: "Tomar <style=\"Damage\">da\xF1o</style> te <style=\"Healing\">cura</style> {healing} <style=\"Level Modifier\">({healingPerStack:+0.##;-0.##;0} por stack)</style> de vida."
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786436
   - m_Id: 115538853060609
     m_Localized: Tanque de Sangre
     m_Metadata:
       m_Items: []
   - m_Id: 115538853060610
-    m_Localized: "{damageReductionRatio} del <style=\"Damage\">da\xF1o</style> recibido es absorbido por una segunda vida igual al {healthInheritRatio} <style=\"Level Modifier\">({healthInheritRatioPerStack} por stack)</style> de tu <style=\"Max Health\">vida maxima</style>."
+    m_Localized: "{damageReductionRatio:0.##%} del <style=\"Damage\">da\xF1o</style> recibido es absorbido por una segunda vida igual al {healthInheritRatio:0.##%} <style=\"Level Modifier\">({healthInheritRatioPerStack:+0.##%;-0.##%;0%} por stack)</style> de tu <style=\"Max Health\">vida maxima</style>."
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786436
   - m_Id: 115538853060611
-    m_Localized: Daga sanguinaria
+    m_Localized: Daga Sanguinaria
     m_Metadata:
       m_Items: []
   - m_Id: 115538853060612
-    m_Localized: Deal {damageMultiplier} <style="Level Modifier">({damageMultiplierPerStack} per stack)</style> <style="Damage">damage</style> to enemies below {healthRatioRequired} <style="Health">health</style>.
+    m_Localized: "Inflige {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style=\"Damage\">da\xF1o</style> a los enemigos por debajo del {healthRatioRequired:0.##%} de <style=\"Health\">vida</style>."
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 126580089905152
+    m_Localized: Bandolera de bombas
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
   references:
     version: 2
     RefIds:
@@ -91,3 +99,7 @@ MonoBehaviour:
         - id: 41809930313729
         - id: 41809930313728
         - id: 80849639530496
+        - id: 115538853060608
+        - id: 115538853060610
+        - id: 115538853060612
+        - id: 126580089905152

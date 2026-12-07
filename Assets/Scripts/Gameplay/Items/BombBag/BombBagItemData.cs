@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Stats;
+using Zeke.Abilities.Localization;
 
 namespace Zeke.Items
 {
@@ -23,6 +24,17 @@ namespace Zeke.Items
         [field: SerializeField] public float Cooldown { get; private set; }
         [field: SerializeField] public float Radius { get; private set; }
         [field: SerializeField] public float Fuse { get; private set; }
+
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                abilityType = AbilityType.GetLocalizedName(),
+                cooldown = Cooldown,
+                damage = Damage.GetValue(1),
+                damagePerStack = Damage.Increase
+            });
+        }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {

@@ -16,7 +16,7 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: -3010401151903113755, guid: b5970bee821a98240ad4486910818953, type: 3}
   <Outline>k__BackingField: {fileID: -4556558838227070352, guid: b5970bee821a98240ad4486910818953, type: 3}
-  <Name>k__BackingField: Drill
+  <Name>k__BackingField: Space Drill
   <Description>k__BackingField: '<style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by 1% flat <style="Level Modifier">(+1% flat per stack)</style> up to 5 <style="Level Modifier">(+1 per stack)</style="Level Modifier"> stacks. '
   <LocalizedDescription>k__BackingField:
     m_TableReference:
