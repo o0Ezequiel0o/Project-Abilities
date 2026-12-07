@@ -17,5 +17,18 @@ MonoBehaviour:
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Essence
-  <Description>k__BackingField: Used on a duplicator to duplicate items using this as a resource.
+  <Description>k__BackingField: Used on a duplicator to duplicate items as a resource.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

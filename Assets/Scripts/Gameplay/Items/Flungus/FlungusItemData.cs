@@ -16,6 +16,17 @@ namespace Zeke.Items
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 0.25f;
         [field: SerializeField] public float MoveSensitivity { get; private set; } = 0.001f;
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                healing = Healing.GetValue(1),
+                radius = Radius.GetValue(1),
+                healingPerStack = Healing.Increase,
+                radiusPerStack = Radius.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new FlungusItem(this, itemHandler, source);

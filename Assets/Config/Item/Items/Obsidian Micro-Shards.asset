@@ -9,25 +9,35 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d37cd050203d44c4ba1bb918b22b60af, type: 3}
-  m_Name: Dice
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.DiceItemData
+  m_Script: {fileID: 11500000, guid: d77dc8cba9aaecc479408c2a5b710ad6, type: 3}
+  m_Name: Obsidian Micro-Shards
+  m_EditorClassIdentifier: Assembly-CSharp::GlassShardsItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Dice
-  <Description>k__BackingField: Increases <style="Luck">luck</style> by 1 <style="Level Modifier">(+1 per stack)</style>.
-  <Rarity>k__BackingField: 3
+  <Name>k__BackingField: Obsidian Micro-Shards
+  <Description>k__BackingField: Hits have a 10% <style="Level Modifier">(+10% per stack)</style> chance to cause bleeding.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
-  <ExtraLuck>k__BackingField:
-    rid: 2308103117131219036
+  <StatusEffect>k__BackingField: {fileID: 11400000, guid: 6a23c38cf1531774184c1ad484ce7c57, type: 2}
+  <ProcChance>k__BackingField:
+    rid: 2308102863504277870
   references:
     version: 2
     RefIds:
-    - rid: 2308103117131219036
+    - rid: 2308102863504277870
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
-        increase: 1
+        increase: 10
         coefficient: 1

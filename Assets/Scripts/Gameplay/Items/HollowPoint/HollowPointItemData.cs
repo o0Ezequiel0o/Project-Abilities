@@ -9,6 +9,17 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatMultDamage { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatDamage { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                flatMultDamage = FlatMultDamage.GetValue(1),
+                flatDamage = FlatDamage.GetValue(1),
+                flatMultDamagePerStack = FlatMultDamage.Increase,
+                flatDamagePerStack = FlatDamage.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new HollowPointItem(this, itemHandler, source);

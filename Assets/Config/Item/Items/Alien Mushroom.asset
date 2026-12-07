@@ -10,14 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a8ca007911a6e04ea19ea8fdfdf1a69, type: 3}
-  m_Name: Facility Mushroom
+  m_Name: Alien Mushroom
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.FacilityMushroomItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Facility Mushroom
+  <Name>k__BackingField: Alien Mushroom
   <Description>k__BackingField: Using an ability <style="Value Cap">(minimum 1 second base cooldown)</style> has a 10% of chance to spawn a spores cloud that scales in <style="Damage">damage</style>, radius and ticks with the ability base cooldown time.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 1
   <ProcPriority>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: -2497321183487775535, guid: 151913c5139187948bc52ef62017c52e, type: 3}

@@ -10,14 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85bfa2f76f260ad47bdd4fc5491c6d06, type: 3}
-  m_Name: Flungus
+  m_Name: Flowering Fungus
   m_EditorClassIdentifier: 
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: -1130577112789112938, guid: e5f71359257a23e468f09ecd6b6f8962, type: 3}
   <Outline>k__BackingField: {fileID: 7933047657225129039, guid: e5f71359257a23e468f09ecd6b6f8962, type: 3}
-  <Name>k__BackingField: Flungus
+  <Name>k__BackingField: Flowering Fungus
   <Description>k__BackingField: 'Standing still spawn a <style="Healing">healing</style> area below that <style="Healing">heals</style> all allies 1 <style="Level Modifier">(+1 per stack)</style> <style="Health">health</style> in a 0.5 <style="Level Modifier">(+0.1 per stack)</style> radius. '
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
   <HealCooldown>k__BackingField: 0.25

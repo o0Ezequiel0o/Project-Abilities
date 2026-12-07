@@ -8,6 +8,15 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraLuck { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                luck = ExtraLuck.GetValue(1),
+                luckPerStack = ExtraLuck.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new DiceItem(this, itemHandler, source);

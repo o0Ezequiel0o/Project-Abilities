@@ -9,26 +9,35 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 414b5c92bfa50694fb8c21278be64f95, type: 3}
-  m_Name: Extinction Bow
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.ExtinctionBowItemData
+  m_Script: {fileID: 11500000, guid: a723245066bc03541b6e8991f6763584, type: 3}
+  m_Name: Booster Injector
+  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.InjectorItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Extinction Bow
-  <Description>k__BackingField: Deal 10% <style="Level Modifier">(+10% per stack)</style> <style="Damage">damage</style> to Elite and Boss enemies.
+  <Name>k__BackingField: Booster Injector
+  <Description>k__BackingField: Increases primary skill flat <style="Recharge Speed">recharge speed</style> by 7.5% <style="Level Modifier">(+7.5% per stack)</style>.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
-  Types: 0200000003000000i
-  <DamageMultiplier>k__BackingField:
-    rid: 2308103083634196559
+  <AbilityType>k__BackingField: 0
+  <ExtraChargeSpeed>k__BackingField:
+    rid: 2308103117131219024
   references:
     version: 2
     RefIds:
-    - rid: 2308103083634196559
+    - rid: 2308103117131219024
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
-        startValue: 1
-        increase: 0.1
+        startValue: 0
+        increase: 0.075
         coefficient: 1

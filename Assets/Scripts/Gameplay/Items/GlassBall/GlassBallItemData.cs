@@ -15,6 +15,16 @@ namespace Zeke.Items
         [field: SerializeField] public float Cooldown { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Armor { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                cooldown = Cooldown,
+                armor = Armor.GetValue(1),
+                armorPerStack = Armor.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new GlassBallItem(this, itemHandler, source);

@@ -10,6 +10,18 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ShieldRegen { get; private set; }
         [field: SerializeField] public float ShieldRegenInterval { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                healthRegen = HealthRegen.GetValue(1),
+                shieldRegen = ShieldRegen.GetValue(1),
+                shieldRegenInterval = ShieldRegenInterval,
+                healthRegenPerStack = HealthRegen.Increase,
+                shieldRegenPerStack = ShieldRegen.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new ElectricHeartItem(this, itemHandler, source);
