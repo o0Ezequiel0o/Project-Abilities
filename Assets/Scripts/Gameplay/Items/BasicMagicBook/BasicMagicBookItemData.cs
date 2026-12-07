@@ -8,6 +8,15 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Levels { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                levels = Levels.GetValue(1),
+                levelsPerStack = Levels.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new BasicMagicBookItem(this, itemHandler, source);

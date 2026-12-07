@@ -13,11 +13,11 @@ namespace Zeke.Items
         {
             return LocalizedDescription.GetLocalizedString(new
             {
-                flatMultDamage = $"{FlatMultDamage.GetValue(1) * 100f:0.##}%",
-                maxStacks = $"{MaxStacks.GetValue(1)}",
+                flatMultDamage = FlatMultDamage.GetValue(1),
+                maxStacks = MaxStacks.GetValue(1),
 
-                flatMultPerStack = $"+{FlatMultDamage.Increase * 100f:0.##}%",
-                maxStacksPerStack = $"+{MaxStacks.Increase}"
+                flatMultPerStack = FlatMultDamage.Increase,
+                maxStacksPerStack = MaxStacks.Increase
             });
         }
 

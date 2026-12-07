@@ -23,6 +23,14 @@ MonoBehaviour:
     m_Key: core.item.drill.description
     m_Metadata:
       m_Items: []
+  - m_Id: 47791192367106
+    m_Key: core.item.blackIchor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80849639530496
+    m_Key: core.item.blackIchor.description
+    m_Metadata:
+      m_Items: []
   - m_Id: 47791192367104
     m_Key: core.item.basicMagicBook.name
     m_Metadata:
@@ -39,8 +47,28 @@ MonoBehaviour:
     m_Key: core.item.adredaline.description
     m_Metadata:
       m_Items: []
-  - m_Id: 47791192367106
-    m_Key: core.item.blackIchor.name
+  - m_Id: 115538567847936
+    m_Key: core.item.bloodDebt.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060608
+    m_Key: core.item.bloodDebt.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060609
+    m_Key: core.item.bloodTank.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060610
+    m_Key: core.item.bloodTank.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060611
+    m_Key: core.item.bloodthirstyDagger.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060612
+    m_Key: core.item.bloodthirstyDagger.description
     m_Metadata:
       m_Items: []
   m_Metadata:

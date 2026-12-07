@@ -20,12 +20,12 @@ MonoBehaviour:
     - rid: 5010030437604786436
   m_TableData:
   - m_Id: 1597338509312
-    m_Localized: "<style=\"Hit\">Golpes</style> contra el mismo enemigo incrementan el <style=\"Damage\">da\xF1o</style> contra este en {flatMultDamage} flat <style=\"Level Modifier\">({flatMultPerStack} flat por stack)</style> hasta {maxStacks} <style=\"Level Modifier\">({maxStacksPerStack} por stack)</style> stacks."
+    m_Localized: "<style=\"Hit\">Golpes</style> contra el mismo enemigo incrementan el <style=\"Damage\">da\xF1o</style> contra este en {flatMultDamage:0.##%} flat <style=\"Level Modifier\">({flatMultPerStack:+0.##%;-0.##%;0%} flat por stack)</style> hasta {maxStacks} <style=\"Level Modifier\">({maxStacksPerStack:+0;-0;0} por stack)</style> stacks."
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
   - m_Id: 41809930313728
-    m_Localized: Te <style="Healing">curas</style> 2 <style="Level Modifier">(+2 por stack)</style> de <style="Health">vida</style> cada segundo y ganas 1% <style="Level Modifier">(+1% por stack)</style> de <style="Healing Received">curacion recibida</style> por cada 10% faltante de tu <style="Health">vida</style>.
+    m_Localized: Te <style="Healing">curas</style> {healing} <style="Level Modifier">({healingPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Health">vida</style> cada {cooldown} segundo/s y ganas {healReceivedExtraMultPerStack:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStackPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Healing Received">curacion recibida</style> por cada {missingHealthRatioPerStack:0.##%} de tu <style="Health">vida</style> perdida.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
@@ -38,7 +38,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 41809930313729
-    m_Localized: Subir de nivel mejora una skill al azar 1 <style="Level Modifier">(+1 por stack)</style> niveles.
+    m_Localized: Subir de nivel mejora una habilidad al azar {levels} <style="Level Modifier">({levelsPerStack:+0;-0;0} por stack)</style> niveles.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
@@ -47,7 +47,36 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367106
-    m_Localized: 
+    m_Localized: Icor Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80849639530496
+    m_Localized: "Cada {cooldown} <style=\"Level Modifier\">(x{cooldownPerStack} ^ stack)</style> segundos el <style=\"Damage Received\">da\xF1o recibido</style> se reduce en {damageReductionRatio:0.##%} una vez."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 115538567847936
+    m_Localized: Deuda de Sangre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060608
+    m_Localized: "Tomar <style=\"Damage\">da\xF1o</style> te <style=\"Healing\">cura</style> {healing} <style=\"Level Modifier\">({healingPerStack} por stack)</style> de vida."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060609
+    m_Localized: Tanque de Sangre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060610
+    m_Localized: "{damageReductionRatio} del <style=\"Damage\">da\xF1o</style> recibido es absorbido por una segunda vida igual al {healthInheritRatio} <style=\"Level Modifier\">({healthInheritRatioPerStack} por stack)</style> de tu <style=\"Max Health\">vida maxima</style>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060611
+    m_Localized: Daga sanguinaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060612
+    m_Localized: Deal {damageMultiplier} <style="Level Modifier">({damageMultiplierPerStack} per stack)</style> <style="Damage">damage</style> to enemies below {healthRatioRequired} <style="Health">health</style>.
     m_Metadata:
       m_Items: []
   references:
@@ -61,3 +90,4 @@ MonoBehaviour:
         - id: 1597338509312
         - id: 41809930313729
         - id: 41809930313728
+        - id: 80849639530496

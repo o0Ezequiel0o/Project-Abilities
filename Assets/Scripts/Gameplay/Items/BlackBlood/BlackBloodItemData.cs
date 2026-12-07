@@ -15,6 +15,17 @@ namespace Zeke.Items
         [field: Space] 
         [field: SerializeField] public StatusEffectData DisplayEffect { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                cooldown = Cooldown.GetValue(1),
+                damageReductionRatio = DamageReductionRatio,
+
+                cooldownPerStack = Cooldown.Increase
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new BlackBloodItem(this, itemHandler, source);

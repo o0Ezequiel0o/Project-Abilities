@@ -15,6 +15,16 @@ namespace Zeke.Items
         [field: Header("Visual")]
         [field: SerializeField] public StatusEffectData IndicatorEffect { get; private set; }
 
+        public override string GetLocalizedDescription()
+        {
+            return LocalizedDescription.GetLocalizedString(new
+            {
+                damageReductionRatio = $"{DamageReductionRatio * 100f:0.##}%",
+                healthInheritRatio = $"{HealthInheritRatio.GetValue(1) * 100f:0.##}%",
+                healthInheritRatioPerStack = $"+{HealthInheritRatio.Increase * 100f:0.##}%",
+            });
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new BloodTankItem(this, itemHandler, source);

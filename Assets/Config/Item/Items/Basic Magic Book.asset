@@ -18,6 +18,15 @@ MonoBehaviour:
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Basic Magic Book
   <Description>k__BackingField: Leveling up upgrades a random skill 1 <style="Level Modifier">(+1 per stack)</style> levels.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 41809930313729
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 1
   <ProcPriority>k__BackingField: 0
   <Levels>k__BackingField:

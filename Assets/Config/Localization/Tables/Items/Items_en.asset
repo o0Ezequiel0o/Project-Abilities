@@ -20,17 +20,17 @@ MonoBehaviour:
     - rid: 5010030437604786435
   m_TableData:
   - m_Id: 1597338509312
-    m_Localized: <style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by {flatMultDamage} flat <style="Level Modifier">({flatMultPerStack}% flat per stack)</style> up to {maxStacks} <style="Level Modifier">({maxStacksPerStack} per stack)</style="Level Modifier"> stacks.
+    m_Localized: <style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by {flatMultDamage:0.##%} flat <style="Level Modifier">({flatMultPerStack:+0.##%;-0.##%;0%} flat per stack)</style> up to {maxStacks} <style="Level Modifier">({maxStacksPerStack:+0;-0;0} per stack)</style> stacks.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 41809930313728
-    m_Localized: <style="Healing">Heal</style> 2 <style="Level Modifier">(+2 per stack)</style> <style="Health">health</style> every second and gain 1% <style="Level Modifier">(+1% per stack)</style> <style="Healing Received">healing received</style> for every 10% missing <style="Health">health</style>.
+    m_Localized: <style="Healing">Heal</style> {healing} <style="Level Modifier">({healingPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Health">health</style> every {cooldown} second/s and gain {healReceivedExtraMultPerStack:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStackPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Healing Received">healing received</style> for every {missingHealthRatioPerStack:0.##%} missing <style="Health">health</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 41809930313729
-    m_Localized: Leveling up upgrades a random skill 1 <style="Level Modifier">(+1 per stack)</style> levels.
+    m_Localized: Leveling up upgrades a random skill {levels} <style="Level Modifier">({levelsPerStack:+0;-0;0} per stack)</style> levels.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -47,7 +47,36 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367106
-    m_Localized: Black Blood
+    m_Localized: Black Ichor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80849639530496
+    m_Localized: Every {cooldown} <style="Level Modifier">(x{cooldownPerStack} ^ stack)</style> seconds <style="Damage Received">damage received</style> is reduced by {damageReductionRatio:0.##%} once.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
+  - m_Id: 115538567847936
+    m_Localized: Blood Debt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060608
+    m_Localized: Taking <style="Damage">damage</style> <style="Healing">heals</style> you by {healing} <style="Level Modifier">({healingPerStack} per stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060609
+    m_Localized: Blood Tank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060610
+    m_Localized: '{damageReductionRatio} of <style="Damage">damage</style> taken is absorbed by a second damage pool equal to {healthInheritRatio} <style="Level Modifier">({healthInheritRatioPerStack} per stack)</style> of your <style="Max Health">max health</style>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060611
+    m_Localized: Bloodthirsty Dagger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060612
+    m_Localized: Deal {damageMultiplier} <style="Level Modifier">({damageMultiplierPerStack} per stack)</style> <style="Damage">damage</style> to enemies lower than {healthRatioRequired} <style="Health">health</style>.
     m_Metadata:
       m_Items: []
   references:
@@ -61,3 +90,4 @@ MonoBehaviour:
         - id: 1597338509312
         - id: 41809930313729
         - id: 41809930313728
+        - id: 80849639530496
