@@ -16,13 +16,20 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Spiked Pauldrons
-  <Description>k__BackingField: Increase <style="Health Regen">health regen</style> by 3 <style="Level Modifier">(+3 per stack)</style> and taking <style="Damage">damage</style> applies 1 <style="Level Modifier">(+1 per stack)</style> weaker bleeding to the enemy.
-  <LocalizedDescription>k__BackingField:
+  itemName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 478094922833920
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 478094922833921
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

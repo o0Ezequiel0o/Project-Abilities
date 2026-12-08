@@ -105,4 +105,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dd1edea9b523d04dbc6923470852b44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddItem
-  stacks: 300
+  stacks: 500

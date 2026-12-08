@@ -16,13 +16,20 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: -5627184776069937675, guid: 2a9df458f9469b14b8403f582feb3a13, type: 3}
   <Outline>k__BackingField: {fileID: 5969526306296210063, guid: 2a9df458f9469b14b8403f582feb3a13, type: 3}
-  <Name>k__BackingField: Ignicite
-  <Description>k__BackingField: Kills light enemies 1 <style="Level Modifier">(+1 per stack)</style> meters around it on fire.
-  <LocalizedDescription>k__BackingField:
+  itemName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 358436332855297
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 358436332855298
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

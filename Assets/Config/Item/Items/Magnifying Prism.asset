@@ -16,13 +16,20 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 92086293866280538, guid: 6bba9cfa306935447b942680fcc104fe, type: 3}
   <Outline>k__BackingField: {fileID: -630506825, guid: 6bba9cfa306935447b942680fcc104fe, type: 3}
-  <Name>k__BackingField: Magnifying Prism
-  <Description>k__BackingField: Deal 10% <style="Level Modifier">(+10% per stack)</style> <style="Damage">damage</style> to enemies closer than 4 meters.
-  <LocalizedDescription>k__BackingField:
+  itemName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 358436332855305
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 358436332855306
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

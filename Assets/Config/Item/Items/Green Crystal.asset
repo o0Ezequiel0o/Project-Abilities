@@ -16,8 +16,24 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 3033002214300068697, guid: 63ba551e5bf0f6f4ca8d98daedcaad04, type: 3}
   <Outline>k__BackingField: {fileID: 6457688428541797764, guid: 63ba551e5bf0f6f4ca8d98daedcaad04, type: 3}
-  <Name>k__BackingField: Green Crystal
-  <Description>k__BackingField: Increases <style="Max Health">max health</style> by 17 <style="Level Modifier">(+17 per stack)</style>.
+  itemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 334714276372507
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 334714276372508
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
   <ExtraHealth>k__BackingField:

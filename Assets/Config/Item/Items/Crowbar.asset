@@ -16,8 +16,24 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 6003113951198659176, guid: e4d36286a357c8d4c99c6f364858e442, type: 3}
   <Outline>k__BackingField: {fileID: -8786367028877512878, guid: e4d36286a357c8d4c99c6f364858e442, type: 3}
-  <Name>k__BackingField: Crowbar
-  <Description>k__BackingField: Hits on enemies with more than 90% <style="Health">health</style> deal 50% <style="Level Modifier">(+50% per stack)</style>.
+  itemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 334714276372487
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 334714276372488
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
   <HealthThreshold>k__BackingField: 0.9

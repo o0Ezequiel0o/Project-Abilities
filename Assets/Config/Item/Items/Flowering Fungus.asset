@@ -16,13 +16,20 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: -1130577112789112938, guid: e5f71359257a23e468f09ecd6b6f8962, type: 3}
   <Outline>k__BackingField: {fileID: 7933047657225129039, guid: e5f71359257a23e468f09ecd6b6f8962, type: 3}
-  <Name>k__BackingField: Flowering Fungus
-  <Description>k__BackingField: 'Standing still spawn a <style="Healing">healing</style> area below that <style="Healing">heals</style> all allies 1 <style="Level Modifier">(+1 per stack)</style> <style="Health">health</style> in a 0.5 <style="Level Modifier">(+0.1 per stack)</style> radius. '
-  <LocalizedDescription>k__BackingField:
+  itemName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 334714276372501
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 334714276372502
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

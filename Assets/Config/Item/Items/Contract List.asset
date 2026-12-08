@@ -16,13 +16,20 @@ MonoBehaviour:
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Contract List
-  <Description>k__BackingField: Every 15 seconds a random target is marked, the marked target takes 25% <style="Level Modifier">(+25% per stack)</style> <style="Damage">damage</style>.
-  <LocalizedDescription>k__BackingField:
+  itemName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 334714276372517
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 334714276372518
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
