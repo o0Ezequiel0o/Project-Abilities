@@ -18,6 +18,21 @@ namespace Zeke.Items
         [field: SerializeField] public float ExplosionRadius { get; private set; }
         [field: SerializeField] public float ExplosionKnockback { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraShield = ExtraShield.GetValue(1),
+                    explosionCooldown = ExplosionCooldown.GetValue(1),
+                    extraShieldPerStack = ExtraShield.Increase,
+                    explosionCooldownPerStack = ExplosionCooldown.Increase,
+                    explosionRadius = ExplosionRadius
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new UnstableCellItem(this, itemHandler, source);

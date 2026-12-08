@@ -9,30 +9,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83f56c82a48b58542a3e4a153d13d630, type: 3}
-  m_Name: Thief Boots
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.ThiefBootsItemData
+  m_Script: {fileID: 11500000, guid: a5c166a3f673e8846b361937ea295109, type: 3}
+  m_Name: Servo Straps
+  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.SneakersItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Thief Boots
-  <Description>k__BackingField: 'Increases <style="Move Speed">move speed</style> by 15% <style="Level Modifier">(+15% per stack)</style> after being 5 meters away from enemies for 3 seconds. '
-  <Rarity>k__BackingField: 1
+  <Name>k__BackingField: Servo Straps
+  <Description>k__BackingField: Increases <style="Move Speed">move speed</style> by 0.2 <style="Level Modifier">(+0.2 per stack)</style>.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
-  <HitLayers>k__BackingField:
-    serializedVersion: 2
-    m_Bits: 256
-  <RequiredRadius>k__BackingField: 5
-  <RequiredTime>k__BackingField: 3
-  <SpeedMultiplier>k__BackingField:
-    rid: 2308103074910306386
+  <ExtraMoveSpeed>k__BackingField:
+    rid: 2308103074910306385
   references:
     version: 2
     RefIds:
-    - rid: 2308103074910306386
+    - rid: 2308103074910306385
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
-        startValue: 1
-        increase: 0.15
+        startValue: 0
+        increase: 0.2
         coefficient: 1

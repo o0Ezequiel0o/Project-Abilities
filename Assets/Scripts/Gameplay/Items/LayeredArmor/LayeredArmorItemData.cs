@@ -8,6 +8,18 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatDamageReduction { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    flatDamageReduction = FlatDamageReduction.GetValue(1),
+                    flatDamageReductionPerStack = FlatDamageReduction.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new LayeredArmorItem(this, itemHandler, source);

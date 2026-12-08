@@ -10,14 +10,17 @@ namespace Zeke.Items
         [field: SerializeField] public float HealthThreshold { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMult { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                healthThreshold = HealthThreshold,
-                damageMultiplier = DamageMult.GetValue(1),
-                damageMultiplierPerStack = DamageMult.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    healthThreshold = HealthThreshold,
+                    damageMultiplier = DamageMult.GetValue(1),
+                    damageMultiplierPerStack = DamageMult.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

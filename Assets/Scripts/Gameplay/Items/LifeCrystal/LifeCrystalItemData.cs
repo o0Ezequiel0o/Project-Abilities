@@ -11,6 +11,20 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraHealth { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraHealthRegen { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraHealth = ExtraHealth.GetValue(1),
+                    extraHealthRegen = ExtraHealthRegen.GetValue(1),
+                    extraHealthPerStack = ExtraHealth.Increase,
+                    extraHealthRegenPerStack = ExtraHealthRegen.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new LifeCrystalItem(this, itemHandler, source);

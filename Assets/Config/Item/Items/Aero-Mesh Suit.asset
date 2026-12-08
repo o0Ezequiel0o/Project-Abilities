@@ -10,14 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 43cf5eccaaf72bb49a5fa014c818d898, type: 3}
-  m_Name: Wrecking Ball
+  m_Name: Aero-Mesh Suit
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.WreckingBallItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Wrecking Ball
+  <Name>k__BackingField: Aero-Mesh Suit
   <Description>k__BackingField: For every 1 m/s you are moving at increase <style="Armor">armor</style> by 5 <style="Level Modifier">(+5 per stack)</style>.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 1
   <ProcPriority>k__BackingField: 0
   <ArmorPerMeter>k__BackingField:

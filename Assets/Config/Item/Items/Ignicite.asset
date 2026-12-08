@@ -10,14 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c19cc79b5d2055c4e90d001b72b1834f, type: 3}
-  m_Name: Lighter
+  m_Name: Ignicite
   m_EditorClassIdentifier: 
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: -5627184776069937675, guid: 2a9df458f9469b14b8403f582feb3a13, type: 3}
   <Outline>k__BackingField: {fileID: 5969526306296210063, guid: 2a9df458f9469b14b8403f582feb3a13, type: 3}
-  <Name>k__BackingField: Lighter
+  <Name>k__BackingField: Ignicite
   <Description>k__BackingField: Kills light enemies 1 <style="Level Modifier">(+1 per stack)</style> meters around it on fire.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
   <Radius>k__BackingField:

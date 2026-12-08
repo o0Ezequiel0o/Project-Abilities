@@ -13,15 +13,18 @@ namespace Zeke.Items
 
         [field: SerializeField] public ItemData TomeItem { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                experienceMultiplier = XPMult.GetValue(1),
-                extraMultPerTome = ExtraMultPerTome.GetValue(1),
-                experienceMultiplierPerStack = XPMult.Increase,
-                ExtraMultPerTomePerStack = ExtraMultPerTome.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    experienceMultiplier = XPMult.GetValue(1),
+                    extraMultPerTome = ExtraMultPerTome.GetValue(1),
+                    experienceMultiplierPerStack = XPMult.Increase,
+                    ExtraMultPerTomePerStack = ExtraMultPerTome.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

@@ -171,7 +171,7 @@ namespace Zeke.Items
 
             optionWindowInstance.TryGetElement<Image>("Image").sprite = generatedItem.Icon;
             optionWindowInstance.TryGetElement<TextMeshProUGUI>("Name").text = generatedItem.Name;
-            optionWindowInstance.TryGetElement<TextMeshProUGUI>("Description").text = generatedItem.GetLocalizedDescription();
+            optionWindowInstance.TryGetElement<TextMeshProUGUI>("Description").text = generatedItem.GetLocalizedDescription;
             optionWindowInstance.TryGetElement<Image>("Border").color = itemSettings.GetRarityColor(generatedItem.Rarity);
 
             Button button = optionWindowInstance.TryGetElement<Button>("Button");

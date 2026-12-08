@@ -13,6 +13,21 @@ namespace Zeke.Items
 
         [field: SerializeField] public float ShieldRatioRequired { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraShield = ExtraShield.GetValue(1),
+                    extraArmor = ExtraArmor.GetValue(1),
+                    extraShieldPerStack = ExtraShield.Increase,
+                    extraArmorPerStack = ExtraArmor.Increase,
+                    shieldRatioRequired = ShieldRatioRequired
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new MagneticPlatingItem(this, itemHandler, source);

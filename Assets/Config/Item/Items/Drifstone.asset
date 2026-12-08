@@ -10,14 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 39f9f3e1c9384f04f9ce6a2687bcfbef, type: 3}
-  m_Name: Magnetic Boots
+  m_Name: Drifstone
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.MagicBootsItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Magnetic Boots
+  <Name>k__BackingField: Driftstone
   <Description>k__BackingField: Every 10 meters walked a orb spawns that deals 20 <style="Level Modifier">(+20 per stack)</style> <style="Damage">damage</style> and homes onto the closest enemy.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
   <Prefab>k__BackingField: {fileID: -1221922450799852821, guid: a67f971b497c47d47b6375ef17ade2b6, type: 3}

@@ -9,13 +9,16 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Healing { get; private set; }
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                healing = Healing.GetValue(1),
-                healingPerStack = Healing.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    healing = Healing.GetValue(1),
+                    healingPerStack = Healing.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

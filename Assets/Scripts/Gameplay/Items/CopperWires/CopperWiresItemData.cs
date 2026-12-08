@@ -19,16 +19,19 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MaxTargets { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Radius { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                procChance = ProcChance,
-                maxTargets = MaxTargets.GetValue(1),
-                radius = Radius.GetValue(1),
-                maxTargetsPerStack = MaxTargets.Increase,
-                radiusPerStack = Radius.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    procChance = ProcChance,
+                    maxTargets = MaxTargets.GetValue(1),
+                    radius = Radius.GetValue(1),
+                    maxTargetsPerStack = MaxTargets.Increase,
+                    radiusPerStack = Radius.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

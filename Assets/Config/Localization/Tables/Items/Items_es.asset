@@ -20,7 +20,7 @@ MonoBehaviour:
     - rid: 5010030437604786436
   m_TableData:
   - m_Id: 1597338509312
-    m_Localized: "<style=\"Hit\">Golpes</style> contra el mismo enemigo incrementan el <style=\"Damage\">da\xF1o</style> contra este en {flatMultDamage:0.##%} flat <style=\"Level Modifier\">({flatMultPerStack:+0.##%;-0.##%;0%} flat por stack)</style> hasta {maxStacks} <style=\"Level Modifier\">({maxStacksPerStack:+0;-0;0} por stack)</style> stacks."
+    m_Localized: "Los <style=\"Hit\">impactos</style> contra el mismo enemigo aumentan el <style=\"Damage\">da\xF1o</style> fijo contra este en {flatMultDamage:0.##%} <style=\"Level Modifier\">({flatMultPerStack:+0.##%;-0.##%;0%} flat por stack)</style> hasta {maxStacks} <style=\"Level Modifier\">({maxStacksPerStack:+0;-0;0} por stack)</style> stacks."
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
@@ -85,8 +85,417 @@ MonoBehaviour:
   - m_Id: 126580089905152
     m_Localized: Bandolera de bombas
     m_Metadata:
+      m_Items: []
+  - m_Id: 126580127653888
+    m_Localized: "Cada {cooldown} segundos, tras usar tu habilidad: {abilityType}, genera bomb que hace {damage} <style=\"Level Modifier\">({damagePerStack:+0.##;-0.##;0} por stack)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
       m_Items:
       - rid: 5010030437604786436
+  - m_Id: 334714205069312
+    m_Localized: Libro del conocimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372480
+    m_Localized: Recibes {experienceMultiplier:0.##%} <style="Level Modifier">({experienceMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Experience">experiencia</style> y {extraMultPerTome:+0.##;-0.##;0} por cada tomo.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372481
+    m_Localized: Guante de Boxeo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372482
+    m_Localized: "Los <style=\"Hit\">impactos</style> aplican {knockback} <style=\"Level Modifier\">({knockbackPerStack:+0.##;-0.##;0} por stack)</style> de <style=\"Knockback\">knockback</style> (escala con el % de <style=\"Base Damage>da\xF1o base</style> hecho al enemigo)."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372483
+    m_Localized: Cafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372484
+    m_Localized: 'Aumenta la <style="Recharge Speed">velocidad de recarga</style> de tu habilidad: {abilityType} por {extraChargeSpeed:0.##%} <style="Level Modifier">({extraChargeSpeedPerStack:+0.##%;-0.##%;0%} por stack)</style> y la <style="Move Speed">velocidad de movimiento</style> por {extraMoveSpeed} <style="Level Modifier">({extraMoveSpeedPerStack:+0.##;-0.##;0} por stack)</style>.'
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372485
+    m_Localized: "Par\xE1sito Neuronal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372486
+    m_Localized: Los <style="Hit">impactos</style> tienen {procChance}% de probabilidad de propagarse hasta {maxTargets} <style="Level Modifier">({maxTargetsPerStack:+0;-0;0} per stack)</style> enemigos en un radio de {radius} <style="Level Modifier">({radiusPerStack:+0.##;-0.##;0} per stack)</style> metros.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372487
+    m_Localized: Palanca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372488
+    m_Localized: "Los <style=\"Hit>impactos</style> contra enemigos con mas de {healthThreshold:0.##%} de <style=\"Health\">vida</style> infligen {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372489
+    m_Localized: Condensador de Descarga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372490
+    m_Localized: "Matar a un enemigo hace <style=\"Damage\">da\xF1o</style> en un radio de {radius} <style=\"Level Modifier\">({radiusPerStack:+0.##;-0.##;0} por stack)</style> metros alrededor de este igual al <style=\"Overflow Damage\">da\xF1o excedente</style>, <style=\"Value Cap\">minimo {minDamage}</style> <style=\"Level Modifier\">({minDamagePerStack:+0.##;-0.##;0} por stack)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372491
+    m_Localized: Dado Teseracto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372492
+    m_Localized: Aumenta tu <style="Luck">suerte</style> en {luck} <style="Level Modifier">({luckPerStack:+0;-0;0} por stack)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372493
+    m_Localized: Corazon Electrico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372494
+    m_Localized: Regeneras {shieldRegen} <style="Level Modifier">({shieldRegenPerStack:+0.##;-0.##;0} por stack)</style> de <style="Shield">escudo</style> cada {shieldRegenInterval} segundo/s y si tu <style="Shield">escudo</style> esta lleno, ganas {healthRegen} <style="Level Modifier">({healthRegenPerStack:+0.##;-0.##;0} por stack)</style> de <style="Health Regen">regeneracion de vida</style> (escala con el radio de <style="Max Health>vida maxima</style> / <style="Max Shield">escudo maximo</style>).
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372495
+    m_Localized: Esencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372496
+    m_Localized: Usado como recurso en duplicadores para duplicar items.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372497
+    m_Localized: Trofeo del Extintor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372498
+    m_Localized: "Inflige {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style=\"Damage\">da\xF1o</style> a los enemigos elite y jefes."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372499
+    m_Localized: Hongo Alienigena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372500
+    m_Localized: "Usar una habilidad <style=\"Value Cap\">(minimo {minCooldownRequired} segundos/s de cooldown base)</style> tienen {procChance}% de probabilidad de generar una nube de esporas que escala en <style=\"Damage\">da\xF1o</style>, radio y ticks con el tiempo base de cooldown de la habilidad."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372501
+    m_Localized: Hongo Floreciente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372502
+    m_Localized: Quedarte quieto genera una area de <style="Healing">curacion</style> debajo tuyo que <style="Healing">cura</style> a todos los aliados {healing} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} por stack)</style> de <style="Health">vida</style> en un radio de {radius} <style="Level Modifier">({radiusPerStack:+0.##;-0.##;0} por stack)</style> metros.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372503
+    m_Localized: Barrera de Criocristal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372504
+    m_Localized: "Cada {cooldown} segundo/s ganas {armor} <style=\"Level Modifier\">({armorPerStack:+0.##;-0.##;0} por stack)</style> de <style=\"Armor\">armadura</style> hasta tomar <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372505
+    m_Localized: Microfragmentos de Obsidiana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372506
+    m_Localized: Los <style="Hit>impactos</style> tienen un {procChance}% <style="Level Modifier">({procChancePerStack:+0;-0;0}% per stack)</style> de probabilidad de causar {statusEffect}.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372507
+    m_Localized: Cristal Verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372508
+    m_Localized: Aumenta tu <style="Max Health">vida maxima</style> en {extraHealth} <style="Level Modifier">({extraHealthPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372509
+    m_Localized: Gema Verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372510
+    m_Localized: Aumenta tu <style="Max Health">vida maxima</style> en {extraHealth} <style="Level Modifier">({extraHealthPerStack:+0.##;-0.##;0} por stack)</style> y tu <style="Health Regen">regeneracion de vida</style> en {extraHealthRegen} <style="Level Modifier">({extraHealthRegenPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372511
+    m_Localized: Estimulador Celular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372512
+    m_Localized: Aumenta tu <style="Health Regen">regeneracion de vida</style> en {extraHealthRegen} <style="Level Modifier">({extraHealthRegenPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372513
+    m_Localized: "Caparaz\xF3n Simbi\xF3tico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372514
+    m_Localized: Recibes {healthReceivedMult:0.##%} <style="Level Modifier">({healthReceivedMultPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Healing">curacion</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372515
+    m_Localized: "Esc\xE1ner de Pulso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372516
+    m_Localized: "Cuando haces <style=\"Damage\">da\xF1o</style>, por cada {missingHealthRatioForStack:0.##%} de <style=\"Health\">vida</style> faltante del enemigo, haces {damageMultPerStack:0.##%} <style=\"Level Modifier\">({damageMultPerStackPerStack:+0.##%;-0.##%;0%} por stack)</style> mas de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372517
+    m_Localized: Lista de Contratos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372518
+    m_Localized: "Cada {duration} segundos un enemigo al azar es marcado, el enemigo marcado toma {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372519
+    m_Localized: Municion de Punta Hueca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372520
+    m_Localized: "Aumenta el <style=\"Damage\">da\xF1o</style> da\xF1o fijo infligido en {flatMultDamage:0.##%} <style=\"Level Modifier\">({flatMultDamagePerStack:+0.##%;-0.##%;0%} flat por stack)</style> y los <style=\"Hit\">impactos</style> infligen {flatDamage} <style=\"Level Modifier\">({flatDamagePerStack:+0.##;-0.##;0} por stack)</style> mas de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372521
+    m_Localized: Inyector Potenciador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372522
+    m_Localized: 'Aumenta la <style="Recharge Speed">velocidad de recarga</style> fija de tu habilidad: {abilityType} por {extraChargeSpeed:0.##%} <style="Level Modifier">({extraChargeSpeedPerStack:+0.##%;-0.##%;0%} por stack)</style>.'
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372523
+    m_Localized: Inmovilizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372524
+    m_Localized: Los <style="Hit">impactos</style> tienen un {procChance}% <style="Level Modifier">({procChancePerStack}% por stack)</style> de probabilidad de realentizar a los enemigos 25%.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372525
+    m_Localized: Armadura Laminada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372526
+    m_Localized: "Reduce en {flatDamageReduction} <style=\"Level Modifier\">({flatDamageReductionPerStack:+0.##;-0.##;0} por stack)</style> el <style=\"Damage\">da\xF1o</style> recibido."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 334714276372527
+    m_Localized: Carne Asimiladora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372528
+    m_Localized: "Los <style=\"Hit\">impactos</style> te <style=\"Healing\">curan</style> {damageHealRatio:0.##%} <style=\"Level Modifier\">({damageHealRatioPerStack:+0.##%;-0.##%;0%} por stack)</style> del <style=\"Damage\">da\xF1o</style> infligido."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
+  - m_Id: 358436278329344
+    m_Localized: Cristal de la Vida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855296
+    m_Localized: Aumenta tu <style="Max Health">vida maxima</style> en {extraHealth} <style="Level Modifier">({extraHealthPerStack:+0.##;-0.##;0} por stack)</style> y tu <style="Health Regen">regeneracion de vida</style> en {extraHealthRegen} <style="Level Modifier">({extraHealthRegenPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855297
+    m_Localized: Ignicita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855298
+    m_Localized: Matar prende fuego a los enemigos en un radio de {radius} <style="Level Modifier">({radiusPerStack:+0.##;-0.##;0} per stack)</style> metros.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855299
+    m_Localized: Piedra Vagante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855300
+    m_Localized: "Cada {distanceRequired} metros recorridos, aparece una orbe que inflige {orbDamage} <style=\"Level Modifier\">({orbDamagePerStack:+0.##;-0.##;0} por stack)</style> de <style=\"Damage\">da\xF1o</style> y persigue al enemigo mas cercano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855301
+    m_Localized: "Placas Magn\xE9ticas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855302
+    m_Localized: Mientras tengas al menos {shieldRatioRequired:0.##%} de tu <style="Max Shield">escudo maximo</style>, ganas {extraArmor} de <style="Armor">armadura</style> <style="Level Modifier">({extraArmorPerStack:+0.##;-0.##;0} por stack)</style> y {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} por stack)</style> de <style="Max Shield">escudo maximo</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855303
+    m_Localized: "Cartuchos Magn\xE9ticos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855304
+    m_Localized: "Inflige {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> de <style=\"Damage\">da\xF1o</style> a los enemigos con <style=\"Shield\">escudo</style>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855305
+    m_Localized: Prisma Amplificador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855306
+    m_Localized: "Inflige {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style=\"Damage\">da\xF1o</style> a los enemigos que se encuentren a menos de {minDistance} metros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855307
+    m_Localized: Poster Militar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855308
+    m_Localized: "Aumenta la <style=\"Recharge Speed\">velocidad de recarga</style> fija de tu habilidad: {abilityType} en {extraChargeSpeed:0.##%} <style=\"Level Modifier\">({extraChargeSpeedPerStack:+0.##%;-0.##%;0%} por stack)</style> y tu <style=\"Damage\">da\xF1o</style> fijo en {flatMultDamage:0.##%} <style=\"Level Modifier\">({flatMultDamagePerStack:+0.##%;-0.##%;0%} por stack)</style>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855309
+    m_Localized: Leche Espacial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855310
+    m_Localized: "Los <style=\"Hit\">impactos</style> aumentan en {damageFlatMultiplier:0.##%} <style=\"Level Modifier\">({damageFlatMultiplierPerStack:+0.##%;-0.##%;0%} flat por stack)</style> tu <style=\"Damage\">da\xF1o</style> fijo en base a que tan saludable esta tu <style=\"Health\">vida</style>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855311
+    m_Localized: Lanzamisiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855312
+    m_Localized: "Los <style=\"Hit\">impactos</style> tienen un {procChance}% de probabilidad de disparar un misil que inflige {damageMultiplier:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style=\"Base Damage\">da\xF1o base</style> del <style=\"Hit\">impacto</style>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855313
+    m_Localized: Colmillos de Monstruo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855314
+    m_Localized: Las bajas aumentan tu <style="Max Health">vida maxima</style> en {extraHealth:0.##} <style="Level Modifier">({extraHealthPerStack:+0.##;-0.##;0} por stack)</style> hasta {maxStacks} <style="Level Modifier">({maxStacksPerStack:+0;-0;0} por stack)</style> veces.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847936
+    m_Localized: "Ca\xF1on de Oro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847937
+    m_Localized: "Inflige hasta {damageMultiplierPerStack:0.##%} <style=\"Level Modifier\">({damageMultiplierPerStackPerStack:+0.##%;-0.##%;0%} por stack)</style> mas <style=\"Damage\">da\xF1o</style> en base a tu oro actual."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847938
+    m_Localized: NutriBar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847939
+    m_Localized: Por cada {distanceRequired} metros recorridos te <style="Healing">curas</style> {healing} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} por stack)</style> de <style="Health">vida</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847940
+    m_Localized: Laminas Reforzadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847941
+    m_Localized: Aumenta tu <style="Armor">armadura</style> en {extraArmor} <style="Level Modifier">({extraArmorPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174489006080
+    m_Localized: Escudo Antidisturbios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555456
+    m_Localized: Aumenta tu <style="Shield">escudo</style> en {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} por stack)</style> y tu <style="Shield Regen">regeneracion de escudo</style> en {extraShieldRegen} <style="Level Modifier">({extraShieldRegenPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555457
+    m_Localized: Celda de Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555458
+    m_Localized: 'Aumenta tu <style="Shield>escudo</style> en {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} por stack)</style>. '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555459
+    m_Localized: Generador de Escudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555460
+    m_Localized: Aumenta tu <style="Shield Regen">regeneracion de escudo</style> en {extraShieldRegen} <style="Level Modifier">({extraShieldRegenPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555461
+    m_Localized: Correas Servo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555462
+    m_Localized: Aumenta tu <style="Move Speed">velocidad de movimiento</style> en {extraMoveSpeed} <style="Level Modifier">({extraMoveSpeedPerStack:+0.##;-0.##;0} por stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555463
+    m_Localized: Mira de Francotirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555464
+    m_Localized: "Los <style=\"Hit\">impactos</style> infligen {damageMultiplierIncreasePerMeter:0.##%} <style=\"Level Modifier\">({damageMultiplierIncreasePerMeterPerStack:+0.##%;-0.##%;0%} por stack)</style> mas de <style=\"Damage\">da\xF1o</style> por cada metro de distancia del enemigo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833920
+    m_Localized: Hombreras con Pinchos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833921
+    m_Localized: "Aumenta tu <style=\"Health Regen\">regeneracion de vida</style> en {extraHealthRegen} <style=\"Level Modifier\">({extraHealthRegenePerStack:+0.##;-0.##;0} por stack)</style> y tomar <style=\"Damage\">da\xF1o</style> aplica {stacks} <style=\"Level Modifier\">({stacksPerStack:+0;-0;0} per stack)</style> stacks de sangrado liviano al enemigo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833922
+    m_Localized: Tomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833923
+    m_Localized: La <style="Experience">experiencia</style> recibida es aumentada en {experienceFlatMultiplier:0.##%} <style="Level Modifier">({experienceFlatMultiplierIncrease:+0.##%;-0.##%;0%} por stack)</style>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833924
+    m_Localized: Celda Inestable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833925
+    m_Localized: Aumenta tu <style="Shield">escudo</style> en {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} por stack)</style> y cada {explosionCooldown} <style="Level Modifier">(x{explosionCooldownPerStack} ^ stack)</style> segundos cuando se rompe todo tu <style="Shield">escudo</style>, repele a los enemigos en un radio de {explosionRadius} metros.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833926
+    m_Localized: Totem de la Venganza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833927
+    m_Localized: "Tomar <style=\"Damage\">da\xF1o</style> devuelve {damage} <style=\"Level Modifier\">({damagePerStack:+0.##;-0.##;0} por stack)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833929
+    m_Localized: "El <style=\"Damage\">da\xF1o</style> recibido en los ultimo/s {storeTime} segundo/s es guardado (pausado al no recibir da\xF1o). Despues de no recibir <style=\"Damage\">da\xF1o</style> por {triggerTimeRequired} segundo/s te <style=\"Healing\">curas</style> {healTicks} veces cada {healTickTime} segundo/s {damageHealRatio:0.##%} <style=\"Level Modifier\">({damageHealRatioPerStack:+0.##%;-0.##%;0%} por stack)</style> del da\xF1o guardado."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -102,4 +511,29 @@ MonoBehaviour:
         - id: 115538853060608
         - id: 115538853060610
         - id: 115538853060612
-        - id: 126580089905152
+        - id: 126580127653888
+        - id: 334714276372480
+        - id: 334714276372482
+        - id: 334714276372484
+        - id: 334714276372486
+        - id: 334714276372488
+        - id: 334714276372492
+        - id: 334714276372490
+        - id: 334714276372494
+        - id: 334714276372496
+        - id: 334714276372498
+        - id: 334714276372500
+        - id: 334714276372502
+        - id: 334714276372504
+        - id: 334714276372506
+        - id: 334714276372508
+        - id: 334714276372510
+        - id: 334714276372512
+        - id: 334714276372514
+        - id: 334714276372516
+        - id: 334714276372518
+        - id: 334714276372520
+        - id: 334714276372522
+        - id: 334714276372524
+        - id: 334714276372526
+        - id: 334714276372528

@@ -9,6 +9,19 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Chance { get; private set; }
         [field: SerializeField] public float DamageMultiplier { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    chance = Chance.GetValue(1),
+                    damageMultiplier = DamageMultiplier,
+                    chancePerStack = Chance.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new WeakPointAnalyzerItem(this, itemHandler, source);

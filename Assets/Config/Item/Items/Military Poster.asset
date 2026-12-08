@@ -9,34 +9,43 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8eea04d290d7183448d49345dbc73fc1, type: 3}
-  m_Name: Thorns
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.ThornsItemData
+  m_Script: {fileID: 11500000, guid: 5ee75270495b2114bba074b31beeef3e, type: 3}
+  m_Name: Military Poster
+  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.MilitaryManualItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Thorns
-  <Description>k__BackingField: Increase <style="Health Regen">health regen</style> by 3 <style="Level Modifier">(+3 per stack)</style> and taking <style="Damage">damage</style> applies 1 <style="Level Modifier">(+1 per stack)</style> weaker bleeding to the enemy.
+  <Name>k__BackingField: Military Poster
+  <Description>k__BackingField: Increases primary ability flat <style="Recharge Speed">recharge speed</style> by 12% <style="Level Modifier">(+12% per stack)</style> and <style="Damage">damage</style> by 3% flat <style="Level Modifier">(+3% flat per stack)</style>.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 1
   <ProcPriority>k__BackingField: 0
-  <Effect>k__BackingField: {fileID: 11400000, guid: 67c94c0163d9a9c45bf33481a2de7bd4, type: 2}
-  <Stacks>k__BackingField:
-    rid: 2308103066509115392
-  <ExtraHealthRegen>k__BackingField:
-    rid: 1633593232497049676
+  <AbilityType>k__BackingField: 0
+  <ExtraChargeSpeed>k__BackingField:
+    rid: 2308103184254763089
+  <FlatMultDamage>k__BackingField:
+    rid: 2308103184254763090
   references:
     version: 2
     RefIds:
-    - rid: 1633593232497049676
+    - rid: 2308103184254763089
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
-        increase: 3
+        increase: 0.12
         coefficient: 1
-    - rid: 2308103066509115392
+    - rid: 2308103184254763090
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
         startValue: 0
-        increase: 1
+        increase: 0.03
         coefficient: 1

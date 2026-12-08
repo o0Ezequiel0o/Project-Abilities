@@ -13,13 +13,16 @@ namespace Zeke.Items
         [field: SerializeField] public List<EntityType> Types = new List<EntityType>();
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultiplier { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                damageMultiplier = DamageMultiplier.GetValue(1),
-                damageMultiplierPerStack = DamageMultiplier.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    damageMultiplier = DamageMultiplier.GetValue(1),
+                    damageMultiplierPerStack = DamageMultiplier.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

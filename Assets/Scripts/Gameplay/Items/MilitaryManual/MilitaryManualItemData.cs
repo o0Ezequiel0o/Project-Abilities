@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.Abilities;
+using Zeke.Abilities.Localization;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -12,6 +13,21 @@ namespace Zeke.Items
         [field: SerializeField] public AbilityType AbilityType { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraChargeSpeed { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatMultDamage { get; private set; }
+
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    abilityType = AbilityType.GetLocalizedName(),
+                    extraChargeSpeed = ExtraChargeSpeed.GetValue(1),
+                    flatMultDamage = FlatMultDamage.GetValue(1),
+                    extraChargeSpeedPerStack = ExtraChargeSpeed.Increase,
+                    flatMultDamagePerStack = FlatMultDamage.Increase
+                });
+            }
+        }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {

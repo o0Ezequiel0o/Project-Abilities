@@ -8,6 +8,18 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraMoveSpeed { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraMoveSpeed = ExtraMoveSpeed.GetValue(1),
+                    extraMoveSpeedPerStack = ExtraMoveSpeed.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new SneakersItem(this, itemHandler, source);

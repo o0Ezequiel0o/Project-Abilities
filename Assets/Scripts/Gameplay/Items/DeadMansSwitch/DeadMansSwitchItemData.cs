@@ -18,15 +18,18 @@ namespace Zeke.Items
         [field: SerializeField] public LayerMask BlockLayers { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Radius { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                minDamage = MinDamage.GetValue(1),
-                radius = Radius.GetValue(1),
-                minDamagePerStack = MinDamage.Increase,
-                radiusPerStack = Radius.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    minDamage = MinDamage.GetValue(1),
+                    radius = Radius.GetValue(1),
+                    minDamagePerStack = MinDamage.Increase,
+                    radiusPerStack = Radius.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

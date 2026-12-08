@@ -11,6 +11,20 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraMoveSpeed { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraRotationSpeed { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraMoveSpeed = ExtraMoveSpeed.GetValue(1),
+                    extraRotationSpeed = ExtraRotationSpeed.GetValue(1),
+                    extraMoveSpeedPerStack = ExtraMoveSpeed.Increase,
+                    extraRotationSpeedPerStack = ExtraRotationSpeed.Increase,
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new WD04Item(this, itemHandler, source);

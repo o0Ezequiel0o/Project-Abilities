@@ -14,18 +14,21 @@ namespace Zeke.Items
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
         [field: SerializeField] public float MissingHealthRatioForStack { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                cooldown = Cooldown,
-                healing = Healing.GetValue(1),
-                healReceivedExtraMultPerStack = HealReceivedExtraMultPerStack.GetValue(1),
-                missingHealthRatioPerStack = MissingHealthRatioForStack,
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    cooldown = Cooldown,
+                    healing = Healing.GetValue(1),
+                    healReceivedExtraMultPerStack = HealReceivedExtraMultPerStack.GetValue(1),
+                    missingHealthRatioPerStack = MissingHealthRatioForStack,
 
-                healingPerStack = Healing.Increase,
-                healReceivedExtraMultPerStackPerStack = HealReceivedExtraMultPerStack.GetValue(1)
-            });
+                    healingPerStack = Healing.Increase,
+                    healReceivedExtraMultPerStackPerStack = HealReceivedExtraMultPerStack.GetValue(1)
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

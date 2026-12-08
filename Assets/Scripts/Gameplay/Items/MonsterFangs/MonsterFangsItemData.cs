@@ -11,6 +11,20 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraHealth { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MaxStacks { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraHealth = ExtraHealth.GetValue(1),
+                    maxStacks = MaxStacks.GetValue(1),
+                    extraHealthPerStack = ExtraHealth.Increase,
+                    maxStacksPerStack = MaxStacks.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new MonsterFangsItem(this, itemHandler, source);

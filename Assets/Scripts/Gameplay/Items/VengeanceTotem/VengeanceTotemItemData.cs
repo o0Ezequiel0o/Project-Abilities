@@ -10,6 +10,18 @@ namespace Zeke.Items
         [field: SerializeField] public float ProcCoefficient { get; private set; }
         [field: SerializeField] public float ArmorPenetration { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    damage = Damage.GetValue(1),
+                    damagePerStack = Damage.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new VengeanceTotemItem(this, itemHandler, source);

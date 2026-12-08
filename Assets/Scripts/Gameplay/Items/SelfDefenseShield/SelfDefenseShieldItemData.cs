@@ -8,6 +8,18 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraShield { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraShield = ExtraShield.GetValue(1),
+                    extraShieldPerStack = ExtraShield.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new SelfDefenseShieldItem(this, itemHandler, source);

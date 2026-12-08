@@ -12,14 +12,17 @@ namespace Zeke.Items
         [field: SerializeField] public StatusEffectData StatusEffect { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ProcChance { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                statusEffect = StatusEffect.name, //TODO: get localized string
-                procChance = ProcChance.GetValue(1),
-                procChancePerStack = ProcChance.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    statusEffect = StatusEffect.name, //TODO: get localized string
+                    procChance = ProcChance.GetValue(1),
+                    procChancePerStack = ProcChance.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

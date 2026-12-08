@@ -15,14 +15,17 @@ namespace Zeke.Items
         [field: Header("Visual")]
         [field: SerializeField] public StatusEffectData IndicatorEffect { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                damageReductionRatio = DamageReductionRatio,
-                healthInheritRatio = HealthInheritRatio.GetValue(1),
-                healthInheritRatioPerStack = HealthInheritRatio.Increase,
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    damageReductionRatio = DamageReductionRatio,
+                    healthInheritRatio = HealthInheritRatio.GetValue(1),
+                    healthInheritRatioPerStack = HealthInheritRatio.Increase,
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

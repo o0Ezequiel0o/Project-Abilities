@@ -18,6 +18,22 @@ namespace Zeke.Items
         [field: SerializeField] public float HealTickTime { get; private set; }
         [field: SerializeField, Min(1)] public int HealTicks { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    storeTime = StoreTime,
+                    triggerTimeRequired = TriggerTimeRequired,
+                    damageHealRatio = DamageHealRatio.GetValue(1),
+                    healTickTime = HealTickTime,
+                    healTicks = HealTicks,
+                    damageHealRatioPerStack = DamageHealRatio.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new WarpClockItem(this, itemHandler, source);

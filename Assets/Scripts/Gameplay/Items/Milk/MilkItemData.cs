@@ -8,6 +8,18 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageFlatMult;
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    damageFlatMultiplier = DamageFlatMult.GetValue(1),
+                    damageFlatMultiplierPerStack = DamageFlatMult.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new MilkItem(this, itemHandler, source);

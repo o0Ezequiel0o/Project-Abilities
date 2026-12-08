@@ -18,6 +18,15 @@ MonoBehaviour:
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Riot Shield
   <Description>k__BackingField: Increases <style="Shield">shield</style> by 14 <style="Level Modifier">(+6 per stack)</style> and <style="Shield Regen">shield regen</style> by 5 <style="Level Modifier">(+5 per stack)</style>.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 1
   <ProcPriority>k__BackingField: 0
   <ExtraShield>k__BackingField:

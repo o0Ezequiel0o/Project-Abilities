@@ -9,6 +9,18 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageHealRatio { get; private set; }
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    damageHealRatio = DamageHealRatio.GetValue(1),
+                    damageHealRatioPerStack = DamageHealRatio.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new LeechItem(this, itemHandler, source);

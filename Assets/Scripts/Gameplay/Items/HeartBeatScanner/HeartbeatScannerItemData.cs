@@ -9,14 +9,17 @@ namespace Zeke.Items
         [field: SerializeField] public float MissingHealthRatioForStack { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultPerStack { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                missingHealthRatioForStack = MissingHealthRatioForStack,
-                damageMultPerStack = DamageMultPerStack.GetValue(1),
-                damageMultPerStackPerStack = DamageMultPerStack.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    missingHealthRatioForStack = MissingHealthRatioForStack,
+                    damageMultPerStack = DamageMultPerStack.GetValue(1),
+                    damageMultPerStackPerStack = DamageMultPerStack.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

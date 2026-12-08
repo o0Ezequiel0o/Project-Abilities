@@ -10,6 +10,19 @@ namespace Zeke.Items
         [field: SerializeField] public float MinDistance { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMult { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    minDistance = MinDistance,
+                    damageMultiplier = DamageMult.GetValue(1),
+                    damageMultiplierPerStack = DamageMult.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new MagnifyingGlassItem(this, itemHandler, source);

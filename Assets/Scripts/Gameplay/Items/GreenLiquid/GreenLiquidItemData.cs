@@ -8,13 +8,16 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraHealthRegen { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                extraHealthRegen = ExtraHealthRegen.GetValue(1),
-                extraHealthRegenPerStack = ExtraHealthRegen.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    extraHealthRegen = ExtraHealthRegen.GetValue(1),
+                    extraHealthRegenPerStack = ExtraHealthRegen.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

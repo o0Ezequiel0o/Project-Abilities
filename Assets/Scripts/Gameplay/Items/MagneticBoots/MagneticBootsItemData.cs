@@ -28,6 +28,19 @@ namespace Zeke.Items
         [field: SerializeField] public LayerMask TargetLayers { get; private set; }
         [field: SerializeField] public float FindTargetRange { get; private set; }
 
+        public override string GetLocalizedDescription
+        {
+            get
+            {
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    distanceRequired = DistanceRequired,
+                    orbDamage = OrbDamage.GetValue(1),
+                    orbDamagePerStack = OrbDamage.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new MagneticBootsItem(this, itemHandler, source);

@@ -18,6 +18,15 @@ MonoBehaviour:
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Name>k__BackingField: Unstable Cell
   <Description>k__BackingField: Increase <style="Shield">shield</style> by 70 <style="Level Modifier">(+70 per stack)</style> and every 5 seconds when <style="Shield">shield</style> breaks knock enemies in a 3 meter radius away.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Rarity>k__BackingField: 2
   <ProcPriority>k__BackingField: 0
   <ExtraShield>k__BackingField:
@@ -44,6 +53,6 @@ MonoBehaviour:
     - rid: 2308103072427540563
       type: {class: ReciprocalStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
-        startValue: 0
+        startValue: -1
         increase: 0.9
         coefficient: 5

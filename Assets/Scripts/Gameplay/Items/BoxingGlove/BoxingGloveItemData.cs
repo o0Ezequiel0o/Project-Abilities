@@ -8,13 +8,16 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Knockback { get; private set; }
 
-        public override string GetLocalizedDescription()
+        public override string GetLocalizedDescription
         {
-            return LocalizedDescription.GetLocalizedString(new
+            get
             {
-                knockback = Knockback.GetValue(1),
-                knockbackPerStack = Knockback.Increase
-            });
+                return LocalizedDescription.GetLocalizedString(new
+                {
+                    knockback = Knockback.GetValue(1),
+                    knockbackPerStack = Knockback.Increase
+                });
+            }
         }
 
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)

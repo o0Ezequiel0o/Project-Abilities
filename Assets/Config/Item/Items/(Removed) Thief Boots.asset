@@ -9,26 +9,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4860eea613ad4ec4aa186625a2cb1fb3, type: 3}
-  m_Name: Jazz Vinyl
-  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.JazzVinylItemData
+  m_Script: {fileID: 11500000, guid: 83f56c82a48b58542a3e4a153d13d630, type: 3}
+  m_Name: (Removed) Thief Boots
+  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.ThiefBootsItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Jazz Vinyl
-  <Description>k__BackingField: Hits have a 10% <style="Level Modifier">(+10% per stack)</style> chance to slow down target by 25%.
-  <Rarity>k__BackingField: 0
+  <Name>k__BackingField: Thief Boots
+  <Description>k__BackingField: 'Increases <style="Move Speed">move speed</style> by 15% <style="Level Modifier">(+15% per stack)</style> after being 5 meters away from enemies for 3 seconds. '
+  <Rarity>k__BackingField: 1
   <ProcPriority>k__BackingField: 0
-  <StatusEffect>k__BackingField: {fileID: 11400000, guid: b0d4eabeef0c7f541b5d97d233512206, type: 2}
-  <ProcChance>k__BackingField:
-    rid: 2308103117131219031
+  <HitLayers>k__BackingField:
+    serializedVersion: 2
+    m_Bits: 256
+  <RequiredRadius>k__BackingField: 5
+  <RequiredTime>k__BackingField: 3
+  <SpeedMultiplier>k__BackingField:
+    rid: 2308103074910306386
   references:
     version: 2
     RefIds:
-    - rid: 2308103117131219031
+    - rid: 2308103074910306386
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
-        startValue: 0
-        increase: 10
+        startValue: 1
+        increase: 0.15
         coefficient: 1

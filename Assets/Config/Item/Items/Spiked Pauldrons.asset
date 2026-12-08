@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eea04d290d7183448d49345dbc73fc1, type: 3}
+  m_Name: Spiked Pauldrons
+  m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.ThornsItemData
+  settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
+  worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
+  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  <Name>k__BackingField: Spiked Pauldrons
+  <Description>k__BackingField: Increase <style="Health Regen">health regen</style> by 3 <style="Level Modifier">(+3 per stack)</style> and taking <style="Damage">damage</style> applies 1 <style="Level Modifier">(+1 per stack)</style> weaker bleeding to the enemy.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
+  <Effect>k__BackingField: {fileID: 11400000, guid: 67c94c0163d9a9c45bf33481a2de7bd4, type: 2}
+  <Stacks>k__BackingField:
+    rid: 2308103066509115392
+  <ExtraHealthRegen>k__BackingField:
+    rid: 1633593232497049676
+  references:
+    version: 2
+    RefIds:
+    - rid: 1633593232497049676
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 0
+        increase: 3
+        coefficient: 1
+    - rid: 2308103066509115392
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 0
+        increase: 1
+        coefficient: 1
