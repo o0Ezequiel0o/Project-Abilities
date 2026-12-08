@@ -13,8 +13,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    //name = variable.GetValue(1),
-                    //namePerStack = variable.Increase
+                    //name = variable
                 });
             }
         }

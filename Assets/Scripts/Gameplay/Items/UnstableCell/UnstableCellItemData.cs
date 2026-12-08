@@ -24,10 +24,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    extraShield = ExtraShield.GetValue(1),
-                    explosionCooldown = ExplosionCooldown.GetValue(1),
-                    extraShieldPerStack = ExtraShield.Increase,
-                    explosionCooldownPerStack = ExplosionCooldown.Increase,
+                    extraShield = ExtraShield,
+                    explosionCooldown = ExplosionCooldown,
                     explosionRadius = ExplosionRadius
                 });
             }

@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    armorPerMeter = ArmorPerMeter.GetValue(1),
-                    armorPerMeterPerStack = ArmorPerMeter.Increase
+                    armorPerMeter = ArmorPerMeter,
                 });
             }
         }

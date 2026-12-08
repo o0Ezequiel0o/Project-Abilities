@@ -18,8 +18,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    procChance = ProcChance.GetValue(1),
-                    procChancePerStack = ProcChance.Increase
+                    procChance = ProcChance,
                 });
             }
         }

@@ -19,6 +19,18 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public float ProcCoefficient { get; private set; }
         [SerializeField] private Stat radius;
 
+        public override string Key => "healWithNearbyEffects";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["healingPerStack"] = healingPerStack.Value;
+            tokens["healingPerStackPerLevel"] = healingPerStack.Increase;
+            tokens["procCoefficient"] = ProcCoefficient;
+            tokens["radius"] = radius.Value;
+            tokens["radiusPerLevel"] = radius.Increase;
+        }
+
         public override AbilityModule CreateModule()
         {
             return new HealWithNearbyEffects(this, healingPerStack.DeepCopy(), radius.DeepCopy());

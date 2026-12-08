@@ -11,6 +11,8 @@ namespace Zeke.Abilities.Modules
 
         public abstract OverlapShape DeepCopy();
 
+        public virtual void PopulateTokens(Dictionary<string, object> tokens) { } //TODO: Abstract
+
         public List<Collider2D> GetHits(Vector2 position, float angle, LayerMask layerMask)
         {
             hits.Clear();

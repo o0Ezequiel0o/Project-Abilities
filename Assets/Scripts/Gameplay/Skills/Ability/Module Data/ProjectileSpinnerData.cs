@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using Zeke.Projectiles;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -15,6 +16,14 @@ namespace Zeke.Abilities.Modules
 
         [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
+
+        public override string Key => "projectileSpinner";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            //tokens[]
+        }
 
         public override AbilityModule CreateModule()
         {

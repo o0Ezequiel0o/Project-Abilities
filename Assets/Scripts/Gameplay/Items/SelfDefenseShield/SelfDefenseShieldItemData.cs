@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    extraShield = ExtraShield.GetValue(1),
-                    extraShieldPerStack = ExtraShield.Increase
+                    extraShield = ExtraShield,
                 });
             }
         }

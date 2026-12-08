@@ -26,10 +26,8 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     procChance = ProcChance,
-                    maxTargets = MaxTargets.GetValue(1),
-                    radius = Radius.GetValue(1),
-                    maxTargetsPerStack = MaxTargets.Increase,
-                    radiusPerStack = Radius.Increase
+                    maxTargets = MaxTargets,
+                    radius = Radius,
                 });
             }
         }

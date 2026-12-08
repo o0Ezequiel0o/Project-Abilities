@@ -6,6 +6,8 @@ namespace Zeke.Stats
         public float Increase { get; }
         public float Coefficient { get; }
 
+        public float Value { get; }
+
         public float GetValue(int stacks);
 
         public bool IsHigher(IStackStat stat, int stacks)

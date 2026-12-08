@@ -39,19 +39,22 @@ MonoBehaviour:
   - rid: 9133315662046560344
   - rid: 9133315662046560345
   - rid: 9133315662046560353
-  <IndicatorData>k__BackingField: {fileID: 0}
   references:
     version: 2
     RefIds:
     - rid: 9133315662046560344
       type: {class: RechargeData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
+        name: 
+        key: 
         <UpdateMode>k__BackingField: 0
         type:
           rid: 9133315662046560346
     - rid: 9133315662046560345
       type: {class: BaseCastCooldownData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
+        name: 
+        key: 
         cooldown:
           baseValue: 0.05
           increase: 0
@@ -64,6 +67,8 @@ MonoBehaviour:
     - rid: 9133315662046560353
       type: {class: TitanAreaDamageData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:
+        name: 
+        key: 
         radius:
           baseValue: 2
           increase: 0

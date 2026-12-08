@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    damageFlatMultiplier = DamageFlatMult.GetValue(1),
-                    damageFlatMultiplierPerStack = DamageFlatMult.Increase
+                    damageFlatMultiplier = DamageFlatMult,
                 });
             }
         }

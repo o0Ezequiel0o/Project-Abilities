@@ -72,9 +72,9 @@ namespace Zeke.Items.UI
 
         private void SetDefaultText()
         {
-            window.TryGetElement<TextMeshProUGUI>("Selected Item Name").text = "";
-            window.TryGetElement<TextMeshProUGUI>("Selected Item Description").text = "";
-            window.TryGetElement<TextMeshProUGUI>("Selected Item Stat Description").text = "";
+            window.TryGetElement<TextMeshProUGUI>("Selected Item Name").text = string.Empty;
+            window.TryGetElement<TextMeshProUGUI>("Selected Item Description").text = string.Empty;
+            window.TryGetElement<TextMeshProUGUI>("Selected Item Stat Description").text = string.Empty;
         }
 
         private void UpdateCurrentItem(ItemData itemData, int stacks)

@@ -21,12 +21,9 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     cooldown = Cooldown,
-                    healing = Healing.GetValue(1),
-                    healReceivedExtraMultPerStack = HealReceivedExtraMultPerStack.GetValue(1),
-                    missingHealthRatioPerStack = MissingHealthRatioForStack,
-
-                    healingPerStack = Healing.Increase,
-                    healReceivedExtraMultPerStackPerStack = HealReceivedExtraMultPerStack.GetValue(1)
+                    healing = Healing,
+                    healReceivedExtraMultPerStack = HealReceivedExtraMultPerStack,
+                    missingHealthRatioForStack = MissingHealthRatioForStack,
                 });
             }
         }

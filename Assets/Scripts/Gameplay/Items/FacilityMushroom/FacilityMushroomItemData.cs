@@ -32,7 +32,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     minCooldownRequired = MinCooldownRequired,
-                    procChance = ProcChance.GetValue(1),
+                    procChance = ProcChance,
                 });
             }
         }

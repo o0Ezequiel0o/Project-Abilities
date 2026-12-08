@@ -21,10 +21,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    cooldown = Cooldown.GetValue(1),
+                    cooldown = Cooldown,
                     damageReductionRatio = DamageReductionRatio,
-
-                    cooldownPerStack = Cooldown.Increase
                 });
             }
         }

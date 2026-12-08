@@ -15,9 +15,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    chance = Chance.GetValue(1),
+                    chance = Chance,
                     damageMultiplier = DamageMultiplier,
-                    chancePerStack = Chance.Increase
                 });
             }
         }

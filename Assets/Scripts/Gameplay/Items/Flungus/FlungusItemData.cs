@@ -22,10 +22,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    healing = Healing.GetValue(1),
-                    radius = Radius.GetValue(1),
-                    healingPerStack = Healing.Increase,
-                    radiusPerStack = Radius.Increase
+                    healing = Healing,
+                    radius = Radius,
                 });
             }
         }

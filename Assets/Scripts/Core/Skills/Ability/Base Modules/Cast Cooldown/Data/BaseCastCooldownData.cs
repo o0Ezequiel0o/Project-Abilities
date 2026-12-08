@@ -1,6 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
-using System;
 using Zeke.Stats;
+using System;
 
 namespace Zeke.Abilities.Modules
 {
@@ -8,6 +9,14 @@ namespace Zeke.Abilities.Modules
     public class BaseCastCooldownData : AbilityModuleData
     {
         [SerializeField] private Stat cooldown = new Stat(0.05f, 0f, 0f, float.PositiveInfinity);
+
+        public override string Key => "baseCastCooldown";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["cooldown"] = cooldown.Value;
+        }
 
         public override AbilityModule CreateModule()
         {

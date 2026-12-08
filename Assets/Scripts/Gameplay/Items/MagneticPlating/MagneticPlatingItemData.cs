@@ -19,10 +19,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    extraShield = ExtraShield.GetValue(1),
-                    extraArmor = ExtraArmor.GetValue(1),
-                    extraShieldPerStack = ExtraShield.Increase,
-                    extraArmorPerStack = ExtraArmor.Increase,
+                    extraShield = ExtraShield,
+                    extraArmor = ExtraArmor,
                     shieldRatioRequired = ShieldRatioRequired
                 });
             }

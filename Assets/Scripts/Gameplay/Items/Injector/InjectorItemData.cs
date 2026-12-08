@@ -20,8 +20,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     abilityType = AbilityType.GetLocalizedName(),
-                    extraChargeSpeed = ExtraChargeSpeed.GetValue(1),
-                    extraChargeSpeedPerStack = ExtraChargeSpeed.Increase
+                    extraChargeSpeed = ExtraChargeSpeed,
                 });
             }
         }

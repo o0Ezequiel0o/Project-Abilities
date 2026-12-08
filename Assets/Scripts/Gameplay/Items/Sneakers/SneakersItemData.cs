@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    extraMoveSpeed = ExtraMoveSpeed.GetValue(1),
-                    extraMoveSpeedPerStack = ExtraMoveSpeed.Increase
+                    extraMoveSpeed = ExtraMoveSpeed,
                 });
             }
         }

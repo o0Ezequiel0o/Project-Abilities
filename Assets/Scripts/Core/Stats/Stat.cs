@@ -20,6 +20,7 @@ namespace Zeke.Stats
 
         public int ValueInt => Mathf.FloorToInt(Value);
         public float ExtraValue => Value - ScaledBaseValue;
+        public float Increase => increase;
 
         public int Level { get; private set; } = 1;
 

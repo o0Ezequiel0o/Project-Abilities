@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    levels = Levels.GetValue(1),
-                    levelsPerStack = Levels.Increase
+                    levels = Levels,
                 });
             }
         }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -24,6 +25,23 @@ namespace Zeke.Abilities.Modules
 
         [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
+
+        public override string Key => "fireBasicLaser";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["damage"] = damage.Value;
+            tokens["damagePerLevel"] = damage.Increase;
+            tokens["maxRange"] = maxRange.Value;
+            tokens["maxRangePerLevel"] = maxRange.Increase;
+            tokens["radius"] = Radius;
+            tokens["pierce"] = Pierce;
+            tokens["damageCooldown"] = damageCooldown.Value;
+            tokens["damageCooldownPerLevel"] = damageCooldown.Increase;
+            tokens["armorPenetration"] = ArmorPenetration;
+            tokens["procCoefficient"] = ProcCoefficient;
+        }
 
         public override AbilityModule CreateModule()
         {

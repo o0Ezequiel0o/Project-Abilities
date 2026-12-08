@@ -18,8 +18,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    radius = Radius.GetValue(1),
-                    radiusPerStack = Radius.Increase
+                    radius = Radius,
                 });
             }
         }

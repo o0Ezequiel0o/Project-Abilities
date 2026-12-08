@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    luck = ExtraLuck.GetValue(1),
-                    luckPerStack = ExtraLuck.Increase
+                    luck = ExtraLuck,
                 });
             }
         }

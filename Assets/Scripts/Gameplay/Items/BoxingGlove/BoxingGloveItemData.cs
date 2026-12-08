@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    knockback = Knockback.GetValue(1),
-                    knockbackPerStack = Knockback.Increase
+                    knockback = Knockback,
                 });
             }
         }

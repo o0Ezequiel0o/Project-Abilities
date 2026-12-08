@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -9,6 +10,12 @@ namespace Zeke.Abilities.Modules
     {
         [field: SerializeField] public ValueType ValueType { get; private set; }
         [SerializeField] private Stat amount;
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["amount"] = amount;
+        }
 
         public override RechargeType CreateRechargeTypeModule()
         {

@@ -16,8 +16,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     missingHealthRatioForStack = MissingHealthRatioForStack,
-                    damageMultPerStack = DamageMultPerStack.GetValue(1),
-                    damageMultPerStackPerStack = DamageMultPerStack.Increase
+                    damageMultPerStack = DamageMultPerStack,
                 });
             }
         }

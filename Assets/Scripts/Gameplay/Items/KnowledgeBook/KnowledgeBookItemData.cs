@@ -19,10 +19,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    experienceMultiplier = XPMult.GetValue(1),
-                    extraMultPerTome = ExtraMultPerTome.GetValue(1),
-                    experienceMultiplierPerStack = XPMult.Increase,
-                    ExtraMultPerTomePerStack = ExtraMultPerTome.Increase
+                    experienceMultiplier = XPMult,
+                    extraMultPerTome = ExtraMultPerTome,
                 });
             }
         }

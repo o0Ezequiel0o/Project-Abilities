@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -18,6 +19,20 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public LayerMask HitLayers { get; private set; }
         [field: SerializeField] public float CastOffset { get; private set; }
         [field: SerializeField] public bool CastAtSourceCenter { get; private set; }
+
+        public override string Key => "basicAttack";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["damage"] = damage.Value;
+            tokens["damagePerLevel"] = damage.Increase;
+            tokens["armorPenetration"] = ArmorPenetration;
+            tokens["procCoefficient"] = ProcCoefficient;
+            tokens["knockback"] = Knockback;
+            shape?.PopulateTokens(tokens);
+            tokens["castOffset"] = CastOffset;
+        }
 
         public override AbilityModule CreateModule()
         {

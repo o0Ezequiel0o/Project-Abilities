@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    experienceFlatMultiplier = XPFlatMult.GetValue(1),
-                    experienceFlatMultiplierIncrease = XPFlatMult.Increase
+                    experienceFlatMultiplier = XPFlatMult,
                 });
             }
         }

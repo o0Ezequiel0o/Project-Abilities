@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    extraHealthRegen = ExtraHealthRegen.GetValue(1),
-                    extraHealthRegenPerStack = ExtraHealthRegen.Increase
+                    extraHealthRegen = ExtraHealthRegen,
                 });
             }
         }

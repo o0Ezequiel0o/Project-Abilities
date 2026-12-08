@@ -26,10 +26,9 @@ namespace Zeke.Items
                 {
                     storeTime = StoreTime,
                     triggerTimeRequired = TriggerTimeRequired,
-                    damageHealRatio = DamageHealRatio.GetValue(1),
+                    damageHealRatio = DamageHealRatio,
                     healTickTime = HealTickTime,
                     healTicks = HealTicks,
-                    damageHealRatioPerStack = DamageHealRatio.Increase
                 });
             }
         }

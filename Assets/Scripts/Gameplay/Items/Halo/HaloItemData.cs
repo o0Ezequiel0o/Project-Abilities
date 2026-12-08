@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    healthReceivedMult = HealthReceivedMult.GetValue(1),
-                    healthReceivedMultPerStack = HealthReceivedMult.Increase
+                    healthReceivedMult = HealthReceivedMult,
                 });
             }
         }

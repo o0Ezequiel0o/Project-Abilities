@@ -35,8 +35,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     distanceRequired = DistanceRequired,
-                    orbDamage = OrbDamage.GetValue(1),
-                    orbDamagePerStack = OrbDamage.Increase
+                    orbDamage = OrbDamage,
                 });
             }
         }

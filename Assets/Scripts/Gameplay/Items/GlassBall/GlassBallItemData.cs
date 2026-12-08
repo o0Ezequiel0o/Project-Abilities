@@ -22,8 +22,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     cooldown = Cooldown,
-                    armor = Armor.GetValue(1),
-                    armorPerStack = Armor.Increase
+                    armor = Armor,
                 });
             }
         }

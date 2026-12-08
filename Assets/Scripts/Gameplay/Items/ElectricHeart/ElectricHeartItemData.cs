@@ -16,11 +16,9 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    healthRegen = HealthRegen.GetValue(1),
-                    shieldRegen = ShieldRegen.GetValue(1),
+                    healthRegen = HealthRegen,
+                    shieldRegen = ShieldRegen,
                     shieldRegenInterval = ShieldRegenInterval,
-                    healthRegenPerStack = HealthRegen.Increase,
-                    shieldRegenPerStack = ShieldRegen.Increase
                 });
             }
         }

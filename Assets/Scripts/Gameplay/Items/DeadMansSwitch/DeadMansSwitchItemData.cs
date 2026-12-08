@@ -24,10 +24,8 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    minDamage = MinDamage.GetValue(1),
-                    radius = Radius.GetValue(1),
-                    minDamagePerStack = MinDamage.Increase,
-                    radiusPerStack = Radius.Increase
+                    minDamage = MinDamage,
+                    radius = Radius,
                 });
             }
         }

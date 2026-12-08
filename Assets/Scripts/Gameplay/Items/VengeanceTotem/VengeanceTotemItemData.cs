@@ -16,8 +16,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    damage = Damage.GetValue(1),
-                    damagePerStack = Damage.Increase
+                    damage = Damage,
                 });
             }
         }

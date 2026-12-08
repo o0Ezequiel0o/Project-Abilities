@@ -19,8 +19,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     statusEffect = StatusEffect.name, //TODO: get localized string
-                    procChance = ProcChance.GetValue(1),
-                    procChancePerStack = ProcChance.Increase
+                    procChance = ProcChance,
                 });
             }
         }

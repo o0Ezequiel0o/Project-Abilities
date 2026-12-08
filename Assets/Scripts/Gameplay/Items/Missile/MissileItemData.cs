@@ -32,8 +32,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     procChance = ProcChance,
-                    damageMultiplier = DamageMult.GetValue(1),
-                    damageMultiplierPerStack = DamageMult.Increase
+                    damageMultiplier = DamageMult,
                 });
             }
         }

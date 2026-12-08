@@ -33,8 +33,7 @@ namespace Zeke.Items
                 {
                     abilityType = AbilityType.GetLocalizedName(),
                     cooldown = Cooldown,
-                    damage = Damage.GetValue(1),
-                    damagePerStack = Damage.Increase
+                    damage = Damage,
                 });
             }
         }

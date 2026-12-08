@@ -14,8 +14,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    extraArmor = ExtraArmor.GetValue(1),
-                    extraArmorPerStack = ExtraArmor.Increase
+                    extraArmor = ExtraArmor,
                 });
             }
         }

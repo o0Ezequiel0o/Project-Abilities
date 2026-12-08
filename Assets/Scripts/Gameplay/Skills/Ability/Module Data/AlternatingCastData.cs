@@ -10,6 +10,18 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public AlternatingCast.TravelType TravelType { get; private set; } = AlternatingCast.TravelType.Ascending;
         [SerializeReference, SerializeReferenceDropdown] private List<AbilityModuleData> modules;
 
+        public override string Key => "alternatingCast";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+
+            for (int i = 0; i < modules.Count; i++)
+            {
+                modules[i].PopulateTokens(tokens);
+            }
+        }
+
         public override AbilityModule CreateModule()
         {
             List<AbilityModule> instanceModules = new List<AbilityModule>();

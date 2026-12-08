@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -15,6 +16,16 @@ namespace Zeke.Abilities.Modules
 
         [field: SerializeField] public LayerMask TargetLayer { get; private set; }
         [SerializeField] private Stat targetRadius;
+
+        public override string Key => "castTowardsClosest";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            module?.PopulateTokens(tokens);
+            tokens["offset"] = Offset;
+            tokens["targetRadius"] = targetRadius.Value;
+            tokens["targetRadiusPerLevel"] = targetRadius.Increase;
+        }
 
         public override AbilityModule CreateModule()
         {

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -11,6 +12,18 @@ namespace Zeke.Abilities.Modules
         [SerializeField] private Stat activeLength;
         [field: SerializeField] public CastWhileActive.InternalLoopState StartState { get; private set; }
         [SerializeReferenceDropdown, SerializeReference] private AbilityModuleData module;
+
+        public override string Key => "castWhileActive";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["inactiveLength"] = inactiveLength.Value;
+            tokens["inactiveLengthPerLevel"] = inactiveLength.Increase;
+            tokens["activeLength"] = activeLength.Value;
+            tokens["activeLengthPerLevel"] = activeLength.Increase;
+            module?.PopulateTokens(tokens);
+        }
 
         public override AbilityModule CreateModule()
         {

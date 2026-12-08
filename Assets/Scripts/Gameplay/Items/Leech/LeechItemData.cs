@@ -15,8 +15,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    damageHealRatio = DamageHealRatio.GetValue(1),
-                    damageHealRatioPerStack = DamageHealRatio.Increase
+                    damageHealRatio = DamageHealRatio,
                 });
             }
         }

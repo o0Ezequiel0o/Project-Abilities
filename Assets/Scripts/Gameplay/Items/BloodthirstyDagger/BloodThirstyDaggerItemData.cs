@@ -18,8 +18,7 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     healthRatioRequired = HealthRatioRequired,
-                    damageMultiplier = DamageMultiplier.GetValue(1),
-                    damageMultiplierPerStack = DamageMultiplier.Increase,
+                    damageMultiplier = DamageMultiplier,
                 });
             }
         }

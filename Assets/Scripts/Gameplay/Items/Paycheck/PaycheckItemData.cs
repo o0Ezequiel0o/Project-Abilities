@@ -19,10 +19,8 @@ namespace Zeke.Items
                 return description.GetLocalizedString(new
                 {
                     goldRequiredForStack = GoldRequiredForStack,
-                    damageMultiplierPerStack = DamageMultPerStack.GetValue(1),
-                    damageMultiplierCap = DamageMultCap.GetValue(1),
-                    damageMultiplierPerStackPerStack = DamageMultPerStack.Increase,
-                    damageMultiplierCapPerStack = DamageMultCap.Increase,
+                    damageMultiplierPerStack = DamageMultPerStack,
+                    damageMultiplierCap = DamageMultCap,
                 });
             }
         }

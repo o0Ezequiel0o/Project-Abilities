@@ -1,5 +1,7 @@
 Key,Id,English(en),Spanish(es)
-"ability.type.Primary",574465204224,"Primary","Primaria"
-"ability.type.Secondary",574490370048,"Secondary","Secundaria"
-"ability.type.Utility",574490370049,"Utility","Utilidad"
-"ability.type.Ultimate",574490370050,"Ultimate","Definitiva"
+ability.type.Primary,574465204224,Primary,Primaria
+ability.type.Secondary,574490370048,Secondary,Secundaria
+ability.type.Utility,574490370049,Utility,Utilidad
+ability.type.Ultimate,574490370050,Ultimate,Definitiva
+core.abilility.unlimitedPower.name,,Unlimited Power,Poder Ilimitado
+core.ability.unlimitedPower.description,,"Upgrade <style=""Passive""><link=""Orb Mastery"">Orb Mastery</link></style> passive 1 level.","Mejora la pasiva <style=""Passive""><link=""Orb Mastery"">Maestría de Orbe</link></style> 1 nivel."

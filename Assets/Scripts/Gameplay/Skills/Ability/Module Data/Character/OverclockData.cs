@@ -31,6 +31,24 @@ namespace Zeke.Abilities.Modules.Characters
         [field: SerializeField] public float Penetration { get; private set; } = 1f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 0f;
 
+        public override string Key => "overclock";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["tickDuration"] = TickDuration;
+            tokens["baseRechargeRatioBoost"] = baseRechargeRatioBoost.Value;
+            tokens["baseRechargeRatioBoostPerLevel"] = baseRechargeRatioBoost.Increase;
+            tokens["rechargeRatioPerShield"] = rechargeRatioPerShield.Value;
+            tokens["rechargeRatioPerShieldPerLevel"] = rechargeRatioPerShield.Increase;
+            tokens["shieldUsageRatio"] = shieldUsageRatio.Value;
+            tokens["shieldUsageRatioPerLevel"] = shieldUsageRatio.Increase;
+            tokens["rampUpStartTick"] = RampUpStartTick;
+            tokens["usageRampUpRatio"] = UsageRampUpRatio;
+            tokens["penetration"] = Penetration;
+            tokens["procCoefficient"] = ProcCoefficient;
+        }
+
         public override AbilityModule CreateModule()
         {
             return new Overclock(this, shieldUsageRatio.DeepCopy(), baseRechargeRatioBoost.DeepCopy(), rechargeRatioPerShield.DeepCopy());
