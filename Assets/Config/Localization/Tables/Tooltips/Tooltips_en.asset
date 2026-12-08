@@ -17,7 +17,115 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 504d6370b062bba47ad234887841b494, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 183856041517056
+    m_Localized: The time your ability needs to be fully charged, it can represent different things (usually time in seconds).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856104431616
+    m_Localized: How quickly the character turns towards where it wants to aim.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856108625920
+    m_Localized: Provides higher damage reduction the higher this value is. Can be countered with armor penetration.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856108625921
+    m_Localized: 'Percentage of target''s armor reduction ignored (0.5 = 50%, 1 = 100%). Example: 0.5 ignores half of 50% damage reduction, resulting in 25%.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820224
+    m_Localized: The initial damage of an attack before modifiers are applied.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820225
+    m_Localized: How many uses the ability currently has.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820226
+    m_Localized: The damage amount at that specific moment (such as before taking damage, when dealing it, or when receiving it).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820227
+    m_Localized: Multiplies final damage received by the value.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820228
+    m_Localized: Filling this up triggers a level up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820229
+    m_Localized: A new instance of damage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820230
+    m_Localized: The healing amount at that specific moment (such as before taking healing, when applying it, or when receiving it).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820231
+    m_Localized: Multiplies final healing received by the value.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820232
+    m_Localized: Represents a unit's life. Taking damage lowers it, and reaching 0 results in death.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820233
+    m_Localized: Restores this amount of health every second. Unaffected by healing modifiers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820234
+    m_Localized: Direct damage from attacks or projectiles, unlike status effects or extra damage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820235
+    m_Localized: Pushes targets backward on hit. Higher values increase the distance.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820236
+    m_Localized: Influences chance-based effects. Positive luck rerolls failed procs up to your Luck value; negative luck rerolls successful ones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820237
+    m_Localized: Maximum stored uses for this ability.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820238
+    m_Localized: The maximum amount of health a unit can have.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820239
+    m_Localized: The maximum amount of shield a unit can have.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820240
+    m_Localized: How quickly the unit moves (in m/s), in units, average movement speed is 4.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820241
+    m_Localized: Excess damage dealt beyond what is needed to defeat a target.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820242
+    m_Localized: Multiplies the trigger chance of on-hit effects for this attack (1 = 100%, 0.5 = 50%).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820243
+    m_Localized: Increases how quickly abilities recharge and reduces the delay between consecutive uses on multi-charge abilities.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820244
+    m_Localized: A protective layer over health that normally regenerates only while at full health, though other effects can grant it anytime. Regenerates quickly, but does not benefit from healing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820245
+    m_Localized: Regenerates this amount of shield every second while at full health.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188543293677568
+    m_Localized: The number of additional targets a projectile can pass through before disappearing.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -146,7 +146,7 @@ namespace Zeke.Abilities.UI
         {
             descriptionWindow.TryGetElement<TextMeshProUGUI>("Name").SetText(ability.Data.Name);
             descriptionWindow.TryGetElement<TextMeshProUGUI>("Description").SetText(ability.Data.Description);
-            descriptionWindow.TryGetElement<TextMeshProUGUI>("Cooldown").SetText("[CD: " + ability.CooldownTime.ToString("F1", CultureInfo.InvariantCulture) + "]");
+            descriptionWindow.TryGetElement<TextMeshProUGUI>("Cooldown").SetText($"[CD: {ability.CooldownTime:0.##}]");
         }
 
         private void OnDestroy()

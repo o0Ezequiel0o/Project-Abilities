@@ -17,7 +17,115 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 504d6370b062bba47ad234887841b494, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 183856041517056
+    m_Localized: El tiempo que tu habilidad necesita para cargar completamente, puede representar varias cosas (usualmente tiempo en segundos).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856104431616
+    m_Localized: Que tan rapido el personaje gira hacia donde quiere apuntar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856108625920
+    m_Localized: "Otorga mayor reducci\xF3n de da\xF1o cuanto m\xE1s alto sea el valor. Se puede contrarrestar con penetraci\xF3n de armadura."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856108625921
+    m_Localized: "Porcentaje de reducci\xF3n de armadura del objetivo que se ignora (0,5 = 50 %, 1 = 100 %). Ejemplo: 0,5 ignora la mitad de una reducci\xF3n de da\xF1o del 50 %, dej\xE1ndola en un 25 %."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820224
+    m_Localized: "El da\xF1o inicial de un ataque antes que modificadores sean aplicados."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820225
+    m_Localized: Cuantos usos tiene la habilidad actualmente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820226
+    m_Localized: "La cantidad de da\xF1o en ese momento espec\xEDfico (como antes de recibir da\xF1o, al infligirlo o al recibirlo)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820227
+    m_Localized: "Multiplica el da\xF1o final recibido por este valor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820228
+    m_Localized: Acumular lo suficiente activa un level up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820229
+    m_Localized: "Una nueva instancia de da\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820230
+    m_Localized: "La cantidad de curaci\xF3n en ese momento espec\xEDfico (como antes de recibir curaci\xF3n, al aplicarla o al recibirla)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820231
+    m_Localized: Multiplica la curacion final recibida por este valor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820232
+    m_Localized: "Representa la vida de una unidad. Recibir da\xF1o la reduce y llegar a 0 provoca la muerte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820233
+    m_Localized: "Restaura esta cantidad de vida cada segundo. No se ve afectada por modificadores de curaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820234
+    m_Localized: "Da\xF1o directo de ataques o proyectiles, a diferencia de efectos de estado o da\xF1o extra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820235
+    m_Localized: "Empuja a los objetivos hacia atr\xE1s al impactar. A mayor valor, mayor distancia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820236
+    m_Localized: "Influye en los efectos por probabilidad. La suerte positiva vuelve a tirar los efectos fallidos seg\xFAn tu valor de Suerte; la suerte negativa vuelve a tirar los exitosos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820237
+    m_Localized: "Usos m\xE1ximos almacenables de esta habilidad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820238
+    m_Localized: "La cantidad m\xE1xima de vida que puede tener una unidad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820239
+    m_Localized: "La cantidad m\xE1xima de escudo que puede tener una unidad."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820240
+    m_Localized: Que tan rapido se mueve una unidad (en m/s). La velocidad promedio de una unidad es 4m/s.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820241
+    m_Localized: "El da\xF1o excedente infligido por encima de lo necesario para derrotar a un objetivo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820242
+    m_Localized: "Multiplica la probabilidad de activaci\xF3n de los efectos al golpear de este ataque (1 = 100 %, 0,5 = 50 %)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820243
+    m_Localized: Aumenta la velocidad de recarga de las habilidades y reduce el tiempo de espera entre usos consecutivos en habilidades con varias cargas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820244
+    m_Localized: "Una capa protectora sobre la vida que normalmente solo se regenera al tener la vida al m\xE1ximo, aunque otros efectos pueden otorgarla en cualquier momento. Se regenera r\xE1pido, pero no se beneficia de la curaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 183856112820245
+    m_Localized: "Regenera esta cantidad de escudo cada segundo mientras tengas la salud al m\xE1ximo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188543293677568
+    m_Localized: La cantidad de objetivos adicionales que puede atravesar un proyectil antes de desaparecer.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

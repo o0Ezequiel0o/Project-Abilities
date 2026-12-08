@@ -85,7 +85,7 @@ public class CharacterSelectViewer : MonoBehaviour
 
         abilityWindow.TryGetElement<TextMeshProUGUI>("Type").text = abilityType.ToString();
 
-        string cooldownText = $"[CD: {abilityData.CooldownTime:0.##}s]".Replace(",", ".");
+        string cooldownText = $"[CD: {abilityData.CooldownTime:0.##}]";
         abilityWindow.TryGetElement<TextMeshProUGUI>("Cooldown").text = cooldownText;
     }
 

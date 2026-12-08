@@ -48,7 +48,7 @@ namespace Zeke.Tooltips
 
             if (tooltipLinksDB.TryGetValue(linkHoverEventInfo.id, out TooltipLinksDB.TooltipInfo toolTipInfo))
             {
-                tooltip.Show(toolTipInfo.description);
+                tooltip.Show(toolTipInfo.Description);
             }
 
             inside = true;

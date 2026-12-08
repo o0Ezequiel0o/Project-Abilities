@@ -35,7 +35,7 @@ MonoBehaviour:
       type: {class: KeyIdColumns, ns: UnityEditor.Localization.Plugins.CSV.Columns, asm: Unity.Localization.Editor}
       data:
         m_IncludeId: 1
-        m_IncludeSharedComments: 1
+        m_IncludeSharedComments: 0
         m_KeyFieldName: Key
         m_IdFieldName: Id
         m_CommentFieldName: Shared Comments
@@ -46,7 +46,7 @@ MonoBehaviour:
           m_Code: en
         m_FieldName: English(en)
         m_CommentFieldName: English(en) Comments
-        m_IncludeComments: 1
+        m_IncludeComments: 0
     - rid: 5010030437604786449
       type: {class: LocaleColumns, ns: UnityEditor.Localization.Plugins.CSV.Columns, asm: Unity.Localization.Editor}
       data:
@@ -54,4 +54,4 @@ MonoBehaviour:
           m_Code: es
         m_FieldName: Spanish(es)
         m_CommentFieldName: Spanish(es) Comments
-        m_IncludeComments: 1
+        m_IncludeComments: 0

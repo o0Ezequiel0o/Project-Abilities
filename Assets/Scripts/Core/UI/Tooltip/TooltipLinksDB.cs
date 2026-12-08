@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.Localization;
 
 namespace Zeke.Tooltips
 {
@@ -12,7 +13,9 @@ namespace Zeke.Tooltips
         [Serializable]
         public struct TooltipInfo
         {
-            [TextArea(5, 5)] public string description;
+            [SerializeField] private LocalizedString description;
+
+            public readonly string Description => description.GetLocalizedString();
         }
 
         public bool TryGetValue(string key, out TooltipInfo toolTipInfo)
