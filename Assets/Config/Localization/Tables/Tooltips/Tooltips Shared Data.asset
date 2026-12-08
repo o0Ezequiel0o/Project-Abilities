@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tooltips Shared Data
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: Tooltips
-  m_TableCollectionNameGuidString: 00000000000000000000000000000000
+  m_TableCollectionNameGuidString: 504d6370b062bba47ad234887841b494
   m_Entries: []
   m_Metadata:
     m_Items: []
