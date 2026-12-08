@@ -1,5 +1,7 @@
 using UnityEngine;
 using System;
+using System.Collections.Generic;
+using Zeke.Abilities.Localization;
 
 namespace Zeke.Abilities.Modules
 {
@@ -8,6 +10,15 @@ namespace Zeke.Abilities.Modules
     {
         [field: SerializeField] public AbilityType AbilityType { get; private set; }
         [field: SerializeField] public int Levels { get; private set; }
+
+        public override string Key => "upgradeAbility";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["abilityType"] = AbilityType.GetLocalizedName();
+            tokens["levels"] = Levels;
+        }
 
         public override AbilityModule CreateModule()
         {

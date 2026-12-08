@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using Zeke.Projectiles;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -33,6 +34,24 @@ namespace Zeke.Abilities.Modules
 
         [field: Header("Other")]
         [field: SerializeField] public float WarmUp { get; private set; }
+
+        public override string Key => "spawnHomingOrbs";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["distance"] = Distance;
+            tokens["spinSpeed"] = SpinSpeed;
+            tokens["amount"] = amount;
+            tokens["maxRange"] = maxRange;
+            tokens["pierce"] = pierce;
+            tokens["damage"] = damage;
+            tokens["fireCooldown"] = fireCooldown;
+            tokens["armorPenetration"] = ArmorPenetration;
+            tokens["ProcCoefficient"] = ProcCoefficient;
+            tokens["knockback"] = Knockback;
+            tokens["detectRadius"] = DetectRadius;
+        }
 
         public override AbilityModule CreateModule()
         {

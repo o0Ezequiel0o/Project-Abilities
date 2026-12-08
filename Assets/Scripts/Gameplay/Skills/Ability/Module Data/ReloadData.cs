@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using Zeke.Stats;
 using System.Collections.Generic;
+using Zeke.Abilities.Localization;
 
 using static Zeke.Abilities.Modules.Reload;
 
@@ -28,8 +29,8 @@ namespace Zeke.Abilities.Modules
 
             public virtual void PopulateTokens(Dictionary<string, object> tokens)
             {
-                tokens["chargesAmount"] = chargesAmount.Value;
-                tokens["chargesAmountPerLevel"] = chargesAmount.Increase;
+                tokens["abilityType"] = AbilityType.GetLocalizedName();
+                tokens["chargesAmount"] = chargesAmount;
             }
 
             public abstract ReloadStrategy CreateStrategy();

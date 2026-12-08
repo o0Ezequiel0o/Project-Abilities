@@ -22,7 +22,8 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            //tokens[]
+            tokens["damage"] = damage;
+            tokens["pierce"] = pierce;
         }
 
         public override AbilityModule CreateModule()

@@ -9,6 +9,24 @@ namespace Zeke.Abilities.Modules
     {
         [SerializeField] private List<ModuleInfo> choices;
 
+        public override string Key => "weightedCast";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+
+            for (int i = 0; i < choices.Count; i++)
+            {
+                AbilityModuleData child = choices[i].Module;
+
+                if (child == null) continue;
+
+                Dictionary<string, object> childTokens = new Dictionary<string, object>();
+                child.PopulateTokens(childTokens);
+                tokens[child.Key] = childTokens;
+            }
+        }
+
         public override AbilityModule CreateModule()
         {
             List<WeightedCast.ModuleInfo> instanceModuleChoices = new List<WeightedCast.ModuleInfo>();

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -22,6 +23,19 @@ namespace Zeke.Abilities.Modules
 
         [field: SerializeField] public float Knockback { get; private set; }
         [field: SerializeField] public LayerMask HitLayers { get; private set; }
+
+        public override string Key => "titanAreaDamage";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["radius"] = radius;
+            tokens["damage"] = damage;
+            tokens["armorPenetration"] = ArmorPenetration;
+            tokens["procCoefficient"] = ProcCoefficient;
+            tokens["healthPercentageDamageBoost"] = healthPercentageDamageBoost;
+            tokens["knockback"] = Knockback;
+        }
 
         public override AbilityModule CreateModule()
         {

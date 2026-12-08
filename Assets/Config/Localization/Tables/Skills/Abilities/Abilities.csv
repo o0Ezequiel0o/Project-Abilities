@@ -3,5 +3,11 @@ ability.type.Primary,574465204224,Primary,Primaria
 ability.type.Secondary,574490370048,Secondary,Secundaria
 ability.type.Utility,574490370049,Utility,Utilidad
 ability.type.Ultimate,574490370050,Ultimate,Definitiva
-core.abilility.unlimitedPower.name,,Unlimited Power,Poder Ilimitado
-core.ability.unlimitedPower.description,,"Upgrade <style=""Passive""><link=""Orb Mastery"">Orb Mastery</link></style> passive 1 level.","Mejora la pasiva <style=""Passive""><link=""Orb Mastery"">Maestría de Orbe</link></style> 1 nivel."
+core.abilility.unlimitedPower.name,661183712157696,Unlimited Power,Poder Ilimitado
+core.ability.unlimitedPower.description,661183875735552,"Upgrade <style=""Passive""><link=""Orb Mastery"">Orb Mastery</link></style> passive 1 level.","Mejora la pasiva <style=""Passive""><link=""Orb Mastery"">Maestría de Orbe</link></style> 1 nivel."
+core.ability.tacticalRetreat.name,,Tactical Retreat,Retirada Tactica
+core.ability.tacticalRetreat.description,,"Jump backwards and gain 1 {reload.abilityType} ability <style=""Charges"">charge</style>.","Salta hacia atrás y obtén {reload.chargesAmount} <style=""Charges"">carga</style> de tu habilidad: {reload.abilityType}."
+core.ability.swordPierce.name,,Sword Pierce,Estocada
+core.ability.swordPierce.description,,"Deal {basicAttack.damage.Value:0.##} <style=""Level Modifier"">({basicAttack.damage.Increase:+0.##;-0.##;0} per level)</style> <style=""Damage"">damage</style> in an line in front of you.","Inflige {basicAttack.damage.Value:0.##} <style=""Level Modifier"">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=""Damage"">daño</style> en una linea delante tuyo."
+core.ability.massiveOrb.name,,Massive Orb,Orbe Masiva
+core.ability.massiveOrb.description,,"Fire a giant orb that spawns smaller homing orbs. The giant orb pierces through enemies and deals {FireProjectile.giantOrb.damage.Value:0.##} <style=""Level Modifier"">({FireProjectile.giantOrb.damage.Increase:+0.##;-0.##;0} per level)</style> <style=""Damage"">damage</style> and the smaller orbs deal {FireProjectile.giantOrb.smallOrbDamage.Value:0.##} <style=""Level Modifier"">({FireProjectile.giantOrb.smallOrbDamage.Increase:+0.##;-0.##;0} per level)</style> <style=""Damage"">damage</style>.",

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules.Projectiles
 {
@@ -13,10 +14,26 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         [field: Space]
 
-        [SerializeReferenceDropdown, SerializeReference] private FireProjectileTypeData projectile;
-
         [SerializeField] private Stat speed;
         [SerializeField] private Stat maxRange;
+
+        [SerializeReferenceDropdown, SerializeReference] private FireProjectileTypeData projectile;
+
+        public override string Key => "FireProjectile";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["speed"] = speed;
+            tokens["maxRange"] = maxRange;
+
+            if (projectile == null) return;
+
+            Dictionary<string, object> childTokens = new Dictionary<string, object>();
+            projectile.PopulateTokens(childTokens);
+            tokens[projectile.Key] = childTokens;
+
+        }
 
         public override AbilityModule CreateModule()
         {

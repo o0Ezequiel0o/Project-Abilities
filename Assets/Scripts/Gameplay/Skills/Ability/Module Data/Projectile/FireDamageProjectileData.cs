@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using Zeke.Projectiles;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules.Projectiles
 {
@@ -16,5 +17,13 @@ namespace Zeke.Abilities.Modules.Projectiles
         [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
         [field: SerializeField] public float Knockback { get; private set; } = 1f;
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            tokens["damage"] = Damage;
+            tokens["armorPenetration"] = ArmorPenetration;
+            tokens["procCoefficient"] = ProcCoefficient;
+            tokens["knockback"] = Knockback;
+        }
     }
 }

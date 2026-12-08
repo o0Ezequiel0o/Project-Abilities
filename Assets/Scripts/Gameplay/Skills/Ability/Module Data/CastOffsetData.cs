@@ -18,7 +18,12 @@ namespace Zeke.Abilities.Modules
             base.PopulateTokens(tokens);
             tokens["offset"] = Offset;
             tokens["angle"] = Angle;
-            module?.PopulateTokens(tokens);
+
+            if (module == null) return;
+
+            Dictionary<string, object> childTokens = new Dictionary<string, object>();
+            module.PopulateTokens(childTokens);
+            tokens[module.Key] = childTokens;
         }
 
         public override AbilityModule CreateModule()

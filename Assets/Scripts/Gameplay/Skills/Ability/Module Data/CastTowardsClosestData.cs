@@ -21,10 +21,15 @@ namespace Zeke.Abilities.Modules
 
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
-            module?.PopulateTokens(tokens);
             tokens["offset"] = Offset;
             tokens["targetRadius"] = targetRadius.Value;
             tokens["targetRadiusPerLevel"] = targetRadius.Increase;
+
+            if (module == null) return;
+
+            Dictionary<string, object> childTokens = new Dictionary<string, object>();
+            module.PopulateTokens(childTokens);
+            tokens[module.Key] = childTokens;
         }
 
         public override AbilityModule CreateModule()

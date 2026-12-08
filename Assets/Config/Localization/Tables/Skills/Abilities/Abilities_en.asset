@@ -34,6 +34,14 @@ MonoBehaviour:
     m_Localized: Ultimate
     m_Metadata:
       m_Items: []
+  - m_Id: 661183712157696
+    m_Localized: Unlimited Power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 661183875735552
+    m_Localized: Upgrade <style="Passive"><link="Orb Mastery">Orb Mastery</link></style> passive 1 level.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

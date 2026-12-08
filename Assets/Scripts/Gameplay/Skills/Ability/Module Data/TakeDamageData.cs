@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -13,6 +14,15 @@ namespace Zeke.Abilities.Modules
 
         [field: SerializeField] public bool Lethal { get; private set; } = true;
         [field: SerializeField] public bool IgnoresShield { get; private set; } = false;
+
+        public override string Key => "takeDamage";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["damage"] = damage;
+            tokens["armorPenetration"] = ArmorPenetration;
+        }
 
         public override AbilityModule CreateModule()
         {

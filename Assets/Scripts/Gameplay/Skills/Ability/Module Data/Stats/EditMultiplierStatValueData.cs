@@ -1,5 +1,6 @@
-using UnityEngine;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules.Stats
@@ -10,6 +11,14 @@ namespace Zeke.Abilities.Modules.Stats
         [field: SerializeField] public bool Permanent { get; private set; } = false;
         [SerializeField] private Stat amount;
         [SerializeReferenceDropdown, SerializeReference] private GetStatStrategyData stat;
+
+        public override string Key => "editMultiplierStatValue";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["amount"] = amount;
+        }
 
         public override AbilityModule CreateModule()
         {

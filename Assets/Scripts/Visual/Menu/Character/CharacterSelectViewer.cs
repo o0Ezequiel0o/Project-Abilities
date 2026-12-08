@@ -81,7 +81,7 @@ public class CharacterSelectViewer : MonoBehaviour
 
         abilityWindow.TryGetElement<Image>("Icon").sprite = abilityData.Icon;
         abilityWindow.TryGetElement<TextMeshProUGUI>("Name").text = abilityData.Name;
-        abilityWindow.TryGetElement<TextMeshProUGUI>("Description").text = abilityData.Description;
+        abilityWindow.TryGetElement<TextMeshProUGUI>("Description").text = abilityData.BuildDescription();
 
         abilityWindow.TryGetElement<TextMeshProUGUI>("Type").text = abilityType.ToString();
 

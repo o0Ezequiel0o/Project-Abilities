@@ -34,6 +34,14 @@ MonoBehaviour:
     m_Localized: Definitiva
     m_Metadata:
       m_Items: []
+  - m_Id: 661183712157696
+    m_Localized: Poder Ilimitado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 661183875735552
+    m_Localized: "Mejora la pasiva <style=\"Passive\"><link=\"Orb Mastery\">Maestr\xEDa de Orbe</link></style> 1 nivel."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

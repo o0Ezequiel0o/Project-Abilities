@@ -25,8 +25,7 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            tokens["damage"] = damage.Value;
-            tokens["damagePerLevel"] = damage.Increase;
+            tokens["damage"] = damage;
             tokens["armorPenetration"] = ArmorPenetration;
             tokens["procCoefficient"] = ProcCoefficient;
             tokens["knockback"] = Knockback;

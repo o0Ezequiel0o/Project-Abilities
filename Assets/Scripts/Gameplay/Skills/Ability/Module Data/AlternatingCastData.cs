@@ -18,7 +18,13 @@ namespace Zeke.Abilities.Modules
 
             for (int i = 0; i < modules.Count; i++)
             {
-                modules[i].PopulateTokens(tokens);
+                AbilityModuleData child = modules[i];
+
+                if (child == null) continue;
+
+                Dictionary<string, object> childTokens = new Dictionary<string, object>();
+                child.PopulateTokens(childTokens);
+                tokens[child.Key] = childTokens;
             }
         }
 

@@ -31,6 +31,14 @@ MonoBehaviour:
     m_Key: ability.type.Ultimate
     m_Metadata:
       m_Items: []
+  - m_Id: 661183712157696
+    m_Key: core.abilility.unlimitedPower.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 661183875735552
+    m_Key: core.ability.unlimitedPower.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

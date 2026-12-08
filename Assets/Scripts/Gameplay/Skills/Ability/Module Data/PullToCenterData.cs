@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using System.Collections.Generic;
 
 namespace Zeke.Abilities.Modules
 {
@@ -15,6 +16,15 @@ namespace Zeke.Abilities.Modules
         [field: Space]
 
         [field: SerializeField] public bool ScaleWithDistance { get; private set; } = true;
+
+        public override string Key => "pullToCenter";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["radius"] = Radius;
+            tokens["force"] = Force;
+        }
 
         public override AbilityModule CreateModule()
         {

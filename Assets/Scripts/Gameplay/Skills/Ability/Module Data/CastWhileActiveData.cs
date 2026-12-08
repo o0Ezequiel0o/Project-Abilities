@@ -22,7 +22,12 @@ namespace Zeke.Abilities.Modules
             tokens["inactiveLengthPerLevel"] = inactiveLength.Increase;
             tokens["activeLength"] = activeLength.Value;
             tokens["activeLengthPerLevel"] = activeLength.Increase;
-            module?.PopulateTokens(tokens);
+
+            if (module == null) return;
+
+            Dictionary<string, object> childTokens = new Dictionary<string, object>();
+            module.PopulateTokens(childTokens);
+            tokens[module.Key] = childTokens;
         }
 
         public override AbilityModule CreateModule()

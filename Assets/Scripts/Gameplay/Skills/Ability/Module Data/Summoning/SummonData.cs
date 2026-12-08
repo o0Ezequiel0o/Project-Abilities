@@ -22,6 +22,14 @@ namespace Zeke.Abilities.Modules.Summoning
         [field: SerializeField] public float SpawnDistance { get; private set; }
         [field: SerializeField] public LayerMask SpawnBlockLayers { get; private set; }
 
+        public override string Key => "summon";
+
+        public override void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            base.PopulateTokens(tokens);
+            tokens["maxSummons"] = maxSummons;
+        }
+
         public override AbilityModule CreateModule()
         {
             List<SummonModule> instanceModules = new List<SummonModule>();
