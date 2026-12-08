@@ -985,6 +985,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3857791780149094181, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
+      propertyPath: m_wordWrappingRatios
+      value: 0.524
+      objectReference: {fileID: 0}
+    - target: {fileID: 3857791780149094181, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
+      propertyPath: m_HorizontalAlignment
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 5586916206889196103, guid: 975764c0fe1de064091f3fd96967e28b, type: 3}
       propertyPath: m_Name
       value: Tooltip
