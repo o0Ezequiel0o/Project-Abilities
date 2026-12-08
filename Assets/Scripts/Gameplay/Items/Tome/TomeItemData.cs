@@ -8,11 +8,11 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat XPFlatMult { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     experienceFlatMultiplier = XPFlatMult.GetValue(1),
                     experienceFlatMultiplierIncrease = XPFlatMult.Increase

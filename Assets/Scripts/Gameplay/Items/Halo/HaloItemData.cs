@@ -8,11 +8,11 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat HealthReceivedMult { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     healthReceivedMult = HealthReceivedMult.GetValue(1),
                     healthReceivedMultPerStack = HealthReceivedMult.Increase

@@ -15,11 +15,11 @@ namespace Zeke.Items
         [field: SerializeField] public float Cooldown { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Armor { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     cooldown = Cooldown,
                     armor = Armor.GetValue(1),

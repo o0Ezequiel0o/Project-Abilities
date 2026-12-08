@@ -9,11 +9,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Chance { get; private set; }
         [field: SerializeField] public float DamageMultiplier { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     chance = Chance.GetValue(1),
                     damageMultiplier = DamageMultiplier,

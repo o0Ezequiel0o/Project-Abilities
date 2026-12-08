@@ -9,11 +9,11 @@ namespace Zeke.Items
         [field: SerializeField] public float BaseDamageMultValue { get; private set; } = 1f;
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultIncreasePerMeter { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     damageMultiplierIncreasePerMeter = DamageMultIncreasePerMeter.GetValue(1),
                     damageMultiplierIncreasePerMeterPerStack = DamageMultIncreasePerMeter.Increase

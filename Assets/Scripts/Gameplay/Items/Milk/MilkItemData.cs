@@ -8,11 +8,11 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageFlatMult;
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     damageFlatMultiplier = DamageFlatMult.GetValue(1),
                     damageFlatMultiplierPerStack = DamageFlatMult.Increase

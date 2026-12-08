@@ -15,11 +15,11 @@ namespace Zeke.Items
         [field: Header("Visual")]
         [field: SerializeField] public StatusEffectData IndicatorEffect { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     damageReductionRatio = DamageReductionRatio,
                     healthInheritRatio = HealthInheritRatio.GetValue(1),

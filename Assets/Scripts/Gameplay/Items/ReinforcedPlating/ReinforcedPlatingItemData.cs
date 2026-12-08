@@ -8,11 +8,11 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraArmor { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     extraArmor = ExtraArmor.GetValue(1),
                     extraArmorPerStack = ExtraArmor.Increase

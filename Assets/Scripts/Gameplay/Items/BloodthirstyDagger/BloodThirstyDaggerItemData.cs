@@ -11,11 +11,11 @@ namespace Zeke.Items
         [field: SerializeField] public float HealthRatioRequired { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultiplier { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     healthRatioRequired = HealthRatioRequired,
                     damageMultiplier = DamageMultiplier.GetValue(1),

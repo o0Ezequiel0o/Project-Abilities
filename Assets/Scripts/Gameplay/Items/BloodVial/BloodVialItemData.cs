@@ -14,11 +14,11 @@ namespace Zeke.Items
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
         [field: SerializeField] public float MissingHealthRatioForStack { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     cooldown = Cooldown,
                     healing = Healing.GetValue(1),

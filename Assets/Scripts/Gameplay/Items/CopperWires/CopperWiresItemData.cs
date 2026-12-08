@@ -19,11 +19,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MaxTargets { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Radius { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     procChance = ProcChance,
                     maxTargets = MaxTargets.GetValue(1),

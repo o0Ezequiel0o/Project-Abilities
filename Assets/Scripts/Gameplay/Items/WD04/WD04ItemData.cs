@@ -11,11 +11,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraMoveSpeed { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraRotationSpeed { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     extraMoveSpeed = ExtraMoveSpeed.GetValue(1),
                     extraRotationSpeed = ExtraRotationSpeed.GetValue(1),

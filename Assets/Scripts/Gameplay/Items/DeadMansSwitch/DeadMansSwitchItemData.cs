@@ -18,11 +18,11 @@ namespace Zeke.Items
         [field: SerializeField] public LayerMask BlockLayers { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Radius { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     minDamage = MinDamage.GetValue(1),
                     radius = Radius.GetValue(1),

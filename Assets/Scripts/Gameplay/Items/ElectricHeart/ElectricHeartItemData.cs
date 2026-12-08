@@ -10,11 +10,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ShieldRegen { get; private set; }
         [field: SerializeField] public float ShieldRegenInterval { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     healthRegen = HealthRegen.GetValue(1),
                     shieldRegen = ShieldRegen.GetValue(1),

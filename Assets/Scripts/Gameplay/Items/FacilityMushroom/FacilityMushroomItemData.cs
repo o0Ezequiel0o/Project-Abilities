@@ -25,11 +25,11 @@ namespace Zeke.Items
 
         [field: SerializeField] public float TickInterval { get; private set; } = 1f;
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     minCooldownRequired = MinCooldownRequired,
                     procChance = ProcChance.GetValue(1),

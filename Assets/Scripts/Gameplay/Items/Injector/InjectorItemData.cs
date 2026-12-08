@@ -13,11 +13,11 @@ namespace Zeke.Items
         [field: SerializeField] public AbilityType AbilityType { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraChargeSpeed { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     abilityType = AbilityType.GetLocalizedName(),
                     extraChargeSpeed = ExtraChargeSpeed.GetValue(1),

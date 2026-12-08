@@ -9,11 +9,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Healing { get; private set; }
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     healing = Healing.GetValue(1),
                     healingPerStack = Healing.Increase

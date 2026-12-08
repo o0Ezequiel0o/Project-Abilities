@@ -12,11 +12,11 @@ namespace Zeke.Items
         [field: SerializeField] public StatusEffectData StatusEffectToApply { get; private set; }
         [field: SerializeField] public LayerMask HitLayers { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     radius = Radius.GetValue(1),
                     radiusPerStack = Radius.Increase

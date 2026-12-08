@@ -12,6 +12,8 @@ namespace Zeke.Items
         [field: SerializeField] public GameObject Prefab { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraLevels { get; private set; }
 
+        public override string Description => throw new System.NotImplementedException();
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new CursedSkullItem(this, itemHandler, source);

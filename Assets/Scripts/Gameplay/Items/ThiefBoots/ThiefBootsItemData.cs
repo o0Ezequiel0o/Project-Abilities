@@ -13,6 +13,8 @@ namespace Zeke.Items
         [field: SerializeField] public float RequiredTime { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat SpeedMultiplier { get; private set; }
 
+        public override string Description => throw new System.NotImplementedException();
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new ThiefBootsItem(this, itemHandler, source);

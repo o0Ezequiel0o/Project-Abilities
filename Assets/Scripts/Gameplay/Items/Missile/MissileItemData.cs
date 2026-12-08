@@ -25,11 +25,11 @@ namespace Zeke.Items
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
         [field: SerializeField] public float Knockback { get; private set; } = 1f;
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     procChance = ProcChance,
                     damageMultiplier = DamageMult.GetValue(1),

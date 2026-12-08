@@ -9,11 +9,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatMultDamage { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat MaxStacks { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     flatMultDamage = FlatMultDamage.GetValue(1),
                     maxStacks = MaxStacks.GetValue(1),

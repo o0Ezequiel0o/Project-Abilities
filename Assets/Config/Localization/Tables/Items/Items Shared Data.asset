@@ -15,12 +15,428 @@ MonoBehaviour:
   m_TableCollectionName: Items
   m_TableCollectionNameGuidString: f785af07117dc4f4a9b5fa9274496d63
   m_Entries:
+  - m_Id: 482614956482560
+    m_Key: core.item.weakPointAnalyzer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482614973259776
+    m_Key: core.item.weakPointAnalyzer.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482614973259777
+    m_Key: core.item.wd04.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482614973259778
+    m_Key: core.item.wd04.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833928
+    m_Key: core.item.warpClock.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833929
+    m_Key: core.item.warpClock.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833926
+    m_Key: core.item.vengeanceTotem.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833927
+    m_Key: core.item.vengeanceTotem.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833924
+    m_Key: core.item.unstableCell.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833925
+    m_Key: core.item.unstableCell.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833922
+    m_Key: core.item.tome.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833923
+    m_Key: core.item.tome.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372491
+    m_Key: core.item.tesseractDie.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372492
+    m_Key: core.item.tesseractDie.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372513
+    m_Key: core.item.symbioticHusk.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372514
+    m_Key: core.item.symbioticHusk.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372523
+    m_Key: core.item.stillmaker.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372524
+    m_Key: core.item.stillmaker.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833920
+    m_Key: core.item.spikedPauldrons.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478094922833921
+    m_Key: core.item.spikedPauldrons.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855309
+    m_Key: core.item.spaceMilk.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855310
+    m_Key: core.item.spaceMilk.description
+    m_Metadata:
+      m_Items: []
   - m_Id: 47791183978496
     m_Key: core.item.spaceDrill.name
     m_Metadata:
       m_Items: []
   - m_Id: 1597338509312
     m_Key: core.item.spaceDrill.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555463
+    m_Key: core.item.sniperScope.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555464
+    m_Key: core.item.sniperScope.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555459
+    m_Key: core.item.shieldGenerator.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555460
+    m_Key: core.item.shieldGenerator.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555457
+    m_Key: core.item.shieldCell.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555458
+    m_Key: core.item.shieldCell.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555461
+    m_Key: core.item.servoStraps.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555462
+    m_Key: core.item.servoStraps.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174489006080
+    m_Key: core.item.riotShield.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 471174673555456
+    m_Key: core.item.riotShield.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847940
+    m_Key: core.item.reinforcedPlating.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847941
+    m_Key: core.item.reinforcedPlating.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372515
+    m_Key: core.item.pulseScanner.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372516
+    m_Key: core.item.pulseScanner.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372505
+    m_Key: core.item.obsidianMicroShards.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372506
+    m_Key: core.item.obsidianMicroShards.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847938
+    m_Key: core.item.nutriBar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847939
+    m_Key: core.item.nutriBar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372485
+    m_Key: core.item.neuralParasite.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372486
+    m_Key: core.item.neuralParasite.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855313
+    m_Key: core.item.monsterFangs.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855314
+    m_Key: core.item.monsterFangs.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855311
+    m_Key: core.item.missileLauncher.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855312
+    m_Key: core.item.missileLauncher.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855307
+    m_Key: core.item.militaryPoster.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855308
+    m_Key: core.item.militaryPoster.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855305
+    m_Key: core.item.magnifyingPrism.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855306
+    m_Key: core.item.magnifyingPrism.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855303
+    m_Key: core.item.magneticRounds.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855304
+    m_Key: core.item.magneticRounds.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855301
+    m_Key: core.item.magneticPlating.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855302
+    m_Key: core.item.magneticPlating.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436278329344
+    m_Key: core.item.lifeCrystal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855296
+    m_Key: core.item.lifeCrystal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372525
+    m_Key: core.item.layeredArmor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372526
+    m_Key: core.item.layeredArmor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714205069312
+    m_Key: core.item.knowledgeBook.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372480
+    m_Key: core.item.knowledgeBook.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855297
+    m_Key: core.item.ignicite.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855298
+    m_Key: core.item.ignicite.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372519
+    m_Key: core.item.hollowPoint.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372520
+    m_Key: core.item.hollowPoint.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372509
+    m_Key: core.item.greenGem.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372510
+    m_Key: core.item.greenGem.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372507
+    m_Key: core.item.greenCrystal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372508
+    m_Key: core.item.greenCrystal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847936
+    m_Key: core.item.goldCannon.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 438172295847937
+    m_Key: core.item.goldCannon.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372501
+    m_Key: core.item.floweringFungus.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372502
+    m_Key: core.item.floweringFungus.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372497
+    m_Key: core.item.extinctorTrophy.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372498
+    m_Key: core.item.extinctorTrophy.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372495
+    m_Key: core.item.essence.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372496
+    m_Key: core.item.essence.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372493
+    m_Key: core.item.electricHeart.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372494
+    m_Key: core.item.electricHeart.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855299
+    m_Key: core.item.driftStone.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 358436332855300
+    m_Key: core.item.driftStone.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372489
+    m_Key: core.item.dischargeCapacitor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372490
+    m_Key: core.item.dischargeCapacitor.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372503
+    m_Key: core.item.cryoGlassWard.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372504
+    m_Key: core.item.cryoGlassWard.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372487
+    m_Key: core.item.crowbar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372488
+    m_Key: core.item.crowbar.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372517
+    m_Key: core.item.contractList.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372518
+    m_Key: core.item.contractList.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372483
+    m_Key: core.item.coffee.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372484
+    m_Key: core.item.coffee.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372511
+    m_Key: core.item.cellularStimulator.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372512
+    m_Key: core.item.cellularStimulator.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372481
+    m_Key: core.item.boxingGlove.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372482
+    m_Key: core.item.boxingGlove.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372521
+    m_Key: core.item.boosterInjector.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 334714276372522
+    m_Key: core.item.boosterInjector.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126580089905152
+    m_Key: core.item.bombBandolier.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 126580127653888
+    m_Key: core.item.bombBandolier.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060611
+    m_Key: core.item.bloodthirstyDagger.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060612
+    m_Key: core.item.bloodthirstyDagger.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060609
+    m_Key: core.item.bloodTank.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060610
+    m_Key: core.item.bloodTank.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538567847936
+    m_Key: core.item.bloodDebt.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 115538853060608
+    m_Key: core.item.bloodDebt.description
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367106
@@ -39,124 +455,12 @@ MonoBehaviour:
     m_Key: core.item.basicMagicBook.description
     m_Metadata:
       m_Items: []
-  - m_Id: 47791192367105
-    m_Key: core.item.adredaline.name
+  - m_Id: 334714276372527
+    m_Key: core.item.assimilatingFlesh.name
     m_Metadata:
       m_Items: []
-  - m_Id: 41809930313728
-    m_Key: core.item.adredaline.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 115538567847936
-    m_Key: core.item.bloodDebt.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 115538853060608
-    m_Key: core.item.bloodDebt.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 115538853060609
-    m_Key: core.item.bloodTank.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 115538853060610
-    m_Key: core.item.bloodTank.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 115538853060611
-    m_Key: core.item.bloodthirstyDagger.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 115538853060612
-    m_Key: core.item.bloodthirstyDagger.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 126580089905152
-    m_Key: core.item.bombBandolier.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 126580127653888
-    m_Key: core.item.bombBandolier.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714205069312
-    m_Key: core.item.knowledgeBook.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372480
-    m_Key: core.item.knowledgeBook.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372481
-    m_Key: core.item.boxingGlove.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372482
-    m_Key: core.item.boxingGlove.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372483
-    m_Key: core.item.coffee.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372484
-    m_Key: core.item.coffee.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372485
-    m_Key: core.item.neuralParasite.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372486
-    m_Key: core.item.neuralParasite.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372487
-    m_Key: core.item.crowbar.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372488
-    m_Key: core.item.crowbar.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372489
-    m_Key: core.item.dischargeCapacitor.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372490
-    m_Key: core.item.dischargeCapacitor.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372491
-    m_Key: core.item.tesseractDie.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372492
-    m_Key: core.item.tesseractDie.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372493
-    m_Key: core.item.electricHeart.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372494
-    m_Key: core.item.electricHeart.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372495
-    m_Key: core.item.essence.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372496
-    m_Key: core.item.essence.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372497
-    m_Key: core.item.extinctorTrophy.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372498
-    m_Key: core.item.extinctorTrophy.description
+  - m_Id: 334714276372528
+    m_Key: core.item.assimilatingFlesh.description
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372499
@@ -167,300 +471,20 @@ MonoBehaviour:
     m_Key: core.item.alienMushroom.description
     m_Metadata:
       m_Items: []
-  - m_Id: 334714276372501
-    m_Key: core.item.floweringFungus.name
+  - m_Id: 482614981648384
+    m_Key: core.item.aeroMeshSuit.name
     m_Metadata:
       m_Items: []
-  - m_Id: 334714276372502
-    m_Key: core.item.floweringFungus.description
+  - m_Id: 482614981648385
+    m_Key: core.item.aeroMeshSuit.description
     m_Metadata:
       m_Items: []
-  - m_Id: 334714276372503
-    m_Key: core.item.cryoGlassWard.name
+  - m_Id: 47791192367105
+    m_Key: core.item.adredaline.name
     m_Metadata:
       m_Items: []
-  - m_Id: 334714276372504
-    m_Key: core.item.cryoGlassWard.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372505
-    m_Key: core.item.obsidianMicroShards.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372506
-    m_Key: core.item.obsidianMicroShards.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372507
-    m_Key: core.item.greenCrystal.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372508
-    m_Key: core.item.greenCrystal.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372509
-    m_Key: core.item.greenGem.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372510
-    m_Key: core.item.greenGem.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372511
-    m_Key: core.item.cellularStimulator.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372512
-    m_Key: core.item.cellularStimulator.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372513
-    m_Key: core.item.symbioticHusk.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372514
-    m_Key: core.item.symbioticHusk.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372515
-    m_Key: core.item.pulseScanner.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372516
-    m_Key: core.item.pulseScanner.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372517
-    m_Key: core.item.contractList.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372518
-    m_Key: core.item.contractList.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372519
-    m_Key: core.item.hollowPoint.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372520
-    m_Key: core.item.hollowPoint.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372521
-    m_Key: core.item.boosterInjector.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372522
-    m_Key: core.item.boosterInjector.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372523
-    m_Key: core.item.stillmaker.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372524
-    m_Key: core.item.stillmaker.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372525
-    m_Key: core.item.layeredArmor.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372526
-    m_Key: core.item.layeredArmor.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372527
-    m_Key: core.item.assimilatingFlesh.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 334714276372528
-    m_Key: core.item.assimilatingFlesh.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436278329344
-    m_Key: core.item.lifeCrystal.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855296
-    m_Key: core.item.lifeCrystal.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855297
-    m_Key: core.item.ignicite.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855298
-    m_Key: core.item.ignicite.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855299
-    m_Key: core.item.driftStone.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855300
-    m_Key: core.item.driftStone.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855301
-    m_Key: core.item.magneticPlating.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855302
-    m_Key: core.item.magneticPlating.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855303
-    m_Key: core.item.magneticRounds.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855304
-    m_Key: core.item.magneticRounds.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855305
-    m_Key: core.item.magnifyingPrism.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855306
-    m_Key: core.item.magnifyingPrism.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855307
-    m_Key: core.item.militaryPoster.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855308
-    m_Key: core.item.militaryPoster.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855309
-    m_Key: core.item.spaceMilk.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855310
-    m_Key: core.item.spaceMilk.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855311
-    m_Key: core.item.missileLauncher.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855312
-    m_Key: core.item.missileLauncher.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855313
-    m_Key: core.item.monsterFangs.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 358436332855314
-    m_Key: core.item.monsterFangs.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 438172295847936
-    m_Key: core.item.goldCannon.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 438172295847937
-    m_Key: core.item.goldCannon.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 438172295847938
-    m_Key: core.item.nutriBar.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 438172295847939
-    m_Key: core.item.nutriBar.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 438172295847940
-    m_Key: core.item.reinforcedPlating.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 438172295847941
-    m_Key: core.item.reinforcedPlating.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174489006080
-    m_Key: core.item.riotShield.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555456
-    m_Key: core.item.riotShield.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555457
-    m_Key: core.item.shieldCell.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555458
-    m_Key: core.item.shieldCell.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555459
-    m_Key: core.item.shieldGenerator.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555460
-    m_Key: core.item.shieldGenerator.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555461
-    m_Key: core.item.servoStraps.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555462
-    m_Key: core.item.servoStraps.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555463
-    m_Key: core.item.sniperScope.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 471174673555464
-    m_Key: core.item.sniperScope.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833920
-    m_Key: core.item.spikedPauldrons.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833921
-    m_Key: core.item.spikedPauldrons.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833922
-    m_Key: core.item.tome.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833923
-    m_Key: core.item.tome.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833924
-    m_Key: core.item.unstableCell.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833925
-    m_Key: core.item.unstableCell.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833926
-    m_Key: core.item.vengeanceTotem.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833927
-    m_Key: core.item.vengeanceTotem.description
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833928
-    m_Key: core.item.warpClock.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 478094922833929
-    m_Key: core.item.warpClock.description
+  - m_Id: 41809930313728
+    m_Key: core.item.adredaline.description
     m_Metadata:
       m_Items: []
   m_Metadata:

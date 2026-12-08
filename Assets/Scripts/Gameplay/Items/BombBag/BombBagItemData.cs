@@ -25,11 +25,11 @@ namespace Zeke.Items
         [field: SerializeField] public float Radius { get; private set; }
         [field: SerializeField] public float Fuse { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     abilityType = AbilityType.GetLocalizedName(),
                     cooldown = Cooldown,

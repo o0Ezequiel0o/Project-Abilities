@@ -10,11 +10,11 @@ namespace Zeke.Items
         [field: SerializeField] public float ProcCoefficient { get; private set; }
         [field: SerializeField] public float ArmorPenetration { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     damage = Damage.GetValue(1),
                     damagePerStack = Damage.Increase

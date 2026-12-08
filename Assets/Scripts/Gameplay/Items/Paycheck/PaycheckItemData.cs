@@ -12,11 +12,11 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultPerStack { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultCap { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     goldRequiredForStack = GoldRequiredForStack,
                     damageMultiplierPerStack = DamageMultPerStack.GetValue(1),

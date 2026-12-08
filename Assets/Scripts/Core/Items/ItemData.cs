@@ -17,27 +17,19 @@ namespace Zeke.Items
 
         [field: Space]
 
-        [field: SerializeField] public string Name { get; private set; }
-        [field: SerializeField, TextArea(3, 10)] public string Description { get; private set; } //TODO: make private
-        [field: SerializeField] public LocalizedString LocalizedDescription { get; private set; }
+        [SerializeField] protected LocalizedString itemName;
+        [SerializeField] protected LocalizedString description;
         [field: SerializeField] public ItemRarity Rarity { get; private set; }
 
         [field: Space]
 
         [field: SerializeField] public int ProcPriority { get; private set; } = 0;
 
+        public string Name => itemName.GetLocalizedString();
+
+        public abstract string Description { get; }
+
         public abstract Item CreateItem(ItemHandler itemHandler, GameObject source);
-
-        public virtual string GetLocalizedDescription
-        {
-            get
-            {
-                if (LocalizedDescription == null || LocalizedDescription.IsEmpty)
-                    return Description;
-
-                return LocalizedDescription.GetLocalizedString();
-            }
-        }
 
         public virtual string GetDetailedStatDescription(int stacks)
         {

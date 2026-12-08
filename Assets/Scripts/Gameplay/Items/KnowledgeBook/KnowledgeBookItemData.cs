@@ -13,11 +13,11 @@ namespace Zeke.Items
 
         [field: SerializeField] public ItemData TomeItem { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     experienceMultiplier = XPMult.GetValue(1),
                     extraMultPerTome = ExtraMultPerTome.GetValue(1),

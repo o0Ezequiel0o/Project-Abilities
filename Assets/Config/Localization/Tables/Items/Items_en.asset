@@ -323,7 +323,8 @@ MonoBehaviour:
   - m_Id: 358436332855296
     m_Localized: Increase <style="Max Health">max health</style> by {extraHealth} <style="Level Modifier">({extraHealthPerStack:+0.##;-0.##;0} per stack)</style> and <style="Health Regen">health regen</style> by {extraHealthRegen} <style="Level Modifier">({extraHealthRegenPerStack:+0.##;-0.##;0} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855297
     m_Localized: Ignicite
     m_Metadata:
@@ -331,7 +332,8 @@ MonoBehaviour:
   - m_Id: 358436332855298
     m_Localized: Kills light enemies {radius} <style="Level Modifier">({radiusPerStack:+0.##;-0.##;0} per stack)</style> meters around it on fire.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855299
     m_Localized: Drift Stone
     m_Metadata:
@@ -339,7 +341,8 @@ MonoBehaviour:
   - m_Id: 358436332855300
     m_Localized: Every {distanceRequired} meters walked a orb spawns that deals {orbDamage} <style="Level Modifier">({orbDamagePerStack:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style> and homes onto the closest enemy.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855301
     m_Localized: Magnetic Plating
     m_Metadata:
@@ -347,7 +350,8 @@ MonoBehaviour:
   - m_Id: 358436332855302
     m_Localized: While you have at least {shieldRatioRequired:0.##%} of your <style="Max Shield">max shield</style>, gain {extraArmor} <style="Armor">armor</style> <style="Level Modifier">({extraArmorPerStack:+0.##;-0.##;0} per stack)</style> and {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style> <style="Max Shield">max shield</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855303
     m_Localized: Magnetic Rounds
     m_Metadata:
@@ -355,7 +359,8 @@ MonoBehaviour:
   - m_Id: 358436332855304
     m_Localized: Deal {damageMultiplier:0.##%} <style="Level Modifier">({damageMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style> to enemies with <style="Shield">shield</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855305
     m_Localized: Magnifying Prism
     m_Metadata:
@@ -363,7 +368,8 @@ MonoBehaviour:
   - m_Id: 358436332855306
     m_Localized: Deal {damageMultiplier:0.##%} <style="Level Modifier">({damageMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style> to enemies closer than {minDistance} meters.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855307
     m_Localized: Military Poster
     m_Metadata:
@@ -371,7 +377,8 @@ MonoBehaviour:
   - m_Id: 358436332855308
     m_Localized: Increases {abilityType} ability flat <style="Recharge Speed">recharge speed</style> by {extraChargeSpeed:0.##%} <style="Level Modifier">({extraChargeSpeedPerStack:+0.##%;-0.##%;0%} per stack)</style> and <style="Damage">damage</style> by {flatMultDamage:0.##%} flat <style="Level Modifier">({flatMultDamagePerStack:+0.##%;-0.##%;0%} flat per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855309
     m_Localized: Space Milk
     m_Metadata:
@@ -379,7 +386,8 @@ MonoBehaviour:
   - m_Id: 358436332855310
     m_Localized: <style="Hit">Hits</style> deal {damageFlatMultiplier:0.##%} flat <style="Level Modifier">({damageFlatMultiplierPerStack:+0.##%;-0.##%;0%} flat per stack)</style> more <style="Damage">damage</style> based on how healthy your <style="Health">health</style> is.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855311
     m_Localized: Missile Launcher
     m_Metadata:
@@ -387,7 +395,8 @@ MonoBehaviour:
   - m_Id: 358436332855312
     m_Localized: <style="Hit">Hits</style> have a {procChance}% chance to spawn a missile that deals {damageMultiplier:0.##%} <style="Level Modifier">({damageMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Base Damage">base damage</style> of the <style="Hit">hit</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 358436332855313
     m_Localized: Monster Fangs
     m_Metadata:
@@ -395,7 +404,8 @@ MonoBehaviour:
   - m_Id: 358436332855314
     m_Localized: Kills increase your <style="Max Health">max health</style> by {extraHealth:0.##} <style="Level Modifier">({extraHealthPerStack:+0.##;-0.##;0} per stack)</style> up to {maxStacks} <style="Level Modifier">({maxStacksPerStack:+0;-0;0} per stack)</style> times.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 438172295847936
     m_Localized: Gold Cannon
     m_Metadata:
@@ -403,55 +413,62 @@ MonoBehaviour:
   - m_Id: 438172295847937
     m_Localized: Deal up to {damageMultiplierPerStack:0.##%} <style="Level Modifier">({damageMultiplierPerStackPerStack:+0.##%;-0.##%;0%} per stack)</style> more <style="Damage">damage</style> based on your current gold.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 438172295847938
     m_Localized: NutriBar
     m_Metadata:
       m_Items: []
   - m_Id: 438172295847939
-    m_Localized: Every {distanceRequired} meters walked <style="Healing">heal</style> {healing} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} per stack)</style> <style="Health">health</style>.
+    m_Localized: Every {distanceRequired} meters walked <style="Healing">heal</style> {healing:0.##} <style="Level Modifier">({healingPerStack:+0.##;-0.##;0} per stack)</style> <style="Health">health</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 438172295847940
     m_Localized: Reinforced Plating
     m_Metadata:
       m_Items: []
   - m_Id: 438172295847941
-    m_Localized: Increases <style="Armor">armor</style> by {extraArmor} <style="Level Modifier">({extraArmorPerStack:+0.##;-0.##;0} per stack)</style>.
+    m_Localized: Increases <style="Armor">armor</style> by {extraArmor:0.##} <style="Level Modifier">({extraArmorPerStack:+0.##;-0.##;0} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 471174489006080
     m_Localized: Riot Shield
     m_Metadata:
       m_Items: []
   - m_Id: 471174673555456
-    m_Localized: Increases <style="Shield">shield</style> by {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style> and <style="Shield Regen">shield regen</style> by {extraShieldRegen} <style="Level Modifier">({extraShieldRegenPerStack:+0.##;-0.##;0} per stack)</style>.
+    m_Localized: Increases <style="Shield">shield</style> by {extraShield:0.##} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style> and <style="Shield Regen">shield regen</style> by {extraShieldRegen:0.##} <style="Level Modifier">({extraShieldRegenPerStack:+0.##;-0.##;0} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 471174673555457
     m_Localized: Shield Cell
     m_Metadata:
       m_Items: []
   - m_Id: 471174673555458
-    m_Localized: 'Increases <style="Shield>shield</style> by {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style>. '
+    m_Localized: 'Increases <style="Shield>shield</style> by {extraShield:0.##} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style>. '
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 471174673555459
     m_Localized: Shield Generator
     m_Metadata:
       m_Items: []
   - m_Id: 471174673555460
-    m_Localized: Increases <style="Shield Regen">shield regen</style> by {extraShieldRegen} <style="Level Modifier">({extraShieldRegenPerStack:+0.##;-0.##;0} per stack)</style>.
+    m_Localized: Increases <style="Shield Regen">shield regen</style> by {extraShieldRegen:0.##} <style="Level Modifier">({extraShieldRegenPerStack:+0.##;-0.##;0} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 471174673555461
     m_Localized: Servo Straps
     m_Metadata:
       m_Items: []
   - m_Id: 471174673555462
-    m_Localized: Increases <style="Move Speed">move speed</style> by {extraMoveSpeed} <style="Level Modifier">({extraMoveSpeedPerStack:+0.##;-0.##;0} per stack)</style>.
+    m_Localized: Increases <style="Move Speed">move speed</style> by {extraMoveSpeed:0.##} <style="Level Modifier">({extraMoveSpeedPerStack:+0.##;-0.##;0} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 471174673555463
     m_Localized: Sniper Scope
     m_Metadata:
@@ -459,15 +476,17 @@ MonoBehaviour:
   - m_Id: 471174673555464
     m_Localized: <style="Hit">Hits</style> deal {damageMultiplierIncreasePerMeter:0.##%} <style="Level Modifier">({damageMultiplierIncreasePerMeterPerStack:+0.##%;-0.##%;0%} per stack)</style> more <style="Damage">damage</style> for every 1 meter away from the enemy.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 478094922833920
     m_Localized: Spiked Pauldrons
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833921
-    m_Localized: Increase <style="Health Regen">health regen</style> by {extraHealthRegen} <style="Level Modifier">({extraHealthRegenePerStack:+0.##;-0.##;0} per stack)</style> and taking <style="Damage">damage</style> applies {stacks} <style="Level Modifier">({stacksPerStack:+0;-0;0} per stack)</style> weaker bleeding to the enemy.
+    m_Localized: Increase <style="Health Regen">health regen</style> by {extraHealthRegen:0.##} <style="Level Modifier">({extraHealthRegenePerStack:+0.##;-0.##;0} per stack)</style> and taking <style="Damage">damage</style> applies {stacks} <style="Level Modifier">({stacksPerStack:+0;-0;0} per stack)</style> weaker bleeding to the enemy.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 478094922833922
     m_Localized: Tome
     m_Metadata:
@@ -475,31 +494,62 @@ MonoBehaviour:
   - m_Id: 478094922833923
     m_Localized: <style="Experience">Experience</style> gained is increased by {experienceFlatMultiplier:0.##%} <style="Level Modifier">({experienceFlatMultiplierIncrease:+0.##%;-0.##%;0%} per stack)</style>.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 478094922833924
     m_Localized: Unstable Cell
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833925
-    m_Localized: Increase <style="Shield">shield</style> by {extraShield} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style> and every {explosionCooldown} <style="Level Modifier">(x{explosionCooldownPerStack} ^ stack)</style> seconds when <style="Shield">shield</style> breaks knock enemies in a {explosionRadius} meter radius away.
+    m_Localized: Increase <style="Shield">shield</style> by {extraShield:0.##} <style="Level Modifier">({extraShieldPerStack:+0.##;-0.##;0} per stack)</style> and every {explosionCooldown:0.##} <style="Level Modifier">(x{explosionCooldownPerStack:0.##} ^ stack)</style> seconds when <style="Shield">shield</style> breaks knock enemies in a {explosionRadius} meter radius away.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 478094922833926
     m_Localized: Vengeance Totem
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833927
-    m_Localized: Taking <style="Damage">damage</style> deals {damage} <style="Level Modifier">({damagePerStack:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style> back.
+    m_Localized: Taking <style="Damage">damage</style> deals {damage:0.##} <style="Level Modifier">({damagePerStack:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style> back.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 478094922833928
     m_Localized: Warp Clock
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833929
-    m_Localized: '<style="Damage">Damage</style> taken in the last {storeTime} second/s is stored (paused when not taking damage). After not taking <style="Damage">damage</style> for {triggerTimeRequired} second/s <style="Healing">heal</style> {healTicks} times every {healTickTime} second/s {damageHealRatio:0.##%} <style="Level Modifier">({damageHealRatioPerStack:+0.##%;-0.##%;0%} per stack)</style> of the stored damage '
+    m_Localized: '<style="Damage">Damage</style> taken in the last {storeTime:0.##} second/s is stored (paused when not taking damage). After not taking <style="Damage">damage</style> for {triggerTimeRequired:0.##} second/s <style="Healing">heal</style> {healTicks} times every {healTickTime:0.##} second/s {damageHealRatio:0.##%} <style="Level Modifier">({damageHealRatioPerStack:+0.##%;-0.##%;0%} per stack)</style> of the stored damage '
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
+  - m_Id: 482614956482560
+    m_Localized: Weak-Point Analyzer
     m_Metadata:
       m_Items: []
+  - m_Id: 482614973259776
+    m_Localized: <style="Hit">Hits</style> have {chance:0.##%}% <style="Level Modifier">({chancePerStack:+0.##%;-0.##%;0%}% per stack)</style> chance to deal double <style="Damage">damage</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
+  - m_Id: 482614973259777
+    m_Localized: WD-04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482614973259778
+    m_Localized: "Increases <style=\"Move Speed\">move speed</style> by {extraMoveSpeed:0.##} <style=\"Level Modifier\">({extraMoveSpeedPerStack:+0.##;-0.##;0} per stack)</style> and <style=\"Aim Speed\">aim speed</style> by {extraRotationSpeed}\xB0 <style=\"Level Modifier\">({extraRotationSpeedPerStack:+0.##;-0.##;0}\xB0 per stack)</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
+  - m_Id: 482614981648384
+    m_Localized: Aero-Mesh Suit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 482614981648385
+    m_Localized: For every 1 m/s you are moving at increase <style="Armor">armor</style> by {armorPerMeter:0.##} <style="Level Modifier">({armorPerMeterPerStack:+0.##;-0.##;0} per stack)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
   references:
     version: 2
     RefIds:
@@ -541,3 +591,29 @@ MonoBehaviour:
         - id: 334714276372524
         - id: 334714276372526
         - id: 334714276372528
+        - id: 482614973259776
+        - id: 482614973259778
+        - id: 478094922833929
+        - id: 478094922833927
+        - id: 478094922833925
+        - id: 478094922833923
+        - id: 478094922833921
+        - id: 358436332855310
+        - id: 471174673555464
+        - id: 471174673555460
+        - id: 471174673555458
+        - id: 471174673555462
+        - id: 471174673555456
+        - id: 438172295847941
+        - id: 438172295847939
+        - id: 358436332855314
+        - id: 358436332855312
+        - id: 358436332855308
+        - id: 358436332855306
+        - id: 358436332855304
+        - id: 358436332855302
+        - id: 358436332855296
+        - id: 358436332855298
+        - id: 438172295847937
+        - id: 358436332855300
+        - id: 482614981648385

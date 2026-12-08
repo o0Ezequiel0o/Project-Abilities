@@ -10,11 +10,11 @@ namespace Zeke.Items
         [field: SerializeField] public float MinDistance { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMult { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     minDistance = MinDistance,
                     damageMultiplier = DamageMult.GetValue(1),

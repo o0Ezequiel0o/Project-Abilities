@@ -15,11 +15,11 @@ namespace Zeke.Items
         [field: Space] 
         [field: SerializeField] public StatusEffectData DisplayEffect { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     cooldown = Cooldown.GetValue(1),
                     damageReductionRatio = DamageReductionRatio,

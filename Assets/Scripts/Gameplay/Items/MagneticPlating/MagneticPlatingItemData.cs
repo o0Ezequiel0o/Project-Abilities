@@ -13,11 +13,11 @@ namespace Zeke.Items
 
         [field: SerializeField] public float ShieldRatioRequired { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     extraShield = ExtraShield.GetValue(1),
                     extraArmor = ExtraArmor.GetValue(1),

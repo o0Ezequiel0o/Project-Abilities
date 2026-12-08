@@ -18,11 +18,11 @@ namespace Zeke.Items
         [field: SerializeField] public float HealTickTime { get; private set; }
         [field: SerializeField, Min(1)] public int HealTicks { get; private set; }
 
-        public override string GetLocalizedDescription
+        public override string Description
         {
             get
             {
-                return LocalizedDescription.GetLocalizedString(new
+                return description.GetLocalizedString(new
                 {
                     storeTime = StoreTime,
                     triggerTimeRequired = TriggerTimeRequired,

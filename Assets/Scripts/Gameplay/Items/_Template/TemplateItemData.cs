@@ -6,6 +6,19 @@ namespace Zeke.Items
     public class TemplateItemData : ItemData
     {
         //Template
+
+        public override string Description
+        {
+            get
+            {
+                return description.GetLocalizedString(new
+                {
+                    //name = variable.GetValue(1),
+                    //namePerStack = variable.Increase
+                });
+            }
+        }
+
         public override Item CreateItem(ItemHandler itemHandler, GameObject source)
         {
             return new TemplateItem(this, itemHandler, source);
