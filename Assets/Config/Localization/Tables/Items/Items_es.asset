@@ -96,7 +96,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372480
-    m_Localized: Recibes {experienceMultiplier:0.##%} <style="Level Modifier">({experienceMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Experience">experiencia</style> y {extraMultPerTome:+0.##;-0.##;0} por cada tomo.
+    m_Localized: Recibes {experienceMultiplier:0.##%} <style="Level Modifier">({experienceMultiplierPerStack:+0.##%;-0.##%;0%} por stack)</style> de <style="Experience">experiencia</style> y {extraMultPerTome:+0.##%;-0.##%;0%} por cada tomo.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
@@ -384,7 +384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358436332855310
-    m_Localized: "Los <style=\"Hit\">impactos</style> aumentan en {damageFlatMultiplier:0.##%} <style=\"Level Modifier\">({damageFlatMultiplierPerStack:+0.##%;-0.##%;0%} flat por stack)</style> tu <style=\"Damage\">da\xF1o</style> fijo en base a que tan saludable esta tu <style=\"Health\">vida</style>."
+    m_Localized: "Los <style=\"Hit\">impactos</style> aumentan en {damageFlatMultiplier:0.##%} <style=\"Level Modifier\">({damageFlatMultiplierPerStack:+0.##%;-0.##%;0%} flat por stack)</style> tu <style=\"Damage\">da\xF1o</style> fijo en base a que tan <style=\"Health\">saludable</style> estas."
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
@@ -524,7 +524,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 482614973259776
-    m_Localized: "Los <style=\"Hit\">impactos</style> tienen {chance:0.##%}% <style=\"Level Modifier\">({chancePerStack:+0.##%;-0.##%;0%}% por stack)</style> de probabilidad de infligir el doble de <style=\"Damage\">da\xF1o</style>."
+    m_Localized: "Los <style=\"Hit\">impactos</style> tienen {chance:0.##}% <style=\"Level Modifier\">({chancePerStack:+0.##;-0.##;0}% por stack)</style> de probabilidad de infligir el doble de <style=\"Damage\">da\xF1o</style>."
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436

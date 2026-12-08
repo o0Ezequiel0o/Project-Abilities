@@ -96,7 +96,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372480
-    m_Localized: Receive {experienceMultiplier:0.##%} <style="Level Modifier">({experienceMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Experience">experience</style> and {extraMultPerTome:+0.##;-0.##;0} for every tome.
+    m_Localized: Receive {experienceMultiplier:0.##%} <style="Level Modifier">({experienceMultiplierPerStack:+0.##%;-0.##%;0%} per stack)</style> <style="Experience">experience</style> and {extraMultPerTome:+0.##%;-0.##%;0%} for every tome.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -384,7 +384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358436332855310
-    m_Localized: <style="Hit">Hits</style> deal {damageFlatMultiplier:0.##%} flat <style="Level Modifier">({damageFlatMultiplierPerStack:+0.##%;-0.##%;0%} flat per stack)</style> more <style="Damage">damage</style> based on how healthy your <style="Health">health</style> is.
+    m_Localized: <style="Hit">Hits</style> deal {damageFlatMultiplier:0.##%} flat <style="Level Modifier">({damageFlatMultiplierPerStack:+0.##%;-0.##%;0%} flat per stack)</style> more <style="Damage">damage</style> based on how <style="Health">healthy</style> you are.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -528,7 +528,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 482614973259776
-    m_Localized: <style="Hit">Hits</style> have {chance:0.##%}% <style="Level Modifier">({chancePerStack:+0.##%;-0.##%;0%}% per stack)</style> chance to deal double <style="Damage">damage</style>.
+    m_Localized: <style="Hit">Hits</style> have {chance:0.##}% <style="Level Modifier">({chancePerStack:+0.##;-0.##;0}% per stack)</style> chance to deal double <style="Damage">damage</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
