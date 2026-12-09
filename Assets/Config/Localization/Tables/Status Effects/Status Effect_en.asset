@@ -69,7 +69,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37515369865223
-    m_Localized: While burning, every {tickTime:0.##} {tickTime:plural:second|seconds} take {damage.Value:0.##} x <style="Level Modifier">(1 + difficulty damage)</style> <style="Damage">damage</style> up to {Ticks} {Ticks:plural:time|times}. For every {StacksRequired} stacks take {IncreasePerStacksRequired:0.##%} more damage.
+    m_Localized: While burning, every {tickTime:0.##} {tickTime:plural:second|seconds} take {damage:0.##} x <style="Level Modifier">(1 + difficulty damage)</style> <style="Damage">damage</style> up to {ticks} {ticks:plural:time|times}. For every {stacksRequired} stacks take {increasePerStacksRequired:0.##%} more damage.
     m_Metadata:
       m_Items:
       - rid: 5010030489938166067
@@ -78,7 +78,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37515369865225
-    m_Localized: While shocked, <style="Move Speed">movement speed</style> is multiplied by {MoveSpeedMultiplier:0.##%} and <style="Aim Speed">aim speed</style> is multiplied by {AimSpeedMultiplier:0.##%} for {Duration:0.##} {Duration:plural:second|seconds}.
+    m_Localized: While shocked, <style="Move Speed">movement speed</style> is multiplied by {moveSpeedMultiplier:0.##%} and <style="Aim Speed">aim speed</style> is multiplied by {aimSpeedMultiplier:0.##%} for {duration:0.##} {duration:plural:second|seconds}.
     m_Metadata:
       m_Items:
       - rid: 5010030489938166067

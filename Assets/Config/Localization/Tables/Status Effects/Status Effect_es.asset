@@ -69,7 +69,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37515369865223
-    m_Localized: "Mientras te quemas, cada {tickTime:0.##} {tickTime:plural:segundo|segundos} recibes {damage.Value:0.##} x <style=\"Level Modifier\">(1 + da\xF1o por dificultad)</style> de <style=\"Damage\">da\xF1o</style> hasta {Ticks} {Ticks:plural:vez|veces}. Por cada {StacksRequired} acumulaciones recibes un {IncreasePerStacksRequired:0.##%} m\xE1s de da\xF1o."
+    m_Localized: "Mientras te quemas, cada {tickTime:0.##} {tickTime:plural:segundo|segundos} recibes {damage:0.##} x <style=\"Level Modifier\">(1 + da\xF1o por dificultad)</style> de <style=\"Damage\">da\xF1o</style> hasta {ticks} {ticks:plural:vez|veces}. Por cada {stacksRequired} acumulaciones recibes un {increasePerStacksRequired:0.##%} m\xE1s de da\xF1o."
     m_Metadata:
       m_Items:
       - rid: 5010030489938166068
@@ -78,7 +78,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 37515369865225
-    m_Localized: "Mientras est\xE1s electrocutado, la <style=\"Move Speed\">velocidad de movimiento</style> se multiplica por {MoveSpeedMultiplier:0.##%} y la <style=\"Aim Speed\">velocidad de apuntado</style> se multiplica por {AimSpeedMultiplier:0.##%} durante {Duration:0.##} {Duration:plural:segundo|segundos}."
+    m_Localized: "Mientras est\xE1s electrocutado, la <style=\"Move Speed\">velocidad de movimiento</style> se multiplica por {moveSpeedMultiplier:0.##%} y la <style=\"Aim Speed\">velocidad de apuntado</style> se multiplica por {aimSpeedMultiplier:0.##%} durante {duration:0.##} {duration:plural:segundo|segundos}."
     m_Metadata:
       m_Items:
       - rid: 5010030489938166068

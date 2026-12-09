@@ -41,7 +41,7 @@ MonoBehaviour:
   <Damage>k__BackingField: 3
   <TickTime>k__BackingField: 1
   <Ticks>k__BackingField: 5
-  <StacksRequired>k__BackingField: 1
+  <StacksRequired>k__BackingField: 10
   <IncreasePerStacksRequired>k__BackingField: 0.1
   references:
     version: 2
