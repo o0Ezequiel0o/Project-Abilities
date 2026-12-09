@@ -7,6 +7,8 @@ public class StatusImmunitySkillData : PassiveData
 {
     [field: SerializeField] public List<StatusEffectData> Immunities { get; private set; }
 
+    public override string Description => description.GetLocalizedString();
+
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
         return new StatusImmunitySkill(source, passiveController, this);

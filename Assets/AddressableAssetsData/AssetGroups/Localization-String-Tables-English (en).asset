@@ -15,12 +15,24 @@ MonoBehaviour:
   m_GroupName: Localization-String-Tables-English (en)
   m_GUID: 82050f98c2643364ab74bcb8dbb4348e
   m_SerializeEntries:
+  - m_GUID: 10386fa74e325a7469f4febefadedcca
+    m_Address: Passives_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 35736dc7966ec904db46642c49651b96
     m_Address: Abilities_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en
     - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b73bb6a8c5e44be498b2ccb2bff60444
+    m_Address: Map Objects_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bbdd4b11856967d4c951b012533a742d
     m_Address: Status Effect_en
@@ -31,6 +43,13 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c97cef5dea7a7fa43b5b12c0b6a6836f
     m_Address: Items_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d92b98f1a2d239e48830bb6934c4e069
+    m_Address: Characters_en
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-en

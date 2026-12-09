@@ -9,6 +9,18 @@ public class HealOnKillSkillData : PassiveData
 
     private Stat HealAmount => healAmount.DeepCopy();
 
+    public override string Description
+    {
+        get
+        {
+            return description.GetLocalizedString(new
+            {
+                healAmount = HealAmount,
+                procCoefficient = ProcCoefficient
+            });
+        }
+    }
+
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
         return new HealOnKillSkill(source, passiveController, this, HealAmount);

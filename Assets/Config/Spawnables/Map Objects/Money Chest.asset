@@ -13,11 +13,30 @@ MonoBehaviour:
   m_Name: Money Chest
   m_EditorClassIdentifier: Zeke.Gameplay::MapObject
   <Icon>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  <Name>k__BackingField: Money Chest
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061197
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061198
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 955549256711982386, guid: 8df2a264d7628174b9ee9b7364c6285a, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
   <Weight>k__BackingField: 30
   <Cost>k__BackingField: 2
   <Area>k__BackingField: {x: 1, y: 1}
+  references:
+    version: 2
+    RefIds: []

@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Test
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Test
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 5823179481097
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 5823179481098
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 6408410254461780945, guid: b5f7255a8eaeee341a82547e16e0671d, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 100
   <AoeRating>k__BackingField: 100
   <EffectRating>k__BackingField: 100
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Passives Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Passives
+  m_TableCollectionNameGuidString: 72025e7c8e956f84085b38d03871cec6
+  m_Entries:
+  - m_Id: 13938952200192
+    m_Key: core.passive.ambush.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939023503360
+    m_Key: core.passive.ambush.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939023503361
+    m_Key: core.passive.defenseSystem.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939023503362
+    m_Key: core.passive.defenseSystem.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697664
+    m_Key: core.passive.feast.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697665
+    m_Key: core.passive.feast.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697666
+    m_Key: core.passive.feedbackLoop.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697667
+    m_Key: core.passive.feedbackLoop.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697668
+    m_Key: core.passive.hack.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697669
+    m_Key: core.passive.hack.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697670
+    m_Key: core.passive.orbMastery.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697671
+    m_Key: core.passive.orbMastery.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697672
+    m_Key: core.passive.steelSkin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697673
+    m_Key: core.passive.steelSkin.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697674
+    m_Key: core.passive.thorns.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697675
+    m_Key: core.passive.thorns.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26506169114624
+    m_Key: New Entry
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5010030503615528960
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030503615528960
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796830456946

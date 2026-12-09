@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Engineer
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Engineer
-  <Description>k__BackingField: A defensive specialist, the <b>Engineer</b> establishes territory with <b>automated turrets</b> that scale with his level and inherit his items. He keeps nearby Mechanical allies battle-ready with <b>repairs</b> and <b>stat boosts</b>, and his Ultimate deploys a pilotable <b>Mech</b> that grants an entirely new kit of abilities with it's own health bar.
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 5823141732352
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 5823179481088
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 7694738635700263166, guid: 9ff5bd381da7cdb40b9d95a6bcf02658, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 10
   <AoeRating>k__BackingField: 1
   <EffectRating>k__BackingField: 75
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

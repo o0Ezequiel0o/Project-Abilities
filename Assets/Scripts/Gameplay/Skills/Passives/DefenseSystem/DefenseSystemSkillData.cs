@@ -26,6 +26,22 @@ public class DefenseSystemSkillData : PassiveData
 
     private Stat Radius => radius.DeepCopy();
 
+    public override string Description
+    {
+        get
+        {
+            return description.GetLocalizedString(new
+            {
+                damageInterval = DamageInterval,
+                maxShieldDamageRatio = MaxShieldDamageRatio,
+                minDamage = MinDamage,
+                radius = Radius,
+                armorPenetration = ArmorPenetration,
+                procCoefficient = ProcCoefficient
+            });
+        }
+    }
+
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
         return new DefenseSystemSkill(source, passiveController, this, Radius);

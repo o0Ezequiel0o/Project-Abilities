@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Passives_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 72025e7c8e956f84085b38d03871cec6, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 5010030503615529072
+  m_TableData:
+  - m_Id: 13938952200192
+    m_Localized: Ambush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939023503360
+    m_Localized: After not using your primary or ultimate for more than {timeToActivate} {timeToActivate:plural:second|seconds} your {upgradeType} ability is upgraded to <link="Piercing Shot+"><color=#f6ff54>Piercing Shot+</color></link>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939023503361
+    m_Localized: Defense System
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939023503362
+    m_Localized: Units inside a {radius.Value:0.##} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} per level)</style> meters radius take <style="Damage">damage</style> equal to {maxShieldDamageRatio:0.##%} <style="Value Cap">(min {minDamage})</style> of <style="Max Shield">max shield</style> every {damageInterval} {damageInterval:plural:second|seconds}.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939027697664
+    m_Localized: Feast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697665
+    m_Localized: Killing an enemy <style="Healing">heals</style> for {healAmount.Value:0.##} <style="Level Modifier">({healAmount.Increase:+0.##;-0.##;0} per level)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939027697666
+    m_Localized: Feedback Loop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697667
+    m_Localized: Dealing <style="Damage">damage</style> with orbs lowers all ability cooldowns by {flatCooldownReduction.Value:0.##} {flatCooldownReduction.Value:plural:second|seconds}.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939027697668
+    m_Localized: Hack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697669
+    m_Localized: You can open chests and some loot in the map for free while standing near them.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939027697670
+    m_Localized: Orb Mastery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697671
+    m_Localized: Orbs deal {extraDamage.Value:0.##} <style="Level Modifier">({extraDamage.Increase:+0.##;-0.##;0} per level)</style> <style="Extra Damage">extra damage</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939027697672
+    m_Localized: Steel Skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697673
+    m_Localized: 'Immunity to: Burning, Bleeding.'
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  - m_Id: 13939027697674
+    m_Localized: Thorns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13939027697675
+    m_Localized: 
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030503615529072
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 13939023503360
+        - id: 13939023503362
+        - id: 13939027697665
+        - id: 13939027697667
+        - id: 13939027697669
+        - id: 13939027697671
+        - id: 13939027697673
+        - id: 13939027697675

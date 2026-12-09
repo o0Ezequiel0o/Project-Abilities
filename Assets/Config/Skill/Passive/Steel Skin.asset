@@ -13,8 +13,27 @@ MonoBehaviour:
   m_Name: Steel Skin
   m_EditorClassIdentifier: Assembly-CSharp::StatusImmunitySkillData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Steel Skin
-  <Description>k__BackingField: 'Immunity to: Burning, Bleeding.'
+  passiveName:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697672
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697673
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Immunities>k__BackingField:
   - {fileID: 11400000, guid: 0195ac4fba5f4d748a37f9b91d367d23, type: 2}
   - {fileID: 11400000, guid: 6a23c38cf1531774184c1ad484ce7c57, type: 2}
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Characters_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 33bc9342831eea34f90f9a24c2efd08d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5823141732352
+    m_Localized: Engineer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481088
+    m_Localized: A defensive specialist, the <b>Engineer</b> establishes territory with <b>automated turrets</b> that scale with his level and inherit his items. He keeps nearby Mechanical allies battle-ready with <b>repairs</b> and <b>stat boosts</b>, and his Ultimate deploys a pilotable <b>Mech</b> that grants an entirely new kit of abilities with it's own health bar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481089
+    m_Localized: Dreadnought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481090
+    m_Localized: The <b>Dreadnough</b> is a masive heavy and durable armor driven by an elite pilot. He dominates the battlefield with devastating area damage from his <b>Titan Slam</b> and draws enemies into his kill zone with <b>Stomp</b>. Packing built-in synergy, his maximum health directly scales both his <b>Titan Slam</b> skill and healing capabilities.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481091
+    m_Localized: Assassin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481092
+    m_Localized: 'A heavily augmented killer, the <b>Assassin</b> eliminates targets from afar using his <b>high-caliber sniper rifle</b> and <b>Ambush</b> passive, or closes in with his <b>plasma sword</b>. Becoming more machine than human came at a cost: unable to regenerate health naturally, he uses <b>Feast</b> to consume fallen enemies and heal.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481093
+    m_Localized: Orb Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481094
+    m_Localized: A master of gravity, the <b>Orbmaster</b> commands deadly <b>energy orbs</b> across the battlefield. He shreds enemies with a defensive <b>Orb Ring</b>, barrages targets with <b>Homing Orbs</b>, and crushes groups with a <b>Massive Orb</b>. With his <b>Unlimited Power</b> ultimate, he lowers cooldowns and infinitely scales his orbs' damage over time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481095
+    m_Localized: Robot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481096
+    m_Localized: The absolute pinnacle of military engineering, Model X-77 is an advanced combat unit built to purge battlefield threats with efficiency. It obliterates frontline forces with a high-intensity <b>laser beam</b>, <b>electrocutes</b> anything that dares close the distance, and launches heavy anti-armor <b>missiles</b> to shatter fortified vehicles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481097
+    m_Localized: Test
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858322227200
+    m_Localized: Zombie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975937
+    m_Localized: Elite Zombie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975939
+    m_Localized: Golem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975941
+    m_Localized: Robot Boss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975943
+    m_Localized: Sniper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975945
+    m_Localized: Zombie Samurai
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

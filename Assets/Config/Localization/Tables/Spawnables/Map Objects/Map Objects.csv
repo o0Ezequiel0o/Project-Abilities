@@ -1,0 +1,17 @@
+Key,Id,English(en),Spanish(es)
+"core.mapObjectbossSpawner.name",1413254701056,"Boss Spawner","Invocador de Jefe"
+"core.mapObject.bossSpawner.description",1413284061184,,
+"core.mapObject.dismantler.name",1413284061185,"Dismantler","Desmantelador"
+"core.mapObject.dismantler.description",1413284061186,,
+"core.mapObject.duplicator.name",1413284061187,"Duplicator","Duplicador"
+"core.mapObject.duplicador.description",1413284061188,,
+"core.mapObject.itemChest.name",1413284061189,"Chest","Cofre"
+"core.mapObject.itemChest.description",1413284061190,,
+"core.mapObject.itemShrine.name",1413284061191,"Item Shrine","Altar de Ítems"
+"core.mapObject.itemShrine.description",1413284061192,,
+"core.mapObject.rareItemChest.name",1413284061193,"Rare Chest","Cofre Raro"
+"core.mapObject.rareItemChest.description",1413284061194,,
+"core.mapObject.legendaryItemChest.name",1413284061195,"Legendary Chest","Cofre Legendario"
+"core.mapObject.legendaryItemChest.description",1413284061196,,
+"core.mapObject.moneyChest.name",1413284061197,"Gold Cache","Reserva de Oro"
+"core.mapObject.moneyChest.description",1413284061198,,

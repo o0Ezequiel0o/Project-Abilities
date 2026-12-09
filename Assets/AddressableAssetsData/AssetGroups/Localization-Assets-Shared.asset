@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: 0796a7c48fc1398448f68db11ebdbdd7
   m_SerializeEntries:
+  - m_GUID: 33bc9342831eea34f90f9a24c2efd08d
+    m_Address: Assets/Config/Localization/Tables/Characters/Characters Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 470b2e2d42e0d3e45971b7d78e208503
     m_Address: Assets/Config/Localization/Tables/Skills/Abilities/Abilities Shared Data.asset
     m_ReadOnly: 1
@@ -25,8 +30,18 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 72025e7c8e956f84085b38d03871cec6
+    m_Address: Assets/Config/Localization/Tables/Skills/Passives/Passives Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 889de47e3305d054db52f1f9f1a31df2
     m_Address: Assets/Config/Localization/Tables/Status Effects/Status Effect Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb59d5db28c7bf1489f4b1dd968594e7
+    m_Address: Assets/Config/Localization/Tables/Spawnables/Map Objects/Map Objects Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

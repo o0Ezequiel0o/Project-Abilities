@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Zombie Samurai
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 21300000, guid: 279aa3f0b024839468eeec4838141a69, type: 3}
-  <Name>k__BackingField: Zombie Samurai
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975945
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975946
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 6799241105951972837, guid: 287402d84b0e1af418f1434f7c81fca8, type: 3}
   <MinDifficulty>k__BackingField: 4
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 0
   <AoeRating>k__BackingField: 0
   <EffectRating>k__BackingField: 0
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

@@ -81,7 +81,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272266
-    m_Localized: 'Recarga tu habilidad: {reload.abilityType} hasta {reload.chargesAmount} <style="Charges">charges</style> despues que termine la duracion pero no se puede utilizar mientras esta habilidad esta activa.'
+    m_Localized: 'Recarga tu habilidad: {reload.abilityType} hasta {reload.chargesAmount} <style="Charges">cargas</style> despues que termine la duracion pero no se puede utilizar mientras esta habilidad esta activa.'
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -90,7 +90,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272268
-    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> en un area ancha en frente. Aplica <style=\"Burning\">quemadura</style>, {charges} <style=\"Max Charges\">cargas maxima</style>."
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> en un area ancha en frente. Aplica <style=\"Burning\">quemadura</style>, {charges.Value} <style=\"Max Charges\">cargas m\xE1ximas</style>."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -99,7 +99,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272270
-    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.piercingProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} por nivell)</style> de <style=\"Damage\">da\xF1o</style>, tiene {FireProjectile.piercingProjectile.procCoefficient} <style=\"Proc Coefficient\">coeficiente de proc</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style=\"Armor Penetration\">penetracion de armadura</style> y puede <style=\"Pierce\">perforar</style> hasta {FireProjectile.piercingProjectile.pierce.Value} objetivo/s <style=\"Level Modifier\">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} por nivel)</style>."
+    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.piercingProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, tiene {FireProjectile.piercingProjectile.procCoefficient} <style=\"Proc Coefficient\">coeficiente de proc</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style=\"Armor Penetration\">penetracion de armadura</style> y puede <style=\"Pierce\">perforar</style> hasta {FireProjectile.piercingProjectile.pierce.Value} objetivos <style=\"Level Modifier\">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} por nivel)</style>."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -108,7 +108,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272272
-    m_Localized: "Recibe <style=\"Damage\">da\xF1o</style> hasta un m\xE1ximo de {overclock.shieldUsageRatio.Value:0.##%} de tu <style=\"Max Shield\">escudo m\xE1ximo</style> cada segundo y aumenta la <style=\"Recharge Speed\">velocidad de recarga</style> de tu habilidad: secundaria en {overclock.baseRechargeRatioBoost.Value:0.##%} <style=\"Level Modifier\">({overclock.baseRechargeRatioBoost.Increase:+0.##%;-0.##%;0%} por nivel)</style> + {overclock.rechargeRatioPerShield:0.##%} por cada punto de <style=\"Shield\">escudo</style> consumido. Tras estar activa por m\xE1s de {overclock.rampUpStartSecond:0.##} segundo/s, el consumo aumentar\xE1 gradualmente en {overclock.usageRampUpRatio:0.##%} cada {overclock.tickDuration:0.##} segundo/s."
+    m_Localized: "Recibe <style=\"Damage\">da\xF1o</style> hasta un m\xE1ximo de {overclock.shieldUsageRatio.Value:0.##%} de tu <style=\"Max Shield\">escudo m\xE1ximo</style> cada segundo y aumenta la <style=\"Recharge Speed\">velocidad de recarga</style> de tu habilidad: secundaria en {overclock.baseRechargeRatioBoost.Value:0.##%} <style=\"Level Modifier\">({overclock.baseRechargeRatioBoost.Increase:+0.##%;-0.##%;0%} por nivel)</style> + {overclock.rechargeRatioPerShield.Value:0.##%} por cada punto de <style=\"Shield\">escudo</style> consumido. Tras estar activa por m\xE1s de {overclock.rampUpStartSecond:0.##} segundos, el consumo aumentar\xE1 gradualmente en {overclock.usageRampUpRatio:0.##%} cada {overclock.tickDuration:0.##} segundos."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272278
-    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> <style=\"Damage\">damage</style> de da\xF1o en un area en frente tuyo."
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> en un area en frente tuyo."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -144,7 +144,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049472
-    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> <style=\"Damage\">damage</style> de da\xF1o en un area grande al frente."
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> en un area grande al frente."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049478
-    m_Localized: "Dispara un l\xE1ser que inflige {fireBasicLaser.damage.Value:0.##} <style=\"Level Modifier\">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> cada {fireBasicLaser.damageCooldown:0.##} segundo/s con <style=\"Pierce\">perforaci\xF3n</style> infinita y {fireBasicLaser.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style>, pero reduce tu <style=\"Aim Speed\">velocidad de apuntado</style> en {editMultiplierStatValue.rotationSpeed.amount:0.##%}."
+    m_Localized: "Dispara un l\xE1ser que inflige {fireBasicLaser.damage.Value:0.##} <style=\"Level Modifier\">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> cada {fireBasicLaser.damageCooldown:0.##} segundos con <style=\"Pierce\">perforaci\xF3n</style> infinita y {fireBasicLaser.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style>, pero reduce tu <style=\"Aim Speed\">velocidad de apuntado</style> en {editMultiplierStatValue.rotationSpeed.amount:0.##%}."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -175,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049480
-    m_Localized: "Dispara un l\xE1ser que inflige {fireBasicLaser.damage.Value:0.##} <style=\"Level Modifier\">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> cada {fireBasicLaser.damageCooldown:0.##} segundo/s con <style=\"Pierce\">perforaci\xF3n</style> infinita y {fireBasicLaser.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style>, pero reduce tu <style=\"Aim Speed\">velocidad de apuntado</style> al {editMultiplierStatValue.rotationSpeed.amount.Value:0.##%}."
+    m_Localized: "Dispara un l\xE1ser que inflige {fireBasicLaser.damage.Value:0.##} <style=\"Level Modifier\">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> cada {fireBasicLaser.damageCooldown:0.##} segundos con <style=\"Pierce\">perforaci\xF3n</style> infinita y {fireBasicLaser.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style>, pero reduce tu <style=\"Aim Speed\">velocidad de apuntado</style> al {editMultiplierStatValue.rotationSpeed.amount.Value:0.##%}."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -184,7 +184,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049482
-    m_Localized: Spawn {spawnHomingOrbs.amount.Value} <style="Level Modifier">({spawnHomingOrbs.amount.Increase:+0;-0;0} per level)</style> orbs around you that deal {spawnHomingOrbs.damage.Value:0.##} <style="Level Modifier">({spawnHomingOrbs.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> and home onto the closest enemy to their relative direction. Leveling it up also decreases the fire cooldown between orbs.
+    m_Localized: "Genera {spawnHomingOrbs.amount.Value} <style=\"Level Modifier\">({spawnHomingOrbs.amount.Increase:+0;-0;0} por nivel)</style> orbes a tu alrededor que infligen {spawnHomingOrbs.damage.Value:0.##} <style=\"Level Modifier\">({spawnHomingOrbs.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> y persiguen al enemigo m\xE1s cercano en su direcci\xF3n relativa. Subirla de nivel tambi\xE9n reduce el enfriamiento de disparo entre orbes."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764

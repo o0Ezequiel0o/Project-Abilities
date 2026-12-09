@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Elite Zombie
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 21300000, guid: 7caf09a8e0eef624b9aa307edf29ea4a, type: 3}
-  <Name>k__BackingField: Elite Zombie
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975937
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975938
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 3738375451921181663, guid: 3ea8d495dc08b3840b768ff3fca40925, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 0
   <AoeRating>k__BackingField: 0
   <EffectRating>k__BackingField: 0
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

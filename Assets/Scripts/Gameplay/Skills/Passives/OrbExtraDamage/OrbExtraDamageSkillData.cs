@@ -12,6 +12,19 @@ public class OrbExtraDamageSkillData : PassiveData
 
     private Stat ExtraDamage => extraDamage.DeepCopy();
 
+    public override string Description
+    {
+        get
+        {
+            return description.GetLocalizedString(new
+            {
+                extraDamage = ExtraDamage,
+                armorPenetration = ArmorPenetration,
+                procCoefficient = ProcCoefficient
+            });
+        }
+    }
+
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
         return new OrbExtraDamageSkill(source, passiveController, this, ExtraDamage);

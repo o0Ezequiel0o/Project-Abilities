@@ -19,6 +19,19 @@ public class HackItemGeneratorsSkillData : PassiveData
 
     private Stat ChargeSpeed => chargeSpeed.DeepCopy();
 
+    public override string Description
+    {
+        get
+        {
+            return description.GetLocalizedString(new
+            {
+                radius = Radius,
+                timeRequired = TimeRequired,
+                chargeSpeed = ChargeSpeed
+            });
+        }
+    }
+
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
         return new HackItemGeneratorsSkill(source, passiveController, this, ChargeSpeed);

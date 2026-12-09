@@ -13,11 +13,30 @@ MonoBehaviour:
   m_Name: Dismantler
   m_EditorClassIdentifier: Zeke.Gameplay::MapObject
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Dismantler
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061185
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061186
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 6110884313897494609, guid: a493157aa6810eb439e64563c76e7369, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
   <Weight>k__BackingField: 4
   <Cost>k__BackingField: 2
   <Area>k__BackingField: {x: 4, y: 3}
+  references:
+    version: 2
+    RefIds: []

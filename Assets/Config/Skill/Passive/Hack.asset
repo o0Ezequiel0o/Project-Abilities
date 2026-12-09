@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Hack
   m_EditorClassIdentifier: Assembly-CSharp::HackItemGeneratorsSkillData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Hack
-  <Description>k__BackingField: 
+  passiveName:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697668
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697669
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Radius>k__BackingField: 3
   <CheckLayers>k__BackingField:
     serializedVersion: 2
@@ -27,3 +43,6 @@ MonoBehaviour:
       min: 0
       max: Infinity
   <ProgressBarPrefab>k__BackingField: {fileID: 4371050694383553311, guid: 501e51b3bcf545141b3a1b6767ec8fd9, type: 3}
+  references:
+    version: 2
+    RefIds: []

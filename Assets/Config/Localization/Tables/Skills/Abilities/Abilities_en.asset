@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272270
-    m_Localized: Fire a piercing bullet that deals {FireProjectile.piercingProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.piercingProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and can <style="Pierce">pierce</style> up to {FireProjectile.piercingProjectile.pierce.Value} target/s <style="Level Modifier">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} per level)</style>.
+    m_Localized: Fire a piercing bullet that deals {FireProjectile.piercingProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.piercingProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and can <style="Pierce">pierce</style> up to {FireProjectile.piercingProjectile.pierce.Value} targets <style="Level Modifier">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} per level)</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763
@@ -112,7 +112,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272272
-    m_Localized: Take <style="Damage">damage</style> up to a maximum of {overclock.shieldUsageRatio.Value:0.##%} of your <style="Max Shield">max shield</style> every second and increase your secondary <style="Recharge Speed">recharge speed</style> by {overclock.baseRechargeRatioBoost.Value:0.##%} <style="Level Modifier">({overclock.baseRechargeRatioBoost.Increase:+0.##%;-0.##%;0%} per level)</style> + {overclock.rechargeRatioPerShield:0.##%} for every consumed <style="Shield">shield</style>. After being active for more than {overclock.rampUpStartSecond:0.##} second/s it will slowly ramp up the consumption by {overclock.usageRampUpRatio:0.##%} every {overclock.tickDuration:0.##} second/s.
+    m_Localized: Take <style="Damage">damage</style> up to a maximum of {overclock.shieldUsageRatio.Value:0.##%} of your <style="Max Shield">max shield</style> every second and increase your secondary <style="Recharge Speed">recharge speed</style> by {overclock.baseRechargeRatioBoost.Value:0.##%} <style="Level Modifier">({overclock.baseRechargeRatioBoost.Increase:+0.##%;-0.##%;0%} per level)</style> + {overclock.rechargeRatioPerShield.Value:0.##%} for every consumed <style="Shield">shield</style>. After being active for more than {overclock.rampUpStartSecond:0.##} seconds it will slowly ramp up the consumption by {overclock.usageRampUpRatio:0.##%} every {overclock.tickDuration:0.##} seconds.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763
@@ -170,7 +170,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049478
-    m_Localized: Fire a laser that deals {fireBasicLaser.damage.Value:0.##} <style="Level Modifier">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> every {fireBasicLaser.damageCooldown:0.##} second/s with infinite <style="Pierce">pierce</style> and {fireBasicLaser.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style>, but reduces your <style="Aim Speed">aiming speed</style> to {editMultiplierStatValue.rotationSpeed.amount:0.##%}.
+    m_Localized: Fire a laser that deals {fireBasicLaser.damage.Value:0.##} <style="Level Modifier">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> every {fireBasicLaser.damageCooldown:0.##} seconds with infinite <style="Pierce">pierce</style> and {fireBasicLaser.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style>, but reduces your <style="Aim Speed">aiming speed</style> to {editMultiplierStatValue.rotationSpeed.amount:0.##%}.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763
@@ -179,7 +179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049480
-    m_Localized: Fire a huge laser that deals {fireBasicLaser.damage.Value:0.##} <style="Level Modifier">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> every {fireBasicLaser.damageCooldown:0.##} second/s with infinite <style="Pierce">pierce</style> and {fireBasicLaser.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> but slows your <style="Aim Speed">aiming speed</style> by {editMultiplierStatValue.rotationSpeed.amount.Value:0.##%}.
+    m_Localized: Fire a huge laser that deals {fireBasicLaser.damage.Value:0.##} <style="Level Modifier">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> every {fireBasicLaser.damageCooldown:0.##} seconds with infinite <style="Pierce">pierce</style> and {fireBasicLaser.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> but slows your <style="Aim Speed">aiming speed</style> by {editMultiplierStatValue.rotationSpeed.amount.Value:0.##%}.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763
@@ -206,7 +206,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049486
-    m_Localized: Fire 12 projectiles, each one dealing {castOffset.FireProjectile.lightingBolt.damage.Value:0.##} <style="Level Modifier">({castOffset.FireProjectile.lightingBolt.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> that spread to the closest {castOffset.FireProjectile.lightingBolt.spreadTargets.Value} targets and <style="Shock">shock</style> to enemies in a {castOffset.FireProjectile.maxRange.Value:0.##}m radius around your character.
+    m_Localized: Fire 12 projectiles, each one deals {castOffset.FireProjectile.lightingBolt.damage.Value:0.##} <style="Level Modifier">({castOffset.FireProjectile.lightingBolt.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> that spread to the closest {castOffset.FireProjectile.lightingBolt.spreadTargets.Value} targets and <style="Shock">shock</style> to enemies in a {castOffset.FireProjectile.maxRange.Value:0.##}m radius around your character.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763

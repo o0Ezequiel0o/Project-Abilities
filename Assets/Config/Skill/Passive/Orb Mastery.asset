@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Orb Mastery
   m_EditorClassIdentifier: Assembly-CSharp::OrbExtraDamageSkillData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Orb Mastery
-  <Description>k__BackingField: Your orbs deal 1 <style="Level Modifier">(+1 per level)</style> <style="Extra Damage">extra damage</style>.
+  passiveName:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697670
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697671
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   extraDamage:
     baseValue: 1
     increase: 1
@@ -23,3 +39,6 @@ MonoBehaviour:
       max: Infinity
   <ArmorPenetration>k__BackingField: 0
   <ProcCoefficient>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

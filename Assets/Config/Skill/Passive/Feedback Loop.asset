@@ -13,11 +13,30 @@ MonoBehaviour:
   m_Name: Feedback Loop
   m_EditorClassIdentifier: Assembly-CSharp::OrbCooldownReductionSkillData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Feedback Loop
-  <Description>k__BackingField: Dealing <style="Damage">damage</style> with orbs lowers cooldown 0.25 seconds.
+  passiveName:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697666
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697667
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   flatCooldownReduction:
     baseValue: 0.25
     increase: 0
     valueLimits:
       min: 0
       max: Infinity
+  references:
+    version: 2
+    RefIds: []

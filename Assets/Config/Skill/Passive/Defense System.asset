@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Defense System
   m_EditorClassIdentifier: Assembly-CSharp::DefenseSystemSkillData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Defense System
-  <Description>k__BackingField: 'Entities inside a 1 <style="Level Modifier">(+0.1 per level)</style> meter radius from the player take damage equal to 1% <style="Value Cap">(min 1)</style> of <style="Max Shield">max shield</style> 4 times per second. '
+  passiveName:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939023503361
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939023503362
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <AreaVisual>k__BackingField: {fileID: 7971024379341305370, guid: e6266fd7881e3014bbcdf474adc1648a, type: 3}
   <HitLayers>k__BackingField:
     serializedVersion: 2
@@ -30,3 +46,6 @@ MonoBehaviour:
       max: Infinity
   <ArmorPenetration>k__BackingField: 0
   <ProcCoefficient>k__BackingField: 0.2
+  references:
+    version: 2
+    RefIds: []

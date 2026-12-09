@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Characters Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Characters
+  m_TableCollectionNameGuidString: 33bc9342831eea34f90f9a24c2efd08d
+  m_Entries:
+  - m_Id: 5823141732352
+    m_Key: core.character.engineer.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481088
+    m_Key: core.character.engineer.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481089
+    m_Key: core.character.dreadnought.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481090
+    m_Key: core.character.dreadnought.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481091
+    m_Key: core.character.assassin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481092
+    m_Key: core.character.assassin.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481093
+    m_Key: core.character.orbMaster.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481094
+    m_Key: core.character.orbMaster.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481095
+    m_Key: core.character.robot.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481096
+    m_Key: core.character.robot.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481097
+    m_Key: core.character.test.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481098
+    m_Key: core.character.test.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858322227200
+    m_Key: core.character.enemy.zombie.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975936
+    m_Key: core.character.enemy.zombie.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975937
+    m_Key: core.character.enemy.eliteZombie.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975938
+    m_Key: core.character.enemy.eliteZombie.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975939
+    m_Key: core.character.enemy.golem.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975940
+    m_Key: core.character.enemy.golem.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975941
+    m_Key: core.character.enemy.robotBoss.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975942
+    m_Key: core.character.enemy.robotBoss.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975943
+    m_Key: core.character.enemy.sniper.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975944
+    m_Key: core.character.enemy.sniper.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975945
+    m_Key: core.character.enemy.zombieSamurai.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975946
+    m_Key: core.character.enemy.zombieSamurai.description
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5010030503615529074
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030503615529074
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796836018572

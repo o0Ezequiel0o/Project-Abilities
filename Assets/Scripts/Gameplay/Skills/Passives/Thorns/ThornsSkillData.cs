@@ -12,6 +12,20 @@ public class ThornsSkillData : PassiveData
     [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
     [field: SerializeField] public float ProcCoefficient { get; private set; } = 0f;
 
+    public override string Description
+    {
+        get
+        {
+            return description.GetLocalizedString(new
+            {
+                damagePerArmor,
+                maxRange = MaxRange,
+                armorPenetration = ArmorPenetration,
+                procCoefficient = ProcCoefficient
+            });
+        }
+    }
+
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
         return new ThornsSkill(source, passiveController, this, damagePerArmor.DeepCopy());

@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Golem
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 21300000, guid: 616314ecff7bfdd4388f9ad99a549943, type: 3}
-  <Name>k__BackingField: Golem
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975939
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975940
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 5328556150813258431, guid: d2f90649c15b7d94eb53da69d8deb0be, type: 3}
   <MinDifficulty>k__BackingField: 5.5
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 0
   <AoeRating>k__BackingField: 0
   <EffectRating>k__BackingField: 0
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

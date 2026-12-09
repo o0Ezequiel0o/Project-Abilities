@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Feast
   m_EditorClassIdentifier: Assembly-CSharp::HealOnKillSkillData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Feast
-  <Description>k__BackingField: Killing an enemy <style="Healing">heals</style> for 1 <style="Level Modifier">(+1 per level)</style>.
+  passiveName:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697664
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:72025e7c8e956f84085b38d03871cec6
+    m_TableEntryReference:
+      m_KeyId: 13939027697665
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   healAmount:
     baseValue: 1
     increase: 1
@@ -22,3 +38,6 @@ MonoBehaviour:
       min: 0
       max: Infinity
   <ProcCoefficient>k__BackingField: 1
+  references:
+    version: 2
+    RefIds: []

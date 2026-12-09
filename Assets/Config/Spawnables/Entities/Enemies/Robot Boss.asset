@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Robot Boss
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  <Name>k__BackingField: Robot Boss
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975941
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975942
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 2035406437750988939, guid: f6a5c32cc6cbdab4090f30cd147952a4, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -27,3 +43,6 @@ MonoBehaviour:
   <AoeRating>k__BackingField: 0
   <EffectRating>k__BackingField: 0
   <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

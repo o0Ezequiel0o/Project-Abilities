@@ -2,12 +2,13 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Localization;
 using Zeke.Abilities.Modules;
+using Zeke.Localization;
 using Zeke.Stats;
 
 namespace Zeke.Abilities
 {
     [CreateAssetMenu(fileName = "New Ability", menuName = "ScriptableObjects/Ability/Create Ability", order = 1)]
-    public class AbilityData : ScriptableObject
+    public class AbilityData : ScriptableObject, ITokenProvider
     {
         [field: Header("Display")]
         [field: SerializeField] public Sprite Icon { get; private set; }

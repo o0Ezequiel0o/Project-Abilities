@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Zombie
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 21300000, guid: f0793e3856e74414f9e36b2498844313, type: 3}
-  <Name>k__BackingField: Zombie
-  <Description>k__BackingField: 
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858322227200
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 9858359975936
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 6301585995666146347, guid: ca1abbac25d42c440b1449c75c2ae5a2, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 0
   <AoeRating>k__BackingField: 0
   <EffectRating>k__BackingField: 0
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

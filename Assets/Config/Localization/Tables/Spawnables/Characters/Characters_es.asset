@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Characters_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 33bc9342831eea34f90f9a24c2efd08d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 5823141732352
+    m_Localized: Ingeniero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481088
+    m_Localized: "Un especialista defensivo, el <b>Ingeniero</b> establece territorio con <b>torretas automatizadas</b> que escalan con su nivel y heredan sus \xEDtems. Mantiene a los aliados mec\xE1nicos cercanos listos para el combate con <b>reparaciones</b> y <b>mejoras de estad\xEDsticas</b>, y su Definitiva despliega un <b>Meca</b> pilotable que otorga un conjunto completamente nuevo de habilidades con su propia barra de salud."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481089
+    m_Localized: Acorazado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481090
+    m_Localized: "El <b>Acorazado</b> es una armadura masiva, pesada y resistente pilotada por un soldado de \xE9lite. Domina el campo de batalla con el devastador da\xF1o en \xE1rea de su <b>Impacto Tit\xE1nico</b> y atrae a los enemigos hacia su zona letal con <b>Pisot\xF3n</b>. Con una sinergia integrada, su salud m\xE1xima escala directamente tanto su habilidad <b>Impacto Tit\xE1nico</b> como sus capacidades de curaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481091
+    m_Localized: Asesino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481092
+    m_Localized: "Un asesino fuertemente aumentado, el <b>Asesino</b> elimina objetivos a distancia con su <b>rifle de francotirador de alto calibre</b> y su pasiva <b>Emboscada</b>, o se acerca para rematarlos con su <b>espada de plasma</b>. Volverse m\xE1s m\xE1quina que humano tuvo un precio: incapaz de regenerar salud de forma natural, usa <b>Fest\xEDn</b> para consumir a los enemigos ca\xEDdos y curarse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481093
+    m_Localized: Maestro de Orbes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481094
+    m_Localized: "Un maestro de la gravedad, el <b>Maestro de Orbes</b> controla letales <b>orbes de energ\xEDa</b> en el campo de batalla. Desgarra enemigos con un defensivo <b>Anillo de Orbes</b>, bombardea objetivos con <b>Orbes Teledirigidas</b> y aplasta grupos con una <b>Orbe Masiva</b>. Con su definitiva <b>Poder Ilimitado</b>, reduce enfriamientos y escala infinitamente el da\xF1o de sus orbes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481095
+    m_Localized: Robot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481096
+    m_Localized: "La c\xFAspide absoluta de la ingenier\xEDa militar, el Modelo X-77 es una unidad de combate avanzada dise\xF1ada para purgar amenazas en el campo de batalla con total eficiencia. Aniquila a las fuerzas de primera l\xEDnea con un <b>rayo l\xE1ser</b> de alta intensidad, <b>electrocuta</b> a todo aquel que se atreva a acercarse y lanza pesados <b>misiles</b> antiblindaje para destrozar veh\xEDculos fortificados."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5823179481097
+    m_Localized: Test
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858322227200
+    m_Localized: Zombi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975937
+    m_Localized: Zombi Elite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975939
+    m_Localized: Golem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975941
+    m_Localized: Boss Robot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975943
+    m_Localized: Francotirador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9858359975945
+    m_Localized: Zombi Samurai
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

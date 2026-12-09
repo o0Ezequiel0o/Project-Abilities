@@ -10,11 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4045271befe329f4ea00ae9d8464e918, type: 3}
-  m_Name: Golem
+  m_Name: Dreadnought
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Golem
-  <Description>k__BackingField: The <b>Golem</b> is a masive heavy and durable armor driven by an elite pilot. He dominates the battlefield with devastating area damage from his <b>Titan Slam</b> and draws enemies into his kill zone with <b>Stomp</b>. Packing built-in synergy, his maximum health directly scales both his <b>Titan Slam</b> skill and healing capabilities.
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 5823179481089
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 5823179481090
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 1598369190796950191, guid: facd893b9fabb9a4d958db2fd152ffdd, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -26,3 +42,7 @@ MonoBehaviour:
   <MobilityRating>k__BackingField: 3
   <AoeRating>k__BackingField: 50
   <EffectRating>k__BackingField: 30
+  <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []
