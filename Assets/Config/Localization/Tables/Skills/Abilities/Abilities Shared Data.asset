@@ -16,19 +16,19 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: 470b2e2d42e0d3e45971b7d78e208503
   m_Entries:
   - m_Id: 574465204224
-    m_Key: ability.type.Primary
+    m_Key: ability.type.primary
     m_Metadata:
       m_Items: []
   - m_Id: 574490370048
-    m_Key: ability.type.Secondary
+    m_Key: ability.type.secondary
     m_Metadata:
       m_Items: []
   - m_Id: 574490370049
-    m_Key: ability.type.Utility
+    m_Key: ability.type.utility
     m_Metadata:
       m_Items: []
   - m_Id: 574490370050
-    m_Key: ability.type.Ultimate
+    m_Key: ability.type.ultimate
     m_Metadata:
       m_Items: []
   - m_Id: 661183712157696
@@ -257,6 +257,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 715704882651136
     m_Key: core.ability.piercingShotPlus.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 967212253536256
+    m_Key: core.ability.word
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -79,6 +79,22 @@ MonoBehaviour:
     m_Key: core.mapObject.moneyChest.description
     m_Metadata:
       m_Items: []
+  - m_Id: 13983676063744
+    m_Key: core.mapObject.portal.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13983722201088
+    m_Key: core.mapObject.portal.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14334420541440
+    m_Key: core.mapObject.combatShrine.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14334420541441
+    m_Key: core.mapObject.combatShrine.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -6,7 +6,7 @@ namespace Zeke.Items.Localization
     {
         public static string GetLocalizedName(this ItemRarity itemRarity)
         {
-            return LocalizationSettings.StringDatabase.GetLocalizedString("Items", $"ability.type.{itemRarity}");
+            return LocalizationSettings.StringDatabase.GetLocalizedString("Items", $"item.rarity.{itemRarity.ToString().ToLower()}");
         }
     }
 }

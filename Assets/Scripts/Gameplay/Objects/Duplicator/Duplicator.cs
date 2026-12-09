@@ -1,10 +1,11 @@
-using UnityEngine;
-using UnityEngine.UI;
-using Zeke.UI;
 using TMPro;
-using Zeke.InteractionSystem;
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.UI;
 using VContainer;
 using VContainer.Unity;
+using Zeke.InteractionSystem;
+using Zeke.UI;
 
 namespace Zeke.Items
 {
@@ -27,8 +28,10 @@ namespace Zeke.Items
         [SerializeField] private UIWindow duplicatorWindow;
 
         [field: Header("Visual - Tooltip UI")]
-        [field: SerializeField] public string Name { get; private set; }
+        [SerializeField] private LocalizedString objectName;
         [field: SerializeField] public Sprite Icon { get; private set; }
+
+        public string Name => objectName.GetLocalizedString();
 
         public string Cost => $"{cost} essence";
 

@@ -111,12 +111,23 @@ MonoBehaviour:
   <InteractOverlay>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   itemSelectionWindow: {fileID: 5283664177091368193, guid: 15b69a7c7671b5f43bdee276a4731e4a, type: 3}
   itemOptionWindow: {fileID: 6831720364878063803, guid: 089f68913f42ad848ba1bde62a68f74d, type: 3}
-  <Name>k__BackingField: Chest
+  objectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061189
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   baseCost: 50
   options: 3
   optionAppearDuration: 0.2
   fadeAwaySeconds: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!61 &3627848488999911121
 BoxCollider2D:
   m_ObjectHideFlags: 0

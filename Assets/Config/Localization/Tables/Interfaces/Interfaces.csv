@@ -1,0 +1,28 @@
+Key,Id,English(en),Spanish(es)
+interfaces.runStart.skills.title,2987523792896,Skills,Habilidades
+interfaces.runStart.difficulty.title,2987544764416,Difficulty,Dificultad
+interfaces.runStart.stats.durability,2987544764417,Durability,Durabilidad
+interfaces.runStart.stat.offensive,2987544764418,Offensive,Ofensivo
+interfaces.runStart.stat.defensive,2987544764419,Defensive,Defensivo
+interfaces.runStart.stat.mobility,2987544764420,Mobility,Mobilidad
+interfaces.runStart.stat.aoe,2987544764421,AoE,AoE
+interfaces.runStart.stat.effects,2987544764422,Effects,Efectos
+interfaces.runStart.startButton,4631166672896,Start,Comenzar
+interfaces.pause.gamePaused,5808826572800,Game Paused,Juego Pausado
+interfaces.pause.continueButton,5808864321536,Continue,Continuar
+interfaces.pause.settingsButton,5808864321537,Settings,Opciones
+interfaces.pause.codexButton,5808864321538,Codex,Codex
+interfaces.pause.mainMenuButton,5808864321539,Main Menu,Menu Principal
+interfaces.pause.quitButton,5808864321540,Quit,Salir
+interface.settings.masterVolume,10250858749952,Master Volume,Volumen Principal
+interface.settings.language,10250883915776,Language,Lenguaje
+interface.settings.title,10668758228992,Settings,Opciones
+interface.level.word,10668758228993,Level,Nivel
+interface.hud.money.title,10668758228994,Money,Dinero
+interface.hud.difficulty.title,10668758228995,Difficulty,Dificultad
+New Entry 3,10668758228996,,
+New Entry 4,10668758228997,,
+New Entry 5,10668758228998,,
+New Entry 6,10668758228999,,
+New Entry 7,10668758229000,,
+New Entry 8,10668758229001,,

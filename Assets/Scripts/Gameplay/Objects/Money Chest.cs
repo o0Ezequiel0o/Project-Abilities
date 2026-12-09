@@ -1,5 +1,6 @@
 using PrimeTween;
 using UnityEngine;
+using UnityEngine.Localization;
 using VContainer;
 using Zeke.Entities;
 using Zeke.InteractionSystem;
@@ -11,11 +12,13 @@ public class MoneyChest : MonoBehaviour, IInteractable, IInteractableTooltipRend
 
     [field: Header("Visual - Tooltip UI")]
     [field: SerializeField] public Sprite InteractOverlay { get; private set; }
-    [field: SerializeField] public string Name { get; private set; }
+    [SerializeField] private LocalizedString objectName;
     [field: SerializeField] public Sprite Icon { get; private set; }
 
     [Header("Despawn")]
     [SerializeField] private float fadeAwaySeconds;
+
+    public string Name => objectName.GetLocalizedString();
 
     public string Cost => "No Cost";
 

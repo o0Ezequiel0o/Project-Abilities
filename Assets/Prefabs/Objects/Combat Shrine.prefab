@@ -154,7 +154,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Zeke.Gameplay::CombatShrine
   drops: {fileID: 11400000, guid: 32cd9b39d09399d41ad3d44ae2beeccc, type: 2}
   <InteractOverlay>k__BackingField: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
-  <Name>k__BackingField: Combat Shrine
+  objectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 14334420541440
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
   maxSpawnables: 10
   combatPoints: 20
@@ -162,3 +170,6 @@ MonoBehaviour:
   minSpawnRadius: 2.5
   maxSpawnRadius: 4
   useSpawnableWeight: 0
+  references:
+    version: 2
+    RefIds: []

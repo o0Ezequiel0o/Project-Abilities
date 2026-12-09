@@ -55,6 +55,13 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e4b5eb0956e8a5a4da851e584ae7531b
+    m_Address: Interfaces_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: fabb008d6b5522548b9872a7bb0394b6
     m_Address: Tooltips_en
     m_ReadOnly: 1

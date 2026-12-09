@@ -2,11 +2,12 @@ using PrimeTween;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.Items;
-using Zeke.DamageSystem;
-using Zeke.InteractionSystem;
+using UnityEngine.Localization;
 using VContainer;
 using VContainer.Unity;
+using Zeke.DamageSystem;
+using Zeke.InteractionSystem;
+using Zeke.Items;
 
 public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
@@ -16,7 +17,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     [field: SerializeField] public Sprite InteractOverlay { get; private set; }
 
     [field: Header("Visual - Tooltip UI")]
-    [field: SerializeField] public string Name { get; private set; }
+    [SerializeField] private LocalizedString objectName;
     [field: SerializeField] public Sprite Icon { get; private set; }
 
     [Header("Settings")]
@@ -31,6 +32,8 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     [Space]
 
     [SerializeField] private bool useSpawnableWeight = false;
+
+    public string Name => objectName.GetLocalizedString();
 
     public string Cost => "Free";
 

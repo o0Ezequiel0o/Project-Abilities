@@ -108,11 +108,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossShrine
   portalSpawn: {fileID: 6053571960088543702}
   portalPrefab: {fileID: 4540045487906226989, guid: 7933d8a01eec457489453c56aa3ce167, type: 3}
-  pool:
-  - {fileID: 11400000, guid: e3cc00d0ecf6a96408a2e09347269d09, type: 2}
   <InteractOverlay>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
-  <Name>k__BackingField: Boss Beacon
+  objectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413254701056
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  references:
+    version: 2
+    RefIds: []
 --- !u!58 &-5880933079846257005
 CircleCollider2D:
   m_ObjectHideFlags: 0

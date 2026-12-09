@@ -5,9 +5,14 @@ using TMPro;
 using Zeke.Abilities;
 using VContainer;
 using VContainer.Unity;
+using UnityEngine.Localization;
+using Zeke.Abilities.Localization;
 
 public class CharacterSelectViewer : MonoBehaviour
 {
+    [Header("Localization")]
+    [SerializeField] private LocalizedString passiveWord;
+
     [Header("Dependency")]
     [SerializeField] private CharacterSelector characterSelector;
     [SerializeField] private RectTransform root;
@@ -83,7 +88,7 @@ public class CharacterSelectViewer : MonoBehaviour
         abilityWindow.TryGetElement<TextMeshProUGUI>("Name").text = abilityData.Name;
         abilityWindow.TryGetElement<TextMeshProUGUI>("Description").text = abilityData.BuildDescription();
 
-        abilityWindow.TryGetElement<TextMeshProUGUI>("Type").text = abilityType.ToString();
+        abilityWindow.TryGetElement<TextMeshProUGUI>("Type").text = abilityType.GetLocalizedName();
 
         string cooldownText = $"[CD: {abilityData.CooldownTime:0.##}]";
         abilityWindow.TryGetElement<TextMeshProUGUI>("Cooldown").text = cooldownText;
@@ -97,7 +102,7 @@ public class CharacterSelectViewer : MonoBehaviour
         abilityWindow.TryGetElement<TextMeshProUGUI>("Name").text = passiveData.Name;
         abilityWindow.TryGetElement<TextMeshProUGUI>("Description").text = passiveData.Description;
 
-        abilityWindow.TryGetElement<TextMeshProUGUI>("Type").text = $"Passive {index + 1}";
+        abilityWindow.TryGetElement<TextMeshProUGUI>("Type").text = $"{passiveWord.GetLocalizedString()} {index + 1}";
 
         abilityWindow.TryGetElement<TextMeshProUGUI>("Cooldown").text = "";
     }

@@ -79,8 +79,8 @@ MonoBehaviour:
     m_Key: core.passive.thorns.description
     m_Metadata:
       m_Items: []
-  - m_Id: 26506169114624
-    m_Key: New Entry
+  - m_Id: 39428362559488
+    m_Key: core.passive.word
     m_Metadata:
       m_Items: []
   m_Metadata:

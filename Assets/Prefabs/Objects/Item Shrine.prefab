@@ -157,7 +157,15 @@ MonoBehaviour:
   <InteractOverlay>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
   itemSelectionWindow: {fileID: 5283664177091368193, guid: 15b69a7c7671b5f43bdee276a4731e4a, type: 3}
   itemOptionWindow: {fileID: 6831720364878063803, guid: 089f68913f42ad848ba1bde62a68f74d, type: 3}
-  <Name>k__BackingField: Item Shrine (Greed)
+  objectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061191
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
   baseCost: 10
   options: 1
@@ -165,3 +173,6 @@ MonoBehaviour:
   maxRewards: 3
   rollNothingChance: 60
   fadeAwaySeconds: 1
+  references:
+    version: 2
+    RefIds: []

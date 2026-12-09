@@ -1,18 +1,18 @@
 Key,Id,English(en),Spanish(es)
-core.passive.ambush.name,13938952200192,Ambush,Emboscada
-core.passive.ambush.description,13939023503360,"After not using your primary or ultimate for more than {timeToActivate} {timeToActivate:plural:second|seconds} your {upgradeType} ability is upgraded to <link=""Piercing Shot+""><color=#f6ff54>Piercing Shot+</color></link>.","Después de no usar tu habilidad: primaria o definitiva por más de {timeToActivate} {timeToActivate:plural:segundo|segundos} tu habilidad: {upgradeType} se mejora a <link=""Piercing Shot+""><color=#f6ff54>Disparo Perforante+</color></link>."
-core.passive.defenseSystem.name,13939023503361,Defense System,Sistema Defensivo
-core.passive.defenseSystem.description,13939023503362,"Units inside a {radius.Value:0.##} <style=""Level Modifier"">({radius.Increase:+0.##;-0.##;0} per level)</style> meters radius take <style=""Damage"">damage</style> equal to {maxShieldDamageRatio:0.##%} <style=""Value Cap"">(min {minDamage})</style> of <style=""Max Shield"">max shield</style> every {damageInterval} {damageInterval:plural:second|seconds}.","Las unidades dentro de un radio de {radius.Value:0.##} <style=""Level Modifier"">({radius.Increase:+0.##;-0.##;0} por nivel)</style> metros reciben <style=""Damage"">daño</style> igual al {maxShieldDamageRatio:0.##%} <style=""Value Cap"">(mín. {minDamage})</style> de tu <style=""Max Shield"">escudo máximo</style> cada {damageInterval} {damageInterval:plural:segundo|segundos}."
-core.passive.feast.name,13939027697664,Feast,Festín
-core.passive.feast.description,13939027697665,"Killing an enemy <style=""Healing"">heals</style> for {healAmount.Value:0.##} <style=""Level Modifier"">({healAmount.Increase:+0.##;-0.##;0} per level)</style>.","Matar a un enemigo te <style=""Healing"">cura</style> {healAmount.Value:0.##} <style=""Level Modifier"">({healAmount.Increase:+0.##;-0.##;0} por nivel)</style>."
-core.passive.feedbackLoop.name,13939027697666,Feedback Loop,Bucle de Retroalimentación
-core.passive.feedbackLoop.description,13939027697667,"Dealing <style=""Damage"">damage</style> with orbs lowers all ability cooldowns by {flatCooldownReduction.Value:0.##} {flatCooldownReduction.Value:plural:second|seconds}.","Infligir <style=""Damage"">daño</style> con las orbes reduce el enfriamiento de todas tus habilidades en {flatCooldownReduction.Value:0.##} {flatCooldownReduction.Value:plural:segundo|segundos}."
-core.passive.hack.name,13939027697668,Hack,Hackear
-core.passive.hack.description,13939027697669,You can open chests and some loot in the map for free while standing near them.,Puedes abrir cofres y obtener botín del mapa sin coste alguno al situarte cerca.
-core.passive.orbMastery.name,13939027697670,Orb Mastery,Maestría de Orbes
-core.passive.orbMastery.description,13939027697671,"Orbs deal {extraDamage.Value:0.##} <style=""Level Modifier"">({extraDamage.Increase:+0.##;-0.##;0} per level)</style> <style=""Extra Damage"">extra damage</style>.","Los orbes infligen {extraDamage.Value:0.##} <style=""Level Modifier"">({extraDamage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=""Extra Damage"">daño extra</style>."
-core.passive.steelSkin.name,13939027697672,Steel Skin,Piel Metálica
-core.passive.steelSkin.description,13939027697673,"Immunity to: Burning, Bleeding.","Inmunidad a: Quemadura, Sangrado."
-core.passive.thorns.name,13939027697674,Thorns,
-core.passive.thorns.description,13939027697675,,
-,,,
+"core.passive.ambush.name",13938952200192,"Ambush","Emboscada"
+"core.passive.ambush.description",13939023503360,"After not using your primary or ultimate for more than {timeToActivate} {timeToActivate:plural:second|seconds} your {upgradeType} ability is upgraded to <link=""Piercing Shot+""><color=#f6ff54>Piercing Shot+</color></link>.","Después de no usar tu habilidad: primaria o definitiva por más de {timeToActivate} {timeToActivate:plural:segundo|segundos} tu habilidad: {upgradeType} se mejora a <link=""Piercing Shot+""><color=#f6ff54>Disparo Perforante+</color></link>."
+"core.passive.defenseSystem.name",13939023503361,"Defense System","Sistema Defensivo"
+"core.passive.defenseSystem.description",13939023503362,"Units inside a {radius.Value:0.##} <style=""Level Modifier"">({radius.Increase:+0.##;-0.##;0} per level)</style> meters radius take <style=""Damage"">damage</style> equal to {maxShieldDamageRatio:0.##%} <style=""Value Cap"">(min {minDamage})</style> of <style=""Max Shield"">max shield</style> every {damageInterval} {damageInterval:plural:second|seconds}.","Las unidades dentro de un radio de {radius.Value:0.##} <style=""Level Modifier"">({radius.Increase:+0.##;-0.##;0} por nivel)</style> metros reciben <style=""Damage"">daño</style> igual al {maxShieldDamageRatio:0.##%} <style=""Value Cap"">(mín. {minDamage})</style> de tu <style=""Max Shield"">escudo máximo</style> cada {damageInterval} {damageInterval:plural:segundo|segundos}."
+"core.passive.feast.name",13939027697664,"Feast","Festín"
+"core.passive.feast.description",13939027697665,"Killing an enemy <style=""Healing"">heals</style> for {healAmount.Value:0.##} <style=""Level Modifier"">({healAmount.Increase:+0.##;-0.##;0} per level)</style>.","Matar a un enemigo te <style=""Healing"">cura</style> {healAmount.Value:0.##} <style=""Level Modifier"">({healAmount.Increase:+0.##;-0.##;0} por nivel)</style>."
+"core.passive.feedbackLoop.name",13939027697666,"Feedback Loop","Bucle de Retroalimentación"
+"core.passive.feedbackLoop.description",13939027697667,"Dealing <style=""Damage"">damage</style> with orbs lowers all ability cooldowns by {flatCooldownReduction.Value:0.##} {flatCooldownReduction.Value:plural:second|seconds}.","Infligir <style=""Damage"">daño</style> con las orbes reduce el enfriamiento de todas tus habilidades en {flatCooldownReduction.Value:0.##} {flatCooldownReduction.Value:plural:segundo|segundos}."
+"core.passive.hack.name",13939027697668,"Hack","Hackear"
+"core.passive.hack.description",13939027697669,"You can open chests and some loot in the map for free while standing near them.","Puedes abrir cofres y obtener botín del mapa sin coste alguno al situarte cerca."
+"core.passive.orbMastery.name",13939027697670,"Orb Mastery","Maestría de Orbes"
+"core.passive.orbMastery.description",13939027697671,"Orbs deal {extraDamage.Value:0.##} <style=""Level Modifier"">({extraDamage.Increase:+0.##;-0.##;0} per level)</style> <style=""Extra Damage"">extra damage</style>.","Los orbes infligen {extraDamage.Value:0.##} <style=""Level Modifier"">({extraDamage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=""Extra Damage"">daño extra</style>."
+"core.passive.steelSkin.name",13939027697672,"Steel Skin","Piel Metálica"
+"core.passive.steelSkin.description",13939027697673,"Immunity to: Burning, Bleeding.","Inmunidad a: Quemadura, Sangrado."
+"core.passive.thorns.name",13939027697674,"Thorns",
+"core.passive.thorns.description",13939027697675,"",""
+"core.passive.word",39428362559488,"Passive","Pasiva"

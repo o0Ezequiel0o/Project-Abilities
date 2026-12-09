@@ -487,6 +487,26 @@ MonoBehaviour:
     m_Key: core.item.adredaline.description
     m_Metadata:
       m_Items: []
+  - m_Id: 1091364486602752
+    m_Key: core.item.rarity.common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545792
+    m_Key: core.item.rarity.rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545793
+    m_Key: core.item.rarity.epic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545794
+    m_Key: core.item.rarity.legendary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545795
+    m_Key: core.item.rarity.unique
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

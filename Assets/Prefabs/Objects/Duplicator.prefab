@@ -163,8 +163,19 @@ MonoBehaviour:
   itemDisplay: {fileID: 8570790002855211720}
   itemOutlineDisplay: {fileID: 5032799860743271392}
   duplicatorWindow: {fileID: 3991947798513114684, guid: 873d60feca513514e8556660633469ac, type: 3}
-  <Name>k__BackingField: Duplicator
+  objectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061187
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  references:
+    version: 2
+    RefIds: []
 --- !u!210 &5407902422879783876
 SortingGroup:
   m_ObjectHideFlags: 0

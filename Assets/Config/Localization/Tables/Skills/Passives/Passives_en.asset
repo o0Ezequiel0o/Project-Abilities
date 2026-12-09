@@ -91,6 +91,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5010030503615529072
+  - m_Id: 39428362559488
+    m_Localized: Passive
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -50,6 +50,14 @@ MonoBehaviour:
     m_Localized: Reserva de Oro
     m_Metadata:
       m_Items: []
+  - m_Id: 13983676063744
+    m_Localized: Portal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 14334420541440
+    m_Localized: Altar de la Guerra
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.DamageSystem;
-using Zeke.InteractionSystem;
+using UnityEngine.Localization;
 using VContainer;
 using VContainer.Unity;
+using Zeke.DamageSystem;
 using Zeke.EventSystem;
+using Zeke.InteractionSystem;
 
 public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
 {
@@ -14,8 +15,10 @@ public class BossSpawner : MonoBehaviour, IInteractable, IInteractableTooltipRen
 
     [Header("Visual")]
     [field: SerializeField] public Sprite InteractOverlay { get; private set; }
-    [field: SerializeField] public string Name { get; private set; }
+    [SerializeField] private LocalizedString objectName;
     [field: SerializeField] public Sprite Icon { get; private set; }
+
+    public string Name => objectName.GetLocalizedString();
 
     public string Cost => "No Cost";
 

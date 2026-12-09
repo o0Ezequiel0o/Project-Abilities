@@ -550,6 +550,26 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
+  - m_Id: 1091364486602752
+    m_Localized: Common
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545792
+    m_Localized: Rare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545793
+    m_Localized: Epic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545794
+    m_Localized: Legendary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1091364528545795
+    m_Localized: Unique
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

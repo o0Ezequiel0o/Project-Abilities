@@ -160,5 +160,16 @@ MonoBehaviour:
   ItemSlotWindow: {fileID: 747943367650387590, guid: b6c9308c3ab78124b8dbd986d5b59063, type: 3}
   selectedSlotColor: {r: 1, g: 1, b: 1, a: 1}
   unselectedSlotColor: {r: 1, g: 1, b: 1, a: 0}
-  <Name>k__BackingField: Dismantler
+  objectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:eb59d5db28c7bf1489f4b1dd968594e7
+    m_TableEntryReference:
+      m_KeyId: 1413284061185
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Interfaces_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: ee0c4207b0f346742ba2a04aba176999, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2987523792896
+    m_Localized: Skills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764416
+    m_Localized: Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764417
+    m_Localized: Durability
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764418
+    m_Localized: Offensive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764419
+    m_Localized: Defensive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764420
+    m_Localized: Mobility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764421
+    m_Localized: AoE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2987544764422
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4631166672896
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5808826572800
+    m_Localized: Game Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5808864321536
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5808864321537
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5808864321538
+    m_Localized: Codex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5808864321539
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5808864321540
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10250858749952
+    m_Localized: Master Volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10250883915776
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10668758228992
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10668758228993
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10668758228994
+    m_Localized: Money
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10668758228995
+    m_Localized: Difficulty
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

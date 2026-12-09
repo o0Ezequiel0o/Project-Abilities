@@ -9,6 +9,7 @@ using Zeke.UI;
 using Zeke.InteractionSystem;
 using VContainer;
 using VContainer.Unity;
+using UnityEngine.Localization;
 
 namespace Zeke.Items
 {
@@ -25,7 +26,7 @@ namespace Zeke.Items
         [SerializeField] private UIWindow itemOptionWindow;
 
         [field: Header("Visual - Tooltip UI")]
-        [field: SerializeField] public string Name { get; private set; }
+        [SerializeField] private LocalizedString objectName;
         [field: SerializeField] public Sprite Icon { get; private set; }
 
         [Header("Settings")]
@@ -36,6 +37,8 @@ namespace Zeke.Items
 
         [Header("Animation")]
         [SerializeField] private float optionAppearDuration = 0.2f;
+
+        public string Name => objectName.GetLocalizedString();
 
         public string Cost => $"{cost} gold";
 
