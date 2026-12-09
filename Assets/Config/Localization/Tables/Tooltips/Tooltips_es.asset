@@ -126,6 +126,10 @@ MonoBehaviour:
     m_Localized: La cantidad de objetivos adicionales que puede atravesar un proyectil antes de desaparecer.
     m_Metadata:
       m_Items: []
+  - m_Id: 302892972728320
+    m_Localized: "Mejoras pasivas que aumentan permanentemente tus estad\xEDsticas o activan efectos especiales durante el combate. Obtener copias duplicadas acumula su poder."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

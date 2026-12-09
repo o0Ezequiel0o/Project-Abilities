@@ -37,16 +37,14 @@ namespace Zeke.Abilities.Modules.Characters
         {
             base.PopulateTokens(tokens);
             tokens["tickDuration"] = TickDuration;
-            tokens["baseRechargeRatioBoost"] = baseRechargeRatioBoost.Value;
-            tokens["baseRechargeRatioBoostPerLevel"] = baseRechargeRatioBoost.Increase;
-            tokens["rechargeRatioPerShield"] = rechargeRatioPerShield.Value;
-            tokens["rechargeRatioPerShieldPerLevel"] = rechargeRatioPerShield.Increase;
-            tokens["shieldUsageRatio"] = shieldUsageRatio.Value;
-            tokens["shieldUsageRatioPerLevel"] = shieldUsageRatio.Increase;
+            tokens["baseRechargeRatioBoost"] = baseRechargeRatioBoost;
+            tokens["rechargeRatioPerShield"] = rechargeRatioPerShield;
+            tokens["shieldUsageRatio"] = shieldUsageRatio;
             tokens["rampUpStartTick"] = RampUpStartTick;
             tokens["usageRampUpRatio"] = UsageRampUpRatio;
             tokens["penetration"] = Penetration;
             tokens["procCoefficient"] = ProcCoefficient;
+            tokens["rampUpStartSecond"] = RampUpStartTick * TickDuration;
         }
 
         public override AbilityModule CreateModule()

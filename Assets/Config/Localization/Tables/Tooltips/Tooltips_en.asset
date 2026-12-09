@@ -126,6 +126,10 @@ MonoBehaviour:
     m_Localized: The number of additional targets a projectile can pass through before disappearing.
     m_Metadata:
       m_Items: []
+  - m_Id: 302892972728320
+    m_Localized: Passive upgrades that permanently boost your stats or trigger special effects during combat. Collecting duplicates stacks their power.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

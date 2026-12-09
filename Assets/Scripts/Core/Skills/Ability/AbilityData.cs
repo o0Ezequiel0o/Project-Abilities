@@ -37,15 +37,25 @@ namespace Zeke.Abilities
 
         public float CooldownTime => cooldownTime.Value;
 
+        public void PopulateTokens(Dictionary<string, object> tokens)
+        {
+            tokens["cooldownTime"] = cooldownTime;
+            tokens["duration"] = duration;
+            tokens["charges"] = charges;
+        }
+
         public string BuildDescription()
         {
+            Dictionary<string, object> tokens = new Dictionary<string, object>();
+
+            PopulateTokens(tokens);
+
             if (modules == null || modules.Count == 0)
             {
                 return LocalizedDescription.GetLocalizedString();
             }
 
             Dictionary<string, int> keyCounts = new Dictionary<string, int>();
-            Dictionary<string, object> tokens = new Dictionary<string, object>();
 
             foreach (AbilityModuleData module in modules)
             {

@@ -17,7 +17,9 @@ namespace Zeke.Abilities.Modules.Stats
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            tokens["amount"] = amount;
+            Dictionary<string, object> groupTokens = new Dictionary<string, object>();
+            groupTokens["amount"] = amount;
+            tokens[stat.Key] = groupTokens;
         }
 
         public override AbilityModule CreateModule()

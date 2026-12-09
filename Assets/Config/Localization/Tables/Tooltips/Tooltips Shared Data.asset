@@ -123,6 +123,10 @@ MonoBehaviour:
     m_Key: tooltip.pierce
     m_Metadata:
       m_Items: []
+  - m_Id: 302892972728320
+    m_Key: tooltip.item
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

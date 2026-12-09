@@ -183,6 +183,10 @@ public class AbilityDataEditor : Editor
 
     private void CollectAvailableTokens(AbilityData ability, List<TokenEntry> output)
     {
+        Dictionary<string, object> baseTokens = new Dictionary<string, object>();
+        ability.PopulateTokens(baseTokens);
+        CollectTokenPaths(string.Empty, baseTokens, output);
+
         if (ability.Modules == null || ability.Modules.Count == 0) return;
 
         Dictionary<string, int> keyCounts = new Dictionary<string, int>();
@@ -204,7 +208,7 @@ public class AbilityDataEditor : Editor
     {
         foreach (var kvp in dict)
         {
-            string path = $"{prefix}.{kvp.Key}";
+            string path = string.IsNullOrEmpty(prefix) ? kvp.Key : $"{prefix}.{kvp.Key}";
 
             if (kvp.Value is Dictionary<string, object> nestedDict)
             {

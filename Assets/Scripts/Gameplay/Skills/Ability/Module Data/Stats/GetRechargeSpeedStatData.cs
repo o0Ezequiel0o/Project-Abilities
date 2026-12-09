@@ -8,6 +8,8 @@ namespace Zeke.Abilities.Modules.Stats
     {
         [field: SerializeField] public AbilityType AbilityType { get; private set; }
 
+        public override string Key => "rechargeSpeed";
+
         public override GetStatStrategy CreateStatStrategy()
         {
             return new GetRechargeSpeedStat(this);

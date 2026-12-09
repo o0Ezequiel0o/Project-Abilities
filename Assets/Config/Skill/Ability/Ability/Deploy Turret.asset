@@ -10,11 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c39e8d7ccab74429de160368d5d87d, type: 3}
-  m_Name: Spawn Turret
+  m_Name: Deploy Turret
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Spawn Turret
-  <Description>k__BackingField: Spawn a turret that inherits your items and level and gives all their experience and gold earned to the summoner. There can be only 3 alive at the same time, trying to spawn a new one will despawn the oldest.
+  <Name>k__BackingField: Deploy Turret
+  <Description>k__BackingField: Deply a turret that inherits your items and level and gives all their experience and gold earned to the owner. There can be only 3 alive at the same time, trying to spawn a new one will despawn the oldest.
+  <LocalizedDescription>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -39,7 +48,6 @@ MonoBehaviour:
   - rid: 9133315464761704687
   - rid: 9133315464761704689
   - rid: 9133315464761704690
-  <IndicatorData>k__BackingField: {fileID: 0}
   references:
     version: 2
     RefIds:
