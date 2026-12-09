@@ -13,9 +13,24 @@ MonoBehaviour:
   m_Name: Fire Sniper (Enemy)
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Enemy Sniper Fire
-  <Description>k__BackingField: 
-  <AbilityType>k__BackingField: 0
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768138
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768139
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -40,7 +55,6 @@ MonoBehaviour:
   - rid: 9133315464761704479
   - rid: 9133315464761704481
   - rid: 9133315464761704482
-  <IndicatorData>k__BackingField: {fileID: 11400000, guid: ba73861ccb5d4924bba50bca83f55c93, type: 2}
   references:
     version: 2
     RefIds:
@@ -69,8 +83,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704483
         speed:
           baseValue: 10
           increase: 0
@@ -83,6 +95,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704483
     - rid: 9133315464761704483
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:

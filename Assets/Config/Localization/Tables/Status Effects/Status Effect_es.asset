@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Status Effect_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 889de47e3305d054db52f1f9f1a31df2, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 5010030489938166068
+  m_TableData:
+  - m_Id: 37515202093056
+    m_Localized: Sangre Negra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515361476608
+    m_Localized: El efecto del item Icor Negro esta listo.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515365670912
+    m_Localized: Reserva de Sangre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515365670913
+    m_Localized: Vida almacenaba por el item Tanque de Sangre.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515369865216
+    m_Localized: "Ralentizaci\xF3n de Inmovilizador"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865217
+    m_Localized: Realentiza la unidad al {moveSpeedMultiplier.Value:0.##%} de <style="Move Speed">velocidad de movimiento</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515369865218
+    m_Localized: Aturdimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865219
+    m_Localized: Mientras estas aturdido no podes usar habilidades, moverte o apuntar.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515369865220
+    m_Localized: Sangrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865221
+    m_Localized: "Mientras sangras, cada {tickTime:0.##} {tickTime:plural:segundo|segundos}, recibes <style=\"Damage\">da\xF1o</style> equivalente al {maxHealthRatio.Value:0.##%} <style=\"Level Modifier\">({maxHealthRatio.Increase:+0.##%;-0.##%;0%})</style> de tu <style=\"Max Health\">salud m\xE1xima</style> <style=\"Value Cap\">(hasta {maxDamage.Value:0.##} de <style=\"Level Modifier\">({maxDamage.Increase:+0.##;-0.##;0})</style> <style=\"Damage\">da\xF1o</style>)</style> un m\xE1ximo de {ticks} {ticks:plural:vez|veces}."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515369865222
+    m_Localized: Quemadura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865223
+    m_Localized: "Mientras te quemas, cada {tickTime:0.##} {tickTime:plural:segundo|segundos} recibes {damage.Value:0.##} x <style=\"Level Modifier\">(1 + da\xF1o por dificultad)</style> de <style=\"Damage\">da\xF1o</style> hasta {Ticks} {Ticks:plural:vez|veces}. Por cada {StacksRequired} acumulaciones recibes un {IncreasePerStacksRequired:0.##%} m\xE1s de da\xF1o."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515369865224
+    m_Localized: "Electrocutaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865225
+    m_Localized: "Mientras est\xE1s electrocutado, la <style=\"Move Speed\">velocidad de movimiento</style> se multiplica por {MoveSpeedMultiplier:0.##%} y la <style=\"Aim Speed\">velocidad de apuntado</style> se multiplica por {AimSpeedMultiplier:0.##%} durante {Duration:0.##} {Duration:plural:segundo|segundos}."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166068
+  - m_Id: 37515369865226
+    m_Localized: Sangrado Menor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39809293443072
+    m_Localized: "Realentizaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030489938166068
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 37515369865217
+        - id: 37515369865221
+        - id: 37515369865223
+        - id: 37515369865225
+        - id: 37515361476608
+        - id: 37515365670913
+        - id: 37515369865219

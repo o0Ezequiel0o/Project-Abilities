@@ -11,10 +11,9 @@ namespace Zeke.Abilities
     {
         [field: Header("Display")]
         [field: SerializeField] public Sprite Icon { get; private set; }
-        [field: SerializeField] public string Name { get; private set; }
 
-        [field: SerializeField, TextArea(6, 6)] public string Description { get; private set; }
-        [field: SerializeField] public LocalizedString LocalizedDescription { get; private set; }
+        [SerializeField] private LocalizedString abilityName;
+        [SerializeField] private LocalizedString description;
 
         [field: Header("Toggling")]
         [field: SerializeField] public bool CanManuallyDeactivate { get; private set; }
@@ -32,6 +31,8 @@ namespace Zeke.Abilities
             new RechargeData(),
             new BaseCastCooldownData()
         };
+
+        public string Name => abilityName.GetLocalizedString();
 
         public IReadOnlyList<AbilityModuleData> Modules => modules;
 
@@ -52,7 +53,7 @@ namespace Zeke.Abilities
 
             if (modules == null || modules.Count == 0)
             {
-                return LocalizedDescription.GetLocalizedString();
+                return description.GetLocalizedString(tokens);
             }
 
             Dictionary<string, int> keyCounts = new Dictionary<string, int>();
@@ -68,7 +69,7 @@ namespace Zeke.Abilities
                 tokens[prefix] = moduleTokens;
             }
 
-            return LocalizedDescription.GetLocalizedString(tokens);
+            return description.GetLocalizedString(tokens);
         }
 
         public string GetModuleTokenPrefix(AbilityModuleData module, Dictionary<string, int> keyCounts)

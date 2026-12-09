@@ -31,14 +31,11 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            tokens["damage"] = damage.Value;
-            tokens["damagePerLevel"] = damage.Increase;
-            tokens["maxRange"] = maxRange.Value;
-            tokens["maxRangePerLevel"] = maxRange.Increase;
+            tokens["damage"] = damage;
+            tokens["maxRange"] = maxRange;
             tokens["radius"] = Radius;
             tokens["pierce"] = Pierce;
-            tokens["damageCooldown"] = damageCooldown.Value;
-            tokens["damageCooldownPerLevel"] = damageCooldown.Increase;
+            tokens["damageCooldown"] = damageCooldown;
             tokens["armorPenetration"] = ArmorPenetration;
             tokens["procCoefficient"] = ProcCoefficient;
         }

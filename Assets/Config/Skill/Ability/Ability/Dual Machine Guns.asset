@@ -10,12 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c39e8d7ccab74429de160368d5d87d, type: 3}
-  m_Name: Dual Mech Guns
+  m_Name: Dual Machine Guns
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Dual Mech Guns
-  <Description>k__BackingField: 
-  <AbilityType>k__BackingField: 0
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768140
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768141
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 1
   cooldownTime:
@@ -41,7 +56,6 @@ MonoBehaviour:
   - rid: 9133315464761704467
   - rid: 9133315464761704471
   - rid: 9133315464761704474
-  <IndicatorData>k__BackingField: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -77,8 +91,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704473
         speed:
           baseValue: 15
           increase: 0
@@ -91,6 +103,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704473
     - rid: 9133315464761704473
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -118,8 +132,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704478
         speed:
           baseValue: 15
           increase: 0
@@ -132,6 +144,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704478
     - rid: 9133315464761704478
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:

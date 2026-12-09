@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Titan Slam
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Titan Slam
-  <Description>k__BackingField: 
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768130
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768131
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -45,16 +61,12 @@ MonoBehaviour:
     - rid: 9133315662046560344
       type: {class: RechargeData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
-        name: 
-        key: 
         <UpdateMode>k__BackingField: 0
         type:
           rid: 9133315662046560346
     - rid: 9133315662046560345
       type: {class: BaseCastCooldownData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
-        name: 
-        key: 
         cooldown:
           baseValue: 0.05
           increase: 0
@@ -67,8 +79,6 @@ MonoBehaviour:
     - rid: 9133315662046560353
       type: {class: TitanAreaDamageData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:
-        name: 
-        key: 
         radius:
           baseValue: 2
           increase: 0

@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Task Eliminate
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: 'Task: Eliminate'
-  <Description>k__BackingField: Fire 4 homing missiles, each one deals 30 <style="Level Modifier">(+7 per level)</style> <style="damage">damage</style>.
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272275
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272276
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -77,8 +93,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704610
         speed:
           baseValue: 5
           increase: 0
@@ -91,6 +105,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704610
     - rid: 9133315464761704610
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -118,8 +134,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704622
         speed:
           baseValue: 5
           increase: 0
@@ -132,6 +146,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704622
     - rid: 9133315464761704622
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -159,8 +175,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704634
         speed:
           baseValue: 5
           increase: 0
@@ -173,6 +187,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704634
     - rid: 9133315464761704634
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -200,8 +216,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704639
         speed:
           baseValue: 5
           increase: 0
@@ -214,6 +228,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704639
     - rid: 9133315464761704639
       type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:

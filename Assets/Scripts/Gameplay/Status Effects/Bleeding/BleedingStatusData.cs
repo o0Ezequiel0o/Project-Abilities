@@ -18,6 +18,20 @@ namespace Zeke.StatusEffects
 
         [field: SerializeField] public ParticleController StainParticles { get; private set; }
 
+        public override string Description
+        {
+            get
+            {
+                return description.GetLocalizedString(new
+                {
+                    ticks = Ticks,
+                    tickTime = TickTime,
+                    maxHealthRatio = MaxHealthRatio,
+                    maxDamage = MaxDamage,
+                });
+            }
+        }
+
         public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
         {
             return new BleedingStatus(statusEffectHandler, receiver, source, this);

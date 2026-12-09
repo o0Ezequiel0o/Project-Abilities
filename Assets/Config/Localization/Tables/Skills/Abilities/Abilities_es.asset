@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: es
   m_SharedData: {fileID: 11400000, guid: 470b2e2d42e0d3e45971b7d78e208503, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 5010030489938165764
   m_TableData:
   - m_Id: 574465204224
     m_Localized: Primaria
@@ -41,7 +42,234 @@ MonoBehaviour:
   - m_Id: 661183875735552
     m_Localized: "Mejora la pasiva <style=\"Passive\"><link=\"Orb Mastery\">Maestr\xEDa de Orbe</link></style> 1 nivel."
     m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710610971746304
+    m_Localized: Retirada Tactica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272256
+    m_Localized: "Salta hacia atr\xE1s y obt\xE9n {reload.chargesAmount} <style=\"Charges\">carga</style> de tu habilidad: {reload.abilityType}."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272257
+    m_Localized: Estocada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272258
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> en una linea delante tuyo."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272259
+    m_Localized: Orbe Masiva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272260
+    m_Localized: "Dispara una orbe gigante que genera orbes peque\xF1as teledirigidas. La orbe enorme atraviesa a los enemigos, infligiendo {FireProjectile.giantOrb.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.giantOrb.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>. Las orbes peque\xF1as infligen {FireProjectile.giantOrb.smallOrbDamage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.giantOrb.smallOrbDamage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272262
+    m_Localized: "Despliega una torreta que hereda tus <style=\"Item\">items</style> y nivel, transfiri\xE9ndote toda la <style=\"Experience\">experiencia</style> y el oro que consiga. Solo pueden estar activas {summon.maxSummons.Value} a la vez; desplegar otra reemplaza a la m\xE1s antigua."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272265
+    m_Localized: Recarga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272266
+    m_Localized: 'Recarga tu habilidad: {reload.abilityType} hasta {reload.chargesAmount} <style="Charges">charges</style> despues que termine la duracion pero no se puede utilizar mientras esta habilidad esta activa.'
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272267
+    m_Localized: Corte de Plasma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272268
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> en un area ancha en frente. Aplica <style=\"Burning\">quemadura</style>, {charges} <style=\"Max Charges\">cargas maxima</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272269
+    m_Localized: Disparo Perforante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272270
+    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.piercingProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} por nivell)</style> de <style=\"Damage\">da\xF1o</style>, tiene {FireProjectile.piercingProjectile.procCoefficient} <style=\"Proc Coefficient\">coeficiente de proc</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style=\"Armor Penetration\">penetracion de armadura</style> y puede <style=\"Pierce\">perforar</style> hasta {FireProjectile.piercingProjectile.pierce.Value} objetivo/s <style=\"Level Modifier\">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} por nivel)</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272271
+    m_Localized: 'Proceso: Sobrecarga'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272272
+    m_Localized: "Recibe <style=\"Damage\">da\xF1o</style> hasta un m\xE1ximo de {overclock.shieldUsageRatio.Value:0.##%} de tu <style=\"Max Shield\">escudo m\xE1ximo</style> cada segundo y aumenta la <style=\"Recharge Speed\">velocidad de recarga</style> de tu habilidad: secundaria en {overclock.baseRechargeRatioBoost.Value:0.##%} <style=\"Level Modifier\">({overclock.baseRechargeRatioBoost.Increase:+0.##%;-0.##%;0%} por nivel)</style> + {overclock.rechargeRatioPerShield:0.##%} por cada punto de <style=\"Shield\">escudo</style> consumido. Tras estar activa por m\xE1s de {overclock.rampUpStartSecond:0.##} segundo/s, el consumo aumentar\xE1 gradualmente en {overclock.usageRampUpRatio:0.##%} cada {overclock.tickDuration:0.##} segundo/s."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272273
+    m_Localized: Anillo de Orbes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272274
+    m_Localized: "Genera {projectileSpinner.amount.Value} <style=\"Level Modifier\">({projectileSpinner.amount.Increase:+0;-0;0} por nivel)</style> orbes que giran a tu alrededor durante {duration.Value:0.##} segundos e infligen {projectileSpinner.damage.Value:0.##} <style=\"Level Modifier\">({projectileSpinner.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>. Subir de nivel tambi\xE9n aumenta la velocidad de giro."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272275
+    m_Localized: 'Proceso: Eliminar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272276
+    m_Localized: "Dispara 4 misiles teledirigidos, cada uno inflige {castOffset.FireProjectile.basicProjectile.damage.Value:0.##} <style=\"Level Modifier\">({castOffset.FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272277
+    m_Localized: Desgarrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272278
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> <style=\"Damage\">damage</style> de da\xF1o en un area en frente tuyo."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611026272279
+    m_Localized: Desgarrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049472
+    m_Localized: "Inflige {basicAttack.damage.Value:0.##} <style=\"Level Modifier\">({basicAttack.damage.Increase:+0.##;-0.##;0} por nivel)</style> <style=\"Damage\">damage</style> de da\xF1o en un area grande al frente."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611043049473
+    m_Localized: Mutilar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049475
+    m_Localized: Ametralladora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049476
+    m_Localized: "Dispara rapidamente balas hasta que se te acaben las <style=\"Charges\">cargas</style>, cada bala inflige {FireProjectile.basicProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611043049477
+    m_Localized: 'Proceso: Desintegrar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049478
+    m_Localized: "Dispara un l\xE1ser que inflige {fireBasicLaser.damage.Value:0.##} <style=\"Level Modifier\">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> cada {fireBasicLaser.damageCooldown:0.##} segundo/s con <style=\"Pierce\">perforaci\xF3n</style> infinita y {fireBasicLaser.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style>, pero reduce tu <style=\"Aim Speed\">velocidad de apuntado</style> en {editMultiplierStatValue.rotationSpeed.amount:0.##%}."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611043049479
+    m_Localized: Laser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049480
+    m_Localized: "Dispara un l\xE1ser que inflige {fireBasicLaser.damage.Value:0.##} <style=\"Level Modifier\">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style> cada {fireBasicLaser.damageCooldown:0.##} segundo/s con <style=\"Pierce\">perforaci\xF3n</style> infinita y {fireBasicLaser.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style>, pero reduce tu <style=\"Aim Speed\">velocidad de apuntado</style> al {editMultiplierStatValue.rotationSpeed.amount.Value:0.##%}."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611043049481
+    m_Localized: Orbes Teledirigidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049482
+    m_Localized: Spawn {spawnHomingOrbs.amount.Value} <style="Level Modifier">({spawnHomingOrbs.amount.Increase:+0;-0;0} per level)</style> orbs around you that deal {spawnHomingOrbs.damage.Value:0.##} <style="Level Modifier">({spawnHomingOrbs.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> and home onto the closest enemy to their relative direction. Leveling it up also decreases the fire cooldown between orbs.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611043049483
+    m_Localized: Disparo de Flanqueo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049484
+    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.piercingProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, tiene un <style=\"Proc Coefficient\">coeficiente de proc</style> de {FireProjectile.piercingProjectile.procCoefficient}, un {FireProjectile.piercingProjectile.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style> y <style=\"Pierce\">perfora</style> a todos los objetivos, pero el <style=\"Damage\">da\xF1o</style> se reduce a la mitad por cada objetivo <style=\"Pierce\">atravesado</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 710611043049485
+    m_Localized: 'Proceso: EMP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049486
+    m_Localized: "Dispara 12 proyectiles, cada uno inflige {castOffset.FireProjectile.lightingBolt.damage.Value:0.##} <style=\"Level Modifier\">({castOffset.FireProjectile.lightingBolt.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, se propaga a los {castOffset.FireProjectile.lightingBolt.spreadTargets.Value} objetivos m\xE1s cercanos y aplica <style=\"Shock\">electrocuci\xF3n</style> a los enemigos en un radio de {castOffset.FireProjectile.maxRange.Value:0.##} m alrededor de tu personaje."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165764
+  - m_Id: 714247982768128
+    m_Localized: Disparo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768130
+    m_Localized: Titan Slam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768132
+    m_Localized: "Pisot\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768134
+    m_Localized: "Descenso F\xE9rreo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768136
+    m_Localized: Aplastar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768138
+    m_Localized: Disparo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768140
+    m_Localized: Doble Ametralladoras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768142
+    m_Localized: Destruir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715704882651136
+    m_Localized: Disparo Perforante+
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272261
+    m_Localized: Desplegar Torreta
+    m_Metadata:
       m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5010030489938165764
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 661183875735552
+        - id: 710611026272256
+        - id: 710611026272258
+        - id: 710611026272260
+        - id: 710611026272262
+        - id: 710611026272266
+        - id: 710611026272268
+        - id: 710611026272270
+        - id: 710611026272272
+        - id: 710611026272274
+        - id: 710611026272276
+        - id: 710611026272278
+        - id: 710611043049472
+        - id: 710611043049476
+        - id: 710611043049478
+        - id: 710611043049480
+        - id: 710611043049482
+        - id: 710611043049484
+        - id: 710611043049486

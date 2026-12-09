@@ -20,17 +20,17 @@ MonoBehaviour:
     - rid: 5010030437604786435
   m_TableData:
   - m_Id: 1597338509312
-    m_Localized: <style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by {flatMultDamage.Value:0.##%} flat <style="Level Modifier">({flatMultDamage.Increase:+0.##%;-0.##%;0%} flat per stack)</style> up to {maxStacks.Value} <style="Level Modifier">({maxStacks.Increase:+0;-0;0} per stack)</style> stacks.
+    m_Localized: <style="Hit">Hits</style> against the same enemy increases <style="Damage">damage</style> against it by {flatMultDamage.Value:0.##%} flat <style="Level Modifier">({flatMultDamage.Increase:+0.##%;-0.##%;0%} flat per stack)</style> up to {maxStacks.Value} <style="Level Modifier">({maxStacks.Increase:+0;-0;0} per stack)</style> {maxStacks.Value:plural:stack|stacks}.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 41809930313728
-    m_Localized: <style="Healing">Heal</style> {healing.Value} <style="Level Modifier">({healing.Increase:+0.##;-0.##;0} per stack)</style> <style="Health">health</style> every {cooldown} second/s and gain {healReceivedExtraMultPerStack.Value:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStack.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Healing Received">healing received</style> for every {missingHealthRatioPerStack:0.##%} missing <style="Health">health</style>.
+    m_Localized: <style="Healing">Heal</style> {healing.Value} <style="Level Modifier">({healing.Increase:+0.##;-0.##;0} per stack)</style> <style="Health">health</style> every {cooldown} {cooldown:plural:second|seconds} and gain {healReceivedExtraMultPerStack.Value:0.##%} <style="Level Modifier">({healReceivedExtraMultPerStack.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Healing Received">healing received</style> for every {missingHealthRatioForStack:0.##%} missing <style="Health">health</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 41809930313729
-    m_Localized: Leveling up upgrades a random skill {levels.Value} <style="Level Modifier">({levels.Increase:+0;-0;0} per stack)</style> levels.
+    m_Localized: Leveling up upgrades a random skill {levels.Value} <style="Level Modifier">({levels.Increase:+0;-0;0} per stack)</style> {levels.Value:plural:level|levels}.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 80849639530496
-    m_Localized: Every {cooldown.Value} <style="Level Modifier">(x{cooldown.Increase} ^ stack)</style> seconds <style="Damage Received">damage received</style> is reduced by {damageReductionRatio:0.##%} once.
+    m_Localized: Every {cooldown.Value} <style="Level Modifier">(x{cooldown.Increase} ^ stack)</style> {cooldown.Value:plural:second|seconds} <style="Damage Received">damage received</style> is reduced by {damageReductionRatio:0.##%} once.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 126580127653888
-    m_Localized: Every {cooldown} seconds, after you use your {abilityType} skill, spawn a bomb that deals {damage.Value} <style="Level Modifier">({damage.Increase:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style>.
+    m_Localized: Every {cooldown} {cooldown:plural:second|seconds}, after you use your {abilityType} skill, spawn a bomb that deals {damage.Value} <style="Level Modifier">({damage.Increase:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -96,7 +96,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372480
-    m_Localized: Receive {experienceMultiplier.Value:0.##%} <style="Level Modifier">({experienceMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Experience">experience</style> and {extraMultPerTome:+0.##%;-0.##%;0%} for every tome.
+    m_Localized: Receive {experienceMultiplier.Value:0.##%} <style="Level Modifier">({experienceMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Experience">experience</style> and {extraMultPerTome.Increase:+0.##%;-0.##%;0%} for every tome.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -123,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372486
-    m_Localized: <style="Hit">Hits</style> have a {procChance}% chance to spread to the closest {maxTargets.Value} <style="Level Modifier">({maxTargets.Increase:+0;-0;0} per stack)</style> enemies in a {radius.Value} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} per stack)</style> meters radius.
+    m_Localized: <style="Hit">Hits</style> have a {procChance}% chance to spread to the closest {maxTargets.Value} <style="Level Modifier">({maxTargets.Increase:+0;-0;0} per stack)</style> {maxTargets.Value:plural:enemy|enemies} in a {radius.Value} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} per stack)</style> meter radius.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -159,7 +159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372494
-    m_Localized: Regenerate {shieldRegen.Value} <style="Level Modifier">({shieldRegen.Increase:+0.##;-0.##;0} per stack)</style> <style="Shield">shield</style> every {shieldRegenInterval} second/s and if your <style="Shield">shield</style> is full, you gain {healthRegen.Value} <style="Level Modifier">({healthRegen.Increase:+0.##;-0.##;0} per stack)</style> <style="Health Regen">health regen</style> (scales with <style="Max Health">max health</style> / <style="Max Shield">max shield</style> ratio).
+    m_Localized: Regenerate {shieldRegen.Value} <style="Level Modifier">({shieldRegen.Increase:+0.##;-0.##;0} per stack)</style> <style="Shield">shield</style> every {shieldRegenInterval} {shieldRegenInterval:plural:second|seconds} and if your <style="Shield">shield</style> is full, you gain {healthRegen.Value} <style="Level Modifier">({healthRegen.Increase:+0.##;-0.##;0} per stack)</style> <style="Health Regen">health regen</style> (scales with <style="Max Health">max health</style> / <style="Max Shield">max shield</style> ratio).
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -186,7 +186,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372500
-    m_Localized: Using an ability <style="Value Cap">(minimum {minCooldownRequired:0.##} second/s base cooldown)</style> has a {procChance.Value}% of chance to spawn a spores cloud that scales in <style="Damage">damage</style>, radius and ticks with the ability base cooldown time.
+    m_Localized: Using an ability <style="Value Cap">(minimum {minCooldownRequired:0.##} {minCooldownRequired:plural:second|seconds} base cooldown)</style> has a {procChance.Value}% of chance to spawn a spores cloud that scales in <style="Damage">damage</style>, radius and ticks with the ability base cooldown time.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -204,7 +204,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372504
-    m_Localized: Every {cooldown} second/s gain {armor.Value} <style="Level Modifier">({armor.Increase:+0.##;-0.##;0} per stack)</style> <style="Armor">armor</style> until taking <style="Damage">damage</style>.
+    m_Localized: Every {cooldown} {cooldown:plural:second|seconds} gain {armor.Value} <style="Level Modifier">({armor.Increase:+0.##;-0.##;0} per stack)</style> <style="Armor">armor</style> until taking <style="Damage">damage</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -267,7 +267,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372518
-    m_Localized: Every {duration} seconds a random enemy is marked, the marked target takes {damageMultiplier.Value:0.##%} <style="Level Modifier">({damageMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style>.
+    m_Localized: Every {duration} {duration:plural:second|seconds} a random enemy is marked, the marked target takes {damageMultiplier.Value:0.##%} <style="Level Modifier">({damageMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -330,7 +330,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358436332855298
-    m_Localized: Kills light enemies {radius.Value} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} per stack)</style> meters around it on fire.
+    m_Localized: Kills light enemies {radius.Value} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} per stack)</style> {radius.Value:plural:meter|meters} around it on fire.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358436332855300
-    m_Localized: Every {distanceRequired} meters walked a orb spawns that deals {orbDamage.Value} <style="Level Modifier">({orbDamage.Increase:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style> and homes onto the closest enemy.
+    m_Localized: Every {distanceRequired} {distanceRequired:plural:meter|meters} walked a orb spawns that deals {orbDamage.Value} <style="Level Modifier">({orbDamage.Increase:+0.##;-0.##;0} per stack)</style> <style="Damage">damage</style> and homes onto the closest enemy.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -366,7 +366,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358436332855306
-    m_Localized: Deal {damageMultiplier.Value:0.##%} <style="Level Modifier">({damageMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style> to enemies closer than {minDistance} meters.
+    m_Localized: Deal {damageMultiplier.Value:0.##%} <style="Level Modifier">({damageMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style> to enemies closer than {minDistance} {minDistance:plural:meter|meters}.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -402,7 +402,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 358436332855314
-    m_Localized: Kills increase your <style="Max Health">max health</style> by {extraHealth.Value:0.##} <style="Level Modifier">({extraHealth.Increase:+0.##;-0.##;0} per stack)</style> up to {maxStacks.Value} <style="Level Modifier">({maxStacks.Increase:+0;-0;0} per stack)</style> times.
+    m_Localized: Kills increase your <style="Max Health">max health</style> by {extraHealth.Value:0.##} <style="Level Modifier">({extraHealth.Increase:+0.##;-0.##;0} per stack)</style> up to {maxStacks.Value} <style="Level Modifier">({maxStacks.Increase:+0;-0;0} per stack)</style> {maxStacks.Value:plural:time|times}.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -420,7 +420,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 438172295847939
-    m_Localized: Every {distanceRequired} meters walked <style="Healing">heal</style> {healing.Value:0.##} <style="Level Modifier">({healing.Increase:+0.##;-0.##;0} per stack)</style> <style="Health">health</style>.
+    m_Localized: Every {distanceRequired} {distanceRequired:plural:meter|meters} walked <style="Healing">heal</style> {healing.Value:0.##} <style="Level Modifier">({healing.Increase:+0.##;-0.##;0} per stack)</style> <style="Health">health</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -483,7 +483,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833921
-    m_Localized: Increase <style="Health Regen">health regen</style> by {extraHealthRegen.Value:0.##} <style="Level Modifier">({extraHealthRegen.Increase:+0.##;-0.##;0} per stack)</style> and taking <style="Damage">damage</style> applies {stacks.Value} <style="Level Modifier">({stacks.Increase:+0;-0;0} per stack)</style> weaker bleeding to the enemy.
+    m_Localized: Increase <style="Health Regen">health regen</style> by {extraHealthRegen.Value:0.##} <style="Level Modifier">({extraHealthRegen.Increase:+0.##;-0.##;0} per stack)</style> and taking <style="Damage">damage</style> applies {stacks.Value} <style="Level Modifier">({stacks.Increase:+0;-0;0} per stack)</style> <style="Minor Bleeding">minor bleeding</style> to the enemy.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -501,7 +501,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833925
-    m_Localized: Increase <style="Shield">shield</style> by {extraShield.Value:0.##} <style="Level Modifier">({extraShield.Increase:+0.##;-0.##;0} per stack)</style> and every {explosionCooldown.Value:0.##} <style="Level Modifier">(x{explosionCooldown.Increase:0.##} ^ stack)</style> seconds when <style="Shield">shield</style> breaks knock enemies in a {explosionRadius} meter radius away.
+    m_Localized: Increase <style="Shield">shield</style> by {extraShield.Value:0.##} <style="Level Modifier">({extraShield.Increase:+0.##;-0.##;0} per stack)</style> and every {explosionCooldown.Value:0.##} <style="Level Modifier">(x{explosionCooldown.Increase:0.##} ^ stack)</style> {explosionCooldown.Value:plural:second|seconds} when <style="Shield">shield</style> breaks knock enemies in a {explosionRadius} meter radius away.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
@@ -519,7 +519,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 478094922833929
-    m_Localized: '<style="Damage">Damage</style> taken in the last {storeTime:0.##} second/s is stored (paused when not taking damage). After not taking <style="Damage">damage</style> for {triggerTimeRequired:0.##} second/s <style="Healing">heal</style> {healTicks} times every {healTickTime:0.##} second/s {damageHealRatio.Value:0.##%} <style="Level Modifier">({damageHealRatio.Increase:+0.##%;-0.##%;0%} per stack)</style> of the stored damage '
+    m_Localized: '<style="Damage">Damage</style> taken in the last {storeTime:0.##} {storeTime:plural:second|seconds} is stored (paused when not taking damage). After not taking <style="Damage">damage</style> for {triggerTimeRequired:0.##} {triggerTimeRequired:plural:second|seconds} <style="Healing">heal</style> {healTicks} {healTicks:plural:time|times} every {healTickTime:0.##} {healTickTime:plural:second|seconds} {damageHealRatio.Value:0.##%} <style="Level Modifier">({damageHealRatio.Increase:+0.##%;-0.##%;0%} per stack)</style> of the stored damage '
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435

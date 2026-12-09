@@ -15,345 +15,498 @@ MonoBehaviour:
   database:
   - key: Armor
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856108625920
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166014
   - key: Health
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820232
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166024
   - key: Shield
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820244
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166042
   - key: Health Regen
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820233
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166025
   - key: Shield Regen
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820245
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166043
   - key: Luck
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820236
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166029
   - key: Hit
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820234
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166026
   - key: Extra Damage
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820229
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166021
   - key: Base Damage
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820224
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166016
   - key: Damage
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820226
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166018
   - key: Overflow Damage
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820241
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166034
   - key: Experience
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820228
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166020
   - key: Ability Cooldown
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856041517056
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166011
   - key: Recharge Speed
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820243
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166041
   - key: Pierce
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 188543293677568
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166035
   - key: Armor Penetration
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856108625921
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166015
   - key: Aim Speed
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856104431616
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166013
   - key: Proc Coefficient
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820242
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166040
   - key: Charges
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820225
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166017
   - key: Max Health
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820238
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166031
   - key: Move Speed
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820240
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166033
   - key: Damage Received
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820227
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166019
   - key: Max Charges
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820237
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166030
   - key: Max Shield
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820239
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166032
   - key: Healing
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820230
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166022
   - key: Healing Received
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820231
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166023
   - key: Knockback
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 183856112820235
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166028
   - key: Piercing Shot+
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: 
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166037
   - key: Shock
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: 
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166063
   - key: Orb Mastery
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: 
-        m_TableEntryReference:
-          m_KeyId: 0
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: -2
   - key: Item
     value:
-      description:
-        m_TableReference:
-          m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
-        m_TableEntryReference:
-          m_KeyId: 302892972728320
-          m_Key: 
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
+      provider:
+        rid: 5010030489938166027
+  - key: Bleeding
+    value:
+      provider:
+        rid: 5010030489938166064
+  - key: Burning
+    value:
+      provider:
+        rid: 5010030489938166065
+  - key: Minor Bleeding
+    value:
+      provider:
+        rid: 5010030489938166066
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5010030489938166011
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856041517056
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166013
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856104431616
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166014
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856108625920
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166015
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856108625921
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166016
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820224
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166017
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820225
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166018
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820226
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166019
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820227
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166020
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820228
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166021
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820229
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166022
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820230
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166023
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820231
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166024
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820232
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166025
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820233
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166026
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820234
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166027
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 302892972728320
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166028
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820235
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166029
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820236
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166030
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820237
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166031
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820238
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166032
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820239
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166033
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820240
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166034
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820241
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166035
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 188543293677568
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166037
+      type: {class: AbilityDataTooltip, ns: Zeke.Abilities.Tooltips, asm: Zeke.Core}
+      data:
+        abilityData: {fileID: 11400000, guid: 2fe9894b815fa6143ba0857579b7dde6, type: 2}
+    - rid: 5010030489938166040
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820242
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166041
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820243
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166042
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820244
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166043
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 183856112820245
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []
+    - rid: 5010030489938166063
+      type: {class: StatusEffectTooltip, ns: Zeke.StatusEffects.Tooltips, asm: Zeke.Core}
+      data:
+        statusEffect: {fileID: 11400000, guid: 44400239ab6fab64ab890830b71f0aa4, type: 2}
+    - rid: 5010030489938166064
+      type: {class: StatusEffectTooltip, ns: Zeke.StatusEffects.Tooltips, asm: Zeke.Core}
+      data:
+        statusEffect: {fileID: 11400000, guid: 6a23c38cf1531774184c1ad484ce7c57, type: 2}
+    - rid: 5010030489938166065
+      type: {class: StatusEffectTooltip, ns: Zeke.StatusEffects.Tooltips, asm: Zeke.Core}
+      data:
+        statusEffect: {fileID: 11400000, guid: 0195ac4fba5f4d748a37f9b91d367d23, type: 2}
+    - rid: 5010030489938166066
+      type: {class: StatusEffectTooltip, ns: Zeke.StatusEffects.Tooltips, asm: Zeke.Core}
+      data:
+        statusEffect: {fileID: 11400000, guid: 67c94c0163d9a9c45bf33481a2de7bd4, type: 2}

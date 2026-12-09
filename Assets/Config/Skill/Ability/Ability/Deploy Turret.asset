@@ -13,13 +13,20 @@ MonoBehaviour:
   m_Name: Deploy Turret
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Deploy Turret
-  <Description>k__BackingField: Deply a turret that inherits your items and level and gives all their experience and gold earned to the owner. There can be only 3 alive at the same time, trying to spawn a new one will despawn the oldest.
-  <LocalizedDescription>k__BackingField:
+  abilityName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 710611026272261
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272262
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

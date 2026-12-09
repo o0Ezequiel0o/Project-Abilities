@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Task EMP
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: 'Task: EMP'
-  <Description>k__BackingField: 'Fire 12 projectiles, each one dealing 5 <style="Level Modifier">(+1 per level)</style> <style="Damage">damage</style> that spread to the closest 3 targets and <style="Shock>shock</style> to enemies in a 5m radius around your character. '
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611043049485
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611043049486
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -86,8 +102,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194122
         speed:
           baseValue: 20
           increase: 0
@@ -100,6 +114,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194122
     - rid: 5546513062035194122
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -133,8 +149,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194127
         speed:
           baseValue: 20
           increase: 0
@@ -147,6 +161,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194127
     - rid: 5546513062035194127
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -180,8 +196,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194134
         speed:
           baseValue: 20
           increase: 0
@@ -194,6 +208,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194134
     - rid: 5546513062035194134
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -227,8 +243,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194141
         speed:
           baseValue: 20
           increase: 0
@@ -241,6 +255,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194141
     - rid: 5546513062035194141
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -274,8 +290,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194146
         speed:
           baseValue: 20
           increase: 0
@@ -288,6 +302,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194146
     - rid: 5546513062035194146
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -321,8 +337,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194151
         speed:
           baseValue: 20
           increase: 0
@@ -335,6 +349,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194151
     - rid: 5546513062035194151
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -368,8 +384,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194156
         speed:
           baseValue: 20
           increase: 0
@@ -382,6 +396,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194156
     - rid: 5546513062035194156
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -415,8 +431,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194163
         speed:
           baseValue: 20
           increase: 0
@@ -429,6 +443,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194163
     - rid: 5546513062035194163
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -462,8 +478,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194168
         speed:
           baseValue: 20
           increase: 0
@@ -476,6 +490,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194168
     - rid: 5546513062035194168
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -509,8 +525,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194173
         speed:
           baseValue: 20
           increase: 0
@@ -523,6 +537,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194173
     - rid: 5546513062035194173
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -556,8 +572,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194180
         speed:
           baseValue: 20
           increase: 0
@@ -570,6 +584,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194180
     - rid: 5546513062035194180
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:
@@ -603,8 +619,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 5546513062035194190
         speed:
           baseValue: 20
           increase: 0
@@ -617,6 +631,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 5546513062035194190
     - rid: 5546513062035194190
       type: {class: FireLightingBoltData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:

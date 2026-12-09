@@ -13,9 +13,24 @@ MonoBehaviour:
   m_Name: Smash
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Smash
-  <Description>k__BackingField: 
-  <AbilityType>k__BackingField: 0
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768136
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 714247982768137
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -40,7 +55,6 @@ MonoBehaviour:
   - rid: 9133315464761704678
   - rid: 9133315464761704680
   - rid: 9133315464761704681
-  <IndicatorData>k__BackingField: {fileID: 11400000, guid: f274165d68f806d4a8765c853fb3fae5, type: 2}
   references:
     version: 2
     RefIds:
@@ -81,3 +95,5 @@ MonoBehaviour:
         <HitLayers>k__BackingField:
           serializedVersion: 2
           m_Bits: 256
+        <ArmorPenetration>k__BackingField: 0
+        <ProcCoefficient>k__BackingField: 1

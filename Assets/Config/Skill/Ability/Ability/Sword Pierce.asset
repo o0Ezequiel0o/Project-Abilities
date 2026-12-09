@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Sword Pierce
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Sword Pierce
-  <Description>k__BackingField: Deal 15 <style="Level Modifier">(+5 per level)</style> <style="Damage">damage</style> in an line in front of you.
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272257
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272258
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -39,7 +55,6 @@ MonoBehaviour:
   - rid: 9133315464761704701
   - rid: 9133315464761704703
   - rid: 9133315464761704704
-  <IndicatorData>k__BackingField: {fileID: 11400000, guid: fc7ac9de9c5d36749a6fe1c041eed190, type: 2}
   references:
     version: 2
     RefIds:

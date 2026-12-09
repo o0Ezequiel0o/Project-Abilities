@@ -10,9 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72755ecb2ac718c4396c975715c09efc, type: 3}
-  m_Name: Weaker Bleeding
+  m_Name: Minor Bleeding
   m_EditorClassIdentifier: Assembly-CSharp::BleedingStatusData
   icon: {fileID: 21300000, guid: ef70b23796fac4e41837a54c32f25ed0, type: 3}
+  effectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865226
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865221
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   alwaysApply: 0
   isOverrideable: 0
   maxStacks: 2147483647

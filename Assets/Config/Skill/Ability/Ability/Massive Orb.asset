@@ -13,13 +13,20 @@ MonoBehaviour:
   m_Name: Massive Orb
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Massive Orb
-  <Description>k__BackingField: Fire a giant orb that spawns smaller homing orbs. The giant orb pierces through enemies and deals 100 <style="Level Modifier">(+10 per level)</style> <style="Damage">damage</style> and the smaller orbs deal 5 <style="Level Modifier">(+1 per level)</style> <style="Damage">damage</style>.
-  <LocalizedDescription>k__BackingField:
+  abilityName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 710611026272259
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272260
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

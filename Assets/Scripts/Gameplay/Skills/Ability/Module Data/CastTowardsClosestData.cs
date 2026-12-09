@@ -22,8 +22,7 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             tokens["offset"] = Offset;
-            tokens["targetRadius"] = targetRadius.Value;
-            tokens["targetRadiusPerLevel"] = targetRadius.Increase;
+            tokens["targetRadius"] = targetRadius;
 
             if (module == null) return;
 

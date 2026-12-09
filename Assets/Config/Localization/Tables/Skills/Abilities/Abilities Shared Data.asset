@@ -39,6 +39,226 @@ MonoBehaviour:
     m_Key: core.ability.unlimitedPower.description
     m_Metadata:
       m_Items: []
+  - m_Id: 710610971746304
+    m_Key: core.ability.tacticalRetreat.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272256
+    m_Key: core.ability.tacticalRetreat.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272257
+    m_Key: core.ability.swordPierce.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272258
+    m_Key: core.ability.swordPierce.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272259
+    m_Key: core.ability.massiveOrb.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272260
+    m_Key: core.ability.massiveOrb.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272261
+    m_Key: core.ability.deployTurret.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272262
+    m_Key: core.ability.deployTurret.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272265
+    m_Key: core.ability.reload.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272266
+    m_Key: core.ability.reload.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272267
+    m_Key: core.ability.plasmaSlash.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272268
+    m_Key: core.ability.plasmaSlash.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272269
+    m_Key: core.ability.piercingShot.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272270
+    m_Key: core.ability.piercingShot.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272271
+    m_Key: core.ability.taskOverclock.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272272
+    m_Key: core.ability.taskOverclock.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272273
+    m_Key: core.ability.orbRing.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272274
+    m_Key: core.ability.orbRing.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272275
+    m_Key: core.ability.taskEliminate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272276
+    m_Key: core.ability.taskEliminate.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272277
+    m_Key: core.ability.maul.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272278
+    m_Key: core.ability.maul.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272279
+    m_Key: core.ability.eliteMaul.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049472
+    m_Key: core.ability.eliteMaul.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049473
+    m_Key: core.ability.mutilate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049474
+    m_Key: core.ability.mutilate.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049475
+    m_Key: core.ability.machineGun.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049476
+    m_Key: core.ability.machineGun.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049477
+    m_Key: core.ability.taskDisintegrate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049478
+    m_Key: core.ability.taskDisintegrate.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049479
+    m_Key: core.ability.robotBossLaser.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049480
+    m_Key: core.ability.robotBossLaser.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049481
+    m_Key: core.ability.homingOrbs.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049482
+    m_Key: core.ability.homingOrbs.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049483
+    m_Key: core.ability.flankingShot.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049484
+    m_Key: core.ability.flankingShot.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049485
+    m_Key: core.ability.taskEMP.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049486
+    m_Key: core.ability.taskEMP.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768128
+    m_Key: core.ability.turretFire.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768129
+    m_Key: core.ability.turretFire.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768130
+    m_Key: core.ability.titanSlam.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768131
+    m_Key: core.ability.titanSlam.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768132
+    m_Key: core.ability.stomp.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768133
+    m_Key: core.ability.stomp.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768134
+    m_Key: core.ability.ironDescent.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768135
+    m_Key: core.ability.ironDescent.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768136
+    m_Key: core.ability.smash.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768137
+    m_Key: core.ability.smash.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768138
+    m_Key: core.ability.enemyFireSniper.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768139
+    m_Key: core.ability.enemyFireSniper.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768140
+    m_Key: core.ability.dualMachineGuns.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768141
+    m_Key: core.ability.dualMachineGuns.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768142
+    m_Key: core.ability.destroy.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768143
+    m_Key: core.ability.destroy.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715704882651136
+    m_Key: core.ability.piercingShotPlus.name
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

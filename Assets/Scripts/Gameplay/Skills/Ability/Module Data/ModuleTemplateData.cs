@@ -15,8 +15,7 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            tokens["value"] = value.Value;
-            tokens["valuePerLevel"] = value.Increase;
+            tokens["value"] = value;
         }
 
         public override AbilityModule CreateModule()

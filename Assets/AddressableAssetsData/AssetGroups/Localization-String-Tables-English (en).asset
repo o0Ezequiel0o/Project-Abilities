@@ -22,6 +22,13 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bbdd4b11856967d4c951b012533a742d
+    m_Address: Status Effect_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c97cef5dea7a7fa43b5b12c0b6a6836f
     m_Address: Items_en
     m_ReadOnly: 1

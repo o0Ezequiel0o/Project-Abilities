@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Flanking Shot
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Flanking Shot
-  <Description>k__BackingField: Fire a piercing bullet that deals 200 <style="Level Modifier">(+30 per level)</style> <style="Damage">damage</style>, has 3 <style="Proc Coefficient">proc coefficient</style>, 50% <style="Armor Penetration">armor penetration</style> and <style="Pierce">pierces</style> through all targets but for each target <style="Pierce">pierced</style> <style="Damage">damage</style> is reduced by half.
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611043049483
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611043049484
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -40,7 +56,6 @@ MonoBehaviour:
   - rid: 9133315464761704496
   - rid: 9133315464761704497
   - rid: 9133315464761704499
-  <IndicatorData>k__BackingField: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -69,8 +84,6 @@ MonoBehaviour:
         <Spread>k__BackingField:
           min: 0
           max: 0
-        projectile:
-          rid: 9133315464761704498
         speed:
           baseValue: 50
           increase: 0
@@ -83,6 +96,8 @@ MonoBehaviour:
           valueLimits:
             min: -Infinity
             max: Infinity
+        projectile:
+          rid: 9133315464761704498
     - rid: 9133315464761704498
       type: {class: FirePiercingProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
       data:

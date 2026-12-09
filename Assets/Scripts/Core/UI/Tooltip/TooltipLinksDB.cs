@@ -1,7 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-using UnityEngine.Localization;
+using UnityEngine.Localization.Tooltips;
 
 namespace Zeke.Tooltips
 {
@@ -11,11 +11,10 @@ namespace Zeke.Tooltips
         [SerializeField] private Dictionary<string, TooltipInfo> database = new Dictionary<string, TooltipInfo>();
 
         [Serializable]
-        public struct TooltipInfo
+        public class TooltipInfo
         {
-            [SerializeField] private LocalizedString description;
-
-            public readonly string Description => description.GetLocalizedString();
+            [SerializeReference, SerializeReferenceDropdown] private ITooltipProvider provider = new LocalizedStringTooltip();
+            public string Description => provider != null ? provider.BuildDescription() : string.Empty;
         }
 
         public bool TryGetValue(string key, out TooltipInfo toolTipInfo)
@@ -23,12 +22,6 @@ namespace Zeke.Tooltips
             return database.TryGetValue(key, out toolTipInfo);
         }
 
-        public TooltipInfo this[string index]
-        {
-            get
-            {
-                return database[index];
-            }
-        }
+        public TooltipInfo this[string index] => database[index];
     }
 }

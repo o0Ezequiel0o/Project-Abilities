@@ -13,9 +13,30 @@ MonoBehaviour:
   m_Name: Stun
   m_EditorClassIdentifier: Zeke.Gameplay::Zeke.StatusEffects.StunStatusEffectData
   icon: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
+  effectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865218
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865219
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   alwaysApply: 0
   isOverrideable: 1
   maxStacks: 1
   statusEffectType: 2
   baseEffectData: {fileID: 11400000}
   <Duration>k__BackingField: 3
+  references:
+    version: 2
+    RefIds: []

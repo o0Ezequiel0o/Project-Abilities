@@ -11,11 +11,16 @@ namespace Zeke.StatusEffects
     {
         private static readonly HashSet<string> BaseFields = new HashSet<string>
         {
-            "icon",
             "alwaysApply",
             "isOverrideable",
             "maxStacks",
             "statusEffectType"
+        };
+
+        private static readonly HashSet<string> TextFields = new HashSet<string>
+        {
+            "effectName",
+            "description"
         };
 
         public override VisualElement CreateInspectorGUI()
@@ -28,8 +33,18 @@ namespace Zeke.StatusEffects
             hierarchyHelpBox.style.marginBottom = 6;
             root.Add(hierarchyHelpBox);
 
+            VisualElement iconContainer = new VisualElement();
+            VisualElement textFieldsContainer = new VisualElement();
             VisualElement baseFieldsContainer = new VisualElement();
             VisualElement childFieldsContainer = new VisualElement();
+
+            void UpdateVisibility(SerializedProperty baseProp)
+            {
+                DisplayStyle rootDisplay = data.IsEffectDataRoot ? DisplayStyle.Flex : DisplayStyle.None;
+                iconContainer.style.display = rootDisplay;
+                baseFieldsContainer.style.display = rootDisplay;
+                ValidateHierarchy(baseProp);
+            }
 
             void ValidateHierarchy(SerializedProperty baseProp)
             {
@@ -66,7 +81,6 @@ namespace Zeke.StatusEffects
                         SerializedProperty nextBaseProp = currentSerialized.FindProperty("baseEffectData");
                         Object nextObj = nextBaseProp?.objectReferenceValue;
 
-                        // Stop walking if we hit a valid root (null or self-reference)
                         if (nextObj == null || nextObj == current)
                             break;
 
@@ -89,7 +103,6 @@ namespace Zeke.StatusEffects
                     }
                 }
 
-                // Valid inheritance: show info message
                 hierarchyHelpBox.messageType = HelpBoxMessageType.Info;
                 hierarchyHelpBox.text = $"Base fields are being overwritten by '{assignedObj.name}'.";
                 hierarchyHelpBox.style.display = DisplayStyle.Flex;
@@ -112,14 +125,17 @@ namespace Zeke.StatusEffects
                 baseDataField.RegisterValueChangeCallback(_ =>
                 {
                     serializedObject.Update();
-                    baseFieldsContainer.style.display = data.IsEffectDataRoot
-                        ? DisplayStyle.Flex
-                        : DisplayStyle.None;
-
-                    ValidateHierarchy(baseDataProp);
+                    UpdateVisibility(baseDataProp);
                 });
             }
 
+            // Inspector layout order:
+            // 1. Icon (hidden when inheriting)
+            // 2. Effect Name & Description (always visible, right under Icon / Display header)
+            // 3. Data fields: alwaysApply, isOverrideable, maxStacks, statusEffectType (hidden when inheriting)
+            // 4. Child Effect Data fields
+            root.Add(iconContainer);
+            root.Add(textFieldsContainer);
             root.Add(baseFieldsContainer);
 
             Label childHeader = new Label("Effect Data");
@@ -143,7 +159,15 @@ namespace Zeke.StatusEffects
 
                 PropertyField field = new PropertyField(iterator);
 
-                if (BaseFields.Contains(iterator.name))
+                if (iterator.name == "icon")
+                {
+                    iconContainer.Add(field);
+                }
+                else if (TextFields.Contains(iterator.name))
+                {
+                    textFieldsContainer.Add(field);
+                }
+                else if (BaseFields.Contains(iterator.name))
                 {
                     baseFieldsContainer.Add(field);
                 }
@@ -157,11 +181,7 @@ namespace Zeke.StatusEffects
                 ? DisplayStyle.Flex
                 : DisplayStyle.None;
 
-            baseFieldsContainer.style.display = data.IsEffectDataRoot
-                ? DisplayStyle.Flex
-                : DisplayStyle.None;
-
-            ValidateHierarchy(baseDataProp);
+            UpdateVisibility(baseDataProp);
 
             return root;
         }

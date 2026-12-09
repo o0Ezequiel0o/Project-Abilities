@@ -13,6 +13,24 @@ MonoBehaviour:
   m_Name: Slow
   m_EditorClassIdentifier: Zeke.Gameplay::Zeke.StatusEffects.SlowStatusData
   icon: {fileID: 0}
+  effectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 39809293443072
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865217
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   alwaysApply: 0
   isOverrideable: 0
   maxStacks: 1

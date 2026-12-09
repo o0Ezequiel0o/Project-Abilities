@@ -18,8 +18,7 @@ namespace Zeke.Abilities.Modules
         {
             base.PopulateTokens(tokens);
             //TODO: Status effect localized name.
-            tokens["stacks"] = stacks.Value;
-            tokens["stackPerLevel"] = stacks.Increase;
+            tokens["stacks"] = stacks;
         }
 
         public override AbilityModule CreateModule()

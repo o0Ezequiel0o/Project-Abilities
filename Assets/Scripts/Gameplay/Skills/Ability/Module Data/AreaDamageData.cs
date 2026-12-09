@@ -25,9 +25,7 @@ namespace Zeke.Abilities.Modules
         {
             base.PopulateTokens(tokens);
             tokens["radius"] = radius;
-            tokens["radiusPerLevel"] = radius.Increase;
             tokens["damage"] = damage;
-            tokens["damagePerLevel"] = damage.Increase;
             tokens["knockback"] = Knockback;
             tokens["armorPenetration"] = ArmorPenetration;
             tokens["procCoefficient"] = ProcCoefficient;

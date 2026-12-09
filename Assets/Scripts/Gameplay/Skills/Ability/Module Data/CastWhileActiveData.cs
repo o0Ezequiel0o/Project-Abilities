@@ -18,10 +18,8 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            tokens["inactiveLength"] = inactiveLength.Value;
-            tokens["inactiveLengthPerLevel"] = inactiveLength.Increase;
-            tokens["activeLength"] = activeLength.Value;
-            tokens["activeLengthPerLevel"] = activeLength.Increase;
+            tokens["inactiveLength"] = inactiveLength;
+            tokens["activeLength"] = activeLength;
 
             if (module == null) return;
 

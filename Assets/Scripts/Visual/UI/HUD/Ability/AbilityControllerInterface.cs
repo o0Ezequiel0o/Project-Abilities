@@ -145,7 +145,7 @@ namespace Zeke.Abilities.UI
         private void RefreshAbilityDescriptionMenu(IAbility ability)
         {
             descriptionWindow.TryGetElement<TextMeshProUGUI>("Name").SetText(ability.Data.Name);
-            descriptionWindow.TryGetElement<TextMeshProUGUI>("Description").SetText(ability.Data.Description);
+            descriptionWindow.TryGetElement<TextMeshProUGUI>("Description").SetText(ability.Data.BuildDescription());
             descriptionWindow.TryGetElement<TextMeshProUGUI>("Cooldown").SetText($"[CD: {ability.CooldownTime:0.##}]");
         }
 

@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 470b2e2d42e0d3e45971b7d78e208503, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 5010030489938165763
   m_TableData:
   - m_Id: 574465204224
     m_Localized: Primary
@@ -41,7 +42,234 @@ MonoBehaviour:
   - m_Id: 661183875735552
     m_Localized: Upgrade <style="Passive"><link="Orb Mastery">Orb Mastery</link></style> passive 1 level.
     m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710610971746304
+    m_Localized: Tactical Retreat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272256
+    m_Localized: Jump backwards and gain 1 {reload.abilityType} ability <style="Charges">charge</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272257
+    m_Localized: Sword Pierce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272258
+    m_Localized: Deal {basicAttack.damage.Value:0.##} <style="Level Modifier">({basicAttack.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> in an line in front of you.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272259
+    m_Localized: Massive Orb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272260
+    m_Localized: Fire a giant orb that spawns smaller homing orbs. The giant orb pierces through enemies and deals {FireProjectile.giantOrb.damage.Value:0.##} <style="Level Modifier">({FireProjectile.giantOrb.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>. The smaller orbs deal {FireProjectile.giantOrb.smallOrbDamage.Value:0.##} <style="Level Modifier">({FireProjectile.giantOrb.smallOrbDamage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272261
+    m_Localized: Deploy Turret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272262
+    m_Localized: Deploy a turret that inherits your <style="Item">items</style> and level, transferring all <style="Experience">experience</style> and gold it earns to you. Only {summon.maxSummons.Value} can be active at a time; deploying another replaces the oldest.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272265
+    m_Localized: Reload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272266
+    m_Localized: Reload your {reload.abilityType} ability up to {reload.chargesAmount} <style="Charges">charges</style> after the duration ends but it can't be used while this skill is active.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272267
+    m_Localized: Plasma Slash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272268
+    m_Localized: Deal {basicAttack.damage.Value:0.##} <style="Level Modifier">({basicAttack.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> in a wide area in front of you. Applies <style="Burning">burning</style>, {charges.Value} <style="Max Charges">max charges</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272269
+    m_Localized: Piercing Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272270
+    m_Localized: Fire a piercing bullet that deals {FireProjectile.piercingProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.piercingProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and can <style="Pierce">pierce</style> up to {FireProjectile.piercingProjectile.pierce.Value} target/s <style="Level Modifier">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} per level)</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272271
+    m_Localized: 'Task: Overclock'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272272
+    m_Localized: Take <style="Damage">damage</style> up to a maximum of {overclock.shieldUsageRatio.Value:0.##%} of your <style="Max Shield">max shield</style> every second and increase your secondary <style="Recharge Speed">recharge speed</style> by {overclock.baseRechargeRatioBoost.Value:0.##%} <style="Level Modifier">({overclock.baseRechargeRatioBoost.Increase:+0.##%;-0.##%;0%} per level)</style> + {overclock.rechargeRatioPerShield:0.##%} for every consumed <style="Shield">shield</style>. After being active for more than {overclock.rampUpStartSecond:0.##} second/s it will slowly ramp up the consumption by {overclock.usageRampUpRatio:0.##%} every {overclock.tickDuration:0.##} second/s.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272273
+    m_Localized: Orb Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272274
+    m_Localized: Spawn {projectileSpinner.amount.Value} <style="Level Modifier">({projectileSpinner.amount.Increase:+0;-0;0} per level)</style> orbs that spin around you for {duration.Value:0.##} seconds and deal {projectileSpinner.damage.Value:0.##} <style="Level Modifier">({projectileSpinner.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>. Leveling up also increases the spinning speed.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272275
+    m_Localized: 'Task: Eliminate'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272276
+    m_Localized: Fire 4 homing missiles, each one deals {castOffset.FireProjectile.basicProjectile.damage.Value:0.##} <style="Level Modifier">({castOffset.FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="damage">damage</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272277
+    m_Localized: Maul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611026272278
+    m_Localized: Deal {basicAttack.damage.Value:0.##} <style="Level Modifier">({basicAttack.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> in an area in front of you.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611026272279
+    m_Localized: Maul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049472
+    m_Localized: Deal {basicAttack.damage.Value:0.##} <style="Level Modifier">({basicAttack.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> in a big area in front.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611043049473
+    m_Localized: Mutilate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049475
+    m_Localized: Machine Gun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049476
+    m_Localized: Rapidly fire bullets until running out of <style="Charges">charges</style>, each bullet does {FireProjectile.basicProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611043049477
+    m_Localized: 'Task: Disintegrate'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049478
+    m_Localized: Fire a laser that deals {fireBasicLaser.damage.Value:0.##} <style="Level Modifier">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> every {fireBasicLaser.damageCooldown:0.##} second/s with infinite <style="Pierce">pierce</style> and {fireBasicLaser.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style>, but reduces your <style="Aim Speed">aiming speed</style> to {editMultiplierStatValue.rotationSpeed.amount:0.##%}.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611043049479
+    m_Localized: Laser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049480
+    m_Localized: Fire a huge laser that deals {fireBasicLaser.damage.Value:0.##} <style="Level Modifier">({fireBasicLaser.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> every {fireBasicLaser.damageCooldown:0.##} second/s with infinite <style="Pierce">pierce</style> and {fireBasicLaser.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> but slows your <style="Aim Speed">aiming speed</style> by {editMultiplierStatValue.rotationSpeed.amount.Value:0.##%}.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611043049481
+    m_Localized: Homing Orbs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049482
+    m_Localized: Spawn {spawnHomingOrbs.amount.Value} <style="Level Modifier">({spawnHomingOrbs.amount.Increase:+0;-0;0} per level)</style> orbs around you that deal {spawnHomingOrbs.damage.Value:0.##} <style="Level Modifier">({spawnHomingOrbs.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> and home onto the closest enemy to their relative direction. Leveling it up also decreases the fire cooldown between orbs.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611043049483
+    m_Localized: Flanking Shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049484
+    m_Localized: Fire a piercing bullet that deals {FireProjectile.piercingProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.piercingProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and <style="Pierce">pierces</style> through all targets but for each target <style="Pierce">pierced</style> <style="Damage">damage</style> is reduced by half.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 710611043049485
+    m_Localized: 'Task: EMP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 710611043049486
+    m_Localized: Fire 12 projectiles, each one dealing {castOffset.FireProjectile.lightingBolt.damage.Value:0.##} <style="Level Modifier">({castOffset.FireProjectile.lightingBolt.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style> that spread to the closest {castOffset.FireProjectile.lightingBolt.spreadTargets.Value} targets and <style="Shock">shock</style> to enemies in a {castOffset.FireProjectile.maxRange.Value:0.##}m radius around your character.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938165763
+  - m_Id: 714247982768128
+    m_Localized: Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768130
+    m_Localized: Titan Slam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768132
+    m_Localized: Stomp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768134
+    m_Localized: Iron Descent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768136
+    m_Localized: Smash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768138
+    m_Localized: Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768140
+    m_Localized: Dual Machine Guns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 714247982768142
+    m_Localized: Destroy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 715704882651136
+    m_Localized: Piercing Shot+
+    m_Metadata:
       m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5010030489938165763
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 661183875735552
+        - id: 710611026272256
+        - id: 710611026272258
+        - id: 710611026272260
+        - id: 710611026272262
+        - id: 710611026272266
+        - id: 710611026272268
+        - id: 710611026272270
+        - id: 710611026272272
+        - id: 710611026272274
+        - id: 710611026272276
+        - id: 710611026272278
+        - id: 710611043049472
+        - id: 710611043049476
+        - id: 710611043049478
+        - id: 710611043049480
+        - id: 710611043049482
+        - id: 710611043049484
+        - id: 710611043049486

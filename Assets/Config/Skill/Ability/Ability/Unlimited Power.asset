@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Unlimited Power
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Abilities.AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Unlimited Power
-  <Description>k__BackingField: Upgrade "Orb Mastery" passive 1 level.
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 661183712157696
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 661183875735552
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -45,8 +61,6 @@ MonoBehaviour:
     - rid: 9133315464761704718
       type: {class: RechargeData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
-        name: Recharge
-        key: 
         <UpdateMode>k__BackingField: 0
         type:
           rid: 9133315464761704719
@@ -56,8 +70,6 @@ MonoBehaviour:
     - rid: 9133315464761704720
       type: {class: BaseCastCooldownData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
-        name: Cast Cooldown
-        key: 
         cooldown:
           baseValue: 0.05
           increase: 0
@@ -67,7 +79,5 @@ MonoBehaviour:
     - rid: 9133315464761704721
       type: {class: UpgradePassiveData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:
-        name: Upgrade Passive
-        key: 
         <Passive>k__BackingField: {fileID: 11400000, guid: abf678b73e6688a45a1f226022f45888, type: 2}
         <Levels>k__BackingField: 1

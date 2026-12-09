@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Zeke.StatusEffects
 {
@@ -6,6 +7,8 @@ namespace Zeke.StatusEffects
     {
         [Header("Display")]
         [SerializeField] private Sprite icon;
+        [SerializeField] protected LocalizedString effectName;
+        [SerializeField] protected LocalizedString description;
 
         [Header("Data")]
         [SerializeField] private bool alwaysApply;
@@ -17,6 +20,9 @@ namespace Zeke.StatusEffects
         [SerializeField] private StatusEffectType statusEffectType;
 
         public Sprite Icon => IsEffectDataRoot ? icon : BaseEffectData.icon;
+
+        public string Name => effectName.GetLocalizedString();
+        public abstract string Description { get; }
 
         public bool AlwaysApply => IsEffectDataRoot ? alwaysApply : BaseEffectData.alwaysApply;
         public bool IsOverrideable => IsEffectDataRoot ? isOverrideable : BaseEffectData.isOverrideable;

@@ -10,16 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 94c39e8d7ccab74429de160368d5d87d, type: 3}
-  m_Name: Maul (Boss)
+  m_Name: Mutilate
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Mutilate
-  <Description>k__BackingField: 
-  <LocalizedDescription>k__BackingField:
+  abilityName:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 710611043049473
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611043049474
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

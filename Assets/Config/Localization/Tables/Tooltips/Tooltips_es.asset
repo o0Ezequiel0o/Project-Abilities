@@ -123,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188543293677568
-    m_Localized: La cantidad de objetivos adicionales que puede atravesar un proyectil antes de desaparecer.
+    m_Localized: La cantidad de objetivos adicionales que puede perforar un proyectil antes de desaparecer.
     m_Metadata:
       m_Items: []
   - m_Id: 302892972728320

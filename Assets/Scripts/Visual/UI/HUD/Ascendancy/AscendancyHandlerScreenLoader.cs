@@ -73,7 +73,7 @@ namespace Zeke.Abilities.Ascendancy
 
             originalWindowInstance.TryGetElement<Image>("Image").sprite = info.key.Icon;
             originalWindowInstance.TryGetElement<TextMeshProUGUI>("Name").text = info.key.Name;
-            originalWindowInstance.TryGetElement<TextMeshProUGUI>("Description").text = info.key.Description;
+            originalWindowInstance.TryGetElement<TextMeshProUGUI>("Description").text = info.key.BuildDescription();
         }
 
         private void CloseOptionsWindow()

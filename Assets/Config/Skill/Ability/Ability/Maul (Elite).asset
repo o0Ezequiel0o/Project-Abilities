@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Maul (Elite)
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Maul (Elite)
-  <Description>k__BackingField: Deal 15 <style="Level Modifier">(+4.5 per level)</style> <style="Damage">damage</style> in a big area in front of you.
+  abilityName:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611026272279
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:470b2e2d42e0d3e45971b7d78e208503
+    m_TableEntryReference:
+      m_KeyId: 710611043049472
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <CanManuallyDeactivate>k__BackingField: 0
   <CanHold>k__BackingField: 0
   cooldownTime:
@@ -39,7 +55,6 @@ MonoBehaviour:
   - rid: 9133315464761704591
   - rid: 9133315464761704593
   - rid: 9133315464761704594
-  <IndicatorData>k__BackingField: {fileID: 11400000, guid: ed766428b81af5b4f872c315d466115a, type: 2}
   references:
     version: 2
     RefIds:

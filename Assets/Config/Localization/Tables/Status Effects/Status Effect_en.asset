@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Status Effect_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 889de47e3305d054db52f1f9f1a31df2, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 5010030489938166067
+  m_TableData:
+  - m_Id: 37515202093056
+    m_Localized: Black Blood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515361476608
+    m_Localized: Black Ichor item effect is ready.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515365670912
+    m_Localized: Blood Reserve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515365670913
+    m_Localized: Current health stored by the Blood Tank item.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515369865216
+    m_Localized: Stillmaker Slow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865217
+    m_Localized: Slows the unit down to {moveSpeedMultiplier.Value:0.##%} <style="Move Speed">move speed</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515369865218
+    m_Localized: Stunned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865219
+    m_Localized: While stunned you can't use abilities, move or aim.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515369865220
+    m_Localized: Bleeding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865221
+    m_Localized: While bleeding, every {tickTime:0.##} second/s take <style="Damage">damage</style> equal to {maxHealthRatio.Value:0.##%} <style="Level Modifier">({maxHealthRatio.Increase:+0.##%;-0.##%;0%})</style> of your <style="Max Health">max health</style> <style="Value Cap">(up to {maxDamage.Value:0.##} <style="Level Modifier">({maxDamage.Increase:+0.##;-0.##;0})</style> <style="Damage">damage</style>)</style> up to {ticks} time/s.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515369865222
+    m_Localized: Burning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865223
+    m_Localized: While burning, every {tickTime:0.##} {tickTime:plural:second|seconds} take {damage.Value:0.##} x <style="Level Modifier">(1 + difficulty damage)</style> <style="Damage">damage</style> up to {Ticks} {Ticks:plural:time|times}. For every {StacksRequired} stacks take {IncreasePerStacksRequired:0.##%} more damage.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515369865224
+    m_Localized: Shock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37515369865225
+    m_Localized: While shocked, <style="Move Speed">movement speed</style> is multiplied by {MoveSpeedMultiplier:0.##%} and <style="Aim Speed">aim speed</style> is multiplied by {AimSpeedMultiplier:0.##%} for {Duration:0.##} {Duration:plural:second|seconds}.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030489938166067
+  - m_Id: 37515369865226
+    m_Localized: Minor Bleeding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39809293443072
+    m_Localized: Slow
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030489938166067
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 37515369865217
+        - id: 37515369865221
+        - id: 37515369865223
+        - id: 37515369865225
+        - id: 37515361476608
+        - id: 37515365670913
+        - id: 37515369865219

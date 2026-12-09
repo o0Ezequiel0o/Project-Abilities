@@ -16,8 +16,7 @@ namespace Zeke.Abilities.Modules
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
             base.PopulateTokens(tokens);
-            tokens["amount"] = amount.Value;
-            tokens["amountPerLevel"] = amount.Increase;
+            tokens["amount"] = amount;
             tokens["procCoefficient"] = ProcCoefficient;
         }
 

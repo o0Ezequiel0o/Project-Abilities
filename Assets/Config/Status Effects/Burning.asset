@@ -13,6 +13,24 @@ MonoBehaviour:
   m_Name: Burning
   m_EditorClassIdentifier: 
   icon: {fileID: 21300000, guid: b6de3ee85f6ce3e4b881f3d453623b3c, type: 3}
+  effectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865222
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515369865223
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   alwaysApply: 0
   isOverrideable: 0
   maxStacks: 100
@@ -25,3 +43,6 @@ MonoBehaviour:
   <Ticks>k__BackingField: 5
   <StacksRequired>k__BackingField: 1
   <IncreasePerStacksRequired>k__BackingField: 0.1
+  references:
+    version: 2
+    RefIds: []

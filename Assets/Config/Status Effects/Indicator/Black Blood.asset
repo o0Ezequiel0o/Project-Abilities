@@ -13,8 +13,29 @@ MonoBehaviour:
   m_Name: Black Blood
   m_EditorClassIdentifier: Assembly-CSharp::ItemStatusIndicatorData
   icon: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  effectName:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515202093056
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:889de47e3305d054db52f1f9f1a31df2
+    m_TableEntryReference:
+      m_KeyId: 37515361476608
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   alwaysApply: 1
   isOverrideable: 0
   maxStacks: 1
   statusEffectType: 0
   baseEffectData: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []

@@ -7,6 +7,17 @@ namespace Zeke.StatusEffects
     {
         [field: SerializeField] public float Duration { private set; get; }
 
+        public override string Description
+        {
+            get
+            {
+                return description.GetLocalizedString(new
+                {
+                    duration = Duration,
+                });
+            }
+        }
+
         public override StatusEffect CreateEffect(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source)
         {
             return new StunStatusEffect(statusEffectHandler, receiver, source, this);
