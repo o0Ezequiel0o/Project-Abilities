@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Difficulties_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: ac58ffac376319440a8c1975318b109f, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1052984958976
+    m_Localized: Facil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290624
+    m_Localized: "Menos enemigos, aparecen con menor frecuencia, son m\xE1s d\xE9biles y los precios escalan m\xE1s lento. Recomendada para jugadores nuevos o que reci\xE9n empiezan en el g\xE9nero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290625
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290626
+    m_Localized: "M\xE1s enemigos, los enemigos m\xE1s fuertes aparecen antes y los precios se vuelven m\xE1s caros. Va a ser dif\xEDcil, pero es totalmente posible ganar as\xED. Equilibrada y recomendada para jugadores con experiencia en el juego o en el g\xE9nero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290627
+    m_Localized: Dificil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290628
+    m_Localized: "La dificultad normal en la que el juego est\xE1 pensado para jugarse y ofrecer una experiencia equilibrada. Mantiene el desaf\xEDo sin llegar a ser tan f\xE1cil como para aburrir. Recomendada para jugadores nuevos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290629
+    m_Localized: Insano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290630
+    m_Localized: No lo hagas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290631
+    m_Localized: Test
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290632
+    m_Localized: "Si ves esta dificultad ac\xE1, entonces el juego probablemente todav\xEDa no sali\xF3; yo nunca har\xEDa esto. (Igual este juego probablemente nunca salga)."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

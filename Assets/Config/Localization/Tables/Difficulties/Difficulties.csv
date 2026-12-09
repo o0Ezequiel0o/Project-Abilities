@@ -1,0 +1,11 @@
+Key,Id,English(en),Spanish(es)
+"core.difficulty.easy.name",1052984958976,"Easy","Facil"
+"core.difficulty.easy.description",1053035290624,"Less enemies, enemies spawn less often and are weaker and prices scale slower. Recommended for new gamers and players new to the genre.","Menos enemigos, aparecen con menor frecuencia, son más débiles y los precios escalan más lento. Recomendada para jugadores nuevos o que recién empiezan en el género."
+"core.difficulty.normal.name",1053035290625,"Normal","Normal"
+"core.difficulty.normal.description",1053035290626,"The normal difficulty the game is meant to be played on for a balanced experience. Keeps the game challenging but not easy enough to be boring. Recommended for new players.","Más enemigos, los enemigos más fuertes aparecen antes y los precios se vuelven más caros. Va a ser difícil, pero es totalmente posible ganar así. Equilibrada y recomendada para jugadores con experiencia en el juego o en el género."
+"core.difficulty.hard.name",1053035290627,"Hard","Dificil"
+"core.difficulty.hard.description",1053035290628,"More enemies, stronger enemies appear quicker and prices get more expensive. It's going to be hard but it's very possible to win like this. Balanced and recommended for experienced players of the game or genre.","La dificultad normal en la que el juego está pensado para jugarse y ofrecer una experiencia equilibrada. Mantiene el desafío sin llegar a ser tan fácil como para aburrir. Recomendada para jugadores nuevos."
+"core.difficulty.insane.name",1053035290629,"Insane","Insano"
+"core.difficulty.insane.description",1053035290630,"Do Not.","No lo hagas."
+"core.difficulty.test.name",1053035290631,"Test","Test"
+"core.difficulty.test.description",1053035290632,"If you see this difficulty here then this game probably hasn't been released yet i would never do this. (This game will probably never be released anyways).","Si ves esta dificultad acá, entonces el juego probablemente todavía no salió; yo nunca haría esto. (Igual este juego probablemente nunca salga)."

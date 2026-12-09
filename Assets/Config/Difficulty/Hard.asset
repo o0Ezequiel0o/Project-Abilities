@@ -13,11 +13,30 @@ MonoBehaviour:
   m_Name: Hard
   m_EditorClassIdentifier: Assembly-CSharp::GameDifficulty
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Hard
-  <Description>k__BackingField: More enemies, stronger enemies appear quicker and prices get more expensive. It's going to be hard but it's very possible to win like this. Balanced and recommended for experienced players of the game or genre.
+  difficultyName:
+    m_TableReference:
+      m_TableCollectionName: GUID:ac58ffac376319440a8c1975318b109f
+    m_TableEntryReference:
+      m_KeyId: 1053035290627
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:ac58ffac376319440a8c1975318b109f
+    m_TableEntryReference:
+      m_KeyId: 1053035290628
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Color>k__BackingField: {r: 1, g: 0.32253948, b: 0.30980396, a: 1}
   <StartingDifficulty>k__BackingField: 0
   <DifficultyScaleRate>k__BackingField: 0.045
   <DifficultyRampUp>k__BackingField: 0
   <DifficultyPerLevel>k__BackingField: 3
   <PriceScalePerSecond>k__BackingField: 0.0055
+  references:
+    version: 2
+    RefIds: []

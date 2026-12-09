@@ -132,7 +132,7 @@ MonoBehaviour:
   - key: Orb Mastery
     value:
       provider:
-        rid: -2
+        rid: 5010030503615529145
   - key: Item
     value:
       provider:
@@ -152,8 +152,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
     - rid: 5010030489938166011
       type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
       data:
@@ -510,3 +508,7 @@ MonoBehaviour:
       type: {class: StatusEffectTooltip, ns: Zeke.StatusEffects.Tooltips, asm: Zeke.Core}
       data:
         statusEffect: {fileID: 11400000, guid: 67c94c0163d9a9c45bf33481a2de7bd4, type: 2}
+    - rid: 5010030503615529145
+      type: {class: PassiveDataTooltip, ns: , asm: Zeke.Core}
+      data:
+        passiveData: {fileID: 11400000, guid: abf678b73e6688a45a1f226022f45888, type: 2}

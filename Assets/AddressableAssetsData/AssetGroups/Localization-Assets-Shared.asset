@@ -40,6 +40,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ac58ffac376319440a8c1975318b109f
+    m_Address: Assets/Config/Localization/Tables/Difficulties/Difficulties Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: eb59d5db28c7bf1489f4b1dd968594e7
     m_Address: Assets/Config/Localization/Tables/Spawnables/Map Objects/Map Objects Shared Data.asset
     m_ReadOnly: 1

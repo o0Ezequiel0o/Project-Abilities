@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Difficulties_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: ac58ffac376319440a8c1975318b109f, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1052984958976
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290624
+    m_Localized: Less enemies, enemies spawn less often and are weaker and prices scale slower. Recommended for new gamers and players new to the genre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290625
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290626
+    m_Localized: The normal difficulty the game is meant to be played on for a balanced experience. Keeps the game challenging but not easy enough to be boring. Recommended for new players.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290627
+    m_Localized: Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290628
+    m_Localized: More enemies, stronger enemies appear quicker and prices get more expensive. It's going to be hard but it's very possible to win like this. Balanced and recommended for experienced players of the game or genre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290629
+    m_Localized: Insane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290630
+    m_Localized: Do Not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290631
+    m_Localized: Test
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1053035290632
+    m_Localized: If you see this difficulty here then this game probably hasn't been released yet i would never do this. (This game will probably never be released anyways).
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

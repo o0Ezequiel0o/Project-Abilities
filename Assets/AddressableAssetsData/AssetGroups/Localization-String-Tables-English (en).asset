@@ -28,6 +28,13 @@ MonoBehaviour:
     - Locale-en
     - Preload
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3af77e4f9711a8740a27a3470b8295c6
+    m_Address: Difficulties_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b73bb6a8c5e44be498b2ccb2bff60444
     m_Address: Map Objects_en
     m_ReadOnly: 1

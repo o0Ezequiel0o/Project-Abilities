@@ -1,13 +1,13 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(fileName = "New Difficulty", menuName = "New Difficulty", order = 1)]
 public class GameDifficulty : ScriptableObject
 {
     [field: Header("Display")]
     [field: SerializeField] public Sprite Icon { get; private set; }
-    [field: SerializeField] public string Name { get; private set; }
-
-    [field: SerializeField, TextArea(5, 5)] public string Description { get; private set; }
+    [SerializeField] private LocalizedString difficultyName;
+    [SerializeField] private LocalizedString description;
 
     [field: Space]
 
@@ -26,9 +26,12 @@ public class GameDifficulty : ScriptableObject
     [field: Header("Economy")]
     [field: SerializeField] public float PriceScalePerSecond { get; private set; } = 0f;
 
+    public string Name => difficultyName.GetLocalizedString();
+    public string Description => description.GetLocalizedString();
+
     public void LoadDifficulty(GameDifficulty difficulty)
     {
-        Name = difficulty.Name;
+        difficultyName = difficulty.difficultyName;
         Icon = difficulty.Icon;
 
         StartingDifficulty = difficulty.StartingDifficulty;

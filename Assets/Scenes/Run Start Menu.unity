@@ -2628,7 +2628,6 @@ MonoBehaviour:
   root: {fileID: 442227349}
   defaultDifficulty: {fileID: 11400000, guid: 67720e54542256346a8eac0485f3acd7, type: 2}
   difficulties:
-  - {fileID: 11400000, guid: 852cab525c0f7de4695cbd3b0c241eb8, type: 2}
   - {fileID: 11400000, guid: 7db4dbee71bfee14298e1f19d9361108, type: 2}
   - {fileID: 11400000, guid: 67720e54542256346a8eac0485f3acd7, type: 2}
   - {fileID: 11400000, guid: 5bf9b45565d167f46b4429ef75f784da, type: 2}

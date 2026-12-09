@@ -13,11 +13,30 @@ MonoBehaviour:
   m_Name: Insane
   m_EditorClassIdentifier: Assembly-CSharp::GameDifficulty
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Insane
-  <Description>k__BackingField: Do Not.
+  difficultyName:
+    m_TableReference:
+      m_TableCollectionName: GUID:ac58ffac376319440a8c1975318b109f
+    m_TableEntryReference:
+      m_KeyId: 1053035290629
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:ac58ffac376319440a8c1975318b109f
+    m_TableEntryReference:
+      m_KeyId: 1053035290630
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Color>k__BackingField: {r: 0.6792015, g: 0.30980396, b: 1, a: 1}
   <StartingDifficulty>k__BackingField: 0
   <DifficultyScaleRate>k__BackingField: 0.075
   <DifficultyRampUp>k__BackingField: 0
   <DifficultyPerLevel>k__BackingField: 3
   <PriceScalePerSecond>k__BackingField: 0.008
+  references:
+    version: 2
+    RefIds: []
