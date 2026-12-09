@@ -86,6 +86,14 @@ MonoBehaviour:
     m_Localized: Zombie Samurai
     m_Metadata:
       m_Items: []
+  - m_Id: 56245684494336
+    m_Localized: Wife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56245747408896
+    m_Localized: The most precious girl in the universe <3
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: Novia
   m_EditorClassIdentifier: Zeke.Gameplay::Character
   <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
-  <Name>k__BackingField: Novia
-  <Description>k__BackingField: La chica mas preciosa de todo el mundo, mi amada novia y futura esposa <3
+  spawnableName:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 56245684494336
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:33bc9342831eea34f90f9a24c2efd08d
+    m_TableEntryReference:
+      m_KeyId: 56245747408896
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   <Prefab>k__BackingField: {fileID: 5218312312708394220, guid: 11f1ea5eea194dc4d87b96950edc144a, type: 3}
   <MinDifficulty>k__BackingField: 0
   <MaxDifficulty>k__BackingField: Infinity
@@ -27,3 +43,6 @@ MonoBehaviour:
   <AoeRating>k__BackingField: 100
   <EffectRating>k__BackingField: 100
   <IsBoss>k__BackingField: 0
+  references:
+    version: 2
+    RefIds: []

@@ -111,6 +111,14 @@ MonoBehaviour:
     m_Key: core.character.enemy.zombieSamurai.description
     m_Metadata:
       m_Items: []
+  - m_Id: 56245684494336
+    m_Key: love.character.wife.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56245747408896
+    m_Key: love.character.wife.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
