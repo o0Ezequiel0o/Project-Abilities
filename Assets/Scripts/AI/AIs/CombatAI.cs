@@ -7,11 +7,7 @@ public abstract class CombatAI : BaseAI
     public Transform Target
     {
         get => target;
-        set
-        {
-            target = value;
-            targetCollider = target != null ? target.GetComponent<Collider2D>() : null;
-        }
+        set => target = value;
     }
 
     public virtual bool HasTarget => target != null && target.gameObject.activeInHierarchy 
@@ -20,7 +16,6 @@ public abstract class CombatAI : BaseAI
     public TeamManager TeamManager { get; private set; }
 
     private Transform target;
-    private Collider2D targetCollider;
 
     [Inject]
     public void Construct(TeamManager teamManager)
@@ -37,20 +32,12 @@ public abstract class CombatAI : BaseAI
 
     public bool TargetInRange(float attackRange)
     {
-        Vector3 targetPosition = GetClosestTargetPoint();
-        return (targetPosition - transform.position).sqrMagnitude <= attackRange * attackRange;
+        return (Target.position - transform.position).sqrMagnitude <= attackRange * attackRange;
     }
 
     public bool InStartAttackAngle(float minAngle)
     {
         float angleDifference = Vector2.Angle(transform.up, target.position - transform.position);
         return angleDifference < minAngle;
-    }
-
-    public Vector2 GetClosestTargetPoint()
-    {
-        return targetCollider != null
-            ? targetCollider.ClosestPoint(transform.position)
-            : target.position;
     }
 }

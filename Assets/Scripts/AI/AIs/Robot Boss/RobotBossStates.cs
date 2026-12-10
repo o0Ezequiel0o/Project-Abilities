@@ -55,15 +55,12 @@ public class RobotBossFollowState : State
         Vector2 targetDirection = (ai.Target.position - ai.transform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
-        if (ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle))
+        if (ai.TargetInRange(ai.Settings.SecondaryAttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle))
         {
-            if (ai.TargetInRange(ai.Settings.SecondaryAttackRange))
+            if (ai.AbilityController.CanUseAbility(ai.Settings.SecondaryAttackType))
             {
-                if (ai.AbilityController.CanUseAbility(ai.Settings.SecondaryAttackType))
-                {
-                    ai.StateMachine.ChangeState(ai.SecondaryAttackState);
-                    return;
-                }
+                ai.StateMachine.ChangeState(ai.SecondaryAttackState);
+                return;
             }
 
             if (ai.TargetInRange(ai.Settings.PrimaryStartRange))

@@ -1,8 +1,6 @@
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Abilities.Indicators;
-using Zeke.TeamSystem;
-using Zeke.DamageSystem;
 using Zeke.Entities;
 using VContainer;
 
@@ -18,7 +16,6 @@ public class RobotBossAI : CombatAI, IEntityController
 
     [Space]
 
-    [SerializeField] private Damageable damageable;
     [SerializeField] private EntityMove entityMove;
     [SerializeField] private EntityAim entityAim;
     [SerializeField] private AbilityController abilityController;
@@ -46,15 +43,9 @@ public class RobotBossAI : CombatAI, IEntityController
 
     private void Reset()
     {
-        damageable = GetComponentInChildren<Damageable>();
         entityMove = GetComponentInChildren<EntityMove>();
         entityAim = GetComponentInChildren<EntityAim>();
         abilityController = GetComponentInChildren<AbilityController>();
-    }
-
-    private void Awake()
-    {
-        damageable.onTakenDamage.Subscribe(OnDamageTaken);
     }
 
     protected override void CreateStates()
@@ -75,21 +66,5 @@ public class RobotBossAI : CombatAI, IEntityController
         FollowState?.Destroy();
         PrimaryAttackState?.Destroy();
         SecondaryAttackState?.Destroy();
-    }
-
-    private void OnDamageTaken(Damageable.IDealtDamageEvent damageEvent)
-    {
-        if (damageEvent.SourceUser == null) return;
-        if (!TeamManager.IsEnemy(damageEvent.SourceUser, gameObject)) return;
-
-        if (HasTarget)
-        {
-            float currentTargetSqrDistance = (GetClosestTargetPoint() - (Vector2)transform.position).sqrMagnitude;
-            float attackerTargetSqrDistance = (damageEvent.SourceUser.transform.position - transform.position).sqrMagnitude;
-
-            if (attackerTargetSqrDistance > currentTargetSqrDistance) return;
-        }
-
-        Target = damageEvent.SourceUser.transform;
     }
 }

@@ -111,6 +111,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3581127942586707295, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5327742902743656530}
+    - targetCorrespondingSourceObject: {fileID: 3581127942586707295, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3760717138294241756}
   m_SourcePrefab: {fileID: 100100000, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
 --- !u!114 &532875791358428379 stripped
 MonoBehaviour:
@@ -170,10 +173,26 @@ MonoBehaviour:
   settings: {fileID: 11400000, guid: 7fff574f445eefd42b73e153ba3a523a, type: 2}
   abilityIndicatorDB: {fileID: 11400000, guid: 431cabf8c8bbd8b4091ee09308a5671e, type: 2}
   attackIndicatorSpawn: {fileID: 3769050777048801593}
-  damageable: {fileID: 5563519791245003907}
   entityMove: {fileID: 6439878460232708324}
   entityAim: {fileID: 8727378324919416286}
   abilityController: {fileID: 532875791358428379}
+--- !u!114 &3760717138294241756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8010700517109271021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 870d18724b7787a4fa78a4d05f590826, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.AI::EntityAwareness
+  ai: {fileID: 5327742902743656530}
+  damageable: {fileID: 5563519791245003907}
+  awarenessRadius: 15
+  switchDistanceRatio: 0.8
+  checkInterval: 0.2
 --- !u!114 &8727378324919416286 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2847648351830069612, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
