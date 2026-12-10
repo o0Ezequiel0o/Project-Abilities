@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: ee0c4207b0f346742ba2a04aba176999, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 5010030513701781595
   m_TableData:
   - m_Id: 2987523792896
     m_Localized: Skills
@@ -91,9 +92,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10668758228993
-    m_Localized: Level
+    m_Localized: Level {level}
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030513701781595
   - m_Id: 10668758228994
     m_Localized: Money
     m_Metadata:
@@ -104,4 +106,10 @@ MonoBehaviour:
       m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 5010030513701781595
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 10668758228993

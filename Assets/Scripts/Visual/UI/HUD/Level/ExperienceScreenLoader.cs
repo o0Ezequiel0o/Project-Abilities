@@ -1,7 +1,7 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using VContainer;
 using Zeke.UI;
 
@@ -10,7 +10,7 @@ namespace Zeke.UpgradeSystem.UI
     public class ExperienceScreenLoader : MonoBehaviour
     {
         [SerializeField] private UIWindow window;
-        [SerializeField] private LocalizedString levelWord;
+        [SerializeField] private LocalizedString display;
 
         private IPlayerProvider playerProvider;
 
@@ -31,12 +31,12 @@ namespace Zeke.UpgradeSystem.UI
                 UpdateInterface(playerProvider.LocalPlayer);
             }
 
-            levelWord.StringChanged += UpdateLevelWithCache;
+            LocalizationSettings.SelectedLocaleChanged += UpdateLevelWithCache;
         }
 
         private void OnDestroy()
         {
-            levelWord.StringChanged -= UpdateLevelWithCache;
+            LocalizationSettings.SelectedLocaleChanged -= UpdateLevelWithCache;
         }
 
         private void UpdateInterface(LocalPlayer localPlayer)
@@ -49,7 +49,6 @@ namespace Zeke.UpgradeSystem.UI
             UpdateLevel(handler.Level);
             UpdateExperience(handler.Experience, handler.ExperienceRequired);
 
-            window.TryGetElement<TextMeshProUGUI>("Level Text").SetText(GetLevelText(handler.Level));
             window.TryGetElement<StatusBar>("Bar").UpdateBar(handler.Experience / Mathf.Max(float.Epsilon, handler.ExperienceRequired));
         }
 
@@ -63,9 +62,9 @@ namespace Zeke.UpgradeSystem.UI
             UpdateLevel(levelUpInfo.newLevel);
         }
 
-        private string GetLevelText(int level) => $"{levelWord.GetLocalizedString()} {level}";
+        private string GetLevelText(int level) => display.GetLocalizedString(new { level });
 
-        private void UpdateLevelWithCache(string _) => UpdateLevelWithCache();
+        private void UpdateLevelWithCache(Locale _) => UpdateLevelWithCache();
         private void UpdateLevelWithCache() => UpdateLevel(levelCached);
 
         private void UpdateLevel(int level)

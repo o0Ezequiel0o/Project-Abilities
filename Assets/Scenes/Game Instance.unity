@@ -4424,7 +4424,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExperienceScreenLoader
   window: {fileID: 601485343}
-  levelWord:
+  display:
     m_TableReference:
       m_TableCollectionName: GUID:ee0c4207b0f346742ba2a04aba176999
     m_TableEntryReference:

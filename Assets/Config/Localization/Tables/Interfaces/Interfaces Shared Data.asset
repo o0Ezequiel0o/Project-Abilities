@@ -88,7 +88,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10668758228993
-    m_Key: interface.level.word
+    m_Key: interface.hud.experience.level
     m_Metadata:
       m_Items: []
   - m_Id: 10668758228994

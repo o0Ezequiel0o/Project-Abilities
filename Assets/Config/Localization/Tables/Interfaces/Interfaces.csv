@@ -17,7 +17,7 @@ interfaces.pause.quitButton,5808864321540,Quit,Salir
 interface.settings.masterVolume,10250858749952,Master Volume,Volumen Principal
 interface.settings.language,10250883915776,Language,Lenguaje
 interface.settings.title,10668758228992,Settings,Opciones
-interface.level.word,10668758228993,Level,Nivel
+interface.hud.experience.level,10668758228993,Level {level},Nivel {level}
 interface.hud.money.title,10668758228994,Money,Dinero
 interface.hud.difficulty.title,10668758228995,Difficulty,Dificultad
 New Entry 3,10668758228996,,
