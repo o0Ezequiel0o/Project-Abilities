@@ -47,7 +47,7 @@ public class EntityAwareness : MonoBehaviour
     {
         awarenessTimer += Time.deltaTime;
 
-        if (awarenessTimer <= checkInterval)
+        if (awarenessTimer >= checkInterval)
         {
             UpdateAwareness();
             awarenessTimer = 0f;
