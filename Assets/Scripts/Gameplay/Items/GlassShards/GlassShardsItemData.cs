@@ -18,7 +18,7 @@ namespace Zeke.Items
             {
                 return description.GetLocalizedString(new
                 {
-                    statusEffect = StatusEffect.name, //TODO: get localized string
+                    statusEffect = StatusEffect.Name,
                     procChance = ProcChance,
                 });
             }
