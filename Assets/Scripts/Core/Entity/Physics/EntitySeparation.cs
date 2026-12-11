@@ -34,7 +34,6 @@ namespace Zeke.Entities
         public void Construct(EntitySeparationController controller)
         {
             this.controller = controller;
-            TryRegister();
         }
 
         public void UpdateSeparation()
@@ -42,14 +41,12 @@ namespace Zeke.Entities
             if (physics.MoveForces == Vector2.zero) return;
             if (entityMove.MoveDirection == Vector2.zero) return;
 
-            hits.Clear();
-
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = Layers, useLayerMask = true };
-            Physics2D.OverlapCircle(transform.position, separationDistance, contactFilter, hits);
+            int count = Physics2D.OverlapCircle(transform.position, separationDistance, contactFilter, hits);
 
             Vector3 averageDirection = Vector3.zero;
 
-            for (int i = 0; i < hits.Count; i++)
+            for (int i = 0; i < count; i++)
             {
                 averageDirection += (transform.position - hits[i].transform.position).normalized;
             }
@@ -61,9 +58,17 @@ namespace Zeke.Entities
             }
         }
 
-        private void OnEnable()
+        private void Start()
         {
             TryRegister();
+        }
+
+        private void OnEnable()
+        {
+            if (didStart)
+            {
+                TryRegister();
+            }
         }
 
         private void OnDisable()
