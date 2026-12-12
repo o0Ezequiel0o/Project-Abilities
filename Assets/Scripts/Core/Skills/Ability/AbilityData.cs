@@ -44,18 +44,8 @@ namespace Zeke.Abilities
             tokens["cooldownTime"] = cooldownTime;
             tokens["duration"] = duration;
             tokens["charges"] = charges;
-        }
 
-        public string BuildDescription()
-        {
-            Dictionary<string, object> tokens = new Dictionary<string, object>();
-
-            PopulateTokens(tokens);
-
-            if (modules == null || modules.Count == 0)
-            {
-                return description.GetLocalizedString(tokens);
-            }
+            if (modules == null || modules.Count == 0) return;
 
             Dictionary<string, int> keyCounts = new Dictionary<string, int>();
 
@@ -66,10 +56,17 @@ namespace Zeke.Abilities
                 Dictionary<string, object> moduleTokens = new Dictionary<string, object>();
                 module.PopulateTokens(moduleTokens);
 
+                if (moduleTokens.Count == 0) continue;
+
                 string prefix = GetModuleTokenPrefix(module, keyCounts);
                 tokens[prefix] = moduleTokens;
             }
+        }
 
+        public string BuildDescription()
+        {
+            Dictionary<string, object> tokens = new Dictionary<string, object>();
+            PopulateTokens(tokens);
             return description.GetLocalizedString(tokens);
         }
 
