@@ -14,6 +14,8 @@ public class Physics : MonoBehaviour
 
     [SerializeField, Min(0)] protected float linearDamping = 0.15f;
 
+    public Rigidbody2D RigidBody => rigidBody;
+
     public float Rotation => rigidBody.rotation;
     public float Mass => rigidBody.mass;
 

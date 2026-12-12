@@ -181,6 +181,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntitySeparationController
   groups: 5
+  entityLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  objectLayer:
+    serializedVersion: 2
+    m_Bits: 2048
 --- !u!4 &153487548
 Transform:
   m_ObjectHideFlags: 0
