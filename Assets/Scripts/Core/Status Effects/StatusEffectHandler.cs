@@ -7,7 +7,8 @@ namespace Zeke.StatusEffects
 {
     public class StatusEffectHandler : MonoBehaviour
     {
-        [Header("Settings")] [Tooltip("Gives immunity to anything equal or inheriting from this status effect.")]
+        [Header("Settings")]
+        [Tooltip("Gives immunity to anything equal or inheriting from this status effect.")]
         private readonly List<StatusEffectData> immunity = new List<StatusEffectData>();
 
         public bool Immune => immunitySources.Count > 0;
@@ -23,9 +24,11 @@ namespace Zeke.StatusEffects
         public readonly OrderedAction<StatusEffect> onStacksRemoved = new OrderedAction<StatusEffect>();
 
         private readonly List<StatusEffect> statusEffects = new List<StatusEffect>();
+        private readonly List<StatusEffect> pendingRemovals = new List<StatusEffect>();
         private readonly HashSet<ImmunitySourceID> immunitySources = new HashSet<ImmunitySourceID>();
 
         private IObjectResolver resolver;
+        private bool isTicking;
 
         public class ImmunitySourceID { }
 
@@ -73,7 +76,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < immunity.Count; i++)
             {
-                if (statusEffectData == immunity[i] == statusEffectData.BaseEffectData == immunity[i])
+                if (statusEffectData == immunity[i] || statusEffectData.BaseEffectData == immunity[i])
                 {
                     return true;
                 }
@@ -106,7 +109,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                if (statusEffectData.BaseEffectData == statusEffects[i].Data.BaseEffectData)
+                if (statusEffectData.BaseEffectData == statusEffects[i].Data.BaseEffectData && !pendingRemovals.Contains(statusEffects[i]))
                 {
                     RemoveEffect(statusEffects[i], stacks);
                     return;
@@ -121,7 +124,7 @@ namespace Zeke.StatusEffects
 
         public void RemoveEffect(StatusEffect statusEffect, int stacks)
         {
-            if (!statusEffects.Contains(statusEffect)) return;
+            if (!statusEffects.Contains(statusEffect) || pendingRemovals.Contains(statusEffect)) return;
 
             int maxStacks = Mathf.Min(stacks, statusEffect.stacks);
 
@@ -132,8 +135,17 @@ namespace Zeke.StatusEffects
             if (statusEffect.stacks <= 0)
             {
                 statusEffect.OnRemove();
-                statusEffects.Remove(statusEffect);
                 onEffectRemoved?.Invoke(statusEffect);
+
+                if (isTicking)
+                {
+                    pendingRemovals.Add(statusEffect);
+                }
+                else
+                {
+                    statusEffects.Remove(statusEffect);
+                    RefreshEnabledState();
+                }
             }
         }
 
@@ -143,7 +155,7 @@ namespace Zeke.StatusEffects
 
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                if (statusEffects[i].Data.BaseEffectData == statusEffect.BaseEffectData)
+                if (statusEffects[i].Data.BaseEffectData == statusEffect.BaseEffectData && !pendingRemovals.Contains(statusEffects[i]))
                 {
                     activeStatusEffect = statusEffects[i];
                     return true;
@@ -157,7 +169,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                if (statusEffects[i].Data.BaseEffectData == statusEffect.BaseEffectData)
+                if (statusEffects[i].Data.BaseEffectData == statusEffect.BaseEffectData && !pendingRemovals.Contains(statusEffects[i]))
                 {
                     return true;
                 }
@@ -186,20 +198,43 @@ namespace Zeke.StatusEffects
             immunitySources.Remove(id);
         }
 
+        private void Awake()
+        {
+            RefreshEnabledState();
+        }
+
         private void Update()
         {
+            isTicking = true;
+
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                statusEffects[i].OnUpdate();
+                if (!pendingRemovals.Contains(statusEffects[i]))
+                {
+                    statusEffects[i].OnUpdate();
+                }
             }
+
+            isTicking = false;
+
+            FlushPendingRemovals();
         }
 
         private void LateUpdate()
         {
+            isTicking = true;
+
             for (int i = 0; i < statusEffects.Count; i++)
             {
-                statusEffects[i].OnLateUpdate();
+                if (!pendingRemovals.Contains(statusEffects[i]))
+                {
+                    statusEffects[i].OnLateUpdate();
+                }
             }
+
+            isTicking = false;
+
+            FlushPendingRemovals();
         }
 
         private void OnDestroy()
@@ -207,6 +242,31 @@ namespace Zeke.StatusEffects
             for (int i = 0; i < statusEffects.Count; i++)
             {
                 statusEffects[i].OnDestroy();
+            }
+        }
+
+        private void FlushPendingRemovals()
+        {
+            if (pendingRemovals.Count == 0) return;
+
+            for (int i = 0; i < pendingRemovals.Count; i++)
+            {
+                statusEffects.Remove(pendingRemovals[i]);
+            }
+
+            pendingRemovals.Clear();
+            RefreshEnabledState();
+        }
+
+        private void RefreshEnabledState()
+        {
+            if (!enabled && statusEffects.Count > 0)
+            {
+                enabled = true;
+            }
+            else if (enabled && statusEffects.Count == 0)
+            {
+                enabled = false;
             }
         }
 
@@ -222,6 +282,7 @@ namespace Zeke.StatusEffects
 
             ApplyStacks(statusEffect, stacks);
 
+            RefreshEnabledState();
             return statusEffect;
         }
 

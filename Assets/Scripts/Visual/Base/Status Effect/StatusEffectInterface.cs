@@ -18,15 +18,7 @@ namespace Zeke.StatusEffects
         private readonly Stack<StatusEffectDisplaySlot> statusEffectDisplaySlots = new Stack<StatusEffectDisplaySlot>();
         private readonly Dictionary<StatusEffect, StatusEffectDisplaySlot> usedStatusEffectDisplaySlots = new Dictionary<StatusEffect, StatusEffectDisplaySlot>();
 
-        private IObjectResolver resolver;
-
-        [Inject]
-        public void Construct(IObjectResolver resolver)
-        {
-            this.resolver = resolver;
-        }
-
-        private void Start()
+        private void Awake()
         {
             SpawnStatusEffectDisplaySlots();
         }
@@ -99,7 +91,7 @@ namespace Zeke.StatusEffects
         {
             for (int i = 0; i < spawnAmount; i++)
             {
-                StatusEffectDisplaySlot slot = resolver.Instantiate(statusEffectDisplaySlotPrefab, statusEffectDisplaySlotsRoot);
+                StatusEffectDisplaySlot slot = Instantiate(statusEffectDisplaySlotPrefab, statusEffectDisplaySlotsRoot);
                 statusEffectDisplaySlots.Push(slot);
                 slot.gameObject.SetActive(false);
             }
