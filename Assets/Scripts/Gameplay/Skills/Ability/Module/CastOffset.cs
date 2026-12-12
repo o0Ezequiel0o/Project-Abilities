@@ -23,13 +23,13 @@ namespace Zeke.Abilities.Modules
             module.Inject(resolver);
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             newSpawn = new GameObject("castPosition").transform;
             newSpawn.parent = spawn.transform;
 
             newSpawn.SetLocalPositionAndRotation(data.Offset, Quaternion.Euler(0f, 0f, data.Angle));
-            module?.OnInitialization(controller, newSpawn, source, ability);
+            module?.OnInitialization(controller, newSpawn, source, ability, ticker);
         }
 
         public override void Activate(bool holding)
@@ -54,26 +54,6 @@ namespace Zeke.Abilities.Modules
             return module.CanUpgrade();
         }
 
-        public override void Update()
-        {
-            module?.Update();
-        }
-
-        public override void UpdateActive()
-        {
-            module?.UpdateActive();
-        }
-
-        public override void UpdateInactive()
-        {
-            module?.UpdateInactive();
-        }
-
-        public override void LateUpdate()
-        {
-            module?.LateUpdate();
-        }
-
         public override void Upgrade(int levels)
         {
             module?.Upgrade(levels);
@@ -82,7 +62,7 @@ namespace Zeke.Abilities.Modules
         public override void Destroy()
         {
             module?.Destroy();
-            GameObject.Destroy(newSpawn.gameObject);
+            Object.Destroy(newSpawn.gameObject);
         }
     }
 }

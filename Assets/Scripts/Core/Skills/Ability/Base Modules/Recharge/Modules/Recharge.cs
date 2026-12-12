@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Zeke.Abilities.Modules
 {
-    public class Recharge : AbilityModule
+    public class Recharge : AbilityModule, IActiveTickableModule, IInactiveTickableModule
     {
         private readonly RechargeData data;
         private readonly RechargeType type;
@@ -13,8 +13,10 @@ namespace Zeke.Abilities.Modules
             this.type = type;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterInactiveTickable(this);
             type.OnInitialization(controller, source, ability);
         }
 
@@ -55,7 +57,7 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             if (data.UpdateMode == UpdateMode.Active)
             {
@@ -63,7 +65,7 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void UpdateInactive()
+        public void UpdateInactive()
         {
             if (data.UpdateMode == UpdateMode.Inactive)
             {

@@ -1,19 +1,22 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
-    public class CastWhileActive : AbilityModule
+    public class CastWhileActive : AbilityModule, IModuleTicker, IActiveTickableModule, ILateTickableModule
     {
         private readonly CastWhileActiveData data;
-
         private readonly Stat inactiveLength;
         private readonly Stat activeLength;
         private readonly AbilityModule module;
 
-        private InternalLoopState loopState = InternalLoopState.Inactive;
+        private List<IActiveTickableModule> childActiveModules;
+        private List<IInactiveTickableModule> childInactiveModules;
+        private List<ILateTickableModule> childLateModules;
 
+        private InternalLoopState loopState = InternalLoopState.Inactive;
         private float timer = 0f;
 
         public CastWhileActive(CastWhileActiveData data, Stat inactiveLength, Stat activeLength, AbilityModule module)
@@ -30,9 +33,33 @@ namespace Zeke.Abilities.Modules
             module.Inject(resolver);
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
-            module.OnInitialization(controller, spawn, source, ability);
+            module.OnInitialization(controller, spawn, source, ability, this);
+            ticker.RegisterActiveTickable(this);
+
+            if (childLateModules != null && childLateModules.Count > 0)
+            {
+                ticker.RegisterLateTickable(this);
+            }
+        }
+
+        public void RegisterActiveTickable(IActiveTickableModule tickable)
+        {
+            childActiveModules ??= new List<IActiveTickableModule>();
+            if (!childActiveModules.Contains(tickable)) childActiveModules.Add(tickable);
+        }
+
+        public void RegisterInactiveTickable(IInactiveTickableModule tickable)
+        {
+            childInactiveModules ??= new List<IInactiveTickableModule>();
+            if (!childInactiveModules.Contains(tickable)) childInactiveModules.Add(tickable);
+        }
+
+        public void RegisterLateTickable(ILateTickableModule tickable)
+        {
+            childLateModules ??= new List<ILateTickableModule>();
+            if (!childLateModules.Contains(tickable)) childLateModules.Add(tickable);
         }
 
         public override bool CanActivate() => module.CanActivate();
@@ -51,20 +78,14 @@ namespace Zeke.Abilities.Modules
 
         public override void Deactivate()
         {
-            module.Deactivate();
+            if (loopState == InternalLoopState.Active)
+            {
+                module.Deactivate();
+            }
+            loopState = InternalLoopState.Inactive;
         }
 
-        public override void Update()
-        {
-            module.Update();
-        }
-
-        public override void LateUpdate()
-        {
-            module.LateUpdate();
-        }
-
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             if (loopState == InternalLoopState.Inactive)
             {
@@ -73,7 +94,7 @@ namespace Zeke.Abilities.Modules
 
                 if (inactiveLength.Value > 0f && oldTimerValue <= 0f)
                 {
-                    module.UpdateInactive();
+                    TickChildInactive();
                 }
 
                 if (!module.CanActivate()) return;
@@ -100,7 +121,7 @@ namespace Zeke.Abilities.Modules
 
                 if (activeLength.Value > 0f)
                 {
-                    module.UpdateActive();
+                    TickChildActive();
                 }
 
                 if (timer > activeLength.Value)
@@ -118,6 +139,33 @@ namespace Zeke.Abilities.Modules
 
                     timer = 0f;
                 }
+            }
+        }
+
+        public void LateUpdate()
+        {
+            if (childLateModules == null) return;
+            for (int i = 0; i < childLateModules.Count; i++)
+            {
+                childLateModules[i].LateUpdate();
+            }
+        }
+
+        private void TickChildActive()
+        {
+            if (childActiveModules == null) return;
+            for (int i = 0; i < childActiveModules.Count; i++)
+            {
+                childActiveModules[i].UpdateActive();
+            }
+        }
+
+        private void TickChildInactive()
+        {
+            if (childInactiveModules == null) return;
+            for (int i = 0; i < childInactiveModules.Count; i++)
+            {
+                childInactiveModules[i].UpdateInactive();
             }
         }
 

@@ -4,7 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
-    public class HealthRegen : AbilityModule
+    public class HealthRegen : AbilityModule, IActiveTickableModule
     {
         private readonly HealthRegenData data;
 
@@ -23,10 +23,11 @@ namespace Zeke.Abilities.Modules
             this.interval = interval;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.source = source;
             damageable = source.GetComponent<Damageable>();
+            ticker.RegisterActiveTickable(this);
         }
 
         public override bool CanActivate() => true;
@@ -34,7 +35,7 @@ namespace Zeke.Abilities.Modules
 
         public override void Activate(bool holding) { }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             timer += Time.deltaTime;
 

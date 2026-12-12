@@ -44,11 +44,6 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void UpdateActive()
-        {
-            base.UpdateActive();
-        }
-
         public override void Upgrade(int levels)
         {
             base.Upgrade(levels);

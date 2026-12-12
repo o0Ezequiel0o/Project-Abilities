@@ -5,7 +5,7 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
-    public class GenericSpinner<T> : AbilityModule where T : Component
+    public class GenericSpinner<T> : AbilityModule, IActiveTickableModule, ILateTickableModule where T : Component
     {
         private readonly GenericSpinnerData<T> data;
 
@@ -42,7 +42,7 @@ namespace Zeke.Abilities.Modules
 
         public override void Activate(bool holding) { }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.source = source;
             this.ability = ability;
@@ -50,6 +50,9 @@ namespace Zeke.Abilities.Modules
 
             spinnerInstance = new Spinner<T>(resolver);
             spinnerInstance.OnInitialization += OnSpinnerInitialization;
+
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterLateTickable(this);
         }
 
         protected void InitializeSpinner(float distance, float speed, int amount)
@@ -66,12 +69,12 @@ namespace Zeke.Abilities.Modules
             spinnerInstance = null;
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             spinnerInstance?.Update();
         }
 
-        public override void LateUpdate()
+        public void LateUpdate()
         {
             if (spinnerInstance.Pivot != null)
             {

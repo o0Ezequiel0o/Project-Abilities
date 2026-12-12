@@ -44,7 +44,7 @@ namespace Zeke.Abilities.Modules.Summoning
 
         public override bool CanUpgrade() => true;
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.spawn = spawn;
             this.source = source;

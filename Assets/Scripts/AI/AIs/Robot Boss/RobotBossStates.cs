@@ -24,7 +24,7 @@ public class RobotBossIdleState : State
         {
             if (ai.TryGetRandomTarget(out Transform foundTarget))
             {
-                ai.Target = foundTarget;
+                ai.SetTarget(foundTarget);
                 ai.StateMachine.ChangeState(ai.FollowState);
             }
         }
@@ -52,7 +52,7 @@ public class RobotBossFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
         if (ai.TargetInRange(ai.Settings.SecondaryAttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle))
@@ -320,19 +320,19 @@ public class RobotBossSecondaryAttackState : State
 
         if (!ai.HasTarget)
         {
-            ai.Target = TargetAwareness.GetClosestTargetToDirection(
+            ai.SetTarget(TargetAwareness.GetClosestTargetToDirection(
                 ai.transform.position,
                 ai.EntityAim.AimDirection,
                 ai.Settings.SecondaryAttackRange,
                 ai.Settings.TargetLayers,
                 ai.Settings.BlockLayers,
                 targetFilter
-            );
+            ));
         }
 
         if (ai.HasTarget)
         {
-            Vector2 targetDirection = (ai.Target.position - ai.transform.position).normalized;
+            Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
             ai.EntityAim.AimTowards(targetDirection);
         }
 

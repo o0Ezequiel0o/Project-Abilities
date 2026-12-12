@@ -6,15 +6,22 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities
 {
-    public class Ability : IAbility
+    public interface IModuleTicker
+    {
+        public void RegisterInactiveTickable(IInactiveTickableModule tickable);
+        public void RegisterActiveTickable(IActiveTickableModule tickable);
+        public void RegisterLateTickable(ILateTickableModule tickable);
+    }
+
+    public class Ability : IAbility, IModuleTicker
     {
         public static readonly AbilityType[] AbilityTypes = (AbilityType[])Enum.GetValues(typeof(AbilityType));
 
         public AbilityData Data => data;
 
-        public int Level { get; private set; }
+        public int Level { get; private set; } = 1;
+        public int Charges { get; private set; } = 1;
 
-        public int Charges { get; private set; }
         public int MaxCharges => maxCharges.ValueInt;
 
         public float ChargePercentage
@@ -43,9 +50,9 @@ namespace Zeke.Abilities
         public float CooldownTimer { get; protected set; }
 
         public float DurationTime => durationTime.Value;
-        public float DurationTimer { get; protected set; }
 
-        public bool DurationActive { get; protected set; }
+        public float DurationTimer { get; protected set; } = 0f;
+        public bool DurationActive { get; protected set; } = false;
 
         public bool HasCharges => Charges > 0;
 
@@ -67,11 +74,15 @@ namespace Zeke.Abilities
 
         private readonly List<AbilityModule> modules;
 
+        private readonly List<IInactiveTickableModule> inactiveTickableModules = new List<IInactiveTickableModule>();
+        private readonly List<IActiveTickableModule> activeTickableModules = new List<IActiveTickableModule>();
+        private readonly List<ILateTickableModule> lateTickableModules = new List<ILateTickableModule>();
+
         private float CooldownMultiplier => controller.AbilityTypeSlots[type].CooldownMultiplier.Value;
 
         private int queuedLevels = 0;
 
-        public Ability(GameObject source, AbilityData data, AbilityController controller, Transform spawn, AbilityType type, Stat cooldownTime, Stat durationTime, Stat maxCharges)
+        public Ability(GameObject source, AbilityData data, AbilityController controller, Transform spawn, AbilityType type, Stat cooldownTime, Stat durationTime, Stat maxCharges, List<AbilityModule> modules)
         {
             this.type = type;
 
@@ -79,7 +90,7 @@ namespace Zeke.Abilities
             this.spawn = spawn;
             this.source = source;
             this.controller = controller;
-            modules = new List<AbilityModule>();
+            this.modules = modules;
 
             this.cooldownTime = cooldownTime.DeepCopy();
             this.durationTime = durationTime.DeepCopy();
@@ -98,23 +109,21 @@ namespace Zeke.Abilities
 
         public void Initialize()
         {
-            Level = 1;
-            Charges = 1;
-
-            DurationTimer = 0f;
-            DurationActive = false;
-
             CooldownTimer = CooldownTime;
 
             for (int i = 0; i < modules.Count; i++)
             {
-                modules[i].OnInitialization(controller, spawn, source, this);
+                modules[i].OnInitialization(controller, spawn, source, this, this);
             }
         }
 
-        public void AddModule(AbilityModule module)
+        public void RegisterInactiveTickable(IInactiveTickableModule module) => RegisterTickable(module, inactiveTickableModules);
+        public void RegisterActiveTickable(IActiveTickableModule module) => RegisterTickable(module, activeTickableModules);
+        public void RegisterLateTickable(ILateTickableModule module) => RegisterTickable(module, lateTickableModules);
+
+        public void RegisterTickable<T>(T module, List<T> list)
         {
-            modules.Add(module);
+            if (!list.Contains(module)) list.Add(module);
         }
 
         public void SetCharges(int amount)
@@ -189,11 +198,6 @@ namespace Zeke.Abilities
             {
                 Deactivate();
             }
-
-            for (int i = 0; i < modules.Count; i++)
-            {
-                modules[i].Disable();
-            }
         }
 
         public void TryDeactivate()
@@ -220,27 +224,29 @@ namespace Zeke.Abilities
         {
             CheckQueuedUpgrades();
 
-            for (int i = 0; i < modules.Count; i++)
-            {
-                modules[i].Update();
-            }
-
             if (DurationActive)
             {
+                for (int i = 0; i < activeTickableModules.Count; i++)
+                {
+                    activeTickableModules[i].UpdateActive();
+                }
+
                 UpdateActiveBase();
-                UpdateActive();
             }
             else
             {
-                UpdateInactive();
+                for (int i = 0; i < inactiveTickableModules.Count; i++)
+                {
+                    inactiveTickableModules[i].UpdateInactive();
+                }
             }
         }
 
         public void LateUpdate()
         {
-            for (int i = 0; i < modules.Count; i++)
+            for (int i = 0; i < lateTickableModules.Count; i++)
             {
-                modules[i].LateUpdate();
+                lateTickableModules[i].LateUpdate();
             }
         }
 
@@ -309,22 +315,6 @@ namespace Zeke.Abilities
             {
                 DurationTimer = 0f;
                 DurationActive = false;
-            }
-        }
-
-        private void UpdateInactive()
-        {
-            for (int i = 0; i < modules.Count; i++)
-            {
-                modules[i].UpdateInactive();
-            }
-        }
-
-        private void UpdateActive()
-        {
-            for (int i = 0; i < modules.Count; i++)
-            {
-                modules[i].UpdateActive();
             }
         }
 

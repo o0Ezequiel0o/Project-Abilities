@@ -10,15 +10,12 @@ namespace Zeke.Abilities
         /// <summary>
         /// Called when IObjectResolver is injected through dependency injection.
         /// </summary>
-        public virtual void Inject(IObjectResolver resolver)
-        {
-            resolver.Inject(this);
-        }
+        public virtual void Inject(IObjectResolver resolver) => resolver.Inject(this);
 
         /// <summary>
         /// Called when the ability is initiliazed.
         /// </summary>
-        public abstract void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability);
+        public abstract void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker);
 
         /// <summary>
         /// Called when the ability is activated / used.
@@ -41,34 +38,9 @@ namespace Zeke.Abilities
         public abstract bool CanUpgrade();
 
         /// <summary>
-        /// Runs in the update loop only if it's active.
-        /// </summary>
-        public virtual void UpdateActive() { }
-
-        /// <summary>
-        /// Runs in the update loop only if it's inactive.
-        /// </summary>
-        public virtual void UpdateInactive() { }
-
-        /// <summary>
-        /// Runs in the unity's Update loop.
-        /// </summary>
-        public virtual void Update() { }
-
-        /// <summary>
-        /// Runs in the unity's Late Update loop.
-        /// </summary>
-        public virtual void LateUpdate() { }
-
-        /// <summary>
         /// Called when the ability is upgraded.
         /// </summary>
         public virtual void Upgrade(int levels) { }
-
-        /// <summary>
-        /// Called when an ability is disabled and no longer upates active or inactive updates.
-        /// </summary>
-        public virtual void Disable() { }
 
         /// <summary>
         /// Called when an ability is destroyed.

@@ -7,23 +7,18 @@ namespace Zeke.Abilities.Modules.Summoning
     public class JoinSourceTeam : SummonModule
     {
         private readonly JoinSourceTeamData data;
-        
-        private TeamManager teamManager;
 
         public JoinSourceTeam(JoinSourceTeamData data)
         {
             this.data = data;
         }
 
-        [Inject]
-        public void Construct(TeamManager teamManager)
-        {
-            this.teamManager = teamManager;
-        }
-
         public override void OnSummonSpawn(GameObject summon, GameObject source)
         {
-            teamManager.ChangeTeams(summon, source);
+            if (summon.TryGetComponent(out TeamIdentifier teamIdentifier))
+            {
+                teamIdentifier.ChangeTeams(source);
+            }
         }
 
         public override void OnDestroy(GameObject summon, GameObject source) { }

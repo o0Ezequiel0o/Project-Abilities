@@ -11,7 +11,7 @@ public class TurretIdleState : State
 
     public override void Enter()
     {
-        ai.Target = null;
+        ai.ClearTarget();
         ai.EntityAim.StopAiming();
     }
 
@@ -20,7 +20,7 @@ public class TurretIdleState : State
         if (TargetAwareness.TryGetClosestTargetToDirection(ai.transform.position, ai.EntityAim.AimDirection, ai.Settings.Range, ai.Settings.TargetLayers,
             ai.Settings.BlockLayers, ai.TargetFilter, out Transform foundTarget) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
         {
-            ai.Target = foundTarget;
+            ai.SetTarget(foundTarget);
             ai.StateMachine.ChangeState(ai.AttackState);
         }
     }
@@ -43,7 +43,7 @@ public class TurretAttackState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
         if (TargetAwareness.AnyTargetInLineOfSight(ai.transform.position, ai.EntityAim.AimDirection, ai.Settings.Range, ai.Settings.TargetLayers, ai.TargetFilter, false))

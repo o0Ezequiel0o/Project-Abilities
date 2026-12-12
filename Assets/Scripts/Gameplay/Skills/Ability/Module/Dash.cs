@@ -20,7 +20,7 @@ namespace Zeke.Abilities.Modules
         public override bool CanActivate() => true;
         public override bool CanUpgrade() => true;
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             if (!source.TryGetComponent(out entityAim)) hasRequiredComponents = false;
             if (!source.TryGetComponent(out physics)) hasRequiredComponents = false;

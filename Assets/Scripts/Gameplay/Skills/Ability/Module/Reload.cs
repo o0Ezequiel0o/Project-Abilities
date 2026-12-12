@@ -5,7 +5,7 @@ using static Zeke.Abilities.Modules.ReloadData;
 
 namespace Zeke.Abilities.Modules
 {
-    public class Reload : AbilityModule
+    public class Reload : AbilityModule, IActiveTickableModule, IInactiveTickableModule
     {
         private readonly ReloadData data;
 
@@ -19,9 +19,11 @@ namespace Zeke.Abilities.Modules
             this.strategy = strategy;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.controller = controller;
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterInactiveTickable(this);
         }
 
         public override bool CanActivate() => true;
@@ -38,12 +40,12 @@ namespace Zeke.Abilities.Modules
             strategy.Deactivate(controller);
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             strategy.UpdateActive(controller);
         }
 
-        public override void UpdateInactive()
+        public void UpdateInactive()
         {
             strategy.UpdateInactive(controller);
         }

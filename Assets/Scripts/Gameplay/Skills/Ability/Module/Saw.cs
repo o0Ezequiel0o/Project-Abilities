@@ -9,7 +9,7 @@ using VContainer.Unity;
 
 namespace Zeke.Abilities.Modules
 {
-    public class Saw : AbilityModule
+    public class Saw : AbilityModule, IActiveTickableModule, ILateTickableModule
     {
         private readonly SawData data;
 
@@ -43,7 +43,7 @@ namespace Zeke.Abilities.Modules
             this.teamManager = teamManager;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.spawn = spawn;
             this.source = source;
@@ -53,6 +53,9 @@ namespace Zeke.Abilities.Modules
                 sawInstance = resolver.Instantiate(data.Prefab, source.transform.position, Quaternion.identity);
                 sawInstance.SetActive(false);
             }
+
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterLateTickable(this);
         }
 
         public override bool CanActivate() => true;
@@ -78,7 +81,7 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             timer += Time.deltaTime;
 
@@ -89,7 +92,7 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void LateUpdate()
+        public void LateUpdate()
         {
             sawInstance.transform.position = CastPosition;
         }

@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
-    public class DynamicCastCooldown : AbilityModule
+    public class DynamicCastCooldown : AbilityModule, IActiveTickableModule, IInactiveTickableModule
     {
         private readonly DynamicCastCooldownData data;
 
@@ -23,11 +23,14 @@ namespace Zeke.Abilities.Modules
             this.cooldown = cooldown;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.controller = controller;
             this.ability = ability;
             timer = cooldown.Value;
+
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterInactiveTickable(this);
         }
 
         public override bool CanActivate() => timer > CooldownTime;
@@ -39,14 +42,17 @@ namespace Zeke.Abilities.Modules
             timer = 0f;
         }
 
-        public override void Update()
-        {
-            timer += Time.deltaTime * RechargeSpeed;
-        }
-
         public override void Upgrade(int levels)
         {
             cooldown.Upgrade(levels);
+        }
+
+        public void UpdateActive() => Update();
+        public void UpdateInactive() => Update();
+
+        private void Update()
+        {
+            timer += Time.deltaTime * RechargeSpeed;
         }
     }
 }

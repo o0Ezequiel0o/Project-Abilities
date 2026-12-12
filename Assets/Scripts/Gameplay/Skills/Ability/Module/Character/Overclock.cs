@@ -4,7 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules.Characters
 {
-    public class Overclock : AbilityModule
+    public class Overclock : AbilityModule, IActiveTickableModule
     {
         private readonly OverclockData data;
 
@@ -33,11 +33,13 @@ namespace Zeke.Abilities.Modules.Characters
             this.rechargeRatioPerShield = rechargeRatioPerShieldRatio;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.ability = ability;
             this.source = source;
             this.controller = controller;
+
+            ticker.RegisterActiveTickable(this);
 
             if (!source.TryGetComponent(out damageable)) return;
 
@@ -60,7 +62,7 @@ namespace Zeke.Abilities.Modules.Characters
             timer = 1f;
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             if (!hasRequiredComponents) return;
 

@@ -23,7 +23,7 @@ public class ZombieIdleState : State
         {
             if (ai.TryGetRandomTarget(out Transform foundTarget))
             {
-                ai.Target = foundTarget;
+                ai.SetTarget(foundTarget);
                 ai.StateMachine.ChangeState(ai.FollowState);
             }
         }
@@ -53,7 +53,7 @@ public class ZombieFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
         if (ai.TargetInRange(ai.Settings.AttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))

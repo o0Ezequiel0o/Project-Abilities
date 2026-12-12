@@ -4,12 +4,17 @@ using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
-    public class WeightedCast : AbilityModule
+    public class WeightedCast : AbilityModule, IModuleTicker, IActiveTickableModule, IInactiveTickableModule, ILateTickableModule
     {
         private readonly WeightedCastData data;
-
         private readonly List<ModuleInfo> choices;
 
+        private List<IActiveTickableModule>[] activeByChoice;
+        private List<IInactiveTickableModule>[] inactiveByChoice;
+        private List<ILateTickableModule>[] lateByChoice;
+
+        private int initializingIndex;
+        private int selectedIndex = -1;
         private AbilityModule selectedModule;
 
         public WeightedCast(WeightedCastData data, List<ModuleInfo> choices)
@@ -28,12 +33,39 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
+            activeByChoice = new List<IActiveTickableModule>[choices.Count];
+            inactiveByChoice = new List<IInactiveTickableModule>[choices.Count];
+            lateByChoice = new List<ILateTickableModule>[choices.Count];
+
             for (int i = 0; i < choices.Count; i++)
             {
-                choices[i].module?.OnInitialization(controller, spawn, source, ability);
+                initializingIndex = i;
+                choices[i].module?.OnInitialization(controller, spawn, source, ability, this);
             }
+
+            if (HasAny(activeByChoice)) ticker.RegisterActiveTickable(this);
+            if (HasAny(inactiveByChoice)) ticker.RegisterInactiveTickable(this);
+            if (HasAny(lateByChoice)) ticker.RegisterLateTickable(this);
+        }
+
+        public void RegisterActiveTickable(IActiveTickableModule module)
+        {
+            activeByChoice[initializingIndex] ??= new List<IActiveTickableModule>();
+            activeByChoice[initializingIndex].Add(module);
+        }
+
+        public void RegisterInactiveTickable(IInactiveTickableModule module)
+        {
+            inactiveByChoice[initializingIndex] ??= new List<IInactiveTickableModule>();
+            inactiveByChoice[initializingIndex].Add(module);
+        }
+
+        public void RegisterLateTickable(ILateTickableModule module)
+        {
+            lateByChoice[initializingIndex] ??= new List<ILateTickableModule>();
+            lateByChoice[initializingIndex].Add(module);
         }
 
         public override bool CanActivate() => true;
@@ -41,7 +73,10 @@ namespace Zeke.Abilities.Modules
 
         public override void Activate(bool holding)
         {
-            selectedModule = WeightedSelect.SelectElement(choices).module;
+            if (choices.Count == 0) return;
+
+            selectedIndex = SelectIndex();
+            selectedModule = selectedIndex >= 0 ? choices[selectedIndex].module : null;
             selectedModule?.Activate(holding);
         }
 
@@ -49,21 +84,31 @@ namespace Zeke.Abilities.Modules
         {
             selectedModule?.Deactivate();
             selectedModule = null;
+            selectedIndex = -1;
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
-            selectedModule?.UpdateActive();
+            if (selectedIndex < 0) return;
+            var list = activeByChoice[selectedIndex];
+            if (list == null) return;
+            for (int i = 0; i < list.Count; i++) list[i].UpdateActive();
         }
 
-        public override void Update()
+        public void UpdateInactive()
         {
-            selectedModule?.Update();
+            if (selectedIndex < 0) return;
+            var list = inactiveByChoice[selectedIndex];
+            if (list == null) return;
+            for (int i = 0; i < list.Count; i++) list[i].UpdateInactive();
         }
 
-        public override void LateUpdate()
+        public void LateUpdate()
         {
-            selectedModule?.LateUpdate();
+            if (selectedIndex < 0) return;
+            var list = lateByChoice[selectedIndex];
+            if (list == null) return;
+            for (int i = 0; i < list.Count; i++) list[i].LateUpdate();
         }
 
         public override void Upgrade(int levels)
@@ -82,9 +127,29 @@ namespace Zeke.Abilities.Modules
             }
         }
 
+        private int SelectIndex()
+        {
+            ModuleInfo selected = WeightedSelect.SelectElement(choices);
+
+            for (int i = 0; i < choices.Count; i++)
+            {
+                if (ReferenceEquals(choices[i].module, selected.module)) return i;
+            }
+            return -1;
+        }
+
+        private static bool HasAny<T>(List<T>[] lists)
+        {
+            for (int i = 0; i < lists.Length; i++)
+            {
+                if (lists[i] != null && lists[i].Count > 0) return true;
+            }
+            return false;
+        }
+
         public readonly struct ModuleInfo : IWeighted
         {
-            public readonly int Weight => Weight;
+            public readonly int Weight => weight;
 
             public readonly int weight;
             public readonly AbilityModule module;

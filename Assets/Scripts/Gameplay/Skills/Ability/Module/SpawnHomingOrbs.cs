@@ -8,7 +8,7 @@ using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
-    public class SpawnHomingOrbs : AbilityModule
+    public class SpawnHomingOrbs : AbilityModule, IActiveTickableModule, IInactiveTickableModule, ILateTickableModule
     {
         private readonly SpawnHomingOrbsData data;
 
@@ -55,11 +55,15 @@ namespace Zeke.Abilities.Modules
             this.teamManager = teamManager;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.source = source;
             spinnerInstance = new Spinner<HomingOrbProjectile>(resolver);
             spinnerInstance.OnInitialization += OnSpinnerInitialization;
+
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterInactiveTickable(this);
+            ticker.RegisterLateTickable(this);
         }
 
         public override bool CanActivate() => true;
@@ -72,7 +76,10 @@ namespace Zeke.Abilities.Modules
             spinnerInstance.InitializeSpinner(null, data.Prefab, data.Distance, data.SpinSpeed, Mathf.FloorToInt(amount.Value));
         }
 
-        public override void Update()
+        public void UpdateActive() => Update();
+        public void UpdateInactive() => Update();
+
+        public void Update()
         {
             spinnerInstance.Update();
 
@@ -87,7 +94,7 @@ namespace Zeke.Abilities.Modules
             UpdateFiringState();
         }
 
-        public override void LateUpdate()
+        public void LateUpdate()
         {
             if (spinnerInstance.Pivot != null)
             {

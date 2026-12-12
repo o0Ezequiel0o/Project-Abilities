@@ -5,7 +5,7 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
-    public class FireBasicLaser : AbilityModule
+    public class FireBasicLaser : AbilityModule, IActiveTickableModule
     {
         private readonly FireBasicLaserData data;
 
@@ -34,10 +34,12 @@ namespace Zeke.Abilities.Modules
             this.resolver = resolver;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.spawn = spawn;
             this.source = source;
+
+            ticker.RegisterActiveTickable(this);
 
             GameObject laserGOInstance = resolver.Instantiate(data.Prefab, source.transform.position, Quaternion.identity);
 
@@ -73,7 +75,7 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        public override void UpdateActive()
+        public void UpdateActive()
         {
             if (laserInstance == null) return;
 

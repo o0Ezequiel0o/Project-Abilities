@@ -29,7 +29,7 @@ namespace Zeke.Abilities.Modules
             this.teamManager = teamManager;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.source = source;
         }

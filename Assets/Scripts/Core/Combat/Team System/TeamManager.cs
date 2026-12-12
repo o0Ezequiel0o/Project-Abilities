@@ -79,6 +79,16 @@ namespace Zeke.TeamSystem
             grids[teamToRebuild].Rebuild(enemies); //delete this when i uncomment top
         }
 
+        public TeamIdentifier GetIdentifier(GameObject obj)
+        {
+            if (entitiesWithTeam.TryGetValue(obj, out TeamIdentifier teamIdentifier))
+            {
+                return teamIdentifier;
+            }
+
+            return null;
+        }
+
         public void Add(GameObject obj, TeamIdentifier identifier)
         {
             if (entitiesWithTeam.ContainsKey(obj)) return;
@@ -123,21 +133,6 @@ namespace Zeke.TeamSystem
                     return;
                 }
             }
-        }
-
-        public void ChangeTeams(GameObject obj, GameObject targetObj)
-        {
-            ChangeTeams(obj, GetTeam(targetObj));
-        }
-
-        public void ChangeTeams(GameObject obj, Teams newTeam)
-        {
-            if (!entitiesWithTeam.TryGetValue(obj, out TeamIdentifier identifier)) return;
-            if (identifier.Team == newTeam) return;
-
-            Remove(obj, identifier);
-            identifier.Team = newTeam;
-            Add(obj, identifier);
         }
 
         public GameObject GetRandomEnemy(GameObject obj)

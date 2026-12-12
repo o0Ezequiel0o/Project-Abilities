@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using VContainer;
 
@@ -14,6 +15,9 @@ namespace Zeke.TeamSystem
             set => team = value;
         }
 
+        public event Action<TeamIdentifier> OnTeamChanged;
+        public event Action<TeamIdentifier> OnRemoved;
+
         private TeamManager teamManager;
         private bool registered = false;
 
@@ -29,10 +33,20 @@ namespace Zeke.TeamSystem
             }
         }
 
-        public void ChangeTeam(Teams team)
+        public void ChangeTeams(GameObject targetObj)
         {
-            teamManager.ChangeTeams(gameObject, team);
-            this.team = team;
+            ChangeTeams(teamManager.GetTeam(targetObj));
+        }
+
+        public void ChangeTeams(Teams newTeam)
+        {
+            if (Team == newTeam) return;
+
+            teamManager.Remove(gameObject, this);
+            Team = newTeam;
+            teamManager.Add(gameObject, this);
+
+            OnTeamChanged?.Invoke(this);
         }
 
         private void OnEnable()
@@ -50,6 +64,7 @@ namespace Zeke.TeamSystem
             {
                 teamManager.Remove(gameObject, this);
                 registered = false;
+                OnRemoved?.Invoke(this);
             }
         }
     }

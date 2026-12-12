@@ -6,7 +6,7 @@ using VContainer;
 
 namespace Zeke.Abilities.Modules
 {
-    public class CastTowardClosest : AbilityModule
+    public class CastTowardClosest : AbilityModule, IActiveTickableModule, IInactiveTickableModule
     {
         private readonly CastTowardClosestData data;
 
@@ -41,7 +41,7 @@ namespace Zeke.Abilities.Modules
             module.Inject(resolver);
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             this.source = source;
 
@@ -54,7 +54,7 @@ namespace Zeke.Abilities.Modules
             pivot.localPosition = Vector3.zero;
             newSpawn.localPosition = data.Offset;
 
-            module.OnInitialization(controller, newSpawn, source, ability);
+            module.OnInitialization(controller, newSpawn, source, ability, ticker);
         }
 
         public override bool CanActivate() => module.CanActivate();
@@ -68,27 +68,6 @@ namespace Zeke.Abilities.Modules
         public override void Deactivate()
         {
             module.Deactivate();
-        }
-
-        public override void Update()
-        {
-            FaceTowardsTarget(pivot);
-            module.Update();
-        }
-
-        public override void UpdateActive()
-        {
-            module.UpdateActive();
-        }
-
-        public override void UpdateInactive()
-        {
-            module.UpdateInactive();
-        }
-
-        public override void LateUpdate()
-        {
-            module.LateUpdate();
         }
 
         public override void Upgrade(int levels)
@@ -109,6 +88,14 @@ namespace Zeke.Abilities.Modules
             {
                 Object.Destroy(newSpawn.gameObject);
             }
+        }
+
+        public void UpdateActive() => Update();
+        public void UpdateInactive() => Update();
+
+        public void Update()
+        {
+            FaceTowardsTarget(pivot);
         }
 
         private void FaceTowardsTarget(Transform transform)

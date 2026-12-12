@@ -74,9 +74,9 @@ public class EntityAwareness : MonoBehaviour
 
     private void ReevaluateTarget(GameObject candidate)
     {
-        if (ai.HasTarget && CandidateIsCloser(ai.Target, candidate.transform))
+        if (ai.HasTarget && CandidateIsCloser(ai.Target.transform, candidate.transform))
         {
-            ai.Target = candidate.transform;
+            ai.SetTarget(candidate.transform);
         }
     }
 

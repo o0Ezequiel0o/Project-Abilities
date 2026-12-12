@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
-    public class ModuleTemplate : AbilityModule
+    public class ModuleTemplate : AbilityModule, IActiveTickableModule, IInactiveTickableModule, ILateTickableModule
     {
         private readonly ModuleTemplateData data;
 
@@ -15,7 +15,12 @@ namespace Zeke.Abilities.Modules
             this.value = value;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability) { }
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
+        {
+            ticker.RegisterActiveTickable(this);
+            ticker.RegisterInactiveTickable(this);
+            ticker.RegisterLateTickable(this);
+        }
 
         public override bool CanActivate() => true;
         public override bool CanUpgrade() => true;
@@ -23,12 +28,12 @@ namespace Zeke.Abilities.Modules
         public override void Activate(bool holding) { }
         public override void Deactivate() { }
 
-        public override void Update() { }
+        public void Update() { }
 
-        public override void UpdateActive() { }
-        public override void UpdateInactive() { }
+        public void UpdateActive() => Update();
+        public void UpdateInactive() => Update();
 
-        public override void LateUpdate() { }
+        public void LateUpdate() { }
 
         public override void Upgrade(int levels)
         {

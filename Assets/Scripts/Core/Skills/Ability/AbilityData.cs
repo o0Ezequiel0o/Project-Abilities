@@ -83,14 +83,14 @@ namespace Zeke.Abilities
 
         public Ability CreateModularAbility(AbilityController controller, Transform spawn, GameObject source, AbilityType type)
         {
-            Ability modularAbility = new Ability(source, this, controller, spawn, type, cooldownTime, duration, charges);
+            List<AbilityModule> abilityModules = new List<AbilityModule>();
 
             for (int i = 0; i < modules.Count; i++)
             {
-                modularAbility.AddModule(modules[i].CreateModule());
+                abilityModules.Add(modules[i].CreateModule());
             }
 
-            return modularAbility;
+            return new Ability(source, this, controller, spawn, type, cooldownTime, duration, charges, abilityModules);
         }
     }
 }

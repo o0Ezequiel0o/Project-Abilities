@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules.Stats
             this.amount = amount;
         }
 
-        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability)
+        public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             statReference = stat.GetStat(source);
         }
