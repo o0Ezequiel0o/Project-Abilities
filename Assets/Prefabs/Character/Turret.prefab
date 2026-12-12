@@ -512,8 +512,8 @@ SortingGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5647093461853523306}
   m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -79858585
+  m_SortingLayer: 4
   m_SortingOrder: -1
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
