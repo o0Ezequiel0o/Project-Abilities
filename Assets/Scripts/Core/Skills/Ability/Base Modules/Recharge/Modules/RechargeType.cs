@@ -33,6 +33,8 @@ namespace Zeke.Abilities.Modules
 
         protected void UpdateCooldown(float value, ValueType valueType)
         {
+            if (ability.Charges == ability.MaxCharges) return;
+
             value = GetCooldownReductionAmount(value, valueType);
             ability.SetCooldownTimer(ability.CooldownTimer + value);
         }
