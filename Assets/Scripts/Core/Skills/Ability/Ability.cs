@@ -78,7 +78,9 @@ namespace Zeke.Abilities
         private readonly List<IActiveTickableModule> activeTickableModules = new List<IActiveTickableModule>();
         private readonly List<ILateTickableModule> lateTickableModules = new List<ILateTickableModule>();
 
-        private float CooldownMultiplier => controller.AbilityTypeSlots[type].CooldownMultiplier.Value;
+        private float CooldownMultiplier => abilitySlot.CooldownMultiplier.Value;
+
+        private readonly AbilityController.AbilityTypeSlot abilitySlot;
 
         private int queuedLevels = 0;
 
@@ -95,6 +97,8 @@ namespace Zeke.Abilities
             this.cooldownTime = cooldownTime.DeepCopy();
             this.durationTime = durationTime.DeepCopy();
             this.maxCharges = maxCharges.DeepCopy();
+
+            abilitySlot = controller.AbilityTypeSlots[type];
         }
 
         public void Inject(IObjectResolver resolver)

@@ -1,10 +1,10 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
+using VContainer;
 using Zeke.Collections;
 using Zeke.Stats;
 using Zeke.UpgradeSystem;
-using VContainer;
 
 namespace Zeke.Abilities
 {
@@ -29,6 +29,7 @@ namespace Zeke.Abilities
         public IReadOnlyDictionary<AbilityType, AbilityTypeSlot> AbilityTypeSlots => abilityTypeSlots;
 
         private readonly Dictionary<AbilityType, AbilityTypeSlot> abilityTypeSlots = new Dictionary<AbilityType, AbilityTypeSlot>();
+        private readonly List<IAbility> selectedAbilities = new List<IAbility>();
 
         private int level = 1;
 
@@ -59,7 +60,6 @@ namespace Zeke.Abilities
 
                 for (int i = 0; i < Abilities.Count; i++)
                 {
-                
                     Abilities[i].QueueUpgrade(levels);
                 }
             }
@@ -97,6 +97,8 @@ namespace Zeke.Abilities
                 {
                     allAbilities.Add(abilityTypeSlot.Abilities[i]);
                 }
+
+                RefreshSelectedAbilities();
             }
 
             return allAbilities;
@@ -190,6 +192,7 @@ namespace Zeke.Abilities
             }
 
             OnAbilityAdded?.Invoke(ability);
+            RefreshSelectedAbilities();
 
             return ability;
         }
@@ -210,6 +213,8 @@ namespace Zeke.Abilities
                 {
                     OnAbilityOverriden?.Invoke(new AbilityOverrideData(abilityTypeSlot.CurrentAbilitySlot, ability, true));
                 }
+
+                RefreshSelectedAbilities();
 
                 return ability;
             }
@@ -244,6 +249,7 @@ namespace Zeke.Abilities
                 }
 
                 OnAbilityAdded?.Invoke(newAbility);
+                RefreshSelectedAbilities();
 
                 return replaceAbility;
             }
@@ -332,23 +338,34 @@ namespace Zeke.Abilities
 
         private void Update()
         {
-            foreach (AbilityTypeSlot abilityTypeSlot in abilityTypeSlots.Values)
+            for (int i = 0; i < selectedAbilities.Count; i++)
             {
-                abilityTypeSlot.CurrentAbilitySlot?.Update();
+                selectedAbilities[i]?.Update();
             }
         }
 
         private void LateUpdate()
         {
-            foreach (AbilityTypeSlot abilityTypeSlot in abilityTypeSlots.Values)
+            for (int i = 0; i < selectedAbilities.Count; i++)
             {
-                abilityTypeSlot.CurrentAbilitySlot?.LateUpdate();
+                selectedAbilities[i]?.LateUpdate();
             }
         }
 
         private void OnDestroy()
         {
             DestroyAbilities();
+        }
+
+        private void RefreshSelectedAbilities()
+        {
+            selectedAbilities.Clear();
+
+            foreach (KeyValuePair<AbilityType, AbilityTypeSlot> kvp in abilityTypeSlots)
+            {
+                if (kvp.Value.CurrentAbilitySlot == null) continue;
+                selectedAbilities.Add(kvp.Value.CurrentAbilitySlot);
+            }
         }
 
         private bool TryGetAbilitySlot(IAbility ability, out AbilityTypeSlot abilityTypeSlot, out int index)

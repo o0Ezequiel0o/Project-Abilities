@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
         protected GameObject source;
         protected AbilityController controller;
 
-        protected Stat CastSpeed => controller.AbilityTypeSlots[ability.Type].RechargeSpeed;
+        protected Stat CastSpeed { get; private set; }
 
         private Ability ability;
 
@@ -17,6 +17,7 @@ namespace Zeke.Abilities.Modules
             this.source = source;
             this.ability = ability;
             this.controller = controller;
+            CastSpeed = controller.AbilityTypeSlots[ability.Type].RechargeSpeed;
         }
 
         public virtual void Activate() { }
