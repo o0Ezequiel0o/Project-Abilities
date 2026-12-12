@@ -2772,7 +2772,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b073ddcf013608b4d85869efdd3b0445, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.TeamSystem.TeamManager
-  gridCellSize: 7
+  gridCellSize: 5
   gridThreshold: 32
   drawGridGizmos: 1
   gizmoTeamToDraw: 0

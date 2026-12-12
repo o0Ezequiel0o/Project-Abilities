@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 6323631814065473988}
   - component: {fileID: 4670485228891248934}
   - component: {fileID: -320024880446377993}
+  - component: {fileID: 2720723080100745279}
   m_Layer: 8
   m_Name: Turret
   m_TagString: Untagged
@@ -218,7 +219,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -79858585
   m_SortingLayer: 4
-  m_SortingOrder: -1
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -503,6 +504,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityTypeIdentifier
   type: 0
+--- !u!210 &2720723080100745279
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5647093461853523306}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -1
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &8496455079109391439
 GameObject:
   m_ObjectHideFlags: 0
