@@ -25,10 +25,10 @@ namespace Zeke.Items
 
         private readonly List<Item> items = new List<Item>();
         private readonly List<ItemData> itemsData = new List<ItemData>();
-
-        private readonly Dictionary<ItemData, object> storedItemData = new Dictionary<ItemData, object>();
+        private readonly List<Item> pendingRemovals = new List<Item>();
 
         private IObjectResolver resolver;
+        private bool isTicking = false;
 
         [Inject]
         public void Construct(IObjectResolver resolver)
@@ -96,9 +96,12 @@ namespace Zeke.Items
 
             for (int i = 0; i < items.Count; i++)
             {
-                if (items[i].Data == itemData)
+                Item current = items[i];
+                if (pendingRemovals.Count > 0 && pendingRemovals.Contains(current)) continue;
+
+                if (ReferenceEquals(current.Data, itemData))
                 {
-                    item = items[i];
+                    item = current;
                     return true;
                 }
             }
@@ -106,37 +109,65 @@ namespace Zeke.Items
             return false;
         }
 
-        public void StoreData(ItemData itemData, object data)
+        private void Awake()
         {
-            storedItemData.Add(itemData, data);
-        }
-
-        public bool GetStoredData<T>(ItemData itemData, out T data)
-        {
-            data = default;
-
-            if (storedItemData.TryGetValue(itemData, out object value))
-            {
-                data = (T)value;
-                return true;
-            }
-
-            return false;
+            RefreshEnabledState();
         }
 
         private void Update()
         {
+            isTicking = true;
+
             for (int i = 0; i < items.Count; i++)
             {
-                items[i].OnUpdate();
+                Item item = items[i];
+
+                if (pendingRemovals.Count == 0 || !pendingRemovals.Contains(item))
+                {
+                    item.OnUpdate();
+                }
             }
+
+            isTicking = false;
+
+            FlushPendingRemovals();
         }
 
         private void OnDestroy()
         {
             for (int i = 0; i < items.Count; i++)
             {
-                items[i].OnRemoved();
+                if (pendingRemovals.Count == 0 || !pendingRemovals.Contains(items[i]))
+                {
+                    items[i].OnRemoved();
+                }
+            }
+        }
+
+        private void FlushPendingRemovals()
+        {
+            if (pendingRemovals.Count == 0) return;
+
+            for (int i = 0; i < pendingRemovals.Count; i++)
+            {
+                Item item = pendingRemovals[i];
+                items.Remove(item);
+                itemsData.Remove(item.Data);
+            }
+
+            pendingRemovals.Clear();
+            RefreshEnabledState();
+        }
+
+        private void RefreshEnabledState()
+        {
+            if (!enabled && items.Count > 0)
+            {
+                enabled = true;
+            }
+            else if (enabled && items.Count == 0)
+            {
+                enabled = false;
             }
         }
 
@@ -154,19 +185,31 @@ namespace Zeke.Items
 
             OnItemAdded?.Invoke(itemData);
             AddItemStacks(item, stacks);
+
+            RefreshEnabledState();
         }
 
         private void RemoveItem(Item item, int stacks)
         {
+            if (pendingRemovals.Count > 0 && pendingRemovals.Contains(item)) return;
+
             RemoveItemStacks(item, stacks);
 
             if (item.stacks <= 0)
             {
-                items.Remove(item);
-                itemsData.Remove(item.Data);
                 OnItemRemoved?.Invoke(item.Data);
-
                 item.OnRemoved();
+
+                if (isTicking)
+                {
+                    pendingRemovals.Add(item);
+                }
+                else
+                {
+                    items.Remove(item);
+                    itemsData.Remove(item.Data);
+                    RefreshEnabledState();
+                }
             }
         }
 

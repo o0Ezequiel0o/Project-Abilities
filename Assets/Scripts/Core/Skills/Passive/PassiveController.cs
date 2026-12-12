@@ -29,6 +29,7 @@ public class PassiveController : MonoBehaviour, IUpgradable
         passive.Initialize();
 
         passives.Add(passive);
+        RefreshEnabledState();
     }
 
     public bool TryGetPassive(PassiveData passiveData, out IPassive passive)
@@ -67,6 +68,11 @@ public class PassiveController : MonoBehaviour, IUpgradable
         }
     }
 
+    private void Awake()
+    {
+        RefreshEnabledState();
+    }
+
     private void Start()
     {
         for (int i = 0; i < setPassives.Count; i++)
@@ -96,6 +102,18 @@ public class PassiveController : MonoBehaviour, IUpgradable
         RemovePassives();
     }
 
+    private void RefreshEnabledState()
+    {
+        if (!enabled && passives.Count > 0)
+        {
+            enabled = true;
+        }
+        else if (enabled && passives.Count == 0)
+        {
+            enabled = false;
+        }
+    }
+
     private void RemovePassives()
     {
         for (int i = passives.Count - 1; i >= 0; i--)
@@ -103,6 +121,8 @@ public class PassiveController : MonoBehaviour, IUpgradable
             passives[i].OnRemove();
             passives.RemoveAt(i);
         }
+
+        RefreshEnabledState();
     }
 
     private bool HasPassive(PassiveData passiveData)

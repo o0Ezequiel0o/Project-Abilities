@@ -13,11 +13,13 @@ public class SpriteFlashController : MonoBehaviour
     {
         flashTimer = flashDuration;
         SetFlashAmount(flashAmount);
+        if (flashTimer > 0f) enabled = true;
     }
 
     private void Awake()
     {
         propertyBlock = new MaterialPropertyBlock();
+        enabled = false;
     }
 
 #if UNITY_EDITOR
@@ -49,6 +51,7 @@ public class SpriteFlashController : MonoBehaviour
     private void StopFlash()
     {
         SetFlashAmount(0f);
+        enabled = false;
     }
 
     private void SetFlashAmount(float amount)

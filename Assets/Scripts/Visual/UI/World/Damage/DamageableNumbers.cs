@@ -40,6 +40,7 @@ namespace Zeke.DamageSystem.VFX
         {
             SubscribeToEvents();
             currentYoffset = yStart;
+            enabled = false;
         }
 
         private void Update()
@@ -62,6 +63,7 @@ namespace Zeke.DamageSystem.VFX
 
             numbersPool.DisplayDamageNumber(transform.position, gameObject, damageEvent.UncappedDamageDealt, displaySize, spawnOffset);
             UpdateCurrentOffset(currentYoffset - yLower);
+            enabled = true;
         }
 
         private void DisplayHealNumber(Damageable.IHealedHealthEvent healEvent)
@@ -70,11 +72,13 @@ namespace Zeke.DamageSystem.VFX
 
             numbersPool.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset);
             UpdateCurrentOffset(currentYoffset - yLower);
+            enabled = true;
         }
 
         private void UpdateCurrentOffset(float newOffsetValue)
         {
             currentYoffset = Mathf.Clamp(newOffsetValue, yLowest, yStart);
+            if (currentYoffset == yStart) enabled = false;
         }
     }
 }

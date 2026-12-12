@@ -16,6 +16,7 @@ public class HealthBarRenderer : MonoBehaviour
     [SerializeField] private float duration = 5f;
 
     private SpriteHealthBar healthBar;
+    private Transform healthBarTransform;
 
     private float durationTimer = 0f;
     private int healthBarRequestID = 0;
@@ -38,10 +39,40 @@ public class HealthBarRenderer : MonoBehaviour
         center = GetComponentInChildren<Transform>();
     }
 
+    private void Awake()
+    {
+        if (center == null) center = transform;
+    }
+
     private void Start()
     {
         if (damageable == null) return;
         SubscribeToEvents();
+        RefreshEnabledState();
+    }
+
+    private void OnDestroy()
+    {
+        if (damageable == null) return;
+
+        if (pool != null)
+        {
+            if (healthBar != null)
+            {
+                pool.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
+                healthBar = null;
+                healthBarTransform = null;
+            }
+
+            if (pendingHealthBar)
+            {
+                pool.CancelGet(healthBarRequestID);
+                pendingHealthBar = false;
+            }
+        }
+
+        RefreshEnabledState();
+        UnsubscribeFromEvents();
     }
 
     private void LateUpdate()
@@ -51,20 +82,15 @@ public class HealthBarRenderer : MonoBehaviour
         UpdateHealthBarDurationTimer();
     }
 
-    private void OnDisable()
+    private void RefreshEnabledState()
     {
-        if (pool == null) return;
-
-        if (healthBar != null)
+        if (enabled && healthBar == null)
         {
-            pool.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
-            healthBar = null;
+            enabled = false;
         }
-
-        if (pendingHealthBar)
+        else if (!enabled && healthBar != null)
         {
-            pool.CancelGet(healthBarRequestID);
-            pendingHealthBar = false;
+            enabled = true;
         }
     }
 
@@ -72,6 +98,12 @@ public class HealthBarRenderer : MonoBehaviour
     {
         damageable.onTakenDamage.Subscribe(OnDamageTaken);
         damageable.OnAnyHealthUpdate += UpdateHealthBar;
+    }
+
+    private void UnsubscribeFromEvents()
+    {
+        damageable.onTakenDamage.Unsubscribe(OnDamageTaken);
+        damageable.OnAnyHealthUpdate -= UpdateHealthBar;
     }
 
     private void OnDamageTaken(Damageable.IDealtDamageEvent damageEvent)
@@ -96,6 +128,7 @@ public class HealthBarRenderer : MonoBehaviour
     private void OnHealthBarReceived(SpriteHealthBar instance)
     {
         healthBar = instance;
+        healthBarTransform = healthBar.transform;
 
         SetUpHealthBar();
 
@@ -105,6 +138,7 @@ public class HealthBarRenderer : MonoBehaviour
         UpdateHealthBar();
 
         pendingHealthBar = false;
+        RefreshEnabledState();
     }
 
     private void SetUpHealthBar()
@@ -123,7 +157,7 @@ public class HealthBarRenderer : MonoBehaviour
 
     private void HealthBarFollowTargetPosition()
     {
-        healthBar.transform.position = center.position + offset;
+        healthBarTransform.position = center.position + offset;
     }
 
     private void UpdateHealthBarDurationTimer()
@@ -134,6 +168,8 @@ public class HealthBarRenderer : MonoBehaviour
         {
             pool.StaggeredDisableAndReturn(healthBarPrefab, healthBar);
             healthBar = null;
+            healthBarTransform = null;
+            RefreshEnabledState();
         }
     }
 
