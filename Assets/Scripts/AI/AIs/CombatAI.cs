@@ -24,8 +24,6 @@ public abstract class CombatAI : BaseAI
         }
     }
 
-    private Transform cachedTransform;
-
     [Inject]
     public void Construct(TeamManager teamManager)
     {
@@ -68,18 +66,13 @@ public abstract class CombatAI : BaseAI
 
     public bool TargetInRange(float attackRange)
     {
-        return (Target.transform.position - cachedTransform.position).sqrMagnitude <= attackRange * attackRange;
+        return (Target.transform.position - CachedTransform.position).sqrMagnitude <= attackRange * attackRange;
     }
 
     public bool InStartAttackAngle(float minAngle)
     {
-        float angleDifference = Vector2.Angle(cachedTransform.up, Target.transform.position - cachedTransform.position);
+        float angleDifference = Vector2.Angle(CachedTransform.up, Target.transform.position - CachedTransform.position);
         return angleDifference < minAngle;
-    }
-
-    protected virtual void Awake()
-    {
-        cachedTransform = transform;
     }
 
     protected override void Start()

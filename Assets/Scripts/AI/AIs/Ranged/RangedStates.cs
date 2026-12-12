@@ -52,7 +52,7 @@ public class RangedFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
         if (ai.TargetInRange(ai.Settings.AttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
@@ -64,7 +64,7 @@ public class RangedFollowState : State
             }
         }
 
-        if ((ai.Target.transform.position - ai.transform.position).sqrMagnitude > ai.Settings.MinChaseRange * ai.Settings.MinChaseRange)
+        if ((ai.Target.transform.position - ai.CachedTransform.position).sqrMagnitude > ai.Settings.MinChaseRange * ai.Settings.MinChaseRange)
         {
             ai.EntityMove.MoveTowards(targetDirection);
         }
@@ -177,7 +177,7 @@ public class RangedAttackState : State
 
             if (ai.HasTarget)
             {
-                Vector2 direction = (ai.Target.transform.position - ai.transform.position).normalized;
+                Vector2 direction = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
                 ai.EntityAim.AimTowards(direction);
             }
             else

@@ -52,7 +52,7 @@ public class RobotBossFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
         if (ai.TargetInRange(ai.Settings.SecondaryAttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle))
@@ -321,7 +321,7 @@ public class RobotBossSecondaryAttackState : State
         if (!ai.HasTarget)
         {
             ai.SetTarget(TargetAwareness.GetClosestTargetToDirection(
-                ai.transform.position,
+                ai.CachedTransform.position,
                 ai.EntityAim.AimDirection,
                 ai.Settings.SecondaryAttackRange,
                 ai.Settings.TargetLayers,
@@ -332,7 +332,7 @@ public class RobotBossSecondaryAttackState : State
 
         if (ai.HasTarget)
         {
-            Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
+            Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
             ai.EntityAim.AimTowards(targetDirection);
         }
 

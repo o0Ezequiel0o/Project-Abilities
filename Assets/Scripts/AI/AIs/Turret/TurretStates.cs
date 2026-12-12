@@ -17,7 +17,7 @@ public class TurretIdleState : State
 
     public override void Update()
     {
-        if (TargetAwareness.TryGetClosestTargetToDirection(ai.transform.position, ai.EntityAim.AimDirection, ai.Settings.Range, ai.Settings.TargetLayers,
+        if (TargetAwareness.TryGetClosestTargetToDirection(ai.CachedTransform.position, ai.EntityAim.AimDirection, ai.Settings.Range, ai.Settings.TargetLayers,
             ai.Settings.BlockLayers, ai.TargetFilter, out Transform foundTarget) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
         {
             ai.SetTarget(foundTarget);
@@ -43,10 +43,10 @@ public class TurretAttackState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
-        if (TargetAwareness.AnyTargetInLineOfSight(ai.transform.position, ai.EntityAim.AimDirection, ai.Settings.Range, ai.Settings.TargetLayers, ai.TargetFilter, false))
+        if (TargetAwareness.AnyTargetInLineOfSight(ai.CachedTransform.position, ai.EntityAim.AimDirection, ai.Settings.Range, ai.Settings.TargetLayers, ai.TargetFilter, false))
         {
             ai.AbilityController.TryUseAbility(ai.Settings.AttackType);
         }

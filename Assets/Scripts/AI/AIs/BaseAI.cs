@@ -7,12 +7,19 @@ public abstract class BaseAI : MonoBehaviour, IEntityController
 
     public abstract State DefaultState { get; }
 
+    public Transform CachedTransform { get; private set; }
+
     public virtual void SetActiveState(bool state)
     {
         enabled = state;
     }
 
     protected abstract void CreateStates();
+
+    protected virtual void Awake()
+    {
+        CachedTransform = transform;
+    }
 
     protected virtual void Start()
     {

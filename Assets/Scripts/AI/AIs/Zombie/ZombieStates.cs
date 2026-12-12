@@ -53,7 +53,7 @@ public class ZombieFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.transform.position).normalized;
+        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
         ai.EntityAim.AimTowards(targetDirection);
 
         if (ai.TargetInRange(ai.Settings.AttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
