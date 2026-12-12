@@ -15,6 +15,8 @@ namespace Zeke.StatusEffects.UI
 
         private StatusEffectRendererPool rendererPool;
 
+        private Transform interfaceTransform;
+
         [Inject]
         public void Construct(StatusEffectRendererPool rendererPool)
         {
@@ -24,40 +26,18 @@ namespace Zeke.StatusEffects.UI
         private void Awake()
         {
             statusEffectHandler = GetComponent<StatusEffectHandler>();
+            if (follow == null) follow = transform;
         }
 
         private void Start()
         {
             interfaceInstance = rendererPool.Get();
+            interfaceTransform = interfaceInstance.transform;
 
             SubscribeToEvents();
             LoadInterfaceData();
 
-            interfaceInstance.gameObject.SetActive(true);
-        }
-
-        private void OnEnable()
-        {
-            if (didStart)
-            {
-                interfaceInstance = rendererPool.Get();
-
-                SubscribeToEvents();
-                LoadInterfaceData();
-
-                interfaceInstance.gameObject.SetActive(true);
-            }
-        }
-
-        private void OnDisable()
-        {
-            if (interfaceInstance != null && rendererPool != null)
-            {
-                UnsubscribeFromEvents();
-                rendererPool.StaggeredDisableAndReturn(interfaceInstance);
-
-                interfaceInstance = null;
-            }
+            UpdateInterfaceRequiredState();
         }
 
         private void OnDestroy()
@@ -68,12 +48,13 @@ namespace Zeke.StatusEffects.UI
                 rendererPool.StaggeredDisableAndReturn(interfaceInstance);
 
                 interfaceInstance = null;
+                interfaceTransform = null;
             }
         }
 
         private void LateUpdate()
         {
-            interfaceInstance.transform.position = transform.position + offset;
+            interfaceTransform.position = follow.position + offset;
         }
 
         private void SubscribeToEvents()
@@ -83,6 +64,9 @@ namespace Zeke.StatusEffects.UI
 
             statusEffectHandler.onStacksApplied.Subscribe(interfaceInstance.UpdateStatusEffectSlot);
             statusEffectHandler.onStacksRemoved.Subscribe(interfaceInstance.UpdateStatusEffectSlot);
+
+            statusEffectHandler.onEffectApplied.Subscribe(UpdateInterfaceRequiredState);
+            statusEffectHandler.onEffectRemoved.Subscribe(UpdateInterfaceRequiredState);
         }
 
         private void UnsubscribeFromEvents()
@@ -92,11 +76,31 @@ namespace Zeke.StatusEffects.UI
 
             statusEffectHandler.onStacksApplied.Unsubscribe(interfaceInstance.UpdateStatusEffectSlot);
             statusEffectHandler.onStacksRemoved.Unsubscribe(interfaceInstance.UpdateStatusEffectSlot);
+
+            statusEffectHandler.onEffectApplied.Unsubscribe(UpdateInterfaceRequiredState);
+            statusEffectHandler.onEffectRemoved.Unsubscribe(UpdateInterfaceRequiredState);
         }
 
         private void LoadInterfaceData()
         {
             interfaceInstance.LoadData(statusEffectHandler.StatusEffects);
+        }
+
+        private void UpdateInterfaceRequiredState(StatusEffect _) => UpdateInterfaceRequiredState();
+
+        private void UpdateInterfaceRequiredState()
+        {
+            if (statusEffectHandler.StatusEffects.Count == 0)
+            {
+                enabled = false;
+                interfaceInstance.gameObject.SetActive(false);
+            }
+            else if (!enabled)
+            {
+                enabled = true;
+                interfaceTransform.position = follow.position + offset;
+                interfaceInstance.gameObject.SetActive(true);
+            }
         }
     }
 }
