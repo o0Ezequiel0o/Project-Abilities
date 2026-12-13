@@ -62,7 +62,7 @@ Material:
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _FlashColor: {r: 3.9999998, g: 3.9999998, b: 3.9999998, a: 1}
+    - _FlashColor: {r: 2.1185474, g: 2.1185474, b: 2.1185474, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
