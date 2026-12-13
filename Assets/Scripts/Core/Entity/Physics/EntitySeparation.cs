@@ -29,6 +29,7 @@ namespace Zeke.Entities
         private int bucketIndex = 0;
 
         private EntitySeparationController controller;
+        private Transform cachedTransform;
 
         [Inject]
         public void Construct(EntitySeparationController controller)
@@ -41,21 +42,39 @@ namespace Zeke.Entities
             if (physics.MoveForces == Vector2.zero) return;
             if (entityMove.MoveDirection == Vector2.zero) return;
 
+            Vector3 position = cachedTransform.position;
+
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = Layers, useLayerMask = true };
-            int count = Physics2D.OverlapCircle(transform.position, separationDistance, contactFilter, hits);
+            int count = Physics2D.OverlapCircle(position, separationDistance, contactFilter, hits);
 
             Vector3 averageDirection = Vector3.zero;
 
             for (int i = 0; i < count; i++)
             {
-                averageDirection += (transform.position - hits[i].transform.position).normalized;
+                Vector3 neighborPosition;
+
+                if (controller.CachedTransforms.TryGetValue(hits[i], out Transform neighbourTransform))
+                {
+                    neighborPosition = neighbourTransform.position;
+                }
+                else
+                {
+                    neighborPosition = hits[i].ClosestPoint(position);
+                }
+
+                averageDirection += (position - neighborPosition).normalized;
             }
 
             if (averageDirection != Vector3.zero)
             {
                 averageDirection = (averageDirection + (Vector3)physics.MoveForces.normalized).normalized;
-                physics.AddForce(separationForce, averageDirection);
+                physics.AddForce(separationForce * controller.ForceMultiplier, averageDirection);
             }
+        }
+
+        private void Awake()
+        {
+            cachedTransform = transform;
         }
 
         private void Start()

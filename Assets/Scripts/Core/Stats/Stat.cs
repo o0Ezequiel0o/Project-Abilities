@@ -6,7 +6,7 @@ using Zeke.UpgradeSystem;
 namespace Zeke.Stats
 {
     [Serializable]
-    public class Stat : IUpgradable
+    public class Stat : IUpgradable, ISerializationCallbackReceiver
     {
         [SerializeField] private float baseValue = 1f;
         [SerializeField] private float increase = 0f;
@@ -14,9 +14,23 @@ namespace Zeke.Stats
 
         public static Stat Zero => new(0f, 0f, 0f, 0f);
 
-        public float Value => Mathf.Clamp(((ScaledBaseValue + standardFlatModifier + derivedFlatModifier) * standardMultiplier) * derivedMultiplier, valueLimits.Min, valueLimits.Max);
+        public float Value
+        {
+            get
+            {
+                if (isDirty) RecalculateValues();
+                return cachedValue;
+            }
+        }
 
-        public float ValueWithoutDerived => Mathf.Clamp((ScaledBaseValue + standardFlatModifier) * standardMultiplier, valueLimits.Min, valueLimits.Max);
+        public float ValueWithoutDerived
+        {
+            get
+            {
+                if (isDirty) RecalculateValues();
+                return cachedValueWithoutDerived;
+            }
+        }
 
         public int ValueInt => Mathf.FloorToInt(Value);
         public float ExtraValue => Value - ScaledBaseValue;
@@ -36,6 +50,10 @@ namespace Zeke.Stats
         private float standardMultiplier = 1f;
         private float derivedMultiplier = 1f;
 
+        private float cachedValue;
+        private float cachedValueWithoutDerived;
+        private bool isDirty = true;
+
         private float ScaledBaseValue => baseValue + (increase * (Level - 1));
 
         private readonly List<Multiplier> standardMultipliers = new List<Multiplier>();
@@ -50,6 +68,22 @@ namespace Zeke.Stats
             this.baseValue = baseValue;
             this.increase = increase;
             valueLimits = new Limits(min, max);
+            isDirty = true;
+        }
+
+        private void RecalculateValues()
+        {
+            float basePlusFlat = ScaledBaseValue + standardFlatModifier;
+            cachedValueWithoutDerived = Mathf.Clamp(basePlusFlat * standardMultiplier, valueLimits.Min, valueLimits.Max);
+            cachedValue = Mathf.Clamp((basePlusFlat + derivedFlatModifier) * standardMultiplier * derivedMultiplier, valueLimits.Min, valueLimits.Max);
+            isDirty = false;
+        }
+
+        public void OnBeforeSerialize() { }
+
+        public void OnAfterDeserialize()
+        {
+            isDirty = true;
         }
 
         public override string ToString()
@@ -62,7 +96,7 @@ namespace Zeke.Stats
             float oldValue = Value;
             bool updated = false;
 
-            for (int i = 0; i < increase.Length; i++)
+            for (int i = 0; increase.Length > i; i++)
             {
                 standardFlatModifier += increase[i];
 
@@ -74,6 +108,7 @@ namespace Zeke.Stats
 
             if (updated)
             {
+                isDirty = true;
                 OnValueChanged?.Invoke(new StatUpdate(oldValue));
                 OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
             }
@@ -84,7 +119,7 @@ namespace Zeke.Stats
             float oldValue = Value;
             bool updated = false;
 
-            for (int i = 0; i < increase.Length; i++)
+            for (int i = 0; increase.Length > i; i++)
             {
                 derivedFlatModifier += increase[i];
 
@@ -96,6 +131,7 @@ namespace Zeke.Stats
 
             if (updated)
             {
+                isDirty = true;
                 OnValueChanged?.Invoke(new StatUpdate(oldValue));
             }
         }
@@ -157,11 +193,12 @@ namespace Zeke.Stats
             float oldValue = Value;
             standardMultiplier = 1f;
 
-            for (int i = 0; i < standardMultipliers.Count; i++)
+            for (int i = 0; standardMultipliers.Count > i; i++)
             {
                 standardMultiplier *= standardMultipliers[i].Value;
             }
 
+            isDirty = true;
             OnValueChanged?.Invoke(new StatUpdate(oldValue));
             OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
         }
@@ -171,11 +208,12 @@ namespace Zeke.Stats
             float oldValue = Value;
             derivedMultiplier = 1f;
 
-            for (int i = 0; i < derivedMultipliers.Count; i++)
+            for (int i = 0; derivedMultipliers.Count > i; i++)
             {
                 derivedMultiplier *= derivedMultipliers[i].Value;
             }
 
+            isDirty = true;
             OnValueChanged?.Invoke(new StatUpdate(oldValue));
         }
 
@@ -186,6 +224,7 @@ namespace Zeke.Stats
 
             if (increase != 0f)
             {
+                isDirty = true;
                 OnValueChanged?.Invoke(new StatUpdate(oldValue));
                 OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
             }
@@ -202,6 +241,7 @@ namespace Zeke.Stats
             standardMultiplier = 1f;
             derivedMultiplier = 1f;
             Level = 1;
+            isDirty = true;
         }
 
         public Stat DeepCopy()

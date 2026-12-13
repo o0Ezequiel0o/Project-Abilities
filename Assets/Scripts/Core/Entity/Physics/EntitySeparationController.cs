@@ -10,7 +10,13 @@ namespace Zeke.Entities
 
         private List<EntitySeparation>[] updateBuckets;
 
+        public IReadOnlyDictionary<Collider2D, Transform> CachedTransforms => cachedTransforms;
+
+        public float ForceMultiplier => 1f * updateBuckets.Length;
+
         private int currentBucketIndex = 0;
+
+        private readonly Dictionary<Collider2D, Transform> cachedTransforms = new Dictionary<Collider2D, Transform>(256);
 
         /// <summary>
         /// Registers a new entity into the bucket that currently has the fewest entities.
@@ -18,7 +24,10 @@ namespace Zeke.Entities
         public int Register(EntitySeparation entity)
         {
             int targetBucket = GetSmallestBucketIndex();
+
+            cachedTransforms.Add(entity.GetComponent<Collider2D>(), entity.transform);
             updateBuckets[targetBucket].Add(entity);
+
             return targetBucket;
         }
 
@@ -29,6 +38,7 @@ namespace Zeke.Entities
         {
             if (bucketIndex >= 0 && bucketIndex < updateBuckets.Length)
             {
+                cachedTransforms.Remove(entity.GetComponent<Collider2D>());
                 updateBuckets[bucketIndex].Remove(entity);
             }
         }
