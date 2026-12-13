@@ -68,11 +68,6 @@ public class PassiveController : MonoBehaviour, IUpgradable
         }
     }
 
-    private void Awake()
-    {
-        RefreshEnabledState();
-    }
-
     private void Start()
     {
         for (int i = 0; i < setPassives.Count; i++)
