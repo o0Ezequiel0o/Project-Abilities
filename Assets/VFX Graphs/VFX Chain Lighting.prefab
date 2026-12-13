@@ -79,7 +79,10 @@ VisualEffect:
     m_Vector4f:
       m_Array: []
     m_Uint:
-      m_Array: []
+      m_Array:
+      - m_Value: 40
+        m_Name: ParticlesPerUnit
+        m_Overridden: 1
     m_Int:
       m_Array: []
     m_Matrix4x4f:

@@ -48,6 +48,8 @@ namespace Zeke.VFX
             visualEffect.SetVector3(Pos2Id, pos2);
             visualEffect.SetVector3(Pos3Id, pos3);
             visualEffect.SetVector3(EndPosId, endPos);
+
+            visualEffect.Reinit();
         }
     }
 }
