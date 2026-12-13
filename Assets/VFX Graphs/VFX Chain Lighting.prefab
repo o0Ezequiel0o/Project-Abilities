@@ -57,6 +57,9 @@ VisualEffect:
       - m_Value: 3
         m_Name: NoiseSpeed
         m_Overridden: 1
+      - m_Value: 0.17
+        m_Name: Thickness
+        m_Overridden: 1
     m_Vector2f:
       m_Array: []
     m_Vector3f:
@@ -145,7 +148,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5755465606534686793}
-  - component: {fileID: 2609118800971121249}
+  - component: {fileID: -4089417099017930716}
   m_Layer: 0
   m_Name: VFX Chain Lighting
   m_TagString: Untagged
@@ -169,7 +172,7 @@ Transform:
   - {fileID: 4735469970042836102}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2609118800971121249
+--- !u!114 &-4089417099017930716
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -178,7 +181,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7250520845787903205}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 295ea45b9c590424daaff4e12954a288, type: 3}
+  m_Script: {fileID: 11500000, guid: 1b71dcae24ee19c4db3910440bfff511, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zeke.Gameplay::Zeke.VFX.ChainLightningVFX
   visualEffect: {fileID: 5962597258894731906}

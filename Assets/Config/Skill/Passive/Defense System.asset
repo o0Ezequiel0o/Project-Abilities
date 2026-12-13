@@ -32,7 +32,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   <AreaVisual>k__BackingField: {fileID: 7971024379341305370, guid: e6266fd7881e3014bbcdf474adc1648a, type: 3}
-  <AttackVFX>k__BackingField: {fileID: 2609118800971121249, guid: b076a8b535d6046478266f11bc8b2c6f, type: 3}
+  <AttackVFX>k__BackingField: {fileID: -4089417099017930716, guid: b076a8b535d6046478266f11bc8b2c6f, type: 3}
   <ChainLightingDuration>k__BackingField: 0.3
   <HitLayers>k__BackingField:
     serializedVersion: 2
@@ -41,8 +41,8 @@ MonoBehaviour:
   <MaxShieldDamageRatio>k__BackingField: 0.01
   <MinDamage>k__BackingField: 1
   radius:
-    baseValue: 1
-    increase: 0.1
+    baseValue: 2
+    increase: 0.2
     valueLimits:
       min: -Infinity
       max: Infinity

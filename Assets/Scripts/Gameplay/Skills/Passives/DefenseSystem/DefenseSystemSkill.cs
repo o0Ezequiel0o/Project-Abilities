@@ -109,8 +109,7 @@ public class DefenseSystemSkill : PassiveBase
         {
             //Get from pool
             LightingEffectInstance instance = new LightingEffectInstance(Object.Instantiate(data.AttackVFX), stopTimeStamp, target);
-            //When i get it from the pool update the position instantly and show it instead of instantiating
-            instance.vfx.UpdatePositions(cachedTransform.position, instance.Target.position);
+            instance.vfx.Play(cachedTransform.position, instance.Target.position);
             lightings.Add(instance);
         }
     }
@@ -147,6 +146,7 @@ public class DefenseSystemSkill : PassiveBase
             }
             else
             {
+                instance.vfx.transform.position = sourcePos;
                 instance.vfx.UpdatePositions(sourcePos, instance.Target.position);
             }
         }
