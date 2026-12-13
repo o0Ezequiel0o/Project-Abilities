@@ -31,10 +31,5 @@ public class StateMachine
         currentState?.Enter();
     }
 
-    public virtual void Destroy()
-    {
-        currentState?.Exit();
-        currentState?.Destroy();
-        currentState = null;
-    }
+    public virtual void Destroy() { }
 }

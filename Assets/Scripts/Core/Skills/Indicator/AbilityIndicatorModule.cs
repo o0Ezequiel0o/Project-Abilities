@@ -78,7 +78,7 @@ namespace Zeke.Abilities.Indicators
         public void Destroy()
         {
             if (attackIndicatorInstance == null) return;
-            GameObject.Destroy(attackIndicatorInstance.gameObject);
+            Object.Destroy(attackIndicatorInstance.gameObject);
         }
 
         private void UpdateActive(float currentTime)
