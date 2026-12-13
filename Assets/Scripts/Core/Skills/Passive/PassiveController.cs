@@ -74,6 +74,8 @@ public class PassiveController : MonoBehaviour, IUpgradable
         {
             AddPassive(setPassives[i]);
         }
+
+        RefreshEnabledState();
     }
 
     private void Update()
