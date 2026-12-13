@@ -68,8 +68,8 @@ public class SpatialGrid2D<T> where T : ISpatialItem
 
             hasItems = true;
 
-            if (cell.x < minCell.x) minCell.x = cell.x;
-            if (cell.y < minCell.y) minCell.y = cell.y;
+            if (minCell.x > cell.x) minCell.x = cell.x;
+            if (minCell.y > cell.y) minCell.y = cell.y;
             if (cell.x > maxCell.x) maxCell.x = cell.x;
             if (cell.y > maxCell.y) maxCell.y = cell.y;
         }
@@ -91,6 +91,9 @@ public class SpatialGrid2D<T> where T : ISpatialItem
 
     public bool TryFindClosest<TFilter>(Vector2 position, float maxRange, TFilter filter, out T closest) where TFilter : struct, ISpatialFilter<T>
     {
+        closest = default;
+        if (!hasItems) return false;
+
         Vector2Int center = WorldToCell(position);
         int maxRingRadius = Mathf.CeilToInt(maxRange / cellSize);
 
@@ -104,19 +107,28 @@ public class SpatialGrid2D<T> where T : ISpatialItem
 
         float bestDistSqr = initialBestDistSqr;
 
-        for (int r = 0; r <= maxRingRadius; r++)
+        for (int r = 0; maxRingRadius >= r; r++)
         {
-            for (int x = -r; x <= r; x++)
+            if (found)
             {
-                for (int y = -r; y <= r; y++)
+                float minPossibleDist = (r - 1) * cellSize;
+                if (minPossibleDist * minPossibleDist > bestDistSqr)
                 {
-                    if (Mathf.Abs(x) < r && Mathf.Abs(y) < r) continue;
+                    return true;
+                }
+            }
+
+            for (int x = -r; r >= x; x++)
+            {
+                for (int y = -r; r >= y; y++)
+                {
+                    if (r > Mathf.Abs(x) && r > Mathf.Abs(y)) continue;
 
                     Vector2Int checkCell = new Vector2Int(center.x + x, center.y + y);
 
                     if (!cells.TryGetValue(checkCell, out List<T> candidates)) continue;
 
-                    for (int i = 0; i < candidates.Count; i++)
+                    for (int i = 0; candidates.Count > i; i++)
                     {
                         T candidate = candidates[i];
 
@@ -124,7 +136,7 @@ public class SpatialGrid2D<T> where T : ISpatialItem
 
                         float distSqr = ((Vector2)candidate.Transform.position - position).sqrMagnitude;
 
-                        if (distSqr <= bestDistSqr)
+                        if (bestDistSqr >= distSqr)
                         {
                             bestDistSqr = distSqr;
                             closest = candidate;
@@ -133,14 +145,9 @@ public class SpatialGrid2D<T> where T : ISpatialItem
                     }
                 }
             }
-
-            if (found)
-            {
-                return true;
-            }
         }
 
-        return false;
+        return found;
     }
 
     public void DrawGizmos(Color color)

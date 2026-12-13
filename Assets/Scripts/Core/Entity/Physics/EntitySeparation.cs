@@ -37,7 +37,7 @@ namespace Zeke.Entities
             this.controller = controller;
         }
 
-        public void UpdateSeparation()
+        public void UpdateSeparation(float multiplier)
         {
             if (physics.MoveForces == Vector2.zero) return;
             if (entityMove.MoveDirection == Vector2.zero) return;
@@ -68,7 +68,7 @@ namespace Zeke.Entities
             if (averageDirection != Vector3.zero)
             {
                 averageDirection = (averageDirection + (Vector3)physics.MoveForces.normalized).normalized;
-                physics.AddForce(separationForce * controller.ForceMultiplier, averageDirection);
+                physics.AddForce(separationForce * multiplier, averageDirection);
             }
         }
 

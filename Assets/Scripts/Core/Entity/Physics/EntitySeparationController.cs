@@ -12,8 +12,6 @@ namespace Zeke.Entities
 
         public IReadOnlyDictionary<Collider2D, Transform> CachedTransforms => cachedTransforms;
 
-        public float ForceMultiplier => 1f * updateBuckets.Length;
-
         private int currentBucketIndex = 0;
 
         private readonly Dictionary<Collider2D, Transform> cachedTransforms = new Dictionary<Collider2D, Transform>(256);
@@ -63,7 +61,7 @@ namespace Zeke.Entities
             {
                 if (currentBucket[i] != null)
                 {
-                    currentBucket[i].UpdateSeparation();
+                    currentBucket[i].UpdateSeparation(updateBuckets.Length);
                 }
             }
 
