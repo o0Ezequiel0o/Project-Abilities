@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -1916451124747499836, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: separationForce
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -1916451124747499836, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
       propertyPath: separationDistance
       value: 1.5
       objectReference: {fileID: 0}

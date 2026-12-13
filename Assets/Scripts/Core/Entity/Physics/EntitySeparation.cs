@@ -42,33 +42,70 @@ namespace Zeke.Entities
             if (physics.MoveForces == Vector2.zero) return;
             if (entityMove.MoveDirection == Vector2.zero) return;
 
-            Vector3 position = cachedTransform.position;
+            Vector2 position = cachedTransform.position;
 
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = Layers, useLayerMask = true };
             int count = Physics2D.OverlapCircle(position, separationDistance, contactFilter, hits);
 
-            Vector3 averageDirection = Vector3.zero;
+            Vector2 separationVector = Vector2.zero;
+            float maxWeight = 0f;
+            bool hitObstacle = false;
 
-            for (int i = 0; i < count; i++)
+            for (int i = 0; count > i; i++)
             {
-                Vector3 neighborPosition;
+                Vector2 neighborPosition;
 
-                if (controller.CachedTransforms.TryGetValue(hits[i], out Transform neighbourTransform))
+                bool isEntity = controller.CachedTransforms.TryGetValue(hits[i], out Transform neighbourTransform);
+
+                if (isEntity)
                 {
                     neighborPosition = neighbourTransform.position;
                 }
                 else
                 {
                     neighborPosition = hits[i].ClosestPoint(position);
+                    hitObstacle = true;
                 }
 
-                averageDirection += (position - neighborPosition).normalized;
+                Vector2 difference = position - neighborPosition;
+                float distance = difference.magnitude;
+
+                if (distance > 0.0001f && separationDistance > distance)
+                {
+                    float weight = 1f - (distance / separationDistance);
+
+                    if (weight > maxWeight) maxWeight = weight;
+                    separationVector += (difference / distance) * weight;
+                }
             }
 
-            if (averageDirection != Vector3.zero)
+            if (maxWeight > 0f)
             {
-                averageDirection = (averageDirection + (Vector3)physics.MoveForces.normalized).normalized;
-                physics.AddForce(separationForce * multiplier, averageDirection);
+                float pushStrength = Mathf.Min(maxWeight, 1f);
+
+                Vector2 pushDir = separationVector.sqrMagnitude > 0.0001f
+                    ? separationVector.normalized
+                    : new Vector2(-entityMove.MoveDirection.y, entityMove.MoveDirection.x).normalized;
+
+                if (hitObstacle)
+                {
+                    Vector2 moveDir = entityMove.MoveDirection.normalized;
+                    float alignment = Vector2.Dot(pushDir, moveDir);
+
+                    if (0f > alignment)
+                    {
+                        Vector2 tangent = new Vector2(-pushDir.y, pushDir.x);
+
+                        if (0f > Vector2.Dot(tangent, physics.MoveForces))
+                        {
+                            tangent = -tangent;
+                        }
+
+                        pushDir = (pushDir + tangent * (-alignment * 0.75f)).normalized;
+                    }
+                }
+
+                physics.AddForce(pushDir * (separationForce * pushStrength));
             }
         }
 
