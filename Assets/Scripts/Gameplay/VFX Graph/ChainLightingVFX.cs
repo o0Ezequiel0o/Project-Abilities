@@ -19,7 +19,6 @@ namespace Zeke.VFX
 
         public void Play(Vector3 startPos, Vector3 endPos)
         {
-            // Roll curve shape once per strike so moving endpoints don't cause erratic jitter
             bendRatio1 = Random.Range(-1f, 1f);
             bendRatio2 = Random.Range(0f, 1f) * (bendRatio1 >= 0f ? -1f : 1f);
 
@@ -48,8 +47,6 @@ namespace Zeke.VFX
             visualEffect.SetVector3(Pos2Id, pos2);
             visualEffect.SetVector3(Pos3Id, pos3);
             visualEffect.SetVector3(EndPosId, endPos);
-
-            visualEffect.Reinit();
         }
     }
 }

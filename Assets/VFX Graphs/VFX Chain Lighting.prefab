@@ -80,8 +80,11 @@ VisualEffect:
       m_Array: []
     m_Uint:
       m_Array:
-      - m_Value: 40
+      - m_Value: 50
         m_Name: ParticlesPerUnit
+        m_Overridden: 1
+      - m_Value: 50
+        m_Name: Count
         m_Overridden: 1
     m_Int:
       m_Array: []
