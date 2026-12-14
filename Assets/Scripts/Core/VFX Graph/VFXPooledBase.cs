@@ -1,11 +1,10 @@
 ﻿using System.Collections;
 using UnityEngine;
 using UnityEngine.VFX;
-using Zeke.PoolableGameObjects;
 
 namespace Zeke.VFX
 {
-    public abstract class VFXPooledBase : MonoBehaviour, IPoolableGameObjectListener
+    public abstract class VFXPooledBase : MonoBehaviour
     {
         [SerializeField] protected VisualEffect visualEffect;
         [Tooltip("Time after the VFX returns automatically to the pool if called as oneShot.")]
@@ -18,10 +17,6 @@ namespace Zeke.VFX
 
         private Coroutine completitionCoroutine;
         private bool waitingCompletition = false;
-
-        public void OnSentToPool() => visualEffect.Stop();
-
-        public void OnRetrievedFromPool() => visualEffect.Reinit();
 
         protected void StartOneShot()
         {

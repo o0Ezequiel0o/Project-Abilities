@@ -10,6 +10,7 @@ using Zeke.Projectiles;
 using Zeke.Scenes.Transitions;
 using Zeke.StatusEffects;
 using Zeke.TeamSystem;
+using Zeke.VFX;
 
 public class GameInstanceLifetimeScope : LifetimeScope
 {
@@ -32,6 +33,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private DamageableNumbersPool damageNumbersPool;
     [SerializeField] private HealthBarPool healthBarPool;
     [SerializeField] private ProjectilePool projectilePool;
+    [SerializeField] private VFXGraphPool vfxPool;
 
     [Header("Canvas")]
     [SerializeField] private RunScreenCanvasView runScreenCanvas;
@@ -59,6 +61,7 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(damageNumbersPool);
         builder.RegisterComponent(healthBarPool);
         builder.RegisterComponent(projectilePool);
+        builder.RegisterComponent(vfxPool);
 
         builder.RegisterComponent(runScreenCanvas).As<IRunScreenCanvas>();
         builder.RegisterComponent(runWorldCanvas).As<IRunWorldCanvas>();

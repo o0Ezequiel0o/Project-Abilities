@@ -155,6 +155,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5755465606534686793}
   - component: {fileID: -4089417099017930716}
+  - component: {fileID: -6087263376790503952}
   m_Layer: 0
   m_Name: VFX Chain Lighting
   m_TagString: Untagged
@@ -191,4 +192,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Zeke.Gameplay::Zeke.VFX.ChainLightningVFX
   visualEffect: {fileID: 5962597258894731906}
+  oneShotDuration: 0
   bendFactor: 0.2
+--- !u!114 &-6087263376790503952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7250520845787903205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b640a9d43c55f1443a2893329c2d1dd0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::Zeke.PoolableGameObjects.PoolableGameObject
+  onRetrieved:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5962597258894731906}
+        m_TargetAssemblyTypeName: UnityEngine.VFX.VisualEffect, UnityEngine
+        m_MethodName: Reinit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onReleased:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5962597258894731906}
+        m_TargetAssemblyTypeName: UnityEngine.VFX.VisualEffect, UnityEngine
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
