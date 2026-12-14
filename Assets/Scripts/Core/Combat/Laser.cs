@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Unity.VectorGraphics;
 using UnityEngine;
 using VContainer;
 using Zeke.VFX;
@@ -8,7 +7,7 @@ using Zeke.VFX;
 public abstract class Laser : MonoBehaviour
 {
     [Header("Visual")]
-    [SerializeField] private GameObject impactPrefab;
+    [SerializeField] private LaserVFX laserVFX;
     [SerializeField] private OneShotVFX impactVFX;
     [SerializeField] private float impactVFXInterval;
 
@@ -27,13 +26,14 @@ public abstract class Laser : MonoBehaviour
     protected int maxPierce = 0;
 
     protected GameObject source;
-    private Transform impactInstance;
 
     private float damageCooldown;
     private float damageTimer = 0f;
 
     private float tipVFXNextTimeStamp = 0f;
-    private OneShotVFX tipVFX;
+
+    private OneShotVFX tipVFXinstance;
+    private LaserVFX laserVFXinstance;
 
     private VFXGraphPool pool;
 
@@ -138,20 +138,20 @@ public abstract class Laser : MonoBehaviour
         return false;
     }
 
-    public void UpdateRenderingOnly(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
+    public void UpdateRenderingOnly(Vector3 position, Vector3 direction, float radius, float maxRange)
     {
         float distance = GetLaserDistance(position, direction, radius, maxRange);
-        UpdateLaserRendering(position, rotation, direction, radius, distance);
+        UpdateLaserRendering(position, direction, radius, distance);
     }
 
-    public void UpdateLaser(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
+    public void UpdateLaser(Vector3 position, Vector3 direction, float radius, float maxRange)
     {
         if (source == null) throw new Exception($"Laser source is null, perhaps you forgot to call {nameof(SetLaserValues)}?");
 
         damageTimer += Time.deltaTime;
 
-        float laserDistance = UpdateCollision(position, rotation, direction, radius, maxRange);
-        UpdateLaserRendering(position, rotation, direction, radius, laserDistance);
+        float laserDistance = UpdateCollision(position, direction, radius, maxRange);
+        UpdateLaserRendering(position, direction, radius, laserDistance);
 
         if (damageTimer > damageCooldown) damageTimer = 0f;
     }
@@ -163,7 +163,7 @@ public abstract class Laser : MonoBehaviour
 
     protected virtual bool OnCollision(GameObject hit) => false;
 
-    private float UpdateCollision(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
+    private float UpdateCollision(Vector3 position, Vector3 direction, float radius, float maxRange)
     {
         hits.Clear();
 
@@ -203,23 +203,32 @@ public abstract class Laser : MonoBehaviour
         return maxRange;
     }
 
-    private void UpdateLaserRendering(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float distance)
+    private void UpdateLaserRendering(Vector3 position, Vector3 direction, float radius, float distance)
     {
-        transform.localScale = new Vector3(radius * 2f, distance, transform.localScale.z);
-        transform.SetPositionAndRotation(position + direction * (distance * 0.5f), rotation);
+        Vector3 endPosition = position + (direction * distance);
+        float width = radius * 2;
 
-        impactInstance.position = position + (distance * direction);
-        impactInstance.localScale = 2.5f * radius * Vector2.one;
+        if (laserVFXinstance == null)
+        {
+            laserVFXinstance = pool.Get(laserVFX);
+            laserVFXinstance.UpdateValues(position, endPosition, width);
+            laserVFXinstance.gameObject.SetActive(true);
+            laserVFXinstance.Play();
+        }
+        else
+        {
+            laserVFXinstance.UpdateValues(position, endPosition, width);
+        }
 
         if ((playImpactVFX & PlayImpactVFXMode.End) != 0)
         {
-            tipVFX.transform.position = impactInstance.position;
+            tipVFXinstance.transform.position = endPosition;
 
             float time = Time.time;
 
             if (time > tipVFXNextTimeStamp)
             {
-                tipVFX.Play();
+                tipVFXinstance.Play();
                 tipVFXNextTimeStamp = time + impactVFXInterval;
             }
         }
@@ -262,29 +271,25 @@ public abstract class Laser : MonoBehaviour
     private void Awake()
     {
         transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z);
-        impactInstance = Instantiate(impactPrefab, transform.position, Quaternion.identity).transform;
 
         if ((playImpactVFX & PlayImpactVFXMode.End) != 0)
         {
             InstantiateParameters parameters = new InstantiateParameters() { scene = gameObject.scene };
-            tipVFX = Instantiate(impactVFX, parameters);
+            tipVFXinstance = Instantiate(impactVFX, parameters);
         }
-    }
-
-    private void OnEnable()
-    {
-        impactInstance.gameObject.SetActive(true);
     }
 
     private void OnDisable()
     {
-        if (impactInstance == null) return;
-        impactInstance.gameObject.SetActive(false);
+        if (laserVFXinstance != null)
+        {
+            laserVFXinstance.Stop();
+            laserVFXinstance = null;
+        }
     }
 
     private void OnDestroy()
     {
-        if (impactInstance != null) Destroy(impactInstance.gameObject);
-        if (tipVFX != null) Destroy(tipVFX);
+        if (tipVFXinstance != null) Destroy(tipVFXinstance);
     }
 }

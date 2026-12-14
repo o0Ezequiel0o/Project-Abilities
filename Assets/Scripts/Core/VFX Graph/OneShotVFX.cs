@@ -9,10 +9,7 @@ namespace Zeke.VFX
 
         private WaitForSeconds waitForOneShot;
 
-        public void Play()
-        {
-            visualEffect.Play();
-        }
+        public void Play() => visualEffect.Play();
 
         public void PlayOneShot(Vector3 position)
         {
@@ -35,7 +32,8 @@ namespace Zeke.VFX
         private void StartOneShot()
         {
             if (waitingCompletition) Debug.LogWarning("VFX cannot start coroutine twice.");
-            completitionCoroutine = StartCoroutine(WaitForCompletition(waitForOneShot));
+            else if (oneShotDuration == 0f) gameObject.SetActive(false);
+            else completitionCoroutine = StartCoroutine(WaitForCompletition(waitForOneShot));
         }
     }
 }

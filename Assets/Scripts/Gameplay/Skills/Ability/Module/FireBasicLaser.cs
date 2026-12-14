@@ -60,7 +60,7 @@ namespace Zeke.Abilities.Modules
 
             if (!laserInstance.gameObject.activeSelf)
             {
-                laserInstance.UpdateRenderingOnly(spawn.position, spawn.rotation, spawn.up, data.Radius, maxRange.Value);
+                laserInstance.UpdateRenderingOnly(spawn.position, spawn.up, data.Radius, maxRange.Value);
                 laserInstance.gameObject.SetActive(true);
             }
         }
@@ -79,7 +79,7 @@ namespace Zeke.Abilities.Modules
         {
             if (laserInstance == null) return;
 
-            laserInstance.UpdateLaser(spawn.position, spawn.rotation, spawn.up, data.Radius, maxRange.Value);
+            laserInstance.UpdateLaser(spawn.position, spawn.up, data.Radius, maxRange.Value);
         }
 
         public override void Upgrade(int levels)
