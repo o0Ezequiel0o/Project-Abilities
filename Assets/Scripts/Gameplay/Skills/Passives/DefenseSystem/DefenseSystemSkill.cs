@@ -24,7 +24,9 @@ public class DefenseSystemSkill : PassiveBase
 
     private readonly List<Collider2D> hits = new List<Collider2D>();
 
+    private VFXGraphPool pool;
     private TeamManager teamManager;
+
     private readonly Transform cachedTransform;
 
     private readonly List<LightingEffectInstance> lightings = new List<LightingEffectInstance>();
@@ -68,8 +70,9 @@ public class DefenseSystemSkill : PassiveBase
     }
 
     [Inject]
-    public void Construct(TeamManager teamManager)
+    public void Construct(VFXGraphPool pool, TeamManager teamManager)
     {
+        this.pool = pool;
         this.teamManager = teamManager;
     }
 
@@ -93,8 +96,6 @@ public class DefenseSystemSkill : PassiveBase
         }
     }
 
-    //TODO: VFX global pool and inject it and an VFX interface
-
     private void TryGetOrAssignVFX(Transform target)
     {
         float stopTimeStamp = Time.time + data.ChainLightingDuration;
@@ -107,10 +108,14 @@ public class DefenseSystemSkill : PassiveBase
         }
         else
         {
-            //Get from pool
-            LightingEffectInstance instance = new LightingEffectInstance(Object.Instantiate(data.AttackVFX), stopTimeStamp, target);
-            instance.vfx.Play(cachedTransform.position, instance.Target.position);
+            Vector3 position = cachedTransform.position;
+
+            LightingEffectInstance instance = new LightingEffectInstance(pool.Get(data.AttackVFX), stopTimeStamp, target);
+            instance.vfx.transform.position = position;
+            instance.vfx.gameObject.SetActive(true);
             lightings.Add(instance);
+
+            instance.vfx.Play(position, instance.Target.position);
         }
     }
 
@@ -140,8 +145,7 @@ public class DefenseSystemSkill : PassiveBase
 
             if (!instance.IsValidTarget || Time.time > instance.stopTimeStamp)
             {
-                //Return VFX to pool;
-                Object.Destroy(instance.vfx.gameObject);
+                instance.vfx.gameObject.SetActive(false);
                 lightings.RemoveAt(i);
             }
             else
@@ -152,12 +156,11 @@ public class DefenseSystemSkill : PassiveBase
         }
     }
 
-    private void DestroyActiveVFX()
+    private void ReturnActiveVFX()
     {
         for (int i = 0; i < lightings.Count; i++)
         {
-            //Return all VFX to pool;
-            Object.Destroy(lightings[i].vfx.gameObject);
+            lightings[i].vfx.gameObject.SetActive(false);
         }
 
         lightings.Clear();
@@ -180,7 +183,7 @@ public class DefenseSystemSkill : PassiveBase
             Object.Destroy(visualInstance);
         }
 
-        DestroyActiveVFX();
+        ReturnActiveVFX();
     }
 
     protected override void UpgradeInternal(int levels)

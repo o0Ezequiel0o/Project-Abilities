@@ -1,11 +1,9 @@
 using UnityEngine;
-using UnityEngine.VFX;
 
 namespace Zeke.VFX
 {
-    public class ChainLightningVFX: MonoBehaviour
+    public class ChainLightningVFX : VFXPooledBase
     {
-        [SerializeField] private VisualEffect visualEffect;
         [Tooltip("Maximum perpendicular bend as a fraction of the bolt length.")]
         [Range(0f, 0.5f), SerializeField] private float bendFactor = 0.2f;
 

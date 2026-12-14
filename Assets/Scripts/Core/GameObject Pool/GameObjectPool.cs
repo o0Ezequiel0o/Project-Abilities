@@ -35,6 +35,25 @@ namespace Zeke.PoolableGameObjects
 
         public T GetActive(int index) => busy[index].component;
 
+        public void Release(T poolable)
+        {
+            for (int i = 0; i < busy.Count; i++)
+            {
+                ComponentGameObjectLink link = busy[i];
+
+                if (link.component == poolable)
+                {
+                    free.Push(link);
+                    RemoveWithIndexShift(busy, i);
+
+                    OnRelease?.Invoke(link.component);
+                    link.poolableGameObject.OnReleased();
+
+                    break;
+                }
+            }
+        }
+
         public void Release(PoolableGameObject poolable)
         {
             for (int i = 0; i < busy.Count; i++)
