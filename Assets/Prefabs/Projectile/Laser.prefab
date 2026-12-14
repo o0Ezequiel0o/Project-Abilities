@@ -35,7 +35,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7522133281765587359
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -92,6 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &3323653087443918076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,11 +106,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   impactPrefab: {fileID: 715329807738833800, guid: 366250be728264e44a3cc1acfc44278e, type: 3}
+  impactVFX: {fileID: 4758833956546502089, guid: 67ecb3e54aa85ff4da20affbc141a57c, type: 3}
+  impactVFXInterval: 0.15
   hitLayers:
     serializedVersion: 2
     m_Bits: 256
   blockLayers:
     serializedVersion: 2
     m_Bits: 128
-  armorPenetration: 0
-  procCoefficient: 1
+  playImpactVFX: -1

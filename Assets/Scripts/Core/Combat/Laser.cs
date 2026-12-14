@@ -1,14 +1,24 @@
+using System;
 using System.Collections.Generic;
+using Unity.VectorGraphics;
 using UnityEngine;
+using VContainer;
+using Zeke.VFX;
 
 public abstract class Laser : MonoBehaviour
 {
     [Header("Visual")]
     [SerializeField] private GameObject impactPrefab;
+    [SerializeField] private OneShotVFX impactVFX;
+    [SerializeField] private float impactVFXInterval;
 
     [Header("Settings")]
     [SerializeField] protected LayerMask hitLayers;
     [SerializeField] protected LayerMask blockLayers;
+
+    [Space]
+
+    [SerializeField] private PlayImpactVFXMode playImpactVFX;
 
     protected float armorPenetration;
     protected float procCoefficient;
@@ -17,12 +27,47 @@ public abstract class Laser : MonoBehaviour
     protected int maxPierce = 0;
 
     protected GameObject source;
-    private GameObject impactInstance;
+    private Transform impactInstance;
 
     private float damageCooldown;
     private float damageTimer = 0f;
 
+    private float tipVFXNextTimeStamp = 0f;
+    private OneShotVFX tipVFX;
+
+    private VFXGraphPool pool;
+
     private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
+    private readonly List<TrackedEntity> trackedEntities = new List<TrackedEntity>();
+
+    public struct TrackedEntity
+    {
+        public readonly GameObject gameObject;
+        public readonly Transform transform;
+        public readonly Collider2D collider;
+        public float nextVFXTimeStamp;
+
+        public TrackedEntity(GameObject gameObject, Transform transform, Collider2D collider, float nextVFXTimeStamp)
+        {
+            this.gameObject = gameObject;
+            this.transform = transform;
+            this.collider = collider;
+            this.nextVFXTimeStamp = nextVFXTimeStamp;
+        }
+    }
+
+    [Flags]
+    private enum PlayImpactVFXMode
+    {
+        End = 1 << 0,
+        Hit = 1 << 1,
+    }
+
+    [Inject]
+    public void Construct(VFXGraphPool pool)
+    {
+        this.pool = pool;
+    }
 
     public void SetLaserValues(GameObject source, float damage, int maxPierce, float damageCooldown, float armorPenetration, float procCoefficient)
     {
@@ -36,6 +81,63 @@ public abstract class Laser : MonoBehaviour
         this.damageCooldown = damageCooldown;
     }
 
+    private void TryPlayImpactVFXAtTargetPoint(RaycastHit2D hit)
+    {
+        float time = Time.time;
+
+        if (TryGetTrackedTarget(hit.collider, out int index))
+        {
+            TrackedEntity entity = trackedEntities[index];
+
+            if (time > entity.nextVFXTimeStamp)
+            {
+                entity.nextVFXTimeStamp = Time.time + impactVFXInterval;
+                trackedEntities[index] = entity;
+
+                PlayImpactVFXAtPosition(hit.point);
+            }
+        }
+        else
+        {
+            float nextVFXTimeStamp = Time.time + impactVFXInterval;
+            Transform hitTransform = hit.transform;
+
+            trackedEntities.Add(new TrackedEntity(hitTransform.gameObject, hitTransform, hit.collider, nextVFXTimeStamp));
+
+            PlayImpactVFXAtPosition(hit.point);
+        }
+    }
+
+    private void PlayImpactVFXAtPosition(Vector3 position)
+    {
+        OneShotVFX vfx = pool.Get(impactVFX);
+        vfx.transform.position = position;
+        vfx.gameObject.SetActive(true);
+        vfx.PlayOneShot();
+    }
+
+    private bool TryGetTrackedTarget(Collider2D targetCollider, out int index)
+    {
+        index = -1;
+
+        for (int i = trackedEntities.Count - 1; i >= 0; i--)
+        {
+            TrackedEntity entity = trackedEntities[i];
+
+            if (entity.transform == null || !entity.gameObject.activeInHierarchy)
+            {
+                trackedEntities.RemoveAt(i);
+            }
+            else if (entity.collider == targetCollider)
+            {
+                index = i;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public void UpdateRenderingOnly(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
     {
         float distance = GetLaserDistance(position, direction, radius, maxRange);
@@ -44,7 +146,7 @@ public abstract class Laser : MonoBehaviour
 
     public void UpdateLaser(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
     {
-        if (source == null) throw new System.Exception($"Laser source is null, perhaps you forgot to call {nameof(SetLaserValues)}?");
+        if (source == null) throw new Exception($"Laser source is null, perhaps you forgot to call {nameof(SetLaserValues)}?");
 
         damageTimer += Time.deltaTime;
 
@@ -59,7 +161,7 @@ public abstract class Laser : MonoBehaviour
         return (layerMask & 1 << hit.layer) != 0;
     }
 
-    protected virtual void OnCollision(GameObject hit) { }
+    protected virtual bool OnCollision(GameObject hit) => false;
 
     private float UpdateCollision(Vector3 position, Quaternion rotation, Vector3 direction, float radius, float maxRange)
     {
@@ -84,9 +186,9 @@ public abstract class Laser : MonoBehaviour
 
             if (InLayerMask(hitObject, hitLayers))
             {
-                if (damageTimer > damageCooldown)
+                if (damageTimer > damageCooldown && OnCollision(hitObject))
                 {
-                    OnCollision(hitObject);
+                    TryPlayImpactVFXAtTargetPoint(hits[i]);
                 }
 
                 targetsPierced += 1;
@@ -106,8 +208,21 @@ public abstract class Laser : MonoBehaviour
         transform.localScale = new Vector3(radius * 2f, distance, transform.localScale.z);
         transform.SetPositionAndRotation(position + direction * (distance * 0.5f), rotation);
 
-        impactInstance.transform.position = position + (distance * direction);
-        impactInstance.transform.localScale = 2.5f * radius * Vector2.one;
+        impactInstance.position = position + (distance * direction);
+        impactInstance.localScale = 2.5f * radius * Vector2.one;
+
+        if ((playImpactVFX & PlayImpactVFXMode.End) != 0)
+        {
+            tipVFX.transform.position = impactInstance.position;
+
+            float time = Time.time;
+
+            if (time > tipVFXNextTimeStamp)
+            {
+                tipVFX.Play();
+                tipVFXNextTimeStamp = time + impactVFXInterval;
+            }
+        }
     }
 
     private float GetLaserDistance(Vector3 position, Vector3 direction, float radius, float maxRange)
@@ -147,23 +262,29 @@ public abstract class Laser : MonoBehaviour
     private void Awake()
     {
         transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z);
-        impactInstance = Instantiate(impactPrefab, transform.position, Quaternion.identity);
+        impactInstance = Instantiate(impactPrefab, transform.position, Quaternion.identity).transform;
+
+        if ((playImpactVFX & PlayImpactVFXMode.End) != 0)
+        {
+            InstantiateParameters parameters = new InstantiateParameters() { scene = gameObject.scene };
+            tipVFX = Instantiate(impactVFX, parameters);
+        }
     }
 
     private void OnEnable()
     {
-        impactInstance.SetActive(true);
+        impactInstance.gameObject.SetActive(true);
     }
 
     private void OnDisable()
     {
         if (impactInstance == null) return;
-        impactInstance.SetActive(false);
+        impactInstance.gameObject.SetActive(false);
     }
 
     private void OnDestroy()
     {
-        if (impactInstance == null) return;
-        Destroy(impactInstance);
+        if (impactInstance != null) Destroy(impactInstance.gameObject);
+        if (tipVFX != null) Destroy(tipVFX);
     }
 }

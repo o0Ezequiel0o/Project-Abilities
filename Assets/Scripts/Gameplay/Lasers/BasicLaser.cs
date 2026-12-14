@@ -13,9 +13,9 @@ public class FireBasicLaser : Laser
         this.teamManager = teamManager;
     }
 
-    protected override void OnCollision(GameObject hit)
+    protected override bool OnCollision(GameObject hit)
     {
-        if (teamManager.IsAlly(source, hit)) return;
+        if (teamManager.IsAlly(source, hit)) return false;
 
         if (hit.TryGetComponent(out Damageable damageable))
         {
@@ -25,6 +25,9 @@ public class FireBasicLaser : Laser
             };
 
             damageable.DealDamage(damageInfo, source, gameObject);
+            return true;
         }
+
+        return false;
     }
 }
