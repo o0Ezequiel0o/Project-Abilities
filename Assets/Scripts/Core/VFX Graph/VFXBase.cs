@@ -4,13 +4,15 @@ using UnityEngine.VFX;
 
 namespace Zeke.VFX
 {
-    public abstract class VFXPooledBase : MonoBehaviour
+    public abstract class VFXBase : MonoBehaviour
     {
         [SerializeField] protected VisualEffect visualEffect;
         [Tooltip("Time after the VFX returns automatically to the pool if called as oneShot.")]
-        [SerializeField] private float oneShotDuration;
+        [SerializeField] private float oneShotDuration = 0f;
+        [SerializeField] private float finishLifetime = 0f;
 
-        private WaitForSeconds waitForDuration;
+        private WaitForSeconds waitForOneShot;
+        private WaitForSeconds waitForFinishLifetime;
 
         public float OneShotDuration => oneShotDuration;
         protected bool CanPlayOneShot => !waitingCompletition;
@@ -20,13 +22,20 @@ namespace Zeke.VFX
 
         protected void StartOneShot()
         {
-            if (waitingCompletition) Debug.LogWarning("Cannot play the same VFX OneShot twice.");
-            completitionCoroutine = StartCoroutine(WaitForCompletition());
+            if (waitingCompletition) Debug.LogWarning("VFX cannot start coroutine twice.");
+            completitionCoroutine = StartCoroutine(WaitForCompletition(waitForOneShot));
         }
 
-        private void Awake()
+        protected void FinishWithLifetime()
         {
-            waitForDuration = new WaitForSeconds(oneShotDuration);
+            if (waitingCompletition) Debug.LogWarning("VFX cannot start coroutine twice.");
+            completitionCoroutine = StartCoroutine(WaitForCompletition(waitForFinishLifetime));
+        }
+
+        protected virtual void Awake()
+        {
+            waitForOneShot = new WaitForSeconds(oneShotDuration);
+            waitForFinishLifetime = new WaitForSeconds(finishLifetime);
         }
 
         private void OnDisable()
@@ -39,10 +48,10 @@ namespace Zeke.VFX
             }
         }
 
-        private IEnumerator WaitForCompletition()
+        private IEnumerator WaitForCompletition(WaitForSeconds wait)
         {
             waitingCompletition = true;
-            yield return waitForDuration;
+            yield return wait;
             EndWaitForCompletition();
         }
 

@@ -29,12 +29,13 @@ public class DefenseSystemSkill : PassiveBase
 
     private readonly Transform cachedTransform;
 
-    private readonly List<LightingEffectInstance> lightings = new List<LightingEffectInstance>();
+    private readonly List<LightingEffectInstance> targeted = new List<LightingEffectInstance>();
 
     private struct LightingEffectInstance
     {
         public readonly ChainLightningVFX vfx;
         public readonly Transform transform;
+        public float nextSparkTimeStamp;
         public float stopTimeStamp;
 
         public Transform Target { get; private set; }
@@ -48,10 +49,11 @@ public class DefenseSystemSkill : PassiveBase
             TargetGO = newTarget.gameObject;
         }
 
-        public LightingEffectInstance(ChainLightningVFX vfx, float stopTimeStamp, Transform target)
+        public LightingEffectInstance(ChainLightningVFX vfx, float stopTimeStamp, float nextSparkTimeStamp, Transform target)
         {
             this.vfx = vfx;
             this.stopTimeStamp = stopTimeStamp;
+            this.nextSparkTimeStamp = nextSparkTimeStamp;
 
             Target = target;
             TargetGO = target.gameObject;
@@ -96,76 +98,6 @@ public class DefenseSystemSkill : PassiveBase
         }
     }
 
-    private void TryGetOrAssignVFX(Transform target)
-    {
-        float stopTimeStamp = Time.time + data.ChainLightingDuration;
-
-        if (TryGetVFXOfTarget(target, out int index))
-        {
-            LightingEffectInstance instance = lightings[index];
-            instance.stopTimeStamp = stopTimeStamp;
-            lightings[index] = instance;
-        }
-        else
-        {
-            Vector3 position = cachedTransform.position;
-
-            LightingEffectInstance instance = new LightingEffectInstance(pool.Get(data.AttackVFX), stopTimeStamp, target);
-            instance.vfx.transform.position = position;
-            instance.vfx.gameObject.SetActive(true);
-            lightings.Add(instance);
-
-            instance.vfx.Play(position, instance.Target.position);
-        }
-    }
-
-    private bool TryGetVFXOfTarget(Transform target, out int index)
-    {
-        index = -1;
-
-        for (int i = 0; i < lightings.Count; i++)
-        {
-            if (lightings[i].Target == target)
-            {
-                index = i;
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private void UpdateActiveVFX()
-    {
-        Vector3 sourcePos = cachedTransform.position;
-
-        for (int i = lightings.Count - 1; i >= 0; i--)
-        {
-            LightingEffectInstance instance = lightings[i];
-
-            if (!instance.IsValidTarget || Time.time > instance.stopTimeStamp)
-            {
-                instance.vfx.gameObject.SetActive(false);
-                lightings.RemoveAt(i);
-            }
-            else
-            {
-                instance.vfx.transform.position = sourcePos;
-                instance.vfx.UpdatePositions(sourcePos, instance.Target.position);
-            }
-        }
-    }
-
-    private void ReturnActiveVFX()
-    {
-        for (int i = 0; i < lightings.Count; i++)
-        {
-            lightings[i].vfx.gameObject.SetActive(false);
-        }
-
-        lightings.Clear();
-    }
-
     public override void LateUpdate()
     {
         if (visualInstance != null)
@@ -195,17 +127,6 @@ public class DefenseSystemSkill : PassiveBase
     private void LookForComponents()
     {
         hasRequiredComponents = source.TryGetComponent(out damageable);
-    }
-
-    private void CreateVisual()
-    {
-        visualInstance = Object.Instantiate(data.AreaVisual, source.transform.position, Quaternion.identity);
-    }
-
-    private void AdjustVisualSize()
-    {
-        if (visualInstance == null) return;
-        visualInstance.transform.localScale = 2f * radius.Value * Vector3.one;
     }
 
     private void DealDamage()
@@ -238,5 +159,105 @@ public class DefenseSystemSkill : PassiveBase
                 TryGetOrAssignVFX(target);
             }
         }
+    }
+
+    private void CreateVisual()
+    {
+        visualInstance = Object.Instantiate(data.AreaVisual, source.transform.position, Quaternion.identity);
+    }
+
+    private void AdjustVisualSize()
+    {
+        if (visualInstance == null) return;
+        visualInstance.transform.localScale = 2f * radius.Value * Vector3.one;
+    }
+
+    private void TryGetOrAssignVFX(Transform target)
+    {
+        float time = Time.time;
+
+        float stopTimeStamp = time + data.ChainLightingDuration;
+        float nextSparkTimeStamp = time + data.LightingSparkInterval;
+
+        if (TryGetVFXOfTarget(target, out int index))
+        {
+            LightingEffectInstance instance = targeted[index];
+            instance.stopTimeStamp = stopTimeStamp;
+
+            if (time > instance.nextSparkTimeStamp)
+            {
+                PlaySparkOneShotAtPosition(target.position);
+                instance.nextSparkTimeStamp = nextSparkTimeStamp;
+            }
+
+            targeted[index] = instance;
+        }
+        else
+        {
+            Vector3 position = cachedTransform.position;
+
+            LightingEffectInstance instance = new LightingEffectInstance(pool.Get(data.ChainLightingVFX), stopTimeStamp, nextSparkTimeStamp, target);
+            instance.vfx.transform.position = position;
+            instance.vfx.gameObject.SetActive(true);
+            targeted.Add(instance);
+
+            instance.vfx.Play(position, instance.Target.position);
+            PlaySparkOneShotAtPosition(target.position);
+        }
+    }
+
+    private void PlaySparkOneShotAtPosition(Vector3 position)
+    {
+        LightingSparkVFX instance = pool.Get(data.LightingSparkVFX);
+        instance.transform.position = position;
+        instance.gameObject.SetActive(true);
+        instance.PlayOneShot();
+    }
+
+    private bool TryGetVFXOfTarget(Transform target, out int index)
+    {
+        index = -1;
+
+        for (int i = 0; i < targeted.Count; i++)
+        {
+            if (targeted[i].Target == target)
+            {
+                index = i;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void UpdateActiveVFX()
+    {
+        Vector3 sourcePos = cachedTransform.position;
+
+        for (int i = targeted.Count - 1; i >= 0; i--)
+        {
+            LightingEffectInstance instance = targeted[i];
+
+            if (!instance.IsValidTarget || Time.time > instance.stopTimeStamp)
+            {
+                instance.vfx.gameObject.SetActive(false);
+                targeted.RemoveAt(i);
+            }
+            else
+            {
+                instance.vfx.transform.position = sourcePos;
+                instance.vfx.UpdatePositions(sourcePos, instance.Target.position);
+            }
+        }
+    }
+
+    private void ReturnActiveVFX()
+    {
+        for (int i = 0; i < targeted.Count; i++)
+        {
+            targeted[i].vfx.gameObject.SetActive(false);
+        }
+
+        targeted.Clear();
     }
 }

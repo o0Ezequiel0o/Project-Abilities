@@ -7,7 +7,7 @@ namespace Zeke.VFX
 {
     public class VFXGraphPool : MonoBehaviour
     {
-        private readonly Dictionary<VFXPooledBase, GameObjectPool<VFXPooledBase>> pools = new Dictionary<VFXPooledBase, GameObjectPool<VFXPooledBase>>();
+        private readonly Dictionary<VFXBase, GameObjectPool<VFXBase>> pools = new Dictionary<VFXBase, GameObjectPool<VFXBase>>();
 
         private IObjectResolver resolver;
 
@@ -17,15 +17,25 @@ namespace Zeke.VFX
             this.resolver = resolver;
         }
 
-        public T Get<T>(T prefab) where T : VFXPooledBase
+        public T Get<T>(T prefab) where T : VFXBase
         {
-            if (!pools.TryGetValue(prefab, out GameObjectPool<VFXPooledBase> pool))
+            if (!pools.TryGetValue(prefab, out GameObjectPool<VFXBase> pool))
             {
-                pool = resolver.CreatePool<VFXPooledBase>();
+                pool = resolver.CreatePool<VFXBase>();
                 pools.Add(prefab, pool);
             }
 
-            return (T)pool.Get(prefab);
+            return (T)pool.Get(prefab, transform);
+        }
+
+        private void OnDestroy()
+        {
+            foreach(GameObjectPool<VFXBase> pool in pools.Values)
+            {
+                pool.Clear();
+            }
+
+            pools.Clear();
         }
     }
 }

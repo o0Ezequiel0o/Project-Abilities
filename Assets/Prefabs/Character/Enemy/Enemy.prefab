@@ -507,7 +507,7 @@ MonoBehaviour:
   flashController: {fileID: 374481338656721502}
   triggerEvent: 0
   flashAmount: 1
-  flashDuration: 0.25
+  flashDuration: 0.1
 --- !u!114 &3960528624533353987
 MonoBehaviour:
   m_ObjectHideFlags: 0

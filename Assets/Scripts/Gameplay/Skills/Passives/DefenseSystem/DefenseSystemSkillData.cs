@@ -8,8 +8,10 @@ public class DefenseSystemSkillData : PassiveData
     [field: Space]
 
     [field: SerializeField] public GameObject AreaVisual { get; private set; }
-    [field: SerializeField] public ChainLightningVFX AttackVFX { get; private set; }
+    [field: SerializeField] public ChainLightningVFX ChainLightingVFX { get; private set; }
+    [field: SerializeField] public LightingSparkVFX LightingSparkVFX { get; private set; }
     [field: SerializeField] public float ChainLightingDuration { get; private set; }
+    [field: SerializeField] public float LightingSparkInterval { get; private set; }
 
     [field: Space]
 
