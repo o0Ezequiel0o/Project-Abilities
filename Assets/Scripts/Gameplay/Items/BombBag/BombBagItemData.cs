@@ -5,7 +5,7 @@ using Zeke.Abilities.Localization;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Bomb Bag", menuName = "ScriptableObjects/Items/Items/BombBag", order = 1)]
+    [CreateAssetMenu(fileName = "Bomb Bag", menuName = "Item/Items/BombBag", order = 1)]
     public class BombBagItemData : ItemData
     {
         [field: Space]

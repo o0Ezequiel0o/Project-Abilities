@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Hollow Point", menuName = "ScriptableObjects/Items/Items/HollowPoint", order = 1)]
+    [CreateAssetMenu(fileName = "Hollow Point", menuName = "Item/Items/HollowPoint", order = 1)]
     public class HollowPointItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatMultDamage { get; private set; }

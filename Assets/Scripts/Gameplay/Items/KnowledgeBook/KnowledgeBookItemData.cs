@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Book of Knowledge", menuName = "ScriptableObjects/Items/Items/KnowledgeBook", order = 1)]
+    [CreateAssetMenu(fileName = "Book of Knowledge", menuName = "Item/Items/KnowledgeBook", order = 1)]
     public class KnowledgeBookItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat XPMult { get; private set; }

@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Self-Defense Shield", menuName = "ScriptableObjects/Items/Items/SelfDefenseShield", order = 1)]
+    [CreateAssetMenu(fileName = "Self-Defense Shield", menuName = "Item/Items/SelfDefenseShield", order = 1)]
     public class SelfDefenseShieldItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraShield { get; private set; }

@@ -4,7 +4,7 @@ using Zeke.StatusEffects;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Glass Shards", menuName = "ScriptableObjects/Items/Items/GlassShards", order = 1)]
+    [CreateAssetMenu(fileName = "Glass Shards", menuName = "Item/Items/GlassShards", order = 1)]
     public class GlassShardsItemData : ItemData
     {
         [field: Space]

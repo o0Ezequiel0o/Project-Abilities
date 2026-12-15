@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Riot Shield", menuName = "ScriptableObjects/Items/Items/RiotShield", order = 1)]
+    [CreateAssetMenu(fileName = "Riot Shield", menuName = "Item/Items/RiotShield", order = 1)]
     public class RiotShieldItemData : ItemData
     {
         [field: Space]

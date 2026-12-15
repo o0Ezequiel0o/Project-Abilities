@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Sneakers", menuName = "ScriptableObjects/Items/Items/Sneakers", order = 1)]
+    [CreateAssetMenu(fileName = "Sneakers", menuName = "Item/Items/Sneakers", order = 1)]
     public class SneakersItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraMoveSpeed { get; private set; }

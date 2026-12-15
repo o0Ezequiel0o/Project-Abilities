@@ -5,7 +5,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Injector", menuName = "ScriptableObjects/Items/Items/Injector", order = 1)]
+    [CreateAssetMenu(fileName = "Injector", menuName = "Item/Items/Injector", order = 1)]
     public class InjectorItemData : ItemData
     {
         [field: Space]

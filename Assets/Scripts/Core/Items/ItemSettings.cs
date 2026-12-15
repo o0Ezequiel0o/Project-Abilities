@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Item Settings", menuName = "ScriptableObjects/Items/ItemSettings", order = 1)]
+    [CreateAssetMenu(fileName = "Item Settings", menuName = "Item/Settings", order = 0)]
     public class ItemSettings : ScriptableObject
     {
         [Header("Colors")]

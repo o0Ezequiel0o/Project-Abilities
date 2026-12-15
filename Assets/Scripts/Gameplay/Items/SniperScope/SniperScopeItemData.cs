@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Sniper Scope", menuName = "ScriptableObjects/Items/Items/SniperScope", order = 1)]
+    [CreateAssetMenu(fileName = "Sniper Scope", menuName = "Item/Items/SniperScope", order = 1)]
     public class SniperScopeItemData : ItemData
     {
         [field: SerializeField] public float BaseDamageMultValue { get; private set; } = 1f;

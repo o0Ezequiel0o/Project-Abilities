@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Milk", menuName = "ScriptableObjects/Items/Items/Milk", order = 1)]
+    [CreateAssetMenu(fileName = "Milk", menuName = "Item/Items/Milk", order = 1)]
     public class MilkItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageFlatMult;

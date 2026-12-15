@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Warp Clock", menuName = "ScriptableObjects/Items/Items/WarpClock", order = 1)]
+    [CreateAssetMenu(fileName = "Warp Clock", menuName = "Item/Items/WarpClock", order = 1)]
     public class WarpClockItemData : ItemData
     {
         [field: Space]

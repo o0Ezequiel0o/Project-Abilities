@@ -37,7 +37,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5016731470959257842
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -94,6 +94,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &1995363315318189085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -106,6 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ef7e04823458d6458c0716faaaa7d2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GiantOrbProjectile
+  globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
   hitRadius: 0.5
   tipDistance: 0.5
   gizmosColor: {r: 1, g: 0, b: 0, a: 1}

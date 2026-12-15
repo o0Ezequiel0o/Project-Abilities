@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab56ef8394927354f9b30d3e1e900fbc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlankingShotProjectile
+  globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
   hitRadius: 0.0625
   tipDistance: 0.2
   gizmosColor: {r: 1, g: 1, b: 1, a: 1}

@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Unstable Cell", menuName = "ScriptableObjects/Items/Items/UnstableCell", order = 1)]
+    [CreateAssetMenu(fileName = "Unstable Cell", menuName = "Item/Items/UnstableCell", order = 1)]
     public class UnstableCellItemData : ItemData
     {
         [field: Space]

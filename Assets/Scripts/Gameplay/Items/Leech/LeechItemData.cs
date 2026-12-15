@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Leech", menuName = "ScriptableObjects/Items/Items/Leech", order = 1)]
+    [CreateAssetMenu(fileName = "Leech", menuName = "Item/Items/Leech", order = 1)]
     public class LeechItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageHealRatio { get; private set; }

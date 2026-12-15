@@ -7,7 +7,9 @@ namespace Zeke.Projectiles
     public class BasicProjectile : DamageProjectileBase
     {
         [SerializeField] protected bool allyCollision;
-        [SerializeField] protected bool allyDamage;
+        [SerializeField] private bool allyDamage;
+
+        protected bool AllyDamage => allyDamage && allyCollision;
 
         protected TeamManager teamManager;
 
@@ -25,7 +27,7 @@ namespace Zeke.Projectiles
 
             bool IsAlly() => teamManager.IsAlly(Team, receiver);
 
-            if (teamManager.IsEnemy(Team, receiver) || (IsAlly() && allyDamage))
+            if (teamManager.IsEnemy(Team, receiver) || (IsAlly() && AllyDamage))
             {
                 Hit(receiver);
                 TeleportToHitPoint(hit.point);

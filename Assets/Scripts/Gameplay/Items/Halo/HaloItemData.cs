@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Halo", menuName = "ScriptableObjects/Items/Items/Halo", order = 1)]
+    [CreateAssetMenu(fileName = "Halo", menuName = "Item/Items/Halo", order = 1)]
     public class HaloItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat HealthReceivedMult { get; private set; }

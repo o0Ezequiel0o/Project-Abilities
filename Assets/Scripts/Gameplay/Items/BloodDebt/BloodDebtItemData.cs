@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Blood Debt", menuName = "ScriptableObjects/Items/Items/BloodDebt", order = 1)]
+    [CreateAssetMenu(fileName = "Blood Debt", menuName = "Item/Items/BloodDebt", order = 1)]
     public class BloodDebtItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Healing { get; private set; }

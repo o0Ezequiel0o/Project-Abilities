@@ -108,6 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca07cca6b3901244f833ca88ec9067a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingOrb
+  globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
   hitRadius: 0.325
   tipDistance: 0.325
   gizmosColor: {r: 1, g: 0, b: 0, a: 1}

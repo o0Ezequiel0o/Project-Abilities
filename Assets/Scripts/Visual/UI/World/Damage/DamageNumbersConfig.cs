@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Zeke.DamageSystem.VFX
 {
-    [CreateAssetMenu(fileName = "Damage Numbers Config", menuName = "ScriptableObjects/DamageNumbers/Config", order = 1)]
+    [CreateAssetMenu(fileName = "Damage Numbers Config", menuName = "Damage System/DamageNumbers/Config", order = 1)]
     public class DamageNumbersConfig : ScriptableObject
     {
         [field: Header("Settings")]

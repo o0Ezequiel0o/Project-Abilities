@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Vengeance Totem", menuName = "ScriptableObjects/Items/Items/VengeanceTotem", order = 1)]
+    [CreateAssetMenu(fileName = "Vengeance Totem", menuName = "Item/Items/VengeanceTotem", order = 1)]
     public class VengeanceTotemItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Damage { get; private set; }

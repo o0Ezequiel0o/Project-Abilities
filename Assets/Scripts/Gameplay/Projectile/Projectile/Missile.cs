@@ -32,11 +32,6 @@ namespace Zeke.Projectiles
             }
         }
 
-        protected void Start()
-        {
-            filter = target => teamManager.IsEnemy(SourceUser, target);
-        }
-
         public override void OnRetrievedFromPool()
         {
             base.OnRetrievedFromPool();
@@ -63,6 +58,7 @@ namespace Zeke.Projectiles
         private void UpdateMissileSeeking()
         {
             if (HasTarget) return;
+            filter ??= target => teamManager.IsEnemy(SourceUser, target);
             SetTarget(TargetAwareness.GetClosestTargetToDirection(TipPosition, Direction, findTargetRange, seekTargetLayer, blockLayer, filter));
         }
 

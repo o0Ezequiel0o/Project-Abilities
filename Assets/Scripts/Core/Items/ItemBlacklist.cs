@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "New Item Blacklist", menuName = "ScriptableObjects/Items/Blacklist")]
+    [CreateAssetMenu(fileName = "New Item Blacklist", menuName = "Item/Blacklist", order = 0)]
     public class ItemBlacklist : ScriptableObject
     {
         [SerializeField] private List<ItemData> items;

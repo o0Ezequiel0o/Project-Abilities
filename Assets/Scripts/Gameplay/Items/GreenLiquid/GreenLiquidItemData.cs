@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Green Liquid", menuName = "ScriptableObjects/Items/Items/GreenLiquid", order = 1)]
+    [CreateAssetMenu(fileName = "Green Liquid", menuName = "Item/Items/GreenLiquid", order = 1)]
     public class GreenLiquidItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraHealthRegen { get; private set; }

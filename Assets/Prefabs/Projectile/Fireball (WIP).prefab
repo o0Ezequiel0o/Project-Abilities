@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bbae5c1bc587bb41af6188b2a166a25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
   hitRadius: 0.15
   tipDistance: 0.15
   gizmosColor: {r: 1, g: 1, b: 1, a: 1}

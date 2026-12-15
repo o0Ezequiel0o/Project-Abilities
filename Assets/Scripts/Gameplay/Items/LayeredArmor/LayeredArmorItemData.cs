@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Layered Armor", menuName = "ScriptableObjects/Items/Items/LayeredArmor", order = 1)]
+    [CreateAssetMenu(fileName = "Layered Armor", menuName = "Item/Items/LayeredArmor", order = 1)]
     public class LayeredArmorItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat FlatDamageReduction { get; private set; }

@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Heartbeat Scanner", menuName = "ScriptableObjects/Items/Items/HeartbeatScanner", order = 1)]
+    [CreateAssetMenu(fileName = "Heartbeat Scanner", menuName = "Item/Items/HeartbeatScanner", order = 1)]
     public class HeartbeatScannerItemData : ItemData
     {
         [field: SerializeField] public float MissingHealthRatioForStack { get; private set; }

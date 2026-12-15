@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Wrecking Ball", menuName = "ScriptableObjects/Items/Items/WreckingBall", order = 1)]
+    [CreateAssetMenu(fileName = "Wrecking Ball", menuName = "Item/Items/WreckingBall", order = 1)]
     public class WreckingBallItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ArmorPerMeter { get; private set; }

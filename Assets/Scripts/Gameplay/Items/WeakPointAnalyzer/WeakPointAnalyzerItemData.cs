@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Weak-Point Analyzer", menuName = "ScriptableObjects/Items/Items/WeakPointAnalyzer", order = 1)]
+    [CreateAssetMenu(fileName = "Weak-Point Analyzer", menuName = "Item/Items/WeakPointAnalyzer", order = 1)]
     public class WeakPointAnalyzerItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Chance { get; private set; }

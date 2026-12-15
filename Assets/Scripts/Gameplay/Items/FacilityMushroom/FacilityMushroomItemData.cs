@@ -3,7 +3,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Facility Mushroom", menuName = "ScriptableObjects/Items/Items/FacilityMushroom", order = 1)]
+    [CreateAssetMenu(fileName = "Facility Mushroom", menuName = "Item/Items/FacilityMushroom", order = 1)]
     public class FacilityMushroomItemData : ItemData
     {
         [field: Space]

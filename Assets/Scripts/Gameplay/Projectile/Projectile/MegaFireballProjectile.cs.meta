@@ -1,2 +1,14 @@
 fileFormatVersion: 2
 guid: c7c5516f09d93d54cbe4b40ccc7a81d7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
+  - statusEffectToApply: {instanceID: 0}
+  - fireballsPrefab: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

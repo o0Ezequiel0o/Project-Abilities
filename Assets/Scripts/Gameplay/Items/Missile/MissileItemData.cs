@@ -4,7 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Missile Item", menuName = "ScriptableObjects/Items/Items/MissileItem", order = 1)]
+    [CreateAssetMenu(fileName = "Missile Item", menuName = "Item/Items/MissileItem", order = 1)]
     public class MissileItemData : ItemData
     {
         [field: Header("Missile")]

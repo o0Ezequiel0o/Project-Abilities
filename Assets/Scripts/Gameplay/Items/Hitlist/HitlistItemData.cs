@@ -5,7 +5,7 @@ using Zeke.Stats;
 
 namespace Zeke.Items
 {
-    [CreateAssetMenu(fileName = "Hitlist", menuName = "ScriptableObjects/Items/Items/Hitlist", order = 1)]
+    [CreateAssetMenu(fileName = "Hitlist", menuName = "Item/Items/Hitlist", order = 1)]
     public class HitlistItemData : ItemData
     {
         [field: Space]
