@@ -15,6 +15,7 @@ namespace Zeke.Abilities.Modules.Projectiles
         public FireBasicProjectile(FireBasicProjectileData data, Stat damage, Stat pierce) : base(data, damage)
         {
             this.data = data;
+            this.pierce = pierce;
         }
 
         public override bool CanLaunchProjectile() => true;
