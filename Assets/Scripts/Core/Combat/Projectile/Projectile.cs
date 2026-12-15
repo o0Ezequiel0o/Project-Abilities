@@ -53,13 +53,8 @@ namespace Zeke.Projectiles
 
         protected float distanceTravelled = 0f;
 
-        private bool despawnCalled = false;
-        private bool despawnCanceled = false;
-
+        private DespawnState despawnState = DespawnState.Active;
         private bool stopLoopingHits = false;
-        private bool despawnThisFrame = false;
-
-        private bool despawned = false;
 
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
 
@@ -81,6 +76,8 @@ namespace Zeke.Projectiles
             }
         }
 
+        private enum DespawnState { Active, Pending, Despawning, Despawned }
+
         protected void InvokePoolableReady() => PoolableReady?.Invoke(this);
         protected void InvokePoolableBusy() => PoolableBusy?.Invoke(this);
 
@@ -90,24 +87,18 @@ namespace Zeke.Projectiles
         {
             Speed = 0f;
             MaxRange = 0f;
-
             distanceTravelled = 0f;
 
             stopLoopingHits = false;
-            despawnThisFrame = false;
-            despawnCanceled = false;
-            despawnCalled = false;
+            despawnState = DespawnState.Active;
 
             objectsNotExited.Clear();
-
-            despawned = false;
         }
 
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange)
         {
             Speed = speed;
             MaxRange = maxRange;
-
             Direction = direction;
 
             ResetPositionAndRotation(position, GetRotation(direction));
@@ -116,24 +107,25 @@ namespace Zeke.Projectiles
 
         public void Despawn()
         {
-            if (despawned) return;
+            if (despawnState != DespawnState.Active) return;
 
             StopLoopingHits();
-            despawnCanceled = false;
-            despawnThisFrame = true;
+            despawnState = DespawnState.Pending;
         }
 
         public void Teleport(Vector3 newPosition)
         {
             transform.position = newPosition;
-
             lastPosition = TipPosition;
             currentPosition = TipPosition;
         }
 
         public void CancelDespawn()
         {
-            despawnCanceled = true;
+            if (despawnState == DespawnState.Pending)
+            {
+                despawnState = DespawnState.Active;
+            }
         }
 
         protected virtual bool OnCollision(RaycastHit2D hit) => true;
@@ -145,9 +137,12 @@ namespace Zeke.Projectiles
 
         protected virtual void OnDestroy()
         {
-            if (despawnCalled) return;
+            if (despawnState == DespawnState.Despawning || despawnState == DespawnState.Despawned) return;
+
+            despawnState = DespawnState.Despawning;
             TriggerAllProjectilesExit();
             OnDespawn?.Invoke(this);
+            despawnState = DespawnState.Despawned;
         }
 
         protected bool InLayerMask(GameObject hit, LayerMask layerMask) => (layerMask & 1 << hit.layer) != 0;
@@ -173,7 +168,7 @@ namespace Zeke.Projectiles
 
             if (distanceTravelled > MaxRange)
             {
-                Move(-Direction, (distanceTravelled - MaxRange));
+                Move(-Direction, distanceTravelled - MaxRange);
                 currentPosition = TipPosition;
                 OnMaxDistanceReached();
             }
@@ -184,24 +179,20 @@ namespace Zeke.Projectiles
             transform.position = position;
         }
 
-        private void ProccessDespawn()
+        private void ProcessDespawn()
         {
-            despawnThisFrame = false;
+            if (despawnState != DespawnState.Pending) return;
 
-            if (despawnCanceled)
-            {
-                despawnCanceled = false;
-                return;
-            }
+            despawnState = DespawnState.Despawning;
 
             TriggerAllProjectilesExit();
-
-            despawnCalled = true;
-
             OnDespawn?.Invoke(this);
             OnDespawned();
 
-            despawned = true;
+            if (despawnState == DespawnState.Despawning)
+            {
+                despawnState = DespawnState.Despawned;
+            }
         }
 
         protected virtual void Update()
@@ -237,7 +228,10 @@ namespace Zeke.Projectiles
             CheckColliderExitedProjectile();
             CheckCollidersEnteredProjectile();
 
-            if (despawnThisFrame) ProccessDespawn();
+            if (despawnState == DespawnState.Pending)
+            {
+                ProcessDespawn();
+            }
         }
 
         private void DynamicCast()
@@ -316,7 +310,6 @@ namespace Zeke.Projectiles
 
             return false;
         }
-
         private Vector3 GetCircleCastCenterPosition(Vector3 position)
         {
             return position - (transform.up * hitRadius);
