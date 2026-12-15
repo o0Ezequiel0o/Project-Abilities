@@ -33,7 +33,7 @@ MonoBehaviour:
     m_LocalVariables: []
   <AreaVisual>k__BackingField: {fileID: 7971024379341305370, guid: e6266fd7881e3014bbcdf474adc1648a, type: 3}
   <ChainLightingVFX>k__BackingField: {fileID: -4089417099017930716, guid: b076a8b535d6046478266f11bc8b2c6f, type: 3}
-  <LightingSparkVFX>k__BackingField: {fileID: 4758833956546502089, guid: 67ecb3e54aa85ff4da20affbc141a57c, type: 3}
+  <ImpactVFX>k__BackingField: {fileID: 8583042069168133192, guid: 67ecb3e54aa85ff4da20affbc141a57c, type: 3}
   <ChainLightingDuration>k__BackingField: 0.3
   <LightingSparkInterval>k__BackingField: 0
   <HitLayers>k__BackingField:

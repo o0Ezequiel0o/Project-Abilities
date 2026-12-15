@@ -54,7 +54,10 @@ VisualEffect:
     m_Vector2f:
       m_Array: []
     m_Vector3f:
-      m_Array: []
+      m_Array:
+      - m_Value: {x: 0.5, y: 0.5, z: 0}
+        m_Name: boundsPadding
+        m_Overridden: 1
     m_Vector4f:
       m_Array: []
     m_Uint:
@@ -127,7 +130,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4767440864466198825}
-  - component: {fileID: 4758833956546502089}
+  - component: {fileID: 8583042069168133192}
   - component: {fileID: -5540611161540412392}
   - component: {fileID: 4544053258455849045}
   m_Layer: 0
@@ -153,7 +156,7 @@ Transform:
   - {fileID: 2994257569368356948}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4758833956546502089
+--- !u!114 &8583042069168133192
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -162,12 +165,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 9184818421199951837}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3e1520591d81cc84b9fe49a461afb062, type: 3}
+  m_Script: {fileID: 11500000, guid: ec6d0de9aea8695418433d29ebbec077, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Zeke.Gameplay::Zeke.VFX.LightingSparkVFX
+  m_EditorClassIdentifier: Zeke.Core::Zeke.VFX.OneShotVFX
   visualEffect: {fileID: 58127221082269881}
-  oneShotDuration: 1
-  finishLifetime: 1
+  oneShotDuration: 0.4
 --- !u!114 &-5540611161540412392
 MonoBehaviour:
   m_ObjectHideFlags: 0

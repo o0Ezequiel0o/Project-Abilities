@@ -76,6 +76,12 @@ VisualEffect:
       - m_Value: {x: 3, y: 2, z: 0}
         m_Name: Pos4
         m_Overridden: 1
+      - m_Value: {x: 3, y: 2, z: 0}
+        m_Name: EndPos
+        m_Overridden: 1
+      - m_Value: {x: 0.5, y: 0.5, z: 0}
+        m_Name: Bounds Padding
+        m_Overridden: 1
     m_Vector4f:
       m_Array: []
     m_Uint:
@@ -193,6 +199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Zeke.Gameplay::Zeke.VFX.ChainLightningVFX
   visualEffect: {fileID: 5962597258894731906}
+  isGlobal: 0
   bendFactor: 0.2
 --- !u!114 &850788039361982438
 MonoBehaviour:
