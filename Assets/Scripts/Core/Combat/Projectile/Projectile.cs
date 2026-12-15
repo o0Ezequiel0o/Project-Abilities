@@ -290,10 +290,11 @@ namespace Zeke.Projectiles
 
                 if (stopLoopingHits) return;
 
-                if (!objectsNotExited.Contains(objectHit) && objectHit.TryGetComponent(out IProjectileTrigger projectileTrigger))
+                if (!objectsNotExited.Contains(objectHit))
                 {
-                    projectileTrigger.Enter(this);
-                    objectsNotExited.Add(objectHit, projectileTrigger);
+                    IProjectileTrigger trigger = objectHit.GetComponent<IProjectileTrigger>();
+                    objectsNotExited.Add(objectHit, trigger);
+                    trigger?.Enter(this);
                 }
             }
         }

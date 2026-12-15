@@ -48,25 +48,25 @@ namespace Zeke.Projectiles
             if (teamManager.IsEnemy(Team, receiver) || (IsAlly() && AllyDamage))
             {
                 Hit(receiver);
-                TeleportToHitPoint(hit.point);
             }
             else if (!allyCollision && IsAlly())
             {
                 return false;
             }
 
-            UpdatePiercing();
+            UpdatePiercing(hit);
             return true;
         }
 
         protected virtual void OnHit(GameObject receiver) { }
 
-        protected virtual void UpdatePiercing()
+        protected virtual void UpdatePiercing(RaycastHit2D hit)
         {
             currentHits += 1;
 
             if (pierce >= 0 && currentHits > pierce)
             {
+                TeleportToHitPoint(hit.point);
                 Despawn();
             }
         }
