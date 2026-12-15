@@ -50,14 +50,15 @@ namespace Zeke.Projectiles
             Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
-        protected override void OnCollision(RaycastHit2D hit)
+        protected override bool OnCollision(RaycastHit2D hit)
         {
             GameObject receiver = hit.transform.gameObject;
 
-            if (receiver == SourceUser) return;
-            if (objectsNotExited.Contains(receiver)) return;
+            if (receiver == SourceUser) return false;
+            if (objectsNotExited.Contains(receiver)) return false;
 
             Hit(receiver);
+            return true;
         }
 
         protected override void Update()

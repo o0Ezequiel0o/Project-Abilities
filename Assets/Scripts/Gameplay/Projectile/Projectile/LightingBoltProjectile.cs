@@ -38,20 +38,26 @@ namespace Zeke.Projectiles
             Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
-        protected override void OnCollision(RaycastHit2D hit)
+        protected override bool OnCollision(RaycastHit2D hit)
         {
             GameObject receiver = hit.collider.gameObject;
 
-            if (receiver == SourceUser) return;
+            if (receiver == SourceUser) return false;
+
+            bool IsAlly() => teamManager.IsAlly(Team, receiver);
 
             if (teamManager.IsEnemy(Team, receiver))
             {
                 Hit(hit.transform.gameObject);
             }
-            else if (!allyCollision) return;
+            else if (!allyCollision && IsAlly())
+            {
+                return false;
+            }
 
             TeleportToHitPoint(hit.point);
             Despawn();
+            return true;
         }
 
         private void Hit(GameObject receiver)

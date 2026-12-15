@@ -1,14 +1,17 @@
-using System.Collections.Generic;
-using System.Collections;
-using UnityEngine;
 using System;
-using Zeke.PoolableGameObjects;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Events;
+using Zeke.Collections;
+using Zeke.PoolableGameObjects;
 
 namespace Zeke.Projectiles
 {
     public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
     {
+        [Header("Dependency")]
+        [SerializeField] private ProjectileGlobalSettings globalSettings;
+
         [Header("Collision")]
         [SerializeField, Min(0.0001f)] private float hitRadius;
         [SerializeField] private float tipDistance;
@@ -33,17 +36,17 @@ namespace Zeke.Projectiles
         public Vector3 CurrentPosition => currentPosition;
         public Vector3 PreviousPosition => lastPosition;
 
+        public event Action<CollisionInfo> OnCollisionEvent;
+
         public virtual Vector3 Direction { get; protected set; }
+        public Vector3 TipPosition => transform.position + TipDistance;
 
         public event Action<IPoolableGameObjectConfirmator> PoolableReady;
         public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
 
-        protected readonly QuickLookupList<GameObject, IProjectileTrigger> objectsNotExited = new QuickLookupList<GameObject, IProjectileTrigger>();
-        protected readonly HashSet<GameObject> objectsHit = new HashSet<GameObject>();
+        protected readonly IndexedMap<GameObject, IProjectileTrigger> objectsNotExited = new IndexedMap<GameObject, IProjectileTrigger>();
 
-        protected Vector3 TipPosition => transform.position + TipDistance;
         protected Vector3 TipDistance => transform.up * tipDistance;
-        protected Vector3 Center => transform.position;
 
         protected Vector3 lastPosition;
         protected Vector3 currentPosition;
@@ -60,11 +63,21 @@ namespace Zeke.Projectiles
 
         private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>();
 
-        private LayerMask CollideLayers
+        private LayerMask CollideLayers => hitLayer | blockLayer;
+
+        public readonly struct CollisionInfo
         {
-            get
+            public readonly LayerMask hitLayer;
+            public readonly GameObject gameObject;
+            public readonly Transform transform;
+            public readonly RaycastHit2D hit;
+
+            public CollisionInfo(RaycastHit2D hit)
             {
-                return hitLayer | blockLayer;
+                this.hit = hit;
+                transform = hit.transform;
+                gameObject = transform.gameObject;
+                hitLayer = 1 << gameObject.layer;
             }
         }
 
@@ -85,7 +98,6 @@ namespace Zeke.Projectiles
             despawnCanceled = false;
             despawnCalled = false;
 
-            objectsHit.Clear();
             objectsNotExited.Clear();
 
             despawned = false;
@@ -124,17 +136,10 @@ namespace Zeke.Projectiles
             despawnCanceled = true;
         }
 
-        protected virtual void OnDespawned()
-        {
-            PoolableReady?.Invoke(this);
-        }
+        protected virtual bool OnCollision(RaycastHit2D hit) => true;
 
-        protected virtual void OnMaxDistanceReached()
-        {
-            Despawn();
-        }
-
-        protected virtual void OnCollision(RaycastHit2D hit) { }
+        protected virtual void OnDespawned() => PoolableReady?.Invoke(this);
+        protected virtual void OnMaxDistanceReached() => Despawn();
 
         protected virtual void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange) { }
 
@@ -145,10 +150,7 @@ namespace Zeke.Projectiles
             OnDespawn?.Invoke(this);
         }
 
-        protected bool InLayerMask(GameObject hit, LayerMask layerMask)
-        {
-            return (layerMask & 1 << hit.layer) != 0;
-        }
+        protected bool InLayerMask(GameObject hit, LayerMask layerMask) => (layerMask & 1 << hit.layer) != 0;
 
         protected void TeleportToHitPoint(Vector3 hitPoint)
         {
@@ -231,17 +233,28 @@ namespace Zeke.Projectiles
         private void UpdateCollision()
         {
             hits.Clear();
-
-            Vector3 lastPositionCenter = GetCircleCastCenterPosition(lastPosition);
-            Vector3 currentPositionCenter = GetCircleCastCenterPosition(currentPosition);
-
-            ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = CollideLayers, useTriggers = true, useLayerMask = true };
-            Physics2D.CircleCast(lastPositionCenter, hitRadius, Direction, contactFilter, hits, Vector3.Distance(lastPositionCenter, currentPositionCenter));
-
+            DynamicCast();
             CheckColliderExitedProjectile();
             CheckCollidersEnteredProjectile();
 
             if (despawnThisFrame) ProccessDespawn();
+        }
+
+        private void DynamicCast()
+        {
+            ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = CollideLayers, useTriggers = true, useLayerMask = true };
+
+            if (Radius > globalSettings.LinecastRadiusThreshold)
+            {
+                Vector3 lastPositionCenter = GetCircleCastCenterPosition(lastPosition);
+                Vector3 currentPositionCenter = GetCircleCastCenterPosition(currentPosition);
+
+                Physics2D.CircleCast(lastPositionCenter, hitRadius, Direction, contactFilter, hits, Vector3.Distance(lastPositionCenter, currentPositionCenter));
+            }
+            else
+            {
+                Physics2D.Linecast(lastPosition, currentPosition, contactFilter, hits);
+            }
         }
 
         private void TriggerAllProjectilesExit()
@@ -259,13 +272,9 @@ namespace Zeke.Projectiles
         {
             for (int i = objectsNotExited.Count - 1; i >= 0; i--)
             {
-                if (!InHits(objectsNotExited[i]))
+                if (objectsNotExited.TryGetValueByIndex(i, out GameObject trackedObject, out IProjectileTrigger projectileTrigger) && !InHits(trackedObject))
                 {
-                    if (objectsNotExited.TryGetValueByIndex(i, out IProjectileTrigger projectileTrigger))
-                    {
-                        projectileTrigger?.Exit(this);
-                    }
-
+                    projectileTrigger?.Exit(this);
                     objectsNotExited.RemoveAt(i);
                 }
             }
@@ -275,32 +284,21 @@ namespace Zeke.Projectiles
         {
             stopLoopingHits = false;
 
-            for (int i = hits.Count - 1; i >= 0; i--)
+            for (int i = 0; i < hits.Count; i++)
             {
-                GameObject objectHit = hits[i].collider.gameObject;
+                Collider2D hitCollider = hits[i].collider;
+                GameObject objectHit = hitCollider.gameObject;
 
-                if (!objectsHit.Contains(objectHit))
+                if (!hitCollider.isTrigger && OnCollision(hits[i]))
                 {
-                    objectsHit.Add(objectHit);
+                    OnCollisionEvent?.Invoke(new CollisionInfo(hits[i]));
                 }
 
-                if (!hits[i].collider.isTrigger)
-                {
-                    OnCollision(hits[i]);
-                }
+                if (stopLoopingHits) return;
 
-                if (stopLoopingHits)
+                if (!objectsNotExited.Contains(objectHit) && objectHit.TryGetComponent(out IProjectileTrigger projectileTrigger))
                 {
-                    return;
-                }
-
-                if (!objectsNotExited.Contains(objectHit))
-                {
-                    if (objectHit.TryGetComponent(out IProjectileTrigger projectileTrigger))
-                    {
-                        projectileTrigger.Enter(this);
-                    }
-
+                    projectileTrigger.Enter(this);
                     objectsNotExited.Add(objectHit, projectileTrigger);
                 }
             }
@@ -327,6 +325,8 @@ namespace Zeke.Projectiles
         private void ResetPositionAndRotation(Vector3 position, float rotation)
         {
             transform.SetPositionAndRotation(position, Quaternion.Euler(0, 0, rotation));
+            lastPosition = TipPosition;
+            currentPosition = TipPosition;
             distanceTravelled = 0f;
         }
 
@@ -334,85 +334,6 @@ namespace Zeke.Projectiles
         {
             Gizmos.color = gizmosColor;
             Gizmos.DrawWireSphere(GetCircleCastCenterPosition(TipPosition), hitRadius);
-        }
-
-        protected class QuickLookupList<Key, Value> : IEnumerable<Key>
-        {
-            private readonly List<Key> list;
-            private readonly Dictionary<Key, Value> dictionary;
-
-            public int Count => list.Count;
-
-            public QuickLookupList()
-            {
-                list = new List<Key>();
-                dictionary = new Dictionary<Key, Value>();
-            }
-
-            public IEnumerator<Key> GetEnumerator()
-            {
-                foreach (Key key in list)
-                {
-                    yield return key;
-                }
-            }
-
-            IEnumerator IEnumerable.GetEnumerator()
-            {
-                return GetEnumerator();
-            }
-
-            public Key this[int index]
-            {
-                get
-                {
-                    return list[index];
-                }
-            }
-
-            public bool Contains(Key gameObject)
-            {
-                return dictionary.ContainsKey(gameObject);
-            }
-
-            public bool TryGetValue(Key key, out Value value)
-            {
-                return dictionary.TryGetValue(key, out value);
-            }
-
-            public bool TryGetValueByIndex(int index, out Value value)
-            {
-                return dictionary.TryGetValue(list[index], out value);
-            }
-
-            public void Add(Key key, Value value)
-            {
-                if (!dictionary.ContainsKey(key))
-                {
-                    list.Add(key);
-                    dictionary.Add(key, value);
-                }
-            }
-
-            public void Remove(Key key)
-            {
-                list.Remove(key);
-                dictionary.Remove(key);
-            }
-
-            public void RemoveAt(int index)
-            {
-                Key key = list[index];
-
-                dictionary.Remove(key);
-                list.RemoveAt(index);
-            }
-
-            public void Clear()
-            {
-                dictionary.Clear();
-                list.Clear();
-            }
         }
     }
 }

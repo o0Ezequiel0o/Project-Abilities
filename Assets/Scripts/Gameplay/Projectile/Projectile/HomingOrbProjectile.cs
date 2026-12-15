@@ -68,10 +68,10 @@ namespace Zeke.Projectiles
             base.Update();
         }
 
-        protected override void OnCollision(RaycastHit2D hit)
+        protected override bool OnCollision(RaycastHit2D hit)
         {
-            if (!ColliderEnabled) return;
-            base.OnCollision(hit);
+            if (!ColliderEnabled) return false;
+            return base.OnCollision(hit);
         }
 
         private void UpdateTrackingState(Vector3 targetPos)

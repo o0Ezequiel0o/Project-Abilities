@@ -74,7 +74,7 @@ namespace Zeke.Projectiles
             base.Update();
         }
 
-        protected override void OnCollision(RaycastHit2D hit)
+        protected override bool OnCollision(RaycastHit2D hit)
         {
             GameObject receiver = hit.collider.gameObject;
 
@@ -84,21 +84,15 @@ namespace Zeke.Projectiles
                 {
                     Despawn();
                 }
-                else
-                {
-                    return;
-                }
+
+                return false;
             }
 
-            if (objectsNotExited.Contains(receiver))
-            {
-                return;
-            }
+            if (objectsNotExited.Contains(receiver)) return false;
+            if (!teamManager.IsEnemy(Team, receiver)) return false;
 
-            if (teamManager.IsEnemy(Team, receiver))
-            {
-                Hit(receiver);
-            }
+            Hit(receiver);
+            return true;
         }
 
         protected override void OnMaxDistanceReached()

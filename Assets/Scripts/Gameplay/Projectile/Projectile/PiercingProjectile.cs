@@ -33,20 +33,26 @@ namespace Zeke.Projectiles
             currentHits = 0;
         }
 
-        protected override void OnCollision(RaycastHit2D hit)
+        protected override bool OnCollision(RaycastHit2D hit)
         {
             GameObject receiver = hit.collider.gameObject;
 
-            if (receiver == SourceUser) return;
-            if (objectsNotExited.Contains(hit.collider.gameObject)) return;
+            if (receiver == SourceUser) return false;
+            if (objectsNotExited.Contains(hit.collider.gameObject)) return false;
+
+            bool IsAlly() => teamManager.IsAlly(Team, receiver);
 
             if (teamManager.IsEnemy(Team, receiver))
             {
                 Hit(hit.transform.gameObject);
             }
-            else if (!allyCollision) return;
+            else if (!allyCollision && IsAlly())
+            {
+                return false;
+            }
 
             UpdatePiercing();
+            return true;
         }
 
         protected virtual void UpdatePiercing()

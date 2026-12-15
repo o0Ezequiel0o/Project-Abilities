@@ -3,6 +3,7 @@ using UnityEngine;
 
 namespace Zeke.PoolableGameObjects
 {
+    [RequireComponent(typeof(PoolableGameObject))]
     public class EnabledStateConfirmator : MonoBehaviour, IPoolableGameObjectConfirmator
     {
         public event Action<IPoolableGameObjectConfirmator> PoolableReady;

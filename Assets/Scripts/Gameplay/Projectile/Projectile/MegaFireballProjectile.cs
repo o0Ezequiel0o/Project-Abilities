@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.StatusEffects;
@@ -44,18 +43,24 @@ namespace Zeke.Projectiles
 
         protected override void OnDespawned() { }
 
-        protected override void OnCollision(RaycastHit2D hit)
+        protected override bool OnCollision(RaycastHit2D hit)
         {
             GameObject receiver = hit.collider.gameObject;
 
-            if (receiver == SourceUser) return;
+            if (receiver == SourceUser) return false;
 
-            if (teamManager.IsEnemy(Team, receiver))
+            bool IsAlly() => teamManager.IsAlly(Team, receiver);
+
+            if (teamManager.IsEnemy(Team, receiver) || allyCollision && IsAlly())
             {
                 TeleportToHitPoint(hit.point);
                 Explode();
+                return true;
             }
-            else if (!allyCollision) return;
+            else
+            {
+                return false;
+            }
         }
 
         protected override void OnMaxDistanceReached()
