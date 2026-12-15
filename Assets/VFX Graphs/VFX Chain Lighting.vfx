@@ -49,7 +49,11 @@ MonoBehaviour:
       id: 0
       isStickyNote: 0
   stickyNoteInfos: []
-  categories: []
+  categories:
+  - name: Transform
+    collapsed: 1
+  - name: Noise
+    collapsed: 1
   uiBounds:
     serializedVersion: 2
     x: -1377
@@ -135,6 +139,36 @@ MonoBehaviour:
     max: Infinity
     enumValues: []
     descendantCount: 0
+  - name: Count
+    path: Count
+    tooltip: Spawn amount (max 150)
+    space: -1
+    spaceable: 0
+    sheetType: m_Uint
+    realType: UInt32
+    defaultValue:
+      m_Type:
+        m_SerializableType: System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
+      m_SerializableObject: 150
+    min: 0
+    max: 150
+    enumValues: []
+    descendantCount: 0
+  - name: Transform
+    path: 
+    tooltip: 
+    space: -1
+    spaceable: 0
+    sheetType: 
+    realType: 
+    defaultValue:
+      m_Type:
+        m_SerializableType: 
+      m_SerializableObject: 
+    min: -Infinity
+    max: Infinity
+    enumValues: []
+    descendantCount: 0
   - name: StartPos
     path: StartPos
     tooltip: 
@@ -195,6 +229,21 @@ MonoBehaviour:
     max: Infinity
     enumValues: []
     descendantCount: 0
+  - name: Noise
+    path: 
+    tooltip: 
+    space: -1
+    spaceable: 0
+    sheetType: 
+    realType: 
+    defaultValue:
+      m_Type:
+        m_SerializableType: 
+      m_SerializableObject: 
+    min: -Infinity
+    max: Infinity
+    enumValues: []
+    descendantCount: 0
   - name: NoiseSpeed
     path: NoiseSpeed
     tooltip: 
@@ -223,21 +272,6 @@ MonoBehaviour:
       m_SerializableObject: 0.4
     min: -Infinity
     max: Infinity
-    enumValues: []
-    descendantCount: 0
-  - name: Count
-    path: Count
-    tooltip: Spawn amount (max 150)
-    space: -1
-    spaceable: 0
-    sheetType: m_Uint
-    realType: UInt32
-    defaultValue:
-      m_Type:
-        m_SerializableType: System.UInt32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089
-      m_SerializableObject: 150
-    min: 0
-    max: 150
     enumValues: []
     descendantCount: 0
   m_GraphVersion: 19
@@ -2073,7 +2107,7 @@ MonoBehaviour:
   m_ExposedName: StartPos
   m_Exposed: 1
   m_Order: 2
-  m_Category: 
+  m_Category: Transform
   m_Min:
     m_Type:
       m_SerializableType: 
@@ -2251,7 +2285,7 @@ MonoBehaviour:
   m_ExposedName: Pos2
   m_Exposed: 1
   m_Order: 3
-  m_Category: 
+  m_Category: Transform
   m_Min:
     m_Type:
       m_SerializableType: 
@@ -2429,7 +2463,7 @@ MonoBehaviour:
   m_ExposedName: Pos3
   m_Exposed: 1
   m_Order: 4
-  m_Category: 
+  m_Category: Transform
   m_Min:
     m_Type:
       m_SerializableType: 
@@ -2607,7 +2641,7 @@ MonoBehaviour:
   m_ExposedName: EndPos
   m_Exposed: 1
   m_Order: 5
-  m_Category: 
+  m_Category: Transform
   m_Min:
     m_Type:
       m_SerializableType: 
@@ -3877,7 +3911,7 @@ MonoBehaviour:
   m_ExposedName: NoiseSpeed
   m_Exposed: 1
   m_Order: 6
-  m_Category: 
+  m_Category: Noise
   m_Min:
     m_Type:
       m_SerializableType: 
@@ -4085,7 +4119,7 @@ MonoBehaviour:
   m_ExposedName: NoisePower
   m_Exposed: 1
   m_Order: 7
-  m_Category: 
+  m_Category: Noise
   m_Min:
     m_Type:
       m_SerializableType: 

@@ -61,10 +61,6 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5085872264475881739, guid: 395a3275b890d68479e5fc16a864c5ca, type: 3}
-      propertyPath: m_PropertySheet.m_Float.m_Array.Array.data[4].m_Value
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5085872264475881739, guid: 395a3275b890d68479e5fc16a864c5ca, type: 3}
       propertyPath: m_PropertySheet.m_Vector4f.m_Array.Array.data[0].m_Name
       value: color
       objectReference: {fileID: 0}
