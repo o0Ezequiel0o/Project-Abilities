@@ -1,5 +1,6 @@
 using UnityEngine;
 using VContainer;
+using Zeke.DamageSystem;
 using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
@@ -13,10 +14,26 @@ namespace Zeke.Projectiles
 
         protected TeamManager teamManager;
 
+        private int pierce = 0;
+        private int currentHits = 0;
+
         [Inject]
         public void Construct(TeamManager teamManager)
         {
             this.teamManager = teamManager;
+        }
+
+        public override void OnRetrievedFromPool()
+        {
+            base.OnRetrievedFromPool();
+            currentHits = 0;
+            pierce = 0;
+        }
+
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
+        {
+            this.pierce = pierce;
+            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
         protected override bool OnCollision(RaycastHit2D hit)
@@ -24,6 +41,7 @@ namespace Zeke.Projectiles
             GameObject receiver = hit.collider.gameObject;
 
             if (receiver == SourceUser) return false;
+            if (objectsNotExited.Contains(hit.collider.gameObject)) return false;
 
             bool IsAlly() => teamManager.IsAlly(Team, receiver);
 
@@ -37,8 +55,20 @@ namespace Zeke.Projectiles
                 return false;
             }
 
-            Despawn();
+            UpdatePiercing();
             return true;
+        }
+
+        protected virtual void OnHit(GameObject receiver) { }
+
+        protected virtual void UpdatePiercing()
+        {
+            currentHits += 1;
+
+            if (pierce >= 0 && currentHits > pierce)
+            {
+                Despawn();
+            }
         }
 
         protected virtual void Hit(GameObject receiver)
@@ -49,6 +79,8 @@ namespace Zeke.Projectiles
             {
                 ApplyKnockback(receiver, Direction);
             }
+
+            OnHit(receiver);
         }
     }
 }

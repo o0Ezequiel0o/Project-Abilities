@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Zeke.Projectiles
 {
-    public class FlankingShotProjectile : PiercingProjectile
+    public class FlankingShotProjectile : BasicProjectile
     {
         [Header("Flanking Shot")]
         [SerializeField] private float pierceDamageMultiplier;

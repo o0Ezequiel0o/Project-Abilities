@@ -59,6 +59,25 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 5010030639835250874
+      type: {class: FireBasicProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
+      data:
+        <Prefab>k__BackingField: {fileID: -692222091897632210, guid: 2fe495e94eaefd94ba37009ae1b17339, type: 3}
+        <Damage>k__BackingField:
+          baseValue: 200
+          increase: 30
+          valueLimits:
+            min: -Infinity
+            max: Infinity
+        <ArmorPenetration>k__BackingField: 0.5
+        <ProcCoefficient>k__BackingField: 3
+        <Knockback>k__BackingField: 70
+        <Pierce>k__BackingField:
+          baseValue: -1
+          increase: 0
+          valueLimits:
+            min: -Infinity
+            max: Infinity
     - rid: 9133315464761704494
       type: {class: RechargeData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
@@ -97,26 +116,7 @@ MonoBehaviour:
             min: -Infinity
             max: Infinity
         projectile:
-          rid: 9133315464761704498
-    - rid: 9133315464761704498
-      type: {class: FirePiercingProjectileData, ns: Zeke.Abilities.Modules.Projectiles, asm: Zeke.Gameplay}
-      data:
-        <Prefab>k__BackingField: {fileID: 3338510750006898018, guid: d9080148ae01be14b9874cc11ca85fd0, type: 3}
-        <Damage>k__BackingField:
-          baseValue: 200
-          increase: 30
-          valueLimits:
-            min: -Infinity
-            max: Infinity
-        <ArmorPenetration>k__BackingField: 0.5
-        <ProcCoefficient>k__BackingField: 3
-        <Knockback>k__BackingField: 70
-        pierce:
-          baseValue: -1
-          increase: 0
-          valueLimits:
-            min: -Infinity
-            max: Infinity
+          rid: 5010030639835250874
     - rid: 9133315464761704499
       type: {class: RecoilData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:

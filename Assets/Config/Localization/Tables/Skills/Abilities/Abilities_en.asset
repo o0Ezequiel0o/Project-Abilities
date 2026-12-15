@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272270
-    m_Localized: Fire a piercing bullet that deals {FireProjectile.piercingProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.piercingProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and can <style="Pierce">pierce</style> up to {FireProjectile.piercingProjectile.pierce.Value} targets <style="Level Modifier">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} per level)</style>.
+    m_Localized: Fire a piercing bullet that deals {FireProjectile.basicProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.basicProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.basicProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and can <style="Pierce">pierce</style> up to {FireProjectile.basicProjectile.pierce.Value} targets <style="Level Modifier">({FireProjectile.basicProjectile.pierce.Increase:+0;-0;0} per level)</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763
@@ -197,7 +197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049484
-    m_Localized: Fire a piercing bullet that deals {FireProjectile.piercingProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.piercingProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and <style="Pierce">pierces</style> through all targets but for each target <style="Pierce">pierced</style> <style="Damage">damage</style> is reduced by half.
+    m_Localized: Fire a piercing bullet that deals {FireProjectile.basicProjectile.damage.Value:0.##} <style="Level Modifier">({FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} per level)</style> <style="Damage">damage</style>, has {FireProjectile.basicProjectile.procCoefficient} <style="Proc Coefficient">proc coefficient</style>, {FireProjectile.basicProjectile.armorPenetration:0.##%} <style="Armor Penetration">armor penetration</style> and <style="Pierce">pierces</style> through all targets but for each target <style="Pierce">pierced</style> <style="Damage">damage</style> is reduced by half.
     m_Metadata:
       m_Items:
       - rid: 5010030489938165763

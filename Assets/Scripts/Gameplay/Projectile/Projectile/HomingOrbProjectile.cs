@@ -4,7 +4,7 @@ using Zeke.DamageSystem;
 
 namespace Zeke.Projectiles
 {
-    public class HomingOrbProjectile : PiercingProjectile
+    public class HomingOrbProjectile : BasicProjectile
     {
         [Header("Track settings")]
         [SerializeField] private float speedIncreaseRate;

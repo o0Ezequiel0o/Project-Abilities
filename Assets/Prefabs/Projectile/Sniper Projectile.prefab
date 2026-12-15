@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3327861551317221268}
   - component: {fileID: 2563235962043948822}
-  - component: {fileID: 3338510750006898018}
   - component: {fileID: 8648474393055868890}
+  - component: {fileID: 5713851927240696517}
   m_Layer: 0
   m_Name: Sniper Projectile
   m_TagString: Untagged
@@ -94,56 +94,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &3338510750006898018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3777845839141210170}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5efe0de5715ed0c41aec147df091c09a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PiercingProjectile
-  globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
-  hitRadius: 0.0625
-  tipDistance: 0.2
-  gizmosColor: {r: 1, g: 1, b: 1, a: 1}
-  hitLayer:
-    serializedVersion: 2
-    m_Bits: 4352
-  blockLayer:
-    serializedVersion: 2
-    m_Bits: 128
-  <OnDespawn>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2563235962043948822}
-        m_TargetAssemblyTypeName: UnityEngine.SpriteRenderer, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 3338510750006898018}
-        m_TargetAssemblyTypeName: PiercingProjectile, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  allyCollision: 0
 --- !u!114 &8648474393055868890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,7 +121,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 3338510750006898018}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PiercingProjectile, Assembly-CSharp
         m_MethodName: set_enabled
         m_Mode: 6
@@ -186,3 +136,30 @@ MonoBehaviour:
   onReleased:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5713851927240696517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3777845839141210170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6980e1e2f49dbcc46b7b3a51600e0873, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Gameplay::Zeke.Projectiles.BasicProjectile
+  globalSettings: {fileID: 11400000, guid: 1ff3b11b375a46f468eb54547e46769a, type: 2}
+  hitRadius: 0.063
+  tipDistance: 0.2
+  gizmosColor: {r: 1, g: 1, b: 1, a: 1}
+  hitLayer:
+    serializedVersion: 2
+    m_Bits: 4352
+  blockLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  <OnDespawn>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  allyCollision: 0
+  allyDamage: 0

@@ -99,7 +99,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611026272270
-    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.piercingProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, tiene {FireProjectile.piercingProjectile.procCoefficient} <style=\"Proc Coefficient\">coeficiente de proc</style>, {FireProjectile.piercingProjectile.armorPenetration:0.##%} <style=\"Armor Penetration\">penetracion de armadura</style> y puede <style=\"Pierce\">perforar</style> hasta {FireProjectile.piercingProjectile.pierce.Value} objetivos <style=\"Level Modifier\">({FireProjectile.piercingProjectile.pierce.Increase:+0;-0;0} por nivel)</style>."
+    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.basicProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, tiene {FireProjectile.basicProjectile.procCoefficient} <style=\"Proc Coefficient\">coeficiente de proc</style>, {FireProjectile.basicProjectile.armorPenetration:0.##%} <style=\"Armor Penetration\">penetracion de armadura</style> y puede <style=\"Pierce\">perforar</style> hasta {FireProjectile.basicProjectile.pierce.Value} objetivos <style=\"Level Modifier\">({FireProjectile.basicProjectile.pierce.Increase:+0;-0;0} por nivel)</style>."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
@@ -193,7 +193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 710611043049484
-    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.piercingProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.piercingProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, tiene un <style=\"Proc Coefficient\">coeficiente de proc</style> de {FireProjectile.piercingProjectile.procCoefficient}, un {FireProjectile.piercingProjectile.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style> y <style=\"Pierce\">perfora</style> a todos los objetivos, pero el <style=\"Damage\">da\xF1o</style> se reduce a la mitad por cada objetivo <style=\"Pierce\">atravesado</style>."
+    m_Localized: "Dispara una bala perforante que inflige {FireProjectile.basicProjectile.damage.Value:0.##} <style=\"Level Modifier\">({FireProjectile.basicProjectile.damage.Increase:+0.##;-0.##;0} por nivel)</style> de <style=\"Damage\">da\xF1o</style>, tiene un <style=\"Proc Coefficient\">coeficiente de proc</style> de {FireProjectile.basicProjectile.procCoefficient}, un {FireProjectile.basicProjectile.armorPenetration:0.##%} de <style=\"Armor Penetration\">penetraci\xF3n de armadura</style> y <style=\"Pierce\">perfora</style> a todos los objetivos, pero el <style=\"Damage\">da\xF1o</style> se reduce a la mitad por cada objetivo <style=\"Pierce\">atravesado</style>."
     m_Metadata:
       m_Items:
       - rid: 5010030489938165764
