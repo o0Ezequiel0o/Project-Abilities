@@ -182,7 +182,7 @@ namespace Zeke.Stats
 
         public void RemoveDerivedMultiplier(Multiplier statMultiplier)
         {
-            derivedMultipliers.Remove(statMultiplier);
+            if (!derivedMultipliers.Remove(statMultiplier)) return;
             statMultiplier.OnValueChanged -= RecalculateDerivedMultiplierValue;
 
             RecalculateDerivedMultiplierValue();
