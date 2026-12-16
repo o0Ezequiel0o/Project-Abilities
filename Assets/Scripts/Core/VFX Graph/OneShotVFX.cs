@@ -31,6 +31,7 @@ namespace Zeke.VFX
 
         private void StartOneShot()
         {
+            if (gameObject.activeInHierarchy == false) return;
             if (waitingCompletition) Debug.LogWarning("VFX cannot start coroutine twice.");
             else if (oneShotDuration == 0f) gameObject.SetActive(false);
             else completitionCoroutine = StartCoroutine(WaitForCompletition(waitForOneShot));
