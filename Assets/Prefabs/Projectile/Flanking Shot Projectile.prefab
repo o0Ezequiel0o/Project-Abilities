@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2563235962043948822}
   - component: {fileID: -692222091897632210}
   - component: {fileID: 8648474393055868890}
-  - component: {fileID: 5788994866812147587}
+  - component: {fileID: 5518373435384161243}
   m_Layer: 0
   m_Name: Flanking Shot Projectile
   m_TagString: Untagged
@@ -145,7 +145,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1123918016755202616}
+        m_TargetAssemblyTypeName: UnityEngine.TrailRenderer, UnityEngine
+        m_MethodName: set_emitting
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   allyCollision: 0
+  allyDamage: 0
   pierceDamageMultiplier: 0.5
 --- !u!114 &8648474393055868890
 MonoBehaviour:
@@ -186,10 +199,22 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1123918016755202616}
+        m_TargetAssemblyTypeName: UnityEngine.TrailRenderer, UnityEngine
+        m_MethodName: set_emitting
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
   onReleased:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &5788994866812147587
+--- !u!114 &5518373435384161243
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -200,7 +225,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f6ca39405bb323c4a8721e74ed47fd5a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClearTrailOnEnable
+  m_EditorClassIdentifier: Zeke.Core::Zeke.PoolableGameObjects.TrailPoolController
   trailRenderer: {fileID: 1123918016755202616}
 --- !u!1 &6146678642423173682
 GameObject:
@@ -279,9 +304,9 @@ TrailRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: -1392418607
+  m_SortingLayer: 5
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Time: 0.15
   m_PreviewTimeScale: 1
