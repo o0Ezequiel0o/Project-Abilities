@@ -36,11 +36,11 @@ namespace Zeke.VFX.Projectiles
     }
 
     [Serializable]
-    public struct OneShot : IPlayEvent
+    public class OneShot : IPlayEvent
     {
         [SerializeField] private OneShotVFX vfx;
 
-        public readonly void PlayVFX(VFXGraphPool pool, Vector3 position)
+        public void PlayVFX(VFXGraphPool pool, Vector3 position)
         {
             OneShotVFX instance = pool.Get(vfx);
             instance.transform.position = position;
@@ -50,11 +50,11 @@ namespace Zeke.VFX.Projectiles
     }
 
     [Serializable]
-    public struct GlobalBurst : IPlayEvent
+    public class GlobalBurst : IPlayEvent
     {
         [SerializeField] private GlobalPositionBurstVFX vfx;
 
-        public readonly void PlayVFX(VFXGraphPool pool, Vector3 position)
+        public void PlayVFX(VFXGraphPool pool, Vector3 position)
         {
             pool.GetGlobal(vfx).PlayAt(position);
         }
