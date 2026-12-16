@@ -13,30 +13,21 @@ namespace Zeke.PoolableGameObjects
         public event Action<PoolableGameObject> OnRelease;
         public event Action<PoolableGameObject> OnDestroyed;
 
-        private PoolableConfirmator[] confirmators;
+        private IPoolableGameObjectConfirmator[] confirmators;
+        private bool[] confirmatorStates;
         private IPoolableGameObjectListener[] listeners;
 
-        private bool ready = false;
-
-        private struct PoolableConfirmator
-        {
-            public readonly IPoolableGameObjectConfirmator confirmator;
-            public bool ready;
-
-            public PoolableConfirmator(IPoolableGameObjectConfirmator confirmator)
-            {
-                this.confirmator = confirmator;
-                ready = false;
-            }
-        }
+        private int readyCount;
+        private bool ready;
 
         public void OnRetrievedFromPool()
         {
             ready = false;
+            readyCount = 0;
 
-            for (int i = 0; i < confirmators.Length; i++)
+            for (int i = 0; i < confirmatorStates.Length; i++)
             {
-                OnPoolableStateUpdate(new PoolableConfirmatorUpdate(confirmators[i].confirmator, false));
+                confirmatorStates[i] = false;
             }
 
             for (int i = 0; i < listeners.Length; i++)
@@ -63,55 +54,45 @@ namespace Zeke.PoolableGameObjects
             else PoolableGameObjectsManager.MarkPoolableForDestroy(this);
         }
 
-        public void Destroy()
-        {
-            Destroy(gameObject);
-        }
+        public void Destroy() => Destroy(gameObject);
 
         private void Awake()
         {
-            IPoolableGameObjectConfirmator[] poolableConfirmators = GetComponentsInChildren<IPoolableGameObjectConfirmator>();
+            confirmators = GetComponentsInChildren<IPoolableGameObjectConfirmator>(true);
+            listeners = GetComponentsInChildren<IPoolableGameObjectListener>(true);
+            confirmatorStates = new bool[confirmators.Length];
 
-            listeners = GetComponentsInChildren<IPoolableGameObjectListener>();
-            confirmators = new PoolableConfirmator[poolableConfirmators.Length];
-
-            for (int i = 0; i < poolableConfirmators.Length; i++)
+            if (confirmators.Length == 0)
             {
-                PoolableConfirmator poolableConfirmator = new PoolableConfirmator(poolableConfirmators[i]);
+                Debug.LogWarning($"[{nameof(PoolableGameObject)}] '{name}' has no {nameof(IPoolableGameObjectConfirmator)} components in its hierarchy and will never auto-release to the pool.", this);
+            }
 
-                poolableConfirmator.confirmator.PoolableReady += OnPoolableReady;
-                poolableConfirmator.confirmator.PoolableBusy += OnPoolableBusy;
-
-                confirmators[i] = poolableConfirmator;
+            for (int i = 0; i < confirmators.Length; i++)
+            {
+                confirmators[i].PoolableReady += OnPoolableReady;
+                confirmators[i].PoolableBusy += OnPoolableBusy;
             }
         }
 
         private void OnPoolableReady(IPoolableGameObjectConfirmator confirmator)
         {
-            OnPoolableStateUpdate(new PoolableConfirmatorUpdate(confirmator, true));
+            UpdateConfirmatorState(confirmator, true);
         }
 
         private void OnPoolableBusy(IPoolableGameObjectConfirmator confirmator)
         {
-            OnPoolableStateUpdate(new PoolableConfirmatorUpdate(confirmator, false));
+            UpdateConfirmatorState(confirmator, false);
         }
 
-        private void OnPoolableStateUpdate(PoolableConfirmatorUpdate confirmatorUpdate)
+        private void UpdateConfirmatorState(IPoolableGameObjectConfirmator confirmator, bool isReady)
         {
-            ready = true;
+            int index = Array.IndexOf(confirmators, confirmator);
+            if (index < 0 || confirmatorStates[index] == isReady) return;
 
-            for (int i = 0; i < confirmators.Length; i++)
-            {
-                if (confirmators[i].confirmator == confirmatorUpdate.confirmator)
-                {
-                    confirmators[i].ready = confirmatorUpdate.ready;
-                }
+            confirmatorStates[index] = isReady;
+            readyCount += isReady ? 1 : -1;
 
-                if (!confirmators[i].ready)
-                {
-                    ready = false;
-                }
-            }
+            ready = readyCount == confirmators.Length;
 
             if (ready)
             {
@@ -122,19 +103,16 @@ namespace Zeke.PoolableGameObjects
 
         private void OnDestroy()
         {
+            if (confirmators != null)
+            {
+                for (int i = 0; i < confirmators.Length; i++)
+                {
+                    confirmators[i].PoolableReady -= OnPoolableReady;
+                    confirmators[i].PoolableBusy -= OnPoolableBusy;
+                }
+            }
+
             OnDestroyed?.Invoke(this);
-        }
-    }
-
-    public readonly struct PoolableConfirmatorUpdate
-    {
-        public readonly IPoolableGameObjectConfirmator confirmator;
-        public readonly bool ready;
-
-        public PoolableConfirmatorUpdate(IPoolableGameObjectConfirmator confirmator, bool ready)
-        {
-            this.confirmator = confirmator;
-            this.ready = ready;
         }
     }
 }
