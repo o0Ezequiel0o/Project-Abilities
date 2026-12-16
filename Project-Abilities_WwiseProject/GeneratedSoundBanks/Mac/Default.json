@@ -10,11 +10,19 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{0BDD8280-9381-793E-D211-E537A2E32271}",
+    "Hash": "{61758566-5198-F8CD-89FA-92FC1877F159}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
     "Media": [
+     {
+      "Id": "515675171",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "freesound_community-ecu-a-xx132-18641.wav",
+      "CachePath": "BA/{BA836028-A679-1B2C-7EA5-1E6A16884664}.wem"
+     },
      {
       "Id": "554078192",
       "Language": "SFX",
@@ -24,7 +32,38 @@
       "CachePath": "08/{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem"
      }
     ],
+    "Plugins": {
+     "Custom": [
+      {
+       "Id": "447222709",
+       "Name": "Pitch Shifter (Custom)",
+       "ObjectPath": "\\Containers\\Default Work Unit\\Sounds\\Laser Beam\\[0 - Pitch Shifter]\\Pitch Shifter (Custom)",
+       "GUID": "{177DC3E2-EE55-42B2-B4E0-1EE01E92E3B9}",
+       "LibName": "Wwise Pitch Shifter",
+       "LibId": "8912899"
+      }
+     ]
+    },
     "Events": [
+     {
+      "Id": "3487680950",
+      "Name": "Play_LaserBeam",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LaserBeam",
+      "GUID": "{AA4B4E95-0290-4ACC-BA96-B32F880D2AB6}",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "515675171"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "447222709"
+        }
+       ]
+      }
+     },
      {
       "Id": "2932040671",
       "Name": "Play_Music",
@@ -36,6 +75,28 @@
         "Id": "554078192"
        }
       ]
+     },
+     {
+      "Id": "2716857772",
+      "Name": "Stop_LaserBeam",
+      "ObjectPath": "\\Events\\Default Work Unit\\Stop_LaserBeam",
+      "GUID": "{85A690D2-041E-4E9F-A819-EB99659F2206}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0",
+      "MediaRefs": [
+       {
+        "Id": "515675171"
+       }
+      ],
+      "PluginRefs": {
+       "Custom": [
+        {
+         "Id": "447222709"
+        }
+       ]
+      }
      },
      {
       "Id": "2837384057",
@@ -92,6 +153,6 @@
     ]
    }
   ],
-  "FileHash": "{9AD06499-CC15-F6BA-B81C-21C834AE0378}"
+  "FileHash": "{875C5237-E8E2-4868-4B60-6CFDE13D5E71}"
  }
 }

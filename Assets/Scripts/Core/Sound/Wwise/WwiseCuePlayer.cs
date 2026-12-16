@@ -5,7 +5,7 @@ using Zeke.PoolableGameObjects;
 
 namespace Zeke.SoundSystem
 {
-    public class WwiseCuePlayer : MonoBehaviour
+    public class WwiseCuePlayer : MonoBehaviour, ICuePlayer
     {
         [SerializeField] private WwisePoolableAKGameObjFollow wwiseAKGameObjectFollowPrefab;
         [SerializeField] private WwisePoolableAKGameObjOneShot wwiseAKGameObjectOneShotPrefab;
@@ -40,6 +40,10 @@ namespace Zeke.SoundSystem
         {
             followPoolableAKGameObjs.Remove(followPoolableAKGameObj.Source);
         }
+
+        public void PlayOneShot(CueTriggerEvent @event) => OnCueTriggerEvent(@event);
+        public void Play(CueStartEvent @event) => OnCueStartEvent(@event);
+        public void Stop(CueStopEvent @event) => OnCueStopEvent(@event);
 
         private void OnCueTriggerEvent(CueTriggerEvent @event)
         {

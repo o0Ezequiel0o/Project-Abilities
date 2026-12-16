@@ -42,6 +42,45 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_LaserBeam" ID="{AA4B4E95-0290-4ACC-BA96-B32F880D2AB6}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{C9BA6F62-9202-4095-B7FB-56B91C611CD6}" ShortID="393239098">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Laser Beam" ID="{2A9FFC13-E2F7-44FF-A82E-012D0514A323}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_LaserBeam" ID="{85A690D2-041E-4E9F-A819-EB99659F2206}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{07D018D5-C6DC-43DD-BA39-196970851CDF}" ShortID="460249697">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Laser Beam" ID="{2A9FFC13-E2F7-44FF-A82E-012D0514A323}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

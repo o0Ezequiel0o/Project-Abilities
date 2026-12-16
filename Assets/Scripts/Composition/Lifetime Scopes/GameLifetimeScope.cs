@@ -23,7 +23,7 @@ public class GameLifetimeScope : LifetimeScope
 
         builder.RegisterComponent(tooltip);
         builder.RegisterComponent(menuManager);
-        builder.RegisterComponent(wwiseCuePlayer);
+        builder.RegisterComponent(wwiseCuePlayer).As<ICuePlayer>();
         builder.RegisterComponent(itemRegistry);
         builder.RegisterComponent(levelRegistry);
         builder.RegisterComponent(enemyRegistry);

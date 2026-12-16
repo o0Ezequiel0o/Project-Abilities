@@ -27,6 +27,64 @@
 								<ActiveSource Name="Police_siren" ID="{90E4FECC-F16C-4F41-A4E4-C40B3DD28F75}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Folder Name="Temp Beams" ID="{A10118F1-0035-43B3-A649-55373E3D42BB}" ShortID="958989241"/>
+						<Sound Name="Laser Beam" ID="{2A9FFC13-E2F7-44FF-A82E-012D0514A323}" ShortID="19570237">
+							<PropertyList>
+								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-7</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="freesound_community-ecu-a-xx132-18641" ID="{180B9A9B-C177-4102-8B37-8C4D500413BE}">
+									<PropertyList>
+										<Property Name="FadeInDuration" Type="Real64" Value="0.44502"/>
+										<Property Name="LoopBegin" Type="Real64" Value="0.51697"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.12616"/>
+										<Property Name="TrimEnd" Type="Real64" Value="6.9126"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>freesound_community-ecu-a-xx132-18641.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="515675171"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ObjectLists>
+								<ObjectList Name="Effects">
+									<EffectSlot Name="" ID="{166DE505-ECD4-4C31-9E9B-91B50CC000E5}" ShortID="1067052435">
+										<ReferenceList>
+											<Reference Name="Effect">
+												<Custom>
+													<Effect Name="Pitch Shifter (Custom)" ID="{177DC3E2-EE55-42B2-B4E0-1EE01E92E3B9}" ShortID="447222709" PluginName="Wwise Pitch Shifter" CompanyID="0" PluginID="136" PluginType="3">
+														<PropertyList>
+															<Property Name="DryLevel" Type="Real32" Value="-8"/>
+															<Property Name="FilterFrequency" Type="Real32" Value="560"/>
+															<Property Name="FilterType" Type="int32" Value="5"/>
+															<Property Name="WetLevel" Type="Real32" Value="9"/>
+														</PropertyList>
+													</Effect>
+												</Custom>
+											</Reference>
+										</ReferenceList>
+									</EffectSlot>
+								</ObjectList>
+							</ObjectLists>
+							<ActiveSourceList>
+								<ActiveSource Name="freesound_community-ecu-a-xx132-18641" ID="{180B9A9B-C177-4102-8B37-8C4D500413BE}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Music" ID="{16B945EB-87E3-4E42-AF45-047B16FA61EC}" ShortID="701917555">

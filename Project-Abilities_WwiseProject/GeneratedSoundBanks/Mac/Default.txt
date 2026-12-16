@@ -1,6 +1,8 @@
 Event	ID	Name			Wwise Object Path	Notes
+	2716857772	Stop_LaserBeam			\Default Work Unit\Stop_LaserBeam	
 	2837384057	Stop_Music			\Default Work Unit\Stop_Music	
 	2932040671	Play_Music			\Default Work Unit\Play_Music	
+	3487680950	Play_LaserBeam			\Default Work Unit\Play_LaserBeam	
 
 Game Parameter	ID	Name			Wwise Object Path	Notes
 	4179668880	Master_Volume			\Default Work Unit\Sound\Master_Volume	
@@ -10,6 +12,10 @@ Audio Bus	ID	Name			Wwise Object Path	Notes
 	3991942870	Music			\Default Work Unit\Main Audio Bus\Master\Music	
 	4056684167	Master			\Default Work Unit\Main Audio Bus\Master	
 
+Effect plug-ins	ID	Name	Type				Notes
+	447222709	Pitch Shifter (Custom)	Wwise Pitch Shifter			
+
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	515675171	Laser Beam	.cache\BA\{BA836028-A679-1B2C-7EA5-1E6A16884664}.wem		\Containers\Default Work Unit\Sounds\Laser Beam		651640
 	554078192	Test Music	.cache\08\{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem		\Containers\Default Work Unit\Music\Test Music		42605184
 
