@@ -13,9 +13,14 @@ namespace Zeke.PoolableGameObjects
         public event Action<PoolableGameObject> OnRelease;
         public event Action<PoolableGameObject> OnDestroyed;
 
+        public bool Ready => ready;
+
         private IPoolableGameObjectConfirmator[] confirmators;
-        private bool[] confirmatorStates;
         private IPoolableGameObjectListener[] listeners;
+
+        private bool[] confirmatorStates;
+
+        private bool destroyWhenReady;
 
         private int readyCount;
         private bool ready;
@@ -51,7 +56,7 @@ namespace Zeke.PoolableGameObjects
         public void OnPoolDestroyed()
         {
             if (ready) Destroy(gameObject);
-            else PoolableGameObjectsManager.MarkPoolableForDestroy(this);
+            else destroyWhenReady = true;
         }
 
         public void Destroy() => Destroy(gameObject);
@@ -95,6 +100,18 @@ namespace Zeke.PoolableGameObjects
             ready = readyCount == confirmators.Length;
 
             if (ready)
+            {
+                UpdateReadyState();
+            }
+        }
+
+        private void UpdateReadyState()
+        {
+            if (destroyWhenReady)
+            {
+                Destroy(gameObject);
+            }
+            else
             {
                 gameObject.SetActive(false);
                 OnRelease?.Invoke(this);

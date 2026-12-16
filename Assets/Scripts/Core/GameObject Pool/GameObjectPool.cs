@@ -137,10 +137,9 @@ namespace Zeke.PoolableGameObjects
         /// </summary>
         public T Get(GameObject prefab, Transform parent)
         {
-            T component = Get();
-
-            if (component != null)
+            if (free.Count > 0)
             {
+                T component = Get();
                 component.transform.SetParent(parent);
                 return component;
             }
@@ -149,27 +148,7 @@ namespace Zeke.PoolableGameObjects
 
             if (Add(gameObject)) return Get();
 
-            throw new NullReferenceException(prefab.name + " is not a PoolableGameObject or contains component of type " + typeof(T));
-        }
-
-        public bool Add(T component)
-        {
-            return Add(component.gameObject);
-        }
-
-        public bool Add(GameObject gameObject)
-        {
-            if (gameObject.TryGetComponent(out PoolableGameObject poolableGameObject) && gameObject.TryGetComponent(out T component))
-            {
-                free.Push(new ComponentGameObjectLink(component, poolableGameObject));
-
-                poolableGameObject.OnRelease += Release;
-                poolableGameObject.OnDestroyed += Remove;
-
-                return true;
-            }
-
-            return false;
+            throw new NullReferenceException($"{prefab.name} is not a PoolableGameObject or contains component of type {typeof(T)}");
         }
 
         public void Clear()
@@ -197,6 +176,21 @@ namespace Zeke.PoolableGameObjects
 
             free.Clear();
             busy.Clear();
+        }
+
+        private bool Add(GameObject gameObject)
+        {
+            if (gameObject.TryGetComponent(out PoolableGameObject poolableGameObject) && gameObject.TryGetComponent(out T component))
+            {
+                free.Push(new ComponentGameObjectLink(component, poolableGameObject));
+
+                poolableGameObject.OnRelease += Release;
+                poolableGameObject.OnDestroyed += Remove;
+
+                return true;
+            }
+
+            return false;
         }
 
         private void RemoveWithIndexShift<TItem>(List<TItem> list, int index)

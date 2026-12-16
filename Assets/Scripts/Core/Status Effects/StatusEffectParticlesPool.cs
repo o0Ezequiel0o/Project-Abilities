@@ -8,8 +8,6 @@ namespace Zeke.StatusEffects
 {
     public class StatusEffectParticlesPool : MonoBehaviour
     {
-        [SerializeField] private List<PreparedEffects> preparedEffects;
-
         private readonly Dictionary<GameObject, GameObjectPool<ParticleController>> particlePools = new Dictionary<GameObject, GameObjectPool<ParticleController>>();
 
         private IObjectResolver resolver;
@@ -30,26 +28,6 @@ namespace Zeke.StatusEffects
             this.resolver = resolver;
         }
 
-        protected void Start()
-        {
-            for (int i = 0; i < preparedEffects.Count; i++)
-            {
-                if (preparedEffects[i].prefab == null) continue;
-                if (preparedEffects[i].amount <= 0) continue;
-
-                particlePools.Add(preparedEffects[i].prefab.gameObject, new GameObjectPool<ParticleController>());
-
-                for (int j = 0; j < preparedEffects[i].amount; j++)
-                {
-                    ParticleController controller = Instantiate(preparedEffects[i].prefab, transform);
-                    particlePools[preparedEffects[i].prefab.gameObject].Add(controller);
-                    controller.gameObject.SetActive(false);
-                }
-            }
-
-            preparedEffects.Clear();
-        }
-
         private void OnDestroy()
         {
             Clear();
@@ -63,13 +41,6 @@ namespace Zeke.StatusEffects
             }
 
             particlePools.Clear();
-        }
-
-        [Serializable]
-        private struct PreparedEffects
-        {
-            public ParticleController prefab;
-            public int amount;
         }
     }
 }
