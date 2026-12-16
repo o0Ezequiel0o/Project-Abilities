@@ -18,16 +18,15 @@ namespace Zeke.PoolableGameObjects
         private Vector3 lastPosition;
 
         private float finishTime = 0f;
-        private bool enabledSinceRetrieved = false;
 
         public void OnSentToPool() { }
 
         public void OnRetrievedFromPool()
         {
             trailRenderer.Clear();
-
             poolableReady = false;
-            enabledSinceRetrieved = false;
+            lastPosition = cachedTransform.position;
+            finishTime = Time.time + trailRenderer.time;
         }
 
         private void Reset()
@@ -37,17 +36,7 @@ namespace Zeke.PoolableGameObjects
 
         private void Awake()
         {
-            cachedTransform = transform;
-            lastPosition = cachedTransform.position;
-        }
-
-        private void OnEnable()
-        {
-            if (enabledSinceRetrieved) return;
-
-            lastPosition = cachedTransform.position;
-            finishTime = Time.time + trailRenderer.time;
-            enabledSinceRetrieved = true;
+            cachedTransform = trailRenderer.transform;
         }
 
         private void Update()

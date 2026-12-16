@@ -9,7 +9,7 @@ namespace Zeke.Projectiles
         public float Damage { get; protected set; }
 
         public GameObject SourceUser { get; protected set; }
-        public Teams Team { get; private set; }
+        public Teams Team { get; private set; } = Teams.IgnoreTeam;
 
         protected float armorPenetration = 0f;
         protected float procCoefficient = 1f;
@@ -39,7 +39,10 @@ namespace Zeke.Projectiles
             OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
-        public virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team) { }
+        public virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
+        {
+            base.OnLaunch(position, speed, direction, maxRange);
+        }
 
         protected bool DealDamage(GameObject receiver)
         {

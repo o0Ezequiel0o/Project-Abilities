@@ -1,14 +1,13 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Zeke.PoolableGameObjects
 {
     public interface IGameObjectPool
     {
         public abstract void Release(PoolableGameObject poolable);
-
-        public abstract void Remove(PoolableGameObject poolable);
     }
 
     public class GameObjectPool<T> : IGameObjectPool where T : Component
@@ -21,14 +20,14 @@ namespace Zeke.PoolableGameObjects
         public int BusyCount => busy.Count;
         public int FreeCount => free.Count;
 
-        private Func<GameObject, Transform, GameObject> instantiateFunc;
+        private Func<GameObject, Vector3, Quaternion, Transform, GameObject> instantiateFunc;
 
         public GameObjectPool()
         {
             instantiateFunc = UnityEngine.Object.Instantiate;
         }
 
-        public GameObjectPool(Func<GameObject, Transform, GameObject> instantiateFunc)
+        public GameObjectPool(Func<GameObject, Vector3, Quaternion, Transform, GameObject> instantiateFunc)
         {
             this.instantiateFunc = instantiateFunc;
         }
@@ -73,22 +72,6 @@ namespace Zeke.PoolableGameObjects
             }
         }
 
-        public void Remove(PoolableGameObject poolable)
-        {
-            for (int i = 0; i < busy.Count; i++)
-            {
-                if (busy[i].poolableGameObject == poolable)
-                {
-                    RemoveWithIndexShift(busy, i); ;
-
-                    poolable.OnRelease -= Release;
-                    poolable.OnDestroyed -= Remove;
-
-                    break;
-                }
-            }
-        }
-
         /// <summary>
         /// Returns component of the first free gameObject, if there's none it returns null.
         /// </summary>
@@ -97,10 +80,9 @@ namespace Zeke.PoolableGameObjects
             if (free.Count == 0) return null;
 
             ComponentGameObjectLink linkedGO = free.Pop();
-
             linkedGO.poolableGameObject.OnRetrievedFromPool();
-            busy.Add(linkedGO);
 
+            busy.Add(linkedGO);
             return linkedGO.component;
         }
 
@@ -137,18 +119,48 @@ namespace Zeke.PoolableGameObjects
         /// </summary>
         public T Get(GameObject prefab, Transform parent)
         {
-            if (free.Count > 0)
+            if (parent != null)
+            {
+                return Get(prefab, parent.position, parent.rotation, parent);
+            }
+
+            return Get(prefab, Vector3.zero, Quaternion.identity, null);
+        }
+
+        public T Get(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
+        {
+            if (free.Count > 0) return Get(position, rotation, parent);
+
+            GameObject gameObject = instantiateFunc(prefab, position, rotation, parent);
+
+            if (Add(gameObject))
             {
                 T component = Get();
-                component.transform.SetParent(parent);
                 return component;
             }
 
-            GameObject gameObject = instantiateFunc(prefab, parent);
-
-            if (Add(gameObject)) return Get();
-
+            UnityEngine.Object.Destroy(gameObject);
             throw new NullReferenceException($"{prefab.name} is not a PoolableGameObject or contains component of type {typeof(T)}");
+        }
+
+        private T Get(Vector3 position, Quaternion rotation, Transform parent)
+        {
+            if (free.Count == 0) return null;
+
+            ComponentGameObjectLink linkedGO = free.Pop();
+            T component = linkedGO.component;
+
+            ApplyTransforms(component.transform, position, rotation, parent);
+            linkedGO.poolableGameObject.OnRetrievedFromPool();
+
+            busy.Add(linkedGO);
+            return component;
+        }
+
+        private void ApplyTransforms(Transform instance, Vector3 position, Quaternion rotation, Transform parent)
+        {
+            instance.SetParent(parent, false);
+            instance.SetPositionAndRotation(position, rotation);
         }
 
         public void Clear()
@@ -191,6 +203,22 @@ namespace Zeke.PoolableGameObjects
             }
 
             return false;
+        }
+
+        private void Remove(PoolableGameObject poolable)
+        {
+            for (int i = 0; i < busy.Count; i++)
+            {
+                if (busy[i].poolableGameObject == poolable)
+                {
+                    RemoveWithIndexShift(busy, i); ;
+
+                    poolable.OnRelease -= Release;
+                    poolable.OnDestroyed -= Remove;
+
+                    break;
+                }
+            }
         }
 
         private void RemoveWithIndexShift<TItem>(List<TItem> list, int index)

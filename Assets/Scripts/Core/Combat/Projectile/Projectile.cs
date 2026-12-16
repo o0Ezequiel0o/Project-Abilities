@@ -25,8 +25,9 @@ namespace Zeke.Projectiles
         [SerializeField] protected LayerMask hitLayer;
         [SerializeField] protected LayerMask blockLayer;
 
-        [Header("Despawn")]
+        [Header("Events")]
         [field: SerializeField] public UnityEvent<Projectile> OnDespawn { get; private set; }
+        [field: SerializeField] public UnityEvent<Projectile> OnLaunched { get; private set; }
 
         public float Speed { get; set; }
         public float MaxRange { get; set; }
@@ -103,6 +104,7 @@ namespace Zeke.Projectiles
 
             ResetPositionAndRotation(position, GetRotation(direction));
             OnLaunch(position, speed, direction, maxRange);
+            OnLaunched?.Invoke(this);
         }
 
         public void Despawn()

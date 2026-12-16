@@ -8,7 +8,7 @@ namespace Zeke.PoolableGameObjects
     {
         public static GameObjectPool<T> CreatePool<T>(this IObjectResolver resolver) where T : Component
         {
-            return new GameObjectPool<T>((prefab, parent) => resolver.Instantiate(prefab, parent));
+            return new GameObjectPool<T>((prefab, position, rotation, parent) => resolver.Instantiate(prefab, position, rotation, parent));
         }
     }
 }

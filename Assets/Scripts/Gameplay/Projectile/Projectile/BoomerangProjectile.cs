@@ -49,6 +49,7 @@ namespace Zeke.Projectiles
 
         protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
         {
+            base.OnLaunch(startPosition, speed, direction, maxRange);
             currentRotationSpeed = startRotationSpeed;
             if (SourceUser == null) lastSourcePosition = startPosition;
         }
