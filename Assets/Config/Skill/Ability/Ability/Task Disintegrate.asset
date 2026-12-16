@@ -56,9 +56,15 @@ MonoBehaviour:
   - rid: 9133315464761704457
   - rid: 9133315464761704458
   - rid: 9133315464761704459
+  - rid: 5010030669406404699
   references:
     version: 2
     RefIds:
+    - rid: 5010030669406404699
+      type: {class: PlaySoundData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
+      data:
+        <Cue>k__BackingField: {fileID: 11400000, guid: e8ce59373e17734499927a2ee247922d, type: 2}
+        <OneShot>k__BackingField: 0
     - rid: 9133315464761704455
       type: {class: RechargeData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:

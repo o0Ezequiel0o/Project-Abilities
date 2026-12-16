@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{61758566-5198-F8CD-89FA-92FC1877F159}",
+    "Hash": "{37AB449F-DC2C-CA54-B23C-42FDC535E453}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
@@ -21,7 +21,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "freesound_community-ecu-a-xx132-18641.wav",
-      "CachePath": "BA/{BA836028-A679-1B2C-7EA5-1E6A16884664}.wem"
+      "CachePath": "CD/{CDE34401-E7FB-0363-7C55-13438A66DEE3}.wem"
      },
      {
       "Id": "554078192",
@@ -153,6 +153,6 @@
     ]
    }
   ],
-  "FileHash": "{875C5237-E8E2-4868-4B60-6CFDE13D5E71}"
+  "FileHash": "{5A2C9DFF-E704-7629-D541-5C7660FBD2B7}"
  }
 }

@@ -27,7 +27,6 @@
 								<ActiveSource Name="Police_siren" ID="{90E4FECC-F16C-4F41-A4E4-C40B3DD28F75}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
-						<Folder Name="Temp Beams" ID="{A10118F1-0035-43B3-A649-55373E3D42BB}" ShortID="958989241"/>
 						<Sound Name="Laser Beam" ID="{2A9FFC13-E2F7-44FF-A82E-012D0514A323}" ShortID="19570237">
 							<PropertyList>
 								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
@@ -48,10 +47,10 @@
 							<ChildrenList>
 								<AudioFileSource Name="freesound_community-ecu-a-xx132-18641" ID="{180B9A9B-C177-4102-8B37-8C4D500413BE}">
 									<PropertyList>
-										<Property Name="FadeInDuration" Type="Real64" Value="0.44502"/>
+										<Property Name="FadeInDuration" Type="Real64" Value="0.16993"/>
 										<Property Name="LoopBegin" Type="Real64" Value="0.51697"/>
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
-										<Property Name="TrimBegin" Type="Real64" Value="0.12616"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.3154"/>
 										<Property Name="TrimEnd" Type="Real64" Value="6.9126"/>
 									</PropertyList>
 									<Language>SFX</Language>
