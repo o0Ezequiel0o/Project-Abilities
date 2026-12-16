@@ -206,13 +206,7 @@ public class DefenseSystemSkill : PassiveBase
         }
     }
 
-    private void PlaySparkOneShotAtPosition(Vector3 position)
-    {
-        OneShotVFX instance = pool.Get(data.ImpactVFX);
-        instance.transform.position = position;
-        instance.gameObject.SetActive(true);
-        instance.PlayOneShot();
-    }
+    private void PlaySparkOneShotAtPosition(Vector3 position) => pool.GetGlobal(data.ImpactVFX).PlayAt(position);
 
     private bool TryGetVFXOfTarget(Transform target, out int index)
     {

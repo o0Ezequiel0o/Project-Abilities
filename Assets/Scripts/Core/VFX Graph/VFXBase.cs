@@ -13,6 +13,11 @@ namespace Zeke.VFX
 
         protected Transform cachedTransform;
 
+        protected virtual void Reset()
+        {
+            visualEffect = GetComponentInChildren<VisualEffect>();
+        }
+
         protected IEnumerator WaitForCompletition(WaitForSeconds wait)
         {
             waitingCompletition = true;

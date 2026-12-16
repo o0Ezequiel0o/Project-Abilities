@@ -8,7 +8,7 @@ public abstract class Laser : MonoBehaviour
 {
     [Header("Visual")]
     [SerializeField] private LaserVFX laserVFX;
-    [SerializeField] private OneShotVFX impactVFX;
+    [SerializeField] private GlobalPositionBurstVFX impactVFX;
     [SerializeField] private float impactVFXInterval;
 
     [Header("Settings")]
@@ -32,7 +32,6 @@ public abstract class Laser : MonoBehaviour
 
     private float tipVFXNextTimeStamp = 0f;
 
-    private OneShotVFX tipVFXinstance;
     private LaserVFX laserVFXinstance;
 
     private VFXGraphPool pool;
@@ -108,13 +107,7 @@ public abstract class Laser : MonoBehaviour
         }
     }
 
-    private void PlayImpactVFXAtPosition(Vector3 position)
-    {
-        OneShotVFX vfx = pool.Get(impactVFX);
-        vfx.transform.position = position;
-        vfx.gameObject.SetActive(true);
-        vfx.PlayOneShot();
-    }
+    private void PlayImpactVFXAtPosition(Vector3 position) => pool.GetGlobal(impactVFX).PlayAt(position);
 
     private bool TryGetTrackedTarget(Collider2D targetCollider, out int index)
     {
@@ -222,13 +215,11 @@ public abstract class Laser : MonoBehaviour
 
         if ((playImpactVFX & PlayImpactVFXMode.End) != 0)
         {
-            tipVFXinstance.transform.position = endPosition;
-
             float time = Time.time;
 
             if (time > tipVFXNextTimeStamp)
             {
-                tipVFXinstance.Play();
+                pool.GetGlobal(impactVFX).PlayAt(endPosition);
                 tipVFXNextTimeStamp = time + impactVFXInterval;
             }
         }
@@ -271,12 +262,6 @@ public abstract class Laser : MonoBehaviour
     private void Awake()
     {
         transform.localScale = new Vector3(transform.localScale.x, 1f, transform.localScale.z);
-
-        if ((playImpactVFX & PlayImpactVFXMode.End) != 0)
-        {
-            InstantiateParameters parameters = new InstantiateParameters() { scene = gameObject.scene };
-            tipVFXinstance = Instantiate(impactVFX, parameters);
-        }
     }
 
     private void OnDisable()
@@ -286,10 +271,5 @@ public abstract class Laser : MonoBehaviour
             laserVFXinstance.Stop();
             laserVFXinstance = null;
         }
-    }
-
-    private void OnDestroy()
-    {
-        if (tipVFXinstance != null) Destroy(tipVFXinstance);
     }
 }

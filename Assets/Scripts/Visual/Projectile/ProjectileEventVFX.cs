@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using VContainer;
 using Zeke.Projectiles;
 
@@ -8,7 +9,7 @@ namespace Zeke.VFX.Projectiles
     public abstract class ProjectileEventVFX : MonoBehaviour
     {
         [SerializeField] protected Projectile projectile;
-        [SerializeField] protected OneShotVFX vfx;
+        [SerializeReference, SerializeReferenceDropdown] IPlayEvent @event;
 
         private VFXGraphPool pool;
 
@@ -25,13 +26,37 @@ namespace Zeke.VFX.Projectiles
 
         protected void PlayVFX(Vector3 position)
         {
-            if (pool != null)
-            {
-                OneShotVFX instance = pool.Get(vfx);
-                instance.transform.position = position;
-                instance.gameObject.SetActive(true);
-                instance.PlayOneShot();
-            }    
+            @event?.PlayVFX(pool, position);
+        }
+    }
+
+    public interface IPlayEvent
+    {
+        public void PlayVFX(VFXGraphPool pool, Vector3 position);
+    }
+
+    [Serializable]
+    public struct OneShot : IPlayEvent
+    {
+        [SerializeField] private OneShotVFX vfx;
+
+        public readonly void PlayVFX(VFXGraphPool pool, Vector3 position)
+        {
+            OneShotVFX instance = pool.Get(vfx);
+            instance.transform.position = position;
+            instance.gameObject.SetActive(true);
+            instance.PlayOneShot();
+        }
+    }
+
+    [Serializable]
+    public struct GlobalBurst : IPlayEvent
+    {
+        [SerializeField] private GlobalPositionBurstVFX vfx;
+
+        public readonly void PlayVFX(VFXGraphPool pool, Vector3 position)
+        {
+            pool.GetGlobal(vfx).PlayAt(position);
         }
     }
 }
