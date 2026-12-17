@@ -1,5 +1,5 @@
 {
-    "name": "Zeke.Visual",
+    "name": "Zeke.Presentation",
     "rootNamespace": "",
     "references": [
         "GUID:cdc2b8f36ad58624e97c7535b6778d19",

@@ -10,7 +10,7 @@
 								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
 								<Property Name="Volume" Type="Real64">
 									<ValueList>
-										<Value>-30</Value>
+										<Value>-35</Value>
 									</ValueList>
 								</Property>
 							</PropertyList>
@@ -137,6 +137,46 @@
 								</Sound>
 							</ChildrenList>
 						</Folder>
+						<Sound Name="Fire Missile" ID="{1A3181AB-7858-457D-9539-519B9151AF10}" ShortID="438280424">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ValueList>
+										<Value>-500</Value>
+									</ValueList>
+								</Property>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Fire Missile" ID="{EE5ADC51-72FB-4C1D-9385-46FD063872B7}">
+									<PropertyList>
+										<Property Name="FadeOutDuration" Type="Real64" Value="1.00252"/>
+										<Property Name="FadeOutShape" Type="int16" Value="6"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimEnd" Type="Real64" Value="1.14829"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>Fire Missile.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="9582522"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Fire Missile" ID="{EE5ADC51-72FB-4C1D-9385-46FD063872B7}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Music" ID="{16B945EB-87E3-4E42-AF45-047B16FA61EC}" ShortID="701917555">

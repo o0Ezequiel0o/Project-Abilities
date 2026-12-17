@@ -262,12 +262,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Zeke.Visual::Zeke.VFX.Projectiles.ProjectileCollisionVFX
   projectile: {fileID: 5325695309262023029}
   event:
-    rid: 5010030639835250894
+    rid: 5010030671049261149
   references:
     version: 2
     RefIds:
-    - rid: 5010030639835250894
-      type: {class: GlobalBurst, ns: Zeke.VFX.Projectiles, asm: Zeke.Visual}
+    - rid: 5010030671049261149
+      type: {class: GlobalBurst, ns: Zeke.VFX.Projectiles, asm: Zeke.Presentation}
       data:
         vfx: {fileID: 3720646856005467401, guid: a84647a08552be54db18b7cd550893bc, type: 3}
 --- !u!114 &3437654005037219391
@@ -284,12 +284,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Zeke.Visual::Zeke.VFX.Projectiles.ProjectileDespawnVFX
   projectile: {fileID: 5325695309262023029}
   event:
-    rid: 5010030639835250895
+    rid: 5010030671049261150
   references:
     version: 2
     RefIds:
-    - rid: 5010030639835250895
-      type: {class: GlobalBurst, ns: Zeke.VFX.Projectiles, asm: Zeke.Visual}
+    - rid: 5010030671049261150
+      type: {class: GlobalBurst, ns: Zeke.VFX.Projectiles, asm: Zeke.Presentation}
       data:
         vfx: {fileID: 3720646856005467401, guid: a84647a08552be54db18b7cd550893bc, type: 3}
 --- !u!114 &-5864199911834899794

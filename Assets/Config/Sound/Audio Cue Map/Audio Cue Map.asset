@@ -43,3 +43,13 @@ MonoBehaviour:
         idInternal: 0
         valueGuidInternal: 
         WwiseObjectReference: {fileID: 0}
+  - key: {fileID: 11400000, guid: 29ee6144bab7938439cdc5773790e3f8, type: 2}
+    value:
+      playEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 11400000, guid: e55ae11f834f5db4e851e1afa252f74c, type: 2}
+      stopEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 0}

@@ -13,6 +13,7 @@ namespace AK
 {
     namespace EVENTS
     {
+        static const AkUniqueID PLAY_FIREMISSILE = 1592955154U;
         static const AkUniqueID PLAY_LASERBEAM = 3487680950U;
         static const AkUniqueID PLAY_LASERIMPACT = 605671285U;
         static const AkUniqueID PLAY_MUSIC = 2932040671U;

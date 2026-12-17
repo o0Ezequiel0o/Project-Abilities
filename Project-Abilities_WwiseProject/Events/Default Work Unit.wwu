@@ -84,11 +84,36 @@
 					</ChildrenList>
 				</Event>
 				<Event Name="Play_LaserImpact" ID="{9F20EDCF-839A-4165-A9BA-FE632933A674}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
 					<ChildrenList>
 						<Action Name="" ID="{AC520158-BBBE-47C0-9620-6FD63F4FA747}" ShortID="15614562">
 							<ReferenceList>
 								<Reference Name="Target">
 									<ObjectRef Name="Laser Impact 2" ID="{852FD3C1-96A3-4856-A4C0-CCC77FA4729A}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_FireMissile" ID="{DB352780-F871-4A29-86A5-51A723D7FA53}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{D87ACA89-7A7A-4AD7-A93E-DCCDB333E8CA}" ShortID="754236658">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Fire Missile" ID="{1A3181AB-7858-457D-9539-519B9151AF10}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

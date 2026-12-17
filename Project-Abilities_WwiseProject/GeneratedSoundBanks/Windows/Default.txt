@@ -1,5 +1,6 @@
 Event	ID	Name			Wwise Object Path	Notes
 	605671285	Play_LaserImpact			\Default Work Unit\Play_LaserImpact	
+	1592955154	Play_FireMissile			\Default Work Unit\Play_FireMissile	
 	2716857772	Stop_LaserBeam			\Default Work Unit\Stop_LaserBeam	
 	2837384057	Stop_Music			\Default Work Unit\Stop_Music	
 	2932040671	Play_Music			\Default Work Unit\Play_Music	
@@ -17,6 +18,7 @@ Effect plug-ins	ID	Name	Type				Notes
 	876776073	Pitch Shifter (Custom)	Wwise Pitch Shifter			
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
+	9582522	Fire Missile	.cache\A4\{A404AAAE-CF64-6F9B-9B56-839D6850F8FC}.wem		\Containers\Default Work Unit\Sounds\Fire Missile		110332
 	14741748	Laser Impact 2	.cache\48\{4810700B-5D17-73BE-A202-6FA1EE869428}.wem		\Containers\Default Work Unit\Sounds\Laser Impact 2		61332
 	44632807	Laser Beam	.cache\E0\{E009AB94-A072-B2CC-4035-D7587E367C53}.wem		\Containers\Default Work Unit\Sounds\Laser Beam		519152
 	554078192	Test Music	.cache\08\{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem		\Containers\Default Work Unit\Music\Test Music		42605184

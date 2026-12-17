@@ -10,11 +10,19 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{F92BDE8F-D021-94CE-DED1-1CFB740F3456}",
+    "Hash": "{70A18E93-E8D9-8816-7847-7D7A61E9AC48}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
     "Media": [
+     {
+      "Id": "9582522",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Fire Missile.wav",
+      "CachePath": "A4/{A404AAAE-CF64-6F9B-9B56-839D6850F8FC}.wem"
+     },
      {
       "Id": "14741748",
       "Language": "SFX",
@@ -53,6 +61,20 @@
      ]
     },
     "Events": [
+     {
+      "Id": "1592955154",
+      "Name": "Play_FireMissile",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_FireMissile",
+      "GUID": "{DB352780-F871-4A29-86A5-51A723D7FA53}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.5327833",
+      "DurationMax": "1.5327833",
+      "MediaRefs": [
+       {
+        "Id": "9582522"
+       }
+      ]
+     },
      {
       "Id": "3487680950",
       "Name": "Play_LaserBeam",
@@ -175,6 +197,6 @@
     ]
    }
   ],
-  "FileHash": "{2F629A99-4DB8-1FEF-E365-3B8420212CE6}"
+  "FileHash": "{D5585598-5C9A-5FC7-96A2-17438DA50718}"
  }
 }

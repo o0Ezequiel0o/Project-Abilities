@@ -58,9 +58,15 @@ MonoBehaviour:
   - rid: 9133315464761704611
   - rid: 9133315464761704623
   - rid: 9133315464761704635
+  - rid: 5010030671049261148
   references:
     version: 2
     RefIds:
+    - rid: 5010030671049261148
+      type: {class: PlaySoundData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
+      data:
+        <Cue>k__BackingField: {fileID: 11400000, guid: 29ee6144bab7938439cdc5773790e3f8, type: 2}
+        <OneShot>k__BackingField: 1
     - rid: 9133315464761704601
       type: {class: RechargeData, ns: Zeke.Abilities.Modules, asm: Zeke.Core}
       data:
@@ -120,6 +126,12 @@ MonoBehaviour:
         <ArmorPenetration>k__BackingField: 0
         <ProcCoefficient>k__BackingField: 1
         <Knockback>k__BackingField: 1
+        <Pierce>k__BackingField:
+          baseValue: 0
+          increase: 0
+          valueLimits:
+            min: -1
+            max: Infinity
     - rid: 9133315464761704611
       type: {class: CastOffsetData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:
@@ -161,6 +173,12 @@ MonoBehaviour:
         <ArmorPenetration>k__BackingField: 0
         <ProcCoefficient>k__BackingField: 1
         <Knockback>k__BackingField: 1
+        <Pierce>k__BackingField:
+          baseValue: 0
+          increase: 0
+          valueLimits:
+            min: -1
+            max: Infinity
     - rid: 9133315464761704623
       type: {class: CastOffsetData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:
@@ -202,6 +220,12 @@ MonoBehaviour:
         <ArmorPenetration>k__BackingField: 0
         <ProcCoefficient>k__BackingField: 1
         <Knockback>k__BackingField: 1
+        <Pierce>k__BackingField:
+          baseValue: 0
+          increase: 0
+          valueLimits:
+            min: -1
+            max: Infinity
     - rid: 9133315464761704635
       type: {class: CastOffsetData, ns: Zeke.Abilities.Modules, asm: Zeke.Gameplay}
       data:
@@ -243,3 +267,9 @@ MonoBehaviour:
         <ArmorPenetration>k__BackingField: 0
         <ProcCoefficient>k__BackingField: 1
         <Knockback>k__BackingField: 1
+        <Pierce>k__BackingField:
+          baseValue: 0
+          increase: 0
+          valueLimits:
+            min: -1
+            max: Infinity
