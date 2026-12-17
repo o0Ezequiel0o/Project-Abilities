@@ -54,7 +54,7 @@
 						<Action Name="" ID="{C9BA6F62-9202-4095-B7FB-56B91C611CD6}" ShortID="393239098">
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Laser Beam" ID="{2A9FFC13-E2F7-44FF-A82E-012D0514A323}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+									<ObjectRef Name="Laser Beam" ID="{0B19A524-0259-41BB-B972-D15DAC854535}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>
@@ -72,11 +72,12 @@
 						<Action Name="" ID="{07D018D5-C6DC-43DD-BA39-196970851CDF}" ShortID="460249697">
 							<PropertyList>
 								<Property Name="ActionType" Type="int16" Value="2"/>
-								<Property Name="FadeTime" Type="Real64" Value="0.5"/>
+								<Property Name="FadeOutCurve" Type="int16" Value="7"/>
+								<Property Name="FadeTime" Type="Real64" Value="0.2"/>
 							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Target">
-									<ObjectRef Name="Laser Beam" ID="{2A9FFC13-E2F7-44FF-A82E-012D0514A323}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+									<ObjectRef Name="Laser Beam" ID="{0B19A524-0259-41BB-B972-D15DAC854535}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
 								</Reference>
 							</ReferenceList>
 						</Action>

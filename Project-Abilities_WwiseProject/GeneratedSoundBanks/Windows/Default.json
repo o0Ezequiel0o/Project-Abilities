@@ -10,18 +10,18 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{37AB449F-DC2C-CA54-B23C-42FDC535E453}",
+    "Hash": "{CD2DFDA0-70D8-2F2B-8896-EBDC5AA60697}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
     "Media": [
      {
-      "Id": "515675171",
+      "Id": "44632807",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "freesound_community-ecu-a-xx132-18641.wav",
-      "CachePath": "CD/{CDE34401-E7FB-0363-7C55-13438A66DEE3}.wem"
+      "ShortName": "Beam1.wav",
+      "CachePath": "E0/{E009AB94-A072-B2CC-4035-D7587E367C53}.wem"
      },
      {
       "Id": "554078192",
@@ -35,10 +35,10 @@
     "Plugins": {
      "Custom": [
       {
-       "Id": "447222709",
+       "Id": "876776073",
        "Name": "Pitch Shifter (Custom)",
        "ObjectPath": "\\Containers\\Default Work Unit\\Sounds\\Laser Beam\\[0 - Pitch Shifter]\\Pitch Shifter (Custom)",
-       "GUID": "{177DC3E2-EE55-42B2-B4E0-1EE01E92E3B9}",
+       "GUID": "{EF673402-3373-4406-B960-1C95E5E33662}",
        "LibName": "Wwise Pitch Shifter",
        "LibId": "8912899"
       }
@@ -53,13 +53,13 @@
       "DurationType": "Infinite",
       "MediaRefs": [
        {
-        "Id": "515675171"
+        "Id": "44632807"
        }
       ],
       "PluginRefs": {
        "Custom": [
         {
-         "Id": "447222709"
+         "Id": "876776073"
         }
        ]
       }
@@ -87,13 +87,13 @@
       "DurationMax": "0",
       "MediaRefs": [
        {
-        "Id": "515675171"
+        "Id": "44632807"
        }
       ],
       "PluginRefs": {
        "Custom": [
         {
-         "Id": "447222709"
+         "Id": "876776073"
         }
        ]
       }
@@ -153,6 +153,6 @@
     ]
    }
   ],
-  "FileHash": "{502DE87C-6CDE-3DE4-EDAB-9BCC5DD18E59}"
+  "FileHash": "{7F168C96-997B-5058-4FC8-8C8E61A95CF0}"
  }
 }
