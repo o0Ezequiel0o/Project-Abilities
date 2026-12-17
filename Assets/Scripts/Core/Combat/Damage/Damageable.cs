@@ -99,12 +99,12 @@ namespace Zeke.DamageSystem
 
         public Health GetOrAddHealth(HealthType type)
         {
-            if (!extraHealthTypes.TryGetValue(type, out Health health))
+            if (!extraHealthTypes.TryGetValue(type, out Health extraHealth))
             {
                 return AddHealth(type);
             }
 
-            return health;
+            return extraHealth;
         }
 
         public static float CalculateDamageReduction(float armorValue)
@@ -305,13 +305,13 @@ namespace Zeke.DamageSystem
 
         private Health AddHealth(HealthType type)
         {
-            health = Health.Default;
-            health.Initialize(type, this, 1f);
-            extraHealthTypes.Add(type, health);
-            extraHealthTypesList.Add(health);
+            Health extraHealth = Health.Default;
+            extraHealth.Initialize(type, this, 1f);
+            extraHealthTypes.Add(type, extraHealth);
+            extraHealthTypesList.Add(extraHealth);
             SortExtraHealthsByPriority();
-            OnHealthAdded?.Invoke(health);
-            return health;
+            OnHealthAdded?.Invoke(extraHealth);
+            return extraHealth;
         }
 
         private void SortExtraHealthsByPriority()

@@ -13,6 +13,16 @@ public class SpriteHealthBar : SpriteModularBar
 
     private bool chipping = false;
 
+    public override void ResetBar(HealthType id, float current, float max)
+    {
+        chipStart = 1f;
+        chipTimer = 0f;
+
+        chipping = false;
+
+        base.ResetBar(id, current, max);
+    }
+
     public override void ResetValues()
     {
         base.ResetValues();
@@ -42,6 +52,20 @@ public class SpriteHealthBar : SpriteModularBar
         {
             UpdateChip(CombinedValue / CombinedMaxValue);
         }
+    }
+
+    public override SpriteModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
+    {
+        float combinedOldMaxValue = CombinedMaxValue;
+
+        SpriteModularBar modularBar = base.AddBar(id, color, current, max, sprite);
+
+        if (CombinedMaxValue > combinedOldMaxValue)
+        {
+            UpdateChip(CombinedValue / CombinedMaxValue);
+        }
+
+        return modularBar;
     }
 
     protected override void Awake()

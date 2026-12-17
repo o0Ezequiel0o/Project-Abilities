@@ -38,6 +38,7 @@ public class HealthBarScreenLoader : MonoBehaviour
     {
         localPlayer.TryGetComponent(out damageable);
         damageable.OnAnyHealthUpdate += UpdateBar;
+        damageable.OnHealthAdded += OnHealthAdded;
 
         InitializeBar();
         UpdateBar();
@@ -53,6 +54,15 @@ public class HealthBarScreenLoader : MonoBehaviour
             Health extraHealth = damageable.ExtraHealthTypesList[i];
             HealthType extraHealthType = extraHealth.Type;
             healthBar.AddBar(extraHealthType, extraHealthType.Color);
+        }
+    }
+
+    private void OnHealthAdded(Health health)
+    {
+        if (healthBar != null)
+        {
+            HealthType healthType = health.Type;
+            healthBar.AddBar(healthType, healthType.Color);
         }
     }
 

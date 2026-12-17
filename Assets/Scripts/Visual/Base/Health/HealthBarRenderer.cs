@@ -109,12 +109,14 @@ public class HealthBarRenderer : MonoBehaviour
     {
         damageable.onTakenDamage.Subscribe(OnDamageTaken);
         damageable.OnAnyHealthUpdate += UpdateHealthBar;
+        damageable.OnHealthAdded += OnHealthAdded;
     }
 
     private void UnsubscribeFromEvents()
     {
         damageable.onTakenDamage.Unsubscribe(OnDamageTaken);
         damageable.OnAnyHealthUpdate -= UpdateHealthBar;
+        damageable.OnHealthAdded -= OnHealthAdded;
     }
 
     private void OnDamageTaken(Damageable.IDealtDamageEvent damageEvent)
@@ -134,6 +136,16 @@ public class HealthBarRenderer : MonoBehaviour
         }
 
         ResetHealthBarDurationTimer();
+    }
+
+    private void OnHealthAdded(Health health)
+    {
+        if (healthBar != null)
+        {
+            HealthType healthType = health.Type;
+            healthBar.AddBar(healthType, healthType.Color, sprite);
+            healthBar.ResetBar(healthType, health.Current, health.Max.Value);
+        }
     }
 
     private void RequestHealthBar()

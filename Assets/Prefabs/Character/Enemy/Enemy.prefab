@@ -158,6 +158,7 @@ GameObject:
   - component: {fileID: 842629725209027823}
   - component: {fileID: 3531111079805404579}
   - component: {fileID: 1935616340564640357}
+  - component: {fileID: -1080565034794356893}
   m_Layer: 8
   m_Name: Enemy
   m_TagString: Untagged
@@ -695,3 +696,19 @@ MonoBehaviour:
       max: Infinity
   armorPenetration: 0
   procCoefficient: 0
+--- !u!114 &-1080565034794356893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581127942586707295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff4b722fd3d1c4849ad6e8a42ffd2309, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AddBarWithClick
+  damageable: {fileID: 1417673509132216369}
+  healthType: {fileID: 11400000, guid: fcf084063c94f0148962c529104ded8d, type: 2}
+  max: 25
+  regen: 1

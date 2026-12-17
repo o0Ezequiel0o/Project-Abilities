@@ -32,6 +32,20 @@ public class HealthBar : ModularBar
         }
     }
 
+    public override ModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
+    {
+        float combinedOldMaxValue = CombinedMaxValue;
+
+        ModularBar modularBar = base.AddBar(id, color, current, max, sprite);
+
+        if (CombinedMaxValue > combinedOldMaxValue)
+        {
+            chip.UpdateBar(CombinedValue / CombinedMaxValue);
+        }
+
+        return modularBar;
+    }
+
     private void Update()
     {
         if (chipping)

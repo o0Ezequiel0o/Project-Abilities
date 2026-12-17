@@ -70,13 +70,16 @@ namespace Zeke.DamageSystem
 
         private void SyncStat(Stat.StatUpdate statUpdate)
         {
-            float healthRatio = Mathf.Clamp01(Current / statUpdate.oldValue);
             float change = Max.Value - statUpdate.oldValue;
 
             if (change == 0f) return;
 
             if (change > 0f)
             {
+                float healthRatio = statUpdate.oldValue > 0f
+                    ? Mathf.Clamp01(Current / statUpdate.oldValue)
+                    : 1f;
+
                 Current += change * healthRatio;
             }
             else if (change < 0f && current > Max.Value)

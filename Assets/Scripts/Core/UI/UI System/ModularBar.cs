@@ -98,7 +98,7 @@ public class ModularBar : MonoBehaviour
         return AddBar(id, color, 0f, 0f, sprite);
     }
 
-    public ModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
+    public virtual ModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
     {
         GameObject go = new GameObject("bar", typeof(CanvasRenderer), typeof(Image));
         StatusBarValue values = new StatusBarValue(current, max);
