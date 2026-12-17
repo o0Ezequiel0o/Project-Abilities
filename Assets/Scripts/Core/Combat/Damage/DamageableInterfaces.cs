@@ -175,7 +175,7 @@ namespace Zeke.DamageSystem
             // Output
             public bool DeathBlow { get; }
 
-            //public DamageEventSnapshot GetSnapshot();
+            public DamageEventSnapshot GetSnapshot();
         }
 
         public interface IHitHealEvent

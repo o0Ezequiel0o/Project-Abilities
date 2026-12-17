@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
-using static Zeke.DamageSystem.Damageable;
 
 public class HealthBarRenderer : MonoBehaviour
 {
@@ -162,7 +161,7 @@ public class HealthBarRenderer : MonoBehaviour
     private void SetUpHealthBar()
     {
         healthBar.ChangeSize(size);
-        healthBar.ClearBars();
+        healthBar.Clear();
 
         HealthType healthType = damageable.Settings.Health;
         healthBar.AddBar(healthType, healthType.Color, sprite);

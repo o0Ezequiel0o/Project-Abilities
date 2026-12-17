@@ -39,15 +39,32 @@ public class HealthBarScreenLoader : MonoBehaviour
         localPlayer.TryGetComponent(out damageable);
         damageable.OnAnyHealthUpdate += UpdateBar;
 
+        InitializeBar();
         UpdateBar();
+    }
+
+    private void InitializeBar()
+    {
+        HealthType healthType = damageable.Settings.Health;
+        healthBar.AddBar(healthType, healthType.Color);
+
+        for (int i = 0; i < damageable.ExtraHealthTypesList.Count; i++)
+        {
+            Health extraHealth = damageable.ExtraHealthTypesList[i];
+            HealthType extraHealthType = extraHealth.Type;
+            healthBar.AddBar(extraHealthType, extraHealthType.Color);
+        }
     }
 
     private void UpdateBar()
     {
-        //healthBar.UpdateBar (
-        //    damageable.CurrentHealth, damageable.MaxHealth.Value,
-        //    damageable.Shield, damageable.MaxShield.Value,
-        //    damageable.CombinedHealth
-        //    );
+        HealthType healthType = damageable.Settings.Health;
+        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.MaxHealth.Value);
+
+        for (int i = 0; i < damageable.ExtraHealthTypes.Count; i++)
+        {
+            Health extraHealth = damageable.ExtraHealthTypesList[i];
+            healthBar.UpdateBar(extraHealth.Type, extraHealth.Current, extraHealth.Max.Value);
+        }
     }
 }

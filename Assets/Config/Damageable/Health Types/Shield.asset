@@ -14,13 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Zeke.Core::Zeke.DamageSystem.HealthType
   <Name>k__BackingField: Shield
   <Color>k__BackingField: {r: 0, g: 0.5526587, b: 1, a: 1}
-  <Lethal>k__BackingField: 0
   <Priority>k__BackingField: 0
   behaviour:
-    rid: 5010030683987378269
+    rid: 5010030689177567323
   references:
     version: 2
     RefIds:
-    - rid: 5010030683987378269
-      type: {class: HealthBehaviour, ns: Zeke.DamageSystem, asm: Zeke.Core}
+    - rid: 5010030689177567323
+      type: {class: ShieldBehaviour, ns: Zeke.DamageSystem, asm: Zeke.Core}
       data: 

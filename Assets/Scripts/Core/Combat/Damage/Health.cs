@@ -13,10 +13,13 @@ namespace Zeke.DamageSystem
 
         public HealthType Type { get; private set; }
 
-        public float Current
+        public virtual float Current
         {
             get => current;
-            set => current = Mathf.Clamp(value, 0f, Max.Value);
+            set
+            {
+                current = Mathf.Clamp(value, 0f, Max.Value);
+            }
         }
 
         public event Action CurrentUpdated;
@@ -46,12 +49,10 @@ namespace Zeke.DamageSystem
         public void Initialize(HealthType type, Damageable damageable, float startRatio)
         {
             Type = type;
-            CurrentUpdated += Log;
             behaviour = type.CreateBehaviour();
             Max.OnValueChanged += SyncStat;
             current = Max.Value * Mathf.Clamp01(startRatio);
             behaviour.Initialize(type, this, damageable);
-            Log();
         }
 
         public bool UpdateRegen(float delta)
@@ -83,8 +84,6 @@ namespace Zeke.DamageSystem
                 current = Max.Value;
             }
         }
-
-        private void Log() => Debug.Log($"max: {Max}, current: {Current}, regen: {Regen}");
     }
 
     public interface IHealthBehaviour

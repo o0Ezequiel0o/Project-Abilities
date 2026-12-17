@@ -26,8 +26,11 @@ public class SpriteModularBar : MonoBehaviour
 
     private Vector2 originalDelta = Vector2.zero;
 
-    public void ClearBars()
+    public virtual void Clear()
     {
+        combinedValue = 0f;
+        combinedMaxValue = 0f;
+
         for (int i = 0; i < bars.Count; i++)
         {
             Destroy(bars[i].bar.transform.gameObject);
@@ -153,6 +156,8 @@ public class SpriteModularBar : MonoBehaviour
 
         Bar bar = new Bar(values, go.transform);
         bars.Add(new BarIDPair(id, bar));
+
+        bars.Sort((a, b) => a.id.DamagePriority.CompareTo(b.id.DamagePriority));
 
         combinedMaxValue += max;
         combinedValue += current;

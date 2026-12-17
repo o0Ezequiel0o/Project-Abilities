@@ -1,5 +1,5 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public class ScreenHealthBar : HealthBar
 {
@@ -7,9 +7,9 @@ public class ScreenHealthBar : HealthBar
 
     [SerializeField] private TextMeshProUGUI amount;
 
-    public void UpdateBar(float health, float maxHealth, float shield, float maxShield, float combinedHealth)
+    protected override void UpdateBarRendering()
     {
-        UpdateBar(health, maxHealth, shield, maxShield);
-        amount.text = NumberFormatter.FormatNumber(Mathf.Ceil(combinedHealth));
+        base.UpdateBarRendering();
+        amount.text = NumberFormatter.FormatNumber(Mathf.Ceil(CombinedValue));
     }
 }

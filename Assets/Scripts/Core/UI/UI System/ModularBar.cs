@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using Zeke.DamageSystem;
 
 public class ModularBar : MonoBehaviour
 {
@@ -37,8 +38,6 @@ public class ModularBar : MonoBehaviour
         if (isDirty) UpdateBarRendering();
     }
 
-    public class BarID { }
-
     protected class Bar
     {
         public StatusBarValue values;
@@ -53,10 +52,10 @@ public class ModularBar : MonoBehaviour
 
     protected readonly struct BarIDPair
     {
-        public readonly BarID id;
+        public readonly HealthType id;
         public readonly Bar bar;
 
-        public BarIDPair(BarID id, Bar bar)
+        public BarIDPair(HealthType id, Bar bar)
         {
             this.id = id;
             this.bar = bar;
@@ -89,17 +88,17 @@ public class ModularBar : MonoBehaviour
         }
     }
 
-    public ModularBar AddBar(BarID id, Color color)
+    public ModularBar AddBar(HealthType id, Color color)
     {
         return AddBar(id, color, 0f, 0f, null);
     }
 
-    public ModularBar AddBar(BarID id, Color color, Sprite sprite)
+    public ModularBar AddBar(HealthType id, Color color, Sprite sprite)
     {
         return AddBar(id, color, 0f, 0f, sprite);
     }
 
-    public ModularBar AddBar(BarID id, Color color, float current, float max, Sprite sprite)
+    public ModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
     {
         GameObject go = new GameObject("bar", typeof(CanvasRenderer), typeof(Image));
         StatusBarValue values = new StatusBarValue(current, max);
@@ -116,6 +115,8 @@ public class ModularBar : MonoBehaviour
         Bar bar = new Bar(values, rectTransform);
         bars.Add(new BarIDPair(id, bar));
 
+        bars.Sort((a, b) => a.id.DamagePriority.CompareTo(b.id.DamagePriority));
+
         combinedMaxValue += max;
         combinedValue += current;
 
@@ -127,7 +128,7 @@ public class ModularBar : MonoBehaviour
         return this;
     }
 
-    public virtual void UpdateBar(BarID id, float current, float max)
+    public virtual void UpdateBar(HealthType id, float current, float max)
     {
         if (TryGetBar(id, out Bar bar))
         {
@@ -144,7 +145,7 @@ public class ModularBar : MonoBehaviour
         }
     }
 
-    protected bool TryGetBar(BarID id, out Bar bar)
+    protected bool TryGetBar(HealthType id, out Bar bar)
     {
         for (int i = 0; i <  bars.Count; i++)
         {
@@ -159,7 +160,7 @@ public class ModularBar : MonoBehaviour
         return false;
     }
 
-    protected void UpdateBarRendering()
+    protected virtual void UpdateBarRendering()
     {
         if (!isDirty || barsRoot == null || barsRoot.gameObject == null) return;
 

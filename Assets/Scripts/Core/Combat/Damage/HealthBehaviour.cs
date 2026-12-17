@@ -26,7 +26,7 @@ namespace Zeke.DamageSystem
     }
 
     [Serializable]
-    public class ShieldBehaviour
+    public class ShieldBehaviour : IHealthBehaviour
     {
         private Health health;
 

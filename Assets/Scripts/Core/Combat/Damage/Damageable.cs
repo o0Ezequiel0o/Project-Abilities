@@ -28,9 +28,12 @@ namespace Zeke.DamageSystem
         public IReadOnlyDictionary<HealthType, Health> ExtraHealthTypes => extraHealthTypes;
         public IReadOnlyList<Health> ExtraHealthTypesList => extraHealthTypesList;
 
-        public Stat MaxHealth => health.Max; //Remove
-        public Stat HealthRegen => health.Regen; //Remove
-        public Stat HealingReceivedMultiplier => health.HealingMultiplier; //Remove
+        public Health Health => health;
+
+        //TODO: Remove these 3    ^      use health instead.
+        public Stat MaxHealth => health.Max;
+        public Stat HealthRegen => health.Regen;
+        public Stat HealingReceivedMultiplier => health.HealingMultiplier;
 
         public Stat MaxShield => GetHealth(shieldType).Max;
         public Stat ShieldRegen => GetHealth(shieldType).Regen;
@@ -215,7 +218,7 @@ namespace Zeke.DamageSystem
 
         private void TakeDamage(float damage, bool lethal, List<DamageTakenInfo> output)
         {
-            //Pass a list for whiteList / blackList health types or just make a trueDamage bool.
+            //TODO: Pass a list for whiteList / blackList health types or just make a trueDamage bool.
 
             float currentOverflow = Mathf.Min(CombinedHealth, damage);
 
@@ -313,7 +316,7 @@ namespace Zeke.DamageSystem
 
         private void SortExtraHealthsByPriority()
         {
-            extraHealthTypesList.Sort((a, b) => b.Type.Priority.CompareTo(a.Type.Priority));
+            extraHealthTypesList.Sort((a, b) => b.Type.DamagePriority.CompareTo(a.Type.DamagePriority));
         }
 
         private void UpdateRegeneration()
@@ -336,6 +339,8 @@ namespace Zeke.DamageSystem
                 {
                     OnAnyHealthUpdate?.Invoke();
                 }
+
+                regenTimer = 0f;
             }
         }
     }
@@ -343,12 +348,12 @@ namespace Zeke.DamageSystem
     public readonly struct DamageTakenInfo
     {
         public readonly Health health;
-        public readonly float damageTaken;
+        public readonly float damage;
 
         public DamageTakenInfo(Health health, float damageTaken)
         {
             this.health = health;
-            this.damageTaken = damageTaken;
+            this.damage = damageTaken;
         }
     }
 }

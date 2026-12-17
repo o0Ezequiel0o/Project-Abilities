@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 
 public class HealthBar : ModularBar
 {
@@ -12,10 +13,7 @@ public class HealthBar : ModularBar
 
     private bool chipping = false;
 
-    private readonly BarID healthBarID = new BarID();
-    private readonly BarID shieldBarID = new BarID();
-
-    public override void UpdateBar(BarID id, float current, float max)
+    public override void UpdateBar(HealthType id, float current, float max)
     {
         float combinedOldValue = CombinedValue;
         float combinedOldMaxValue = CombinedMaxValue;
@@ -32,20 +30,6 @@ public class HealthBar : ModularBar
         {
             chip.UpdateBar(CombinedValue / CombinedMaxValue);
         }
-    }
-
-    public void UpdateBar(float health, float maxHealth, float shield, float maxShield)
-    {
-        UpdateBar(healthBarID, health, maxHealth);
-        UpdateBar(shieldBarID, shield, maxShield);
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-
-        AddBar(healthBarID, settings.HealthColor);
-        AddBar(shieldBarID, settings.ShieldColor);
     }
 
     private void Update()
