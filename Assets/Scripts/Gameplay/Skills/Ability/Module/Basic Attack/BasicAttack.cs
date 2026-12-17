@@ -88,7 +88,7 @@ namespace Zeke.Abilities.Modules
 
                     Damageable.IDamageEvent damageEvent = damageable.DealDamage(damageInfo, source, source);
 
-                    if (damageEvent.DamageDealt > 0f && !damageEvent.IsRejected)
+                    if (damageEvent.TotalDamageDealt > 0f && !damageEvent.IsRejected)
                     {
                         return true;
                     }

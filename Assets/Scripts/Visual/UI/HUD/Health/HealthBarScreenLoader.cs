@@ -44,10 +44,10 @@ public class HealthBarScreenLoader : MonoBehaviour
 
     private void UpdateBar()
     {
-        healthBar.UpdateBar (
-            damageable.Health, damageable.MaxHealth.Value,
-            damageable.Shield, damageable.MaxShield.Value,
-            damageable.CombinedHealth
-            );
+        //healthBar.UpdateBar (
+        //    damageable.CurrentHealth, damageable.MaxHealth.Value,
+        //    damageable.Shield, damageable.MaxShield.Value,
+        //    damageable.CombinedHealth
+        //    );
     }
 }

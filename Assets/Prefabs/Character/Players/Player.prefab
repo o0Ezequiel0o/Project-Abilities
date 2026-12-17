@@ -475,54 +475,55 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Settings>k__BackingField: {fileID: 11400000, guid: c03ba7e5c27cbc34e8f85743214d536b, type: 2}
-  <MaxHealth>k__BackingField:
-    baseValue: 100
-    increase: 25
-    valueLimits:
-      min: 0
-      max: Infinity
-  <MaxShield>k__BackingField:
-    baseValue: 0
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
-  <HealthRegen>k__BackingField:
-    baseValue: 1
-    increase: 0.2
-    valueLimits:
-      min: 0
-      max: Infinity
-  <ShieldRegen>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
+  <HealthType>k__BackingField: {fileID: 11400000, guid: 80a3048163c0b1848ad171bb7c9e6575, type: 2}
+  <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
   <Armor>k__BackingField:
     baseValue: 0
     increase: 0
     valueLimits:
       min: -Infinity
       max: Infinity
-  <DamageReceivedMultiplier>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: 0
-      max: Infinity
-  <HealingReceivedMultiplier>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: 0
-      max: Infinity
-  <ShieldReceivedMultiplier>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
+  customHealths:
+  - key: {fileID: 11400000, guid: 80a3048163c0b1848ad171bb7c9e6575, type: 2}
+    value:
+      max:
+        baseValue: 100
+        increase: 0
+        valueLimits:
+          min: 0
+          max: Infinity
+      regen:
+        baseValue: 1
+        increase: 0
+        valueLimits:
+          min: -Infinity
+          max: Infinity
+      healingMultiplier:
+        baseValue: 1
+        increase: 0
+        valueLimits:
+          min: -Infinity
+          max: Infinity
+  - key: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
+    value:
+      max:
+        baseValue: 0
+        increase: 0
+        valueLimits:
+          min: 0
+          max: Infinity
+      regen:
+        baseValue: 1
+        increase: 0
+        valueLimits:
+          min: -Infinity
+          max: Infinity
+      healingMultiplier:
+        baseValue: 1
+        increase: 0
+        valueLimits:
+          min: -Infinity
+          max: Infinity
 --- !u!114 &1194936845695977804
 MonoBehaviour:
   m_ObjectHideFlags: 0

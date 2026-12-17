@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 
 public class SpriteHealthBar : SpriteModularBar
 {
@@ -7,20 +8,10 @@ public class SpriteHealthBar : SpriteModularBar
     [SerializeField] private HealthBarSettings settings;
     [SerializeField] private Transform chip;
 
-    [Space]
-
-    [SerializeField] private Sprite sprite;
-
     private float chipStart = 1f;
     private float chipTimer = 0f;
 
     private bool chipping = false;
-
-    private readonly BarID healthBarID = new BarID();
-    private readonly BarID shieldBarID = new BarID();
-
-    public BarID Health => healthBarID;
-    public BarID Shield => shieldBarID;
 
     public override void ResetValues()
     {
@@ -28,13 +19,13 @@ public class SpriteHealthBar : SpriteModularBar
         StopChipping();
     }
 
-    public override void ResetBar(BarID id, float current, float max, bool updateRendering)
+    public override void ResetBar(HealthType id, float current, float max, bool updateRendering)
     {
         base.ResetBar(id, current, max, updateRendering);
         UpdateChip(CombinedValue / CombinedMaxValue);
     }
 
-    public override void UpdateBar(BarID id, float current, float max)
+    public override void UpdateBar(HealthType id, float current, float max)
     {
         float combinedOldValue = CombinedValue;
         float combinedOldMaxValue = CombinedMaxValue;
@@ -56,9 +47,6 @@ public class SpriteHealthBar : SpriteModularBar
     protected override void Awake()
     {
         base.Awake();
-
-        AddBar(healthBarID, settings.HealthColor, sprite);
-        AddBar(shieldBarID, settings.ShieldColor, sprite);
     }
 
     private void Update()

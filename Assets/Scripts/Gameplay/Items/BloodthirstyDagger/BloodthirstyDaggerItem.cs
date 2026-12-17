@@ -38,7 +38,7 @@ namespace Zeke.Items
         {
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
 
-            float healthRatio = damageEvent.Receiver.Health / damageEvent.Receiver.MaxHealth.Value;
+            float healthRatio = damageEvent.Receiver.CurrentHealth / damageEvent.Receiver.MaxHealth.Value;
 
             if (healthRatio <= data.HealthRatioRequired)
             {

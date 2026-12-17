@@ -44,7 +44,7 @@ namespace Zeke.Items
             if (!HasRequiredComponents) return;
             if (damageEvent.Receiver.gameObject == source) return;
 
-            float healthPercentage = damageable.Health / damageable.MaxHealth.Value;
+            float healthPercentage = damageable.CurrentHealth / damageable.MaxHealth.Value;
             float damage = data.DamageFlatMult.GetValue(stacks) * healthPercentage;
 
             damageEvent.Multiplier.ApplyFlatModifier(damage);

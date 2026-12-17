@@ -12,6 +12,50 @@ PrefabInstance:
       propertyPath: deathRewardsData
       value: 
       objectReference: {fileID: 11400000, guid: 5151aec341520f8408a90e295d81fcb9, type: 2}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].key
+      value: 
+      objectReference: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<Max>k__BackingField.baseValue
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<Regen>k__BackingField.baseValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<Max>k__BackingField.valueLimits.max
+      value: Infinity
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<Max>k__BackingField.valueLimits.min
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<Regen>k__BackingField.valueLimits.max
+      value: Infinity
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<Regen>k__BackingField.valueLimits.min
+      value: -Infinity
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<HealingMultiplier>k__BackingField.baseValue
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<HealingMultiplier>k__BackingField.valueLimits.max
+      value: Infinity
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417673509132216369, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
+      propertyPath: extraHealthTypes.Array.data[0].value.<HealingMultiplier>k__BackingField.valueLimits.min
+      value: -Infinity
+      objectReference: {fileID: 0}
     - target: {fileID: 3581127942586707295, guid: 924229b84bf2608459b100cba3a0e019, type: 3}
       propertyPath: m_Name
       value: Zombie

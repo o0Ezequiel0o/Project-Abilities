@@ -148,7 +148,7 @@ public class DebugEnemyViewer : MonoBehaviour
         {
             windowInstance.TryGetElement<TextMeshProUGUI>("Max Health").text = damageable.MaxHealth.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Max Shield").text = damageable.MaxShield.ToString();
-            windowInstance.TryGetElement<TextMeshProUGUI>("Health").text = damageable.Health.ToString();
+            windowInstance.TryGetElement<TextMeshProUGUI>("Health").text = damageable.CurrentHealth.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Shield").text = damageable.Shield.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Health Regen").text = damageable.HealthRegen.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Shield Regen").text = damageable.ShieldRegen.ToString();
@@ -159,7 +159,7 @@ public class DebugEnemyViewer : MonoBehaviour
 
             windowInstance.TryGetElement<TextMeshProUGUI>("Damage Received").text = (damageable.DamageReceivedMultiplier.Value * 100f).ToString() + "%";
             windowInstance.TryGetElement<TextMeshProUGUI>("Healing Received").text = (damageable.HealingReceivedMultiplier.Value * 100f).ToString() + "%";
-            windowInstance.TryGetElement<TextMeshProUGUI>("Shield Received").text = (damageable.ShieldReceivedMultiplier.Value * 100f).ToString() + "%";
+            //TODO: windowInstance.TryGetElement<TextMeshProUGUI>("Shield Received").text = (damageable.ShieldReceivedMultiplier.Value * 100f).ToString() + "%";
         }
 
         if (entityMove != null)

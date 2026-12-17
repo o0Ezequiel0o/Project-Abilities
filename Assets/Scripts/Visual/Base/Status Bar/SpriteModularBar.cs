@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using Zeke.DamageSystem;
 
 [ExecuteAlways]
 public class SpriteModularBar : MonoBehaviour
@@ -24,6 +25,16 @@ public class SpriteModularBar : MonoBehaviour
     private readonly List<BarIDPair> bars = new List<BarIDPair>();
 
     private Vector2 originalDelta = Vector2.zero;
+
+    public void ClearBars()
+    {
+        for (int i = 0; i < bars.Count; i++)
+        {
+            Destroy(bars[i].bar.transform.gameObject);
+        }
+
+        bars.Clear();
+    }
 
     public virtual void ChangeSize(Vector2 size)
     {
@@ -73,8 +84,6 @@ public class SpriteModularBar : MonoBehaviour
         contentTransform.localPosition = new Vector2(contentCenterX, contentCenterY);
     }
 
-    public class BarID { }
-
     protected class Bar
     {
         public StatusBarValue values;
@@ -89,10 +98,10 @@ public class SpriteModularBar : MonoBehaviour
 
     protected readonly struct BarIDPair
     {
-        public readonly BarID id;
+        public readonly HealthType id;
         public readonly Bar bar;
 
-        public BarIDPair(BarID id, Bar bar)
+        public BarIDPair(HealthType id, Bar bar)
         {
             this.id = id;
             this.bar = bar;
@@ -125,12 +134,12 @@ public class SpriteModularBar : MonoBehaviour
         }
     }
 
-    public SpriteModularBar AddBar(BarID id, Color color, Sprite sprite)
+    public SpriteModularBar AddBar(HealthType id, Color color, Sprite sprite)
     {
         return AddBar(id, color, 0f, 0f, sprite);
     }
 
-    public SpriteModularBar AddBar(BarID id, Color color, float current, float max, Sprite sprite)
+    public SpriteModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
     {
         GameObject go = new GameObject("bar", typeof(SpriteRenderer));
         StatusBarValue values = new StatusBarValue(current, max);
@@ -153,24 +162,29 @@ public class SpriteModularBar : MonoBehaviour
         return this;
     }
 
-    public virtual void ResetBar(BarID id, float current, float max)
+    public bool HasBar(HealthType id)
+    {
+        return TryGetBar(id, out _);
+    }
+
+    public virtual void ResetBar(HealthType id, float current, float max)
     {
         ResetBar(id, current, max, true);
     }
 
-    public virtual void ResetBar(BarID id, float current, float max, bool updateRendering)
+    public virtual void ResetBar(HealthType id, float current, float max, bool updateRendering)
     {
         SetBar(id, current, max);
         if (updateRendering) UpdateBarRendering();
     }
 
-    public virtual void UpdateBar(BarID id, float current, float max)
+    public virtual void UpdateBar(HealthType id, float current, float max)
     {
         SetBar(id, current, max);
         UpdateBarRendering();
     }
 
-    protected void SetBar(BarID id, float current, float max)
+    protected void SetBar(HealthType id, float current, float max)
     {
         if (TryGetBar(id, out Bar bar))
         {
@@ -185,7 +199,7 @@ public class SpriteModularBar : MonoBehaviour
         }
     }
 
-    protected bool TryGetBar(BarID id, out Bar bar)
+    protected bool TryGetBar(HealthType id, out Bar bar)
     {
         for (int i = 0; i < bars.Count; i++)
         {

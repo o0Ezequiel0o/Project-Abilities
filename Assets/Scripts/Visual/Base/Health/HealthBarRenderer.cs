@@ -1,6 +1,8 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
+using static Zeke.DamageSystem.Damageable;
 
 public class HealthBarRenderer : MonoBehaviour
 {
@@ -9,6 +11,7 @@ public class HealthBarRenderer : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private SpriteHealthBar healthBarPrefab;
+    [SerializeField] private Sprite sprite;
     [SerializeField] private Transform center;
     [Space]
     [SerializeField] private Vector3 offset = Vector3.zero;
@@ -22,8 +25,7 @@ public class HealthBarRenderer : MonoBehaviour
     private int healthBarRequestID = 0;
     private bool pendingHealthBar = false;
 
-    private float oldShield = 0f;
-    private float oldHealth = 0f;
+    private Dictionary<HealthType, float> trackedValues = new Dictionary<HealthType, float>();
 
     private HealthBarPool pool;
 
@@ -82,6 +84,16 @@ public class HealthBarRenderer : MonoBehaviour
         UpdateHealthBarDurationTimer();
     }
 
+    private float GetTrackedOldValue(HealthType type)
+    {
+        if (trackedValues.TryGetValue(type, out float value))
+        {
+            return value;
+        }
+
+        return 0f;
+    }
+
     private void RefreshEnabledState()
     {
         if (enabled && healthBar == null)
@@ -110,8 +122,14 @@ public class HealthBarRenderer : MonoBehaviour
     {
         if (healthBar == null && !pendingHealthBar)
         {
-            oldHealth = damageable.Health + damageEvent.HealthDamageDealt;
-            oldShield = damageable.Shield + damageEvent.ShieldDamageDealt;
+            HealthType healthType = damageable.Settings.Health;
+            trackedValues[healthType] = damageable.CurrentHealth + damageEvent.GetDamageDealt(healthType);
+
+            for (int i = 0; i < damageable.ExtraHealthTypesList.Count; i++)
+            {
+                Health extraHealth = damageable.ExtraHealthTypesList[i];
+                trackedValues[extraHealth.Type] = extraHealth.Current + damageEvent.GetDamageDealt(extraHealth.Type);
+            }
 
             RequestHealthBar();
         }
@@ -144,15 +162,34 @@ public class HealthBarRenderer : MonoBehaviour
     private void SetUpHealthBar()
     {
         healthBar.ChangeSize(size);
-        healthBar.ResetBar(healthBar.Health, Mathf.Min(damageable.MaxHealth.Value, oldHealth), damageable.MaxHealth.Value, false);
-        healthBar.ResetBar(healthBar.Shield, Mathf.Min(damageable.MaxShield.Value, oldShield), damageable.MaxShield.Value, false);
+        healthBar.ClearBars();
+
+        HealthType healthType = damageable.Settings.Health;
+        healthBar.AddBar(healthType, healthType.Color, sprite);
+        healthBar.ResetBar(healthType, Mathf.Min(damageable.MaxHealth.Value, GetTrackedOldValue(healthType)), damageable.MaxHealth.Value, false);
+
+        for (int i = 0; i < damageable.ExtraHealthTypesList.Count; i++)
+        {
+            Health extraHealth = damageable.ExtraHealthTypesList[i];
+            HealthType extraHealthType = extraHealth.Type;
+
+            healthBar.AddBar(extraHealthType, extraHealthType.Color, sprite);
+            healthBar.ResetBar(extraHealthType, Mathf.Min(extraHealth.Max.Value, GetTrackedOldValue(extraHealthType)), extraHealth.Max.Value, false);
+        }
     }
 
     private void UpdateHealthBar()
     {
         if (healthBar == null) return;
-        healthBar.UpdateBar(healthBar.Health, damageable.Health, damageable.MaxHealth.Value);
-        healthBar.UpdateBar(healthBar.Shield, damageable.Shield, damageable.MaxShield.Value);
+
+        HealthType healthType = damageable.Settings.Health;
+        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.MaxHealth.Value);
+
+        for (int i = 0; i < damageable.ExtraHealthTypesList.Count; i++)
+        {
+            Health extraHealth = damageable.ExtraHealthTypesList[i];
+            healthBar.UpdateBar(extraHealth.Type, extraHealth.Current, extraHealth.Max.Value);
+        }
     }
 
     private void HealthBarFollowTargetPosition()

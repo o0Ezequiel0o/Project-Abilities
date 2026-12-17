@@ -66,7 +66,7 @@ namespace Zeke.Items
 
             if (timer >= data.ShieldRegenInterval)
             {
-                damageable.GiveShield(data.ShieldRegen.GetValue(stacks), source, source);
+                //TODO: damageable.GiveShield(data.ShieldRegen.GetValue(stacks), source, source);
                 timer = 0f;
             }
         }

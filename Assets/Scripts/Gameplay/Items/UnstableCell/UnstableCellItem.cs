@@ -81,7 +81,7 @@ namespace Zeke.Items
         private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
             if (timer < data.ExplosionCooldown.GetValue(stacks)) return;
-            if (!damageEvent.DestroyedShield || damageEvent.Receiver.Shield > 0) return;
+            //TODO: if (!damageEvent.DestroyedShield || damageEvent.Receiver.CurrentShield > 0) return;
 
             hits.Clear();
 

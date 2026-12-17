@@ -22,6 +22,7 @@ namespace Zeke.DamageSystem
             public bool IsRejected { get; set; }
 
             // Data
+            public List<DamageTakenInfo> damageTakenInfo = new List<DamageTakenInfo>();
             public List<IProcSource> ProcChainBranch { get; private set; } = new List<IProcSource>();
 
             // Damage
@@ -39,11 +40,9 @@ namespace Zeke.DamageSystem
             }
 
             // Results & State
-            public float HealthDamageDealt { get; private set; }
-            public float ShieldDamageDealt { get; private set; }
+            public float TotalDamageDealt { get; private set; }
 
             // Output
-            public bool DestroyedShield { get; private set; }
             public bool DeathBlow { get; private set; }
 
             private float armorPenetration = 0f;
@@ -64,6 +63,7 @@ namespace Zeke.DamageSystem
                 IsLethal = damageInfo.lethal;
                 IgnoresShield = damageInfo.ignoresShield;
 
+                damageTakenInfo.Clear();
                 ProcChainBranch.Clear();
                 ProcChainBranch.AddRange(procChain);
 
@@ -78,10 +78,8 @@ namespace Zeke.DamageSystem
                 SourceUser = userSource;
                 SourceObject = sourceObject;
 
-                HealthDamageDealt = 0f;
-                ShieldDamageDealt = 0f;
+                TotalDamageDealt = 0f;
 
-                DestroyedShield = false;
                 IsRejected = false;
                 DeathBlow = false;
 
@@ -117,11 +115,11 @@ namespace Zeke.DamageSystem
 
                     if (IsRejected || Damage <= 0f) return;
 
-                    float damageDealt = HandleDamage();
+                    HandleDamage();
 
-                    if (damageDealt <= 0f) return;
+                    if (TotalDamageDealt <= 0f) return;
 
-                    if (!Receiver.MarkedForDeath && Receiver.Health <= 0f)
+                    if (!Receiver.MarkedForDeath && Receiver.CurrentHealth <= 0f)
                     {
                         DeathBlow = true;
                         Receiver.MarkedForDeath = true;
@@ -143,38 +141,45 @@ namespace Zeke.DamageSystem
                 }
             }
 
-            public DamageEventSnapshot GetSnapshot()
+            public float GetDamageDealt(HealthType type)
             {
-                return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IgnoresShield, IsRejected,
-                    new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration, HealthDamageDealt,
-                    ShieldDamageDealt, DestroyedShield, DeathBlow);
+                for (int i = 0; i < damageTakenInfo.Count; i++)
+                {
+                    if (damageTakenInfo[i].health.Type == type)
+                    {
+                        return damageTakenInfo[i].damageTaken;
+                    }
+                }
+
+                return 0f;
             }
+
+            public IReadOnlyList<DamageTakenInfo> GetDamageDealt() => damageTakenInfo;
+
+            //public DamageEventSnapshot GetSnapshot()
+            //{
+            //    return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IgnoresShield, IsRejected,
+            //        new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration, HealthDamageDealt,
+            //        ShieldDamageDealt, DestroyedShield, DeathBlow);
+            //}
 
             private void HandleImmunityState()
             {
                 IsRejected = true;
-                HealthDamageDealt = 0f;
-                ShieldDamageDealt = 0f;
+                TotalDamageDealt = 0f;
             }
 
             private float HandleDamage()
             {
-                bool hadShield = Receiver.Shield > 0f;
-
                 Damage = Receiver.CalculateDamage(this);
-                DamageTakenInfo damageTakenInfo = Receiver.TakeDamage(Damage, IsLethal, IgnoresShield);
+                Receiver.TakeDamage(Damage, IsLethal, damageTakenInfo);
 
-                HealthDamageDealt = damageTakenInfo.healthDamageTaken;
-                ShieldDamageDealt = damageTakenInfo.shieldDamageTaken;
-
-                float damageDealt = HealthDamageDealt + ShieldDamageDealt;
-
-                if (hadShield && Receiver.Shield <= 0f)
+                for (int i = 0; i < damageTakenInfo.Count; i++)
                 {
-                    DestroyedShield = true;
+                    TotalDamageDealt += damageTakenInfo[i].damageTaken;
                 }
 
-                return damageDealt;
+                return TotalDamageDealt;
             }
 
             private void HandlePreDamageEvents()
@@ -222,72 +227,72 @@ namespace Zeke.DamageSystem
             }
         }
 
-        public readonly struct DamageEventSnapshot
-        {
-            // Context
-            public readonly Damageable receiver;
-            public readonly GameObject sourceUser;
-            public readonly GameObject sourceObject;
-            public readonly Vector2 direction;
-            public readonly float procCoefficient;
+        //public readonly struct DamageEventSnapshot
+        //{
+        //    // Context
+        //    public readonly Damageable receiver;
+        //    public readonly GameObject sourceUser;
+        //    public readonly GameObject sourceObject;
+        //    public readonly Vector2 direction;
+        //    public readonly float procCoefficient;
 
-            // Flags
-            public readonly bool isHit;
-            public readonly bool isLethal;
-            public readonly bool ignoresShield;
-            public readonly bool isRejected;
+        //    // Flags
+        //    public readonly bool isHit;
+        //    public readonly bool isLethal;
+        //    public readonly bool ignoresShield;
+        //    public readonly bool isRejected;
 
-            // Data
-            public readonly List<IProcSource> procChainBranch;
+        //    // Data
+        //    public readonly List<IProcSource> procChainBranch;
 
-            // Damage
-            public readonly float baseDamage;
-            public readonly float damage;
+        //    // Damage
+        //    public readonly float baseDamage;
+        //    public readonly float damage;
 
-            // Modifiers
-            public readonly float flatAccumulator;
-            public readonly float multiplier;
-            public readonly float armorPenetration;
+        //    // Modifiers
+        //    public readonly float flatAccumulator;
+        //    public readonly float multiplier;
+        //    public readonly float armorPenetration;
 
-            // Results & State
-            public readonly float healthDamageDealt;
-            public readonly float shieldDamageDealt;
-            public readonly float overflowDamage;
-            public readonly float damageDealt;
-            public readonly float uncappedDamageDealt;
+        //    // Results & State
+        //    public readonly float healthDamageDealt;
+        //    public readonly float shieldDamageDealt;
+        //    public readonly float overflowDamage;
+        //    public readonly float damageDealt;
+        //    public readonly float uncappedDamageDealt;
 
-            // Output
-            public readonly bool destroyedShield;
-            public readonly bool deathBlow;
+        //    // Output
+        //    public readonly bool destroyedShield;
+        //    public readonly bool deathBlow;
 
-            public DamageEventSnapshot(Damageable receiver, GameObject sourceUser, GameObject sourceObject, Vector2 direction, float procCoefficient, bool isHit,
-                bool isLethal, bool ignoresShield, bool isRejected, List<IProcSource> procChainBranch, float baseDamage, float damage, float flatAccumulator,
-                float multiplier, float armorPenetration, float healthDamageDealt, float shieldDamageDealt, bool destroyedShield, bool deathBlow)
-            {
-                this.receiver = receiver;
-                this.sourceUser = sourceUser;
-                this.sourceObject = sourceObject;
-                this.direction = direction;
-                this.procCoefficient = procCoefficient;
-                this.isHit = isHit;
-                this.isLethal = isLethal;
-                this.ignoresShield = ignoresShield;
-                this.isRejected = isRejected;
-                this.procChainBranch = procChainBranch;
-                this.baseDamage = baseDamage;
-                this.damage = damage;
-                this.flatAccumulator = flatAccumulator;
-                this.multiplier = multiplier;
-                this.armorPenetration = armorPenetration;
-                this.healthDamageDealt = healthDamageDealt;
-                this.shieldDamageDealt = shieldDamageDealt;
-                this.destroyedShield = destroyedShield;
-                this.deathBlow = deathBlow;
+        //    public DamageEventSnapshot(Damageable receiver, GameObject sourceUser, GameObject sourceObject, Vector2 direction, float procCoefficient, bool isHit,
+        //        bool isLethal, bool ignoresShield, bool isRejected, List<IProcSource> procChainBranch, float baseDamage, float damage, float flatAccumulator,
+        //        float multiplier, float armorPenetration, float healthDamageDealt, float shieldDamageDealt, bool destroyedShield, bool deathBlow)
+        //    {
+        //        this.receiver = receiver;
+        //        this.sourceUser = sourceUser;
+        //        this.sourceObject = sourceObject;
+        //        this.direction = direction;
+        //        this.procCoefficient = procCoefficient;
+        //        this.isHit = isHit;
+        //        this.isLethal = isLethal;
+        //        this.ignoresShield = ignoresShield;
+        //        this.isRejected = isRejected;
+        //        this.procChainBranch = procChainBranch;
+        //        this.baseDamage = baseDamage;
+        //        this.damage = damage;
+        //        this.flatAccumulator = flatAccumulator;
+        //        this.multiplier = multiplier;
+        //        this.armorPenetration = armorPenetration;
+        //        this.healthDamageDealt = healthDamageDealt;
+        //        this.shieldDamageDealt = shieldDamageDealt;
+        //        this.destroyedShield = destroyedShield;
+        //        this.deathBlow = deathBlow;
 
-                damageDealt = healthDamageDealt + shieldDamageDealt;
-                overflowDamage = Mathf.Max(0f, damage - damageDealt);
-                uncappedDamageDealt = damageDealt + overflowDamage;
-            }
-        }
+        //        damageDealt = healthDamageDealt + shieldDamageDealt;
+        //        overflowDamage = Mathf.Max(0f, damage - damageDealt);
+        //        uncappedDamageDealt = damageDealt + overflowDamage;
+        //    }
+        //}
     }
 }

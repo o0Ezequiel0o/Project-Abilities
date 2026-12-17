@@ -12,4 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 863591164af25994d81fd5a3bcc97800, type: 3}
   m_Name: Damageable Settings
   m_EditorClassIdentifier: Assembly-CSharp::DamageableSettings
+  <Health>k__BackingField: {fileID: 11400000, guid: 80a3048163c0b1848ad171bb7c9e6575, type: 2}
   <RegenInterval>k__BackingField: 0.25

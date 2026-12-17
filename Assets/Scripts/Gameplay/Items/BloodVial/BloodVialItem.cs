@@ -66,7 +66,7 @@ namespace Zeke.Items
 
         private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
-            float missingHealthRatio = 1f - (damageable.Health / damageable.MaxHealth.Value);
+            float missingHealthRatio = 1f - (damageable.CurrentHealth / damageable.MaxHealth.Value);
             int effectStacks = Mathf.FloorToInt(missingHealthRatio / data.MissingHealthRatioForStack);
 
             multiplier.UpdateMultiplier(1f + (data.HealReceivedExtraMultPerStack.GetValue(stacks) * effectStacks));

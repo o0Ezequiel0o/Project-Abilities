@@ -90,14 +90,13 @@ namespace Zeke.DamageSystem
             public float ArmorPenetration { get; }
 
             // Results & State
-            public float HealthDamageDealt { get; }
-            public float ShieldDamageDealt { get; }
-            public float OverflowDamage => Mathf.Max(0f, Damage - DamageDealt);
-            public float DamageDealt => HealthDamageDealt + ShieldDamageDealt;
-            public float UncappedDamageDealt => DamageDealt + OverflowDamage;
+            public float TotalDamageDealt { get; }
+            public float GetDamageDealt(HealthType type);
+            public IReadOnlyList<DamageTakenInfo> GetDamageDealt();
+            public float OverflowDamage => Mathf.Max(0f, Damage - TotalDamageDealt);
+            public float UncappedDamageDealt => TotalDamageDealt + OverflowDamage;
 
             // Output
-            public bool DestroyedShield { get; }
             public bool DeathBlow { get; }
         }
 
@@ -129,14 +128,13 @@ namespace Zeke.DamageSystem
             public float ArmorPenetration { get; }
 
             // Results & State
-            public float HealthDamageDealt { get; }
-            public float ShieldDamageDealt { get; }
-            public float OverflowDamage => Mathf.Max(0f, Damage - DamageDealt);
-            public float DamageDealt => HealthDamageDealt + ShieldDamageDealt;
-            public float UncappedDamageDealt => DamageDealt + OverflowDamage;
+            public float TotalDamageDealt { get; }
+            public float GetDamageDealt(HealthType type);
+            public IReadOnlyList<DamageTakenInfo> GetDamageDealt();
+            public float OverflowDamage => Mathf.Max(0f, Damage - TotalDamageDealt);
+            public float UncappedDamageDealt => TotalDamageDealt + OverflowDamage;
 
             // Output
-            public bool DestroyedShield { get; }
             public bool DeathBlow { get; }
         }
 
@@ -168,17 +166,16 @@ namespace Zeke.DamageSystem
             public float ArmorPenetration { get; }
 
             // Results & State
-            public float HealthDamageDealt { get; }
-            public float ShieldDamageDealt { get; }
-            public float OverflowDamage => Mathf.Max(0f, Damage - DamageDealt);
-            public float DamageDealt => HealthDamageDealt + ShieldDamageDealt;
-            public float UncappedDamageDealt => DamageDealt + OverflowDamage;
+            public float TotalDamageDealt { get; }
+            public float GetDamageDealt(HealthType type);
+            public IReadOnlyList<DamageTakenInfo> GetDamageDealt();
+            public float OverflowDamage => Mathf.Max(0f, Damage - TotalDamageDealt);
+            public float UncappedDamageDealt => TotalDamageDealt + OverflowDamage;
 
             // Output
-            public bool DestroyedShield { get; }
             public bool DeathBlow { get; }
 
-            public DamageEventSnapshot GetSnapshot();
+            //public DamageEventSnapshot GetSnapshot();
         }
 
         public interface IHitHealEvent

@@ -444,30 +444,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Settings>k__BackingField: {fileID: 11400000, guid: c03ba7e5c27cbc34e8f85743214d536b, type: 2}
-  <MaxHealth>k__BackingField:
-    baseValue: 100
-    increase: 25
-    valueLimits:
-      min: 0
-      max: Infinity
-  <MaxShield>k__BackingField:
-    baseValue: 0
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
-  <HealthRegen>k__BackingField:
-    baseValue: 0
-    increase: 0
-    valueLimits:
-      min: 0
-      max: Infinity
-  <ShieldRegen>k__BackingField:
-    baseValue: 0
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
+  health:
+    <Max>k__BackingField:
+      baseValue: 100
+      increase: 0
+      valueLimits:
+        min: 0
+        max: Infinity
+    <Regen>k__BackingField:
+      baseValue: 0
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity
+    <HealingMultiplier>k__BackingField:
+      baseValue: 1
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity
   <Armor>k__BackingField:
     baseValue: 0
     increase: 0
@@ -478,20 +473,10 @@ MonoBehaviour:
     baseValue: 1
     increase: 0
     valueLimits:
-      min: 0
-      max: Infinity
-  <HealingReceivedMultiplier>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: 0
-      max: Infinity
-  <ShieldReceivedMultiplier>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
       min: -Infinity
       max: Infinity
+  shieldType: {fileID: 0}
+  extraHealthTypes: []
 --- !u!114 &2288504394844029370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -580,6 +565,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damageable: {fileID: 1417673509132216369}
   healthBarPrefab: {fileID: -5166309099191704705, guid: 7388052792a6cbc4dabd9a5403378c29, type: 3}
+  sprite: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
   center: {fileID: 5082486445563014789}
   offset: {x: 0, y: 0, z: 0}
   size: {x: 1, y: 1}
