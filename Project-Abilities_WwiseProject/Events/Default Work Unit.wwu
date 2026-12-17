@@ -83,6 +83,17 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_LaserImpact" ID="{9F20EDCF-839A-4165-A9BA-FE632933A674}">
+					<ChildrenList>
+						<Action Name="" ID="{AC520158-BBBE-47C0-9620-6FD63F4FA747}" ShortID="15614562">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Laser Impact 2" ID="{852FD3C1-96A3-4856-A4C0-CCC77FA4729A}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

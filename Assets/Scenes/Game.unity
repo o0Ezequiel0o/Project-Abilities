@@ -1184,6 +1184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Zeke.Core::Zeke.SoundSystem.WwiseCuePlayer
   wwiseAKGameObjectFollowPrefab: {fileID: 7181411644956928585, guid: 6e2e7615194e1d6429b9970891d21228, type: 3}
   wwiseAKGameObjectOneShotPrefab: {fileID: 2354163461170991570, guid: 71833fb1ea82d664498a5651a93a7719, type: 3}
+  duplicateOneShotCooldown: 0.05
   cueMaps:
   - {fileID: 11400000, guid: 5853351079c0bda4db733fe8b91105c7, type: 2}
 --- !u!1 &1835495096
@@ -1231,6 +1232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Composition::PlaySound
   cue: {fileID: 11400000, guid: c267b9c86cdd65f43940effac498ccf4, type: 2}
+  trigger: 0
 --- !u!1 &1980839274
 GameObject:
   m_ObjectHideFlags: 0

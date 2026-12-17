@@ -10,11 +10,19 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{CD2DFDA0-70D8-2F2B-8896-EBDC5AA60697}",
+    "Hash": "{F92BDE8F-D021-94CE-DED1-1CFB740F3456}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
     "Media": [
+     {
+      "Id": "14741748",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Laser Impact 2.wav",
+      "CachePath": "48/{4810700B-5D17-73BE-A202-6FA1EE869428}.wem"
+     },
      {
       "Id": "44632807",
       "Language": "SFX",
@@ -63,6 +71,20 @@
         }
        ]
       }
+     },
+     {
+      "Id": "605671285",
+      "Name": "Play_LaserImpact",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LaserImpact",
+      "GUID": "{9F20EDCF-839A-4165-A9BA-FE632933A674}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.6020879",
+      "DurationMax": "0.67582095",
+      "MediaRefs": [
+       {
+        "Id": "14741748"
+       }
+      ]
      },
      {
       "Id": "2932040671",
@@ -153,6 +175,6 @@
     ]
    }
   ],
-  "FileHash": "{94147624-457F-A30D-EADE-80E4470C7A64}"
+  "FileHash": "{2F629A99-4DB8-1FEF-E365-3B8420212CE6}"
  }
 }

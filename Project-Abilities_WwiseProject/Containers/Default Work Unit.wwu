@@ -5,28 +5,6 @@
 			<ChildrenList>
 				<Folder Name="Sounds" ID="{AC3EBDF3-C0C9-41F0-9BE2-239A2AF99BE1}" ShortID="969870816">
 					<ChildrenList>
-						<Sound Name="Police_siren" ID="{7A56E6A9-3FDB-4C32-BB17-D848ABFECDEF}" ShortID="526115331">
-							<ReferenceList>
-								<Reference Name="Conversion">
-									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
-								</Reference>
-								<Reference Name="OutputBus">
-									<ObjectRef Name="Master" ID="{36345BAB-AF50-423A-BBA2-7BB55DFC8A5F}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
-								</Reference>
-							</ReferenceList>
-							<ChildrenList>
-								<AudioFileSource Name="Police_siren" ID="{90E4FECC-F16C-4F41-A4E4-C40B3DD28F75}">
-									<Language>SFX</Language>
-									<AudioFile>Police_siren.wav</AudioFile>
-									<MediaIDList>
-										<MediaID ID="597958611"/>
-									</MediaIDList>
-								</AudioFileSource>
-							</ChildrenList>
-							<ActiveSourceList>
-								<ActiveSource Name="Police_siren" ID="{90E4FECC-F16C-4F41-A4E4-C40B3DD28F75}" Platform="Linked"/>
-							</ActiveSourceList>
-						</Sound>
 						<Sound Name="Laser Beam" ID="{0B19A524-0259-41BB-B972-D15DAC854535}" ShortID="43951702">
 							<PropertyList>
 								<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
@@ -84,6 +62,81 @@
 								<ActiveSource Name="Beam1" ID="{8195C463-946E-46A2-982D-21BD939F69C6}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Sound Name="Laser Impact 2" ID="{852FD3C1-96A3-4856-A4C0-CCC77FA4729A}" ShortID="766987864">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{7D5D8DF2-D373-4BD1-824F-D3C9F16301FE}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="100"/>
+													<Property Name="Min" Type="Real64" Value="-100"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+								<Property Name="Volume" Type="Real64">
+									<ValueList>
+										<Value>-3</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Laser Impact 2" ID="{EE80241F-F8D9-4DD8-9813-3DE1D14A7499}">
+									<PropertyList>
+										<Property Name="FadeOutDuration" Type="Real64" Value="0.43007"/>
+										<Property Name="FadeOutShape" Type="int16" Value="2"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.15499"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.79288"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>Laser Impact 2.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="14741748"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Laser Impact 2" ID="{EE80241F-F8D9-4DD8-9813-3DE1D14A7499}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Folder Name="Unused" ID="{4DF6A557-DB09-4E91-9075-06B8414314EB}" ShortID="844734146">
+							<ChildrenList>
+								<Sound Name="Laser Impact" ID="{3221612F-2EED-4EA5-AFF2-4D8645BDBC32}" ShortID="105930852">
+									<ReferenceList>
+										<Reference Name="Conversion">
+											<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+										</Reference>
+										<Reference Name="OutputBus">
+											<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+										</Reference>
+									</ReferenceList>
+									<ChildrenList>
+										<AudioFileSource Name="Laser Impact" ID="{AE680720-4E91-4F2C-B9B7-8C126E28679E}">
+											<Language>SFX</Language>
+											<AudioFile>Laser Impact.wav</AudioFile>
+											<MediaIDList>
+												<MediaID ID="833538138"/>
+											</MediaIDList>
+										</AudioFileSource>
+									</ChildrenList>
+									<ActiveSourceList>
+										<ActiveSource Name="Laser Impact" ID="{AE680720-4E91-4F2C-B9B7-8C126E28679E}" Platform="Linked"/>
+									</ActiveSourceList>
+								</Sound>
+							</ChildrenList>
+						</Folder>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Music" ID="{16B945EB-87E3-4E42-AF45-047B16FA61EC}" ShortID="701917555">
