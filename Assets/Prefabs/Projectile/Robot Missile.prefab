@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5325695309262023029}
   - component: {fileID: 8648474393055868890}
   - component: {fileID: -30342682278228837}
-  - component: {fileID: 3437654005037219391}
+  - component: {fileID: 5083158521977459642}
   - component: {fileID: -5864199911834899794}
   - component: {fileID: -3080941010845196240}
   m_Layer: 0
@@ -187,6 +187,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  <OnLifetimeEnded>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
   allyCollision: 0
   allyDamage: 0
   turnSpeed: 90
@@ -270,7 +273,7 @@ MonoBehaviour:
       type: {class: GlobalBurst, ns: Zeke.VFX.Projectiles, asm: Zeke.Presentation}
       data:
         vfx: {fileID: 3720646856005467401, guid: a84647a08552be54db18b7cd550893bc, type: 3}
---- !u!114 &3437654005037219391
+--- !u!114 &5083158521977459642
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -279,16 +282,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 3777845839141210170}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1918e0b796c94f4b9d63ccc5e854629, type: 3}
+  m_Script: {fileID: 11500000, guid: 2582b0ead025a38419d449a774481c22, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Zeke.Visual::Zeke.VFX.Projectiles.ProjectileDespawnVFX
+  m_EditorClassIdentifier: Zeke.Presentation::Zeke.VFX.Projectiles.ProjectileLifetimeEndVFX
   projectile: {fileID: 5325695309262023029}
   event:
-    rid: 5010030671049261150
+    rid: 5010030671049261152
   references:
     version: 2
     RefIds:
-    - rid: 5010030671049261150
+    - rid: 5010030671049261152
       type: {class: GlobalBurst, ns: Zeke.VFX.Projectiles, asm: Zeke.Presentation}
       data:
         vfx: {fileID: 3720646856005467401, guid: a84647a08552be54db18b7cd550893bc, type: 3}
@@ -432,7 +435,7 @@ TrailRenderer:
     colorGradient:
       serializedVersion: 2
       key0: {r: 0, g: 0.75631845, b: 1, a: 1}
-      key1: {r: 0.31167677, g: 0.43714252, b: 0.6415094, a: 0}
+      key1: {r: 0.759434, g: 0.84999996, b: 1, a: 0}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}

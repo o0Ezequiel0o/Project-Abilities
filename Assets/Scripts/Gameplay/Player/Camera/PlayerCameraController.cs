@@ -12,6 +12,8 @@ public class PlayerCameraController : MonoBehaviour, IPlayerCamera
     [SerializeField] private float minZoom = 0.5f;
     [SerializeField] private float maxZoom = 2f;
 
+    public GameObject Source { get; private set; }
+
     public Camera Camera => camera;
 
     private Vector3 mouseWorldPosition = Vector3.zero;
@@ -48,6 +50,7 @@ public class PlayerCameraController : MonoBehaviour, IPlayerCamera
     public void SetTarget(Transform target)
     {
         this.target = target;
+        Source = target.gameObject;
     }
 
     private void Awake()

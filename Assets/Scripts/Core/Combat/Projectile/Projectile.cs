@@ -28,6 +28,7 @@ namespace Zeke.Projectiles
         [Header("Events")]
         [field: SerializeField] public UnityEvent<Projectile> OnDespawn { get; private set; }
         [field: SerializeField] public UnityEvent<Projectile> OnLaunched { get; private set; }
+        [field: SerializeField] public UnityEvent<Projectile> OnLifetimeEnded { get; private set; }
 
         public float Speed { get; set; }
         public float MaxRange { get; set; }
@@ -133,7 +134,11 @@ namespace Zeke.Projectiles
         protected virtual bool OnCollision(RaycastHit2D hit) => true;
 
         protected virtual void OnDespawned() => PoolableReady?.Invoke(this);
-        protected virtual void OnMaxDistanceReached() => Despawn();
+        protected virtual void OnMaxDistanceReached()
+        {
+            OnLifetimeEnded?.Invoke(this);
+            Despawn();
+        }
 
         protected virtual void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange) { }
 
