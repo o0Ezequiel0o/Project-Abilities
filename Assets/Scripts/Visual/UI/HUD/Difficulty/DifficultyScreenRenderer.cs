@@ -7,16 +7,16 @@ public class DifficultyScreenRenderer : MonoBehaviour
 {
     [SerializeField] private UIWindow window;
 
-    private Run run;
+    private RunDifficultyHandler runDifficultyHandler;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(RunDifficultyHandler runDifficultyHandler)
     {
-        this.run = run;
+        this.runDifficultyHandler = runDifficultyHandler;
     }
 
     private void Update()
     {
-        window.TryGetElement<TextMeshProUGUI>("Difficulty").SetText(Mathf.FloorToInt(run.Difficulty).ToString());
+        window.TryGetElement<TextMeshProUGUI>("Difficulty").SetText(Mathf.FloorToInt(runDifficultyHandler.Difficulty).ToString());
     }
 }

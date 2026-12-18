@@ -25,12 +25,12 @@ public class MoneyChest : MonoBehaviour, IInteractable, IInteractableTooltipRend
     private int reward = 0;
     private bool used = false;
 
-    private Run run;
+    private RunDifficultyHandler runDifficultyHandler;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(RunDifficultyHandler runDifficultyHandler)
     {
-        this.run = run;
+        this.runDifficultyHandler = runDifficultyHandler;
     }
 
     public bool CanInteract(GameObject source)
@@ -61,7 +61,7 @@ public class MoneyChest : MonoBehaviour, IInteractable, IInteractableTooltipRend
 
     private void Awake()
     {
-        int newValue = Mathf.FloorToInt(baseReward * run.CostMultiplier);
+        int newValue = Mathf.FloorToInt(baseReward * runDifficultyHandler.PriceMultiplier);
 
         if (baseReward >= 1 && newValue <= 0)
         {

@@ -47,7 +47,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private IObjectResolver resolver;
 
-    private Run run;
+    private RunDifficultyHandler runDifficultyHandler;
     private RunLevelHandler runLevelHandler;
     private RunItemRegistry itemRegistry;
     private EnemyRegistry enemyRegistry;
@@ -55,11 +55,11 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     private readonly List<Damageable> spawnedCharacters = new List<Damageable>();
 
     [Inject]
-    public void Construct(IObjectResolver resolver, Run run, RunLevelHandler runLevelHandler, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
+    public void Construct(IObjectResolver resolver, RunDifficultyHandler runDifficultyHandler, RunLevelHandler runLevelHandler, RunItemRegistry itemRegistry, EnemyRegistry enemyRegistry)
     {
         this.resolver = resolver;
 
-        this.run = run;
+        this.runDifficultyHandler = runDifficultyHandler;
         this.runLevelHandler = runLevelHandler;
         this.itemRegistry = itemRegistry;
         this.enemyRegistry = enemyRegistry;
@@ -103,7 +103,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
     {
         int spawned = 0;
         RandomMode randomMode = useSpawnableWeight ? RandomMode.Weighted : RandomMode.Normal;
-        int points = Mathf.CeilToInt(combatPoints * (1f + run.Difficulty));
+        int points = Mathf.CeilToInt(combatPoints * (1f + runDifficultyHandler.Difficulty));
 
         List<Character> spawnList = new List<Character>();
         FilterUnaffordableSpawnables(available, points);
@@ -197,7 +197,7 @@ public class CombatShrine : MonoBehaviour, IInteractable, IInteractableTooltipRe
 
     private void OnSpawnedEntityDeath(Damageable damageable)
     {
-        if (run == null || ignoreSpawnedDeaths) return;
+        if (runDifficultyHandler == null || ignoreSpawnedDeaths) return;
 
         spawnedCharacters.Remove(damageable);
 

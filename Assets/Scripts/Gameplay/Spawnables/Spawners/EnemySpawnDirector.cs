@@ -5,7 +5,7 @@ using VContainer;
 public class EnemySpawnDirector : MonoBehaviour
 {
     [Header("Dependency")]
-    [SerializeField] private Run run;
+    [SerializeField] private RunDifficultyHandler runDifficultyHandler;
     [SerializeField] private RunLevelHandler runLevelHandler;
 
     [Header("Settings")]
@@ -124,7 +124,7 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private void UpdatePoints()
     {
-        float points = (basePointGeneration + pointGenerationDifficultyRatio * run.Difficulty) * Time.deltaTime;
+        float points = (basePointGeneration + pointGenerationDifficultyRatio * runDifficultyHandler.Difficulty) * Time.deltaTime;
         currentPoints += points;
     }
 
@@ -222,7 +222,7 @@ public class EnemySpawnDirector : MonoBehaviour
     {
         for (int i = cachedCharacters.Count - 1; i >= 0; i--)
         {
-            if (run.Difficulty > cachedCharacters[i].MaxDifficulty)
+            if (runDifficultyHandler.Difficulty > cachedCharacters[i].MaxDifficulty)
             {
                 RemoveCachedCharacter(cachedCharacters[i]);
             }
@@ -232,7 +232,7 @@ public class EnemySpawnDirector : MonoBehaviour
 
         for (int i = 0; i < oldIndex; i++)
         {
-            if (run.Difficulty >= characters[i].MinDifficulty && run.Difficulty < characters[i].MaxDifficulty)
+            if (runDifficultyHandler.Difficulty >= characters[i].MinDifficulty && runDifficultyHandler.Difficulty < characters[i].MaxDifficulty)
             {
                 if (!cachedCharactersRef.ContainsValue(characters[i]))
                 {

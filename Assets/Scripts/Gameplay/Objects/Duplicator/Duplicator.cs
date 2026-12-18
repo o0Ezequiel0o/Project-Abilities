@@ -39,22 +39,20 @@ namespace Zeke.Items
 
         private IObjectResolver resolver;
 
-        private Run run;
+        private GameTimeHandler gameTimeHandler;
         private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
 
         private UIWindow windowInstance;
         private ItemData reward;
 
-        private readonly Run.PauseID pauseID = new Run.PauseID();
-
         [Inject]
-        public void Construct(IObjectResolver resolver, Run run, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
+        public void Construct(IObjectResolver resolver, IRunScreenCanvas screenCanvas, GameTimeHandler gameTimeHandler, RunItemRegistry itemRegistry)
         {
             this.resolver = resolver;
-
-            this.run = run;
             this.screenCanvas = screenCanvas;
+
+            this.gameTimeHandler = gameTimeHandler;
             this.itemRegistry = itemRegistry;
         }
 
@@ -97,7 +95,7 @@ namespace Zeke.Items
 
         private void CreateMenu(GameObject source)
         {
-            run.Pause(pauseID);
+            gameTimeHandler.RequestPause(this);
 
             windowInstance = resolver.Instantiate(duplicatorWindow, screenCanvas.Root);
 
@@ -181,7 +179,7 @@ namespace Zeke.Items
         {
             //cache this somehow and then update it for optimization
             Destroy(windowInstance.gameObject);
-            run.Unpause(pauseID);
+            gameTimeHandler.ReleasePause(this);
         }
     }
 }

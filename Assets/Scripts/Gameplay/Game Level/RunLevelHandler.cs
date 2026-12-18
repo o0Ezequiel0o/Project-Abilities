@@ -8,7 +8,7 @@ using Zeke.Scenes.Transitions;
 
 public class RunLevelHandler : MonoBehaviour
 {
-    [SerializeField] private GameDifficulty difficulty;
+    [SerializeField] private RunDifficultyHandler runDifficultyHandler;
 
     public int CurrentLevel { get; private set; }
     public GameLevel CurrentGameLevel { get; private set; }
@@ -25,14 +25,12 @@ public class RunLevelHandler : MonoBehaviour
     public event Action<LevelEndEvent> OnLevelEnd;
     public event Action<LevelStartEvent> OnLevelStart;
 
-    private Run run;
     private LevelRegistry levelRegistry;
     private GameInstanceTransitionHandler gameInstanceTransitionHandler;
 
     [Inject]
-    public void Construct(Run run, LevelRegistry levelRegistry, GameInstanceTransitionHandler gameInstanceTransitionHandler)
+    public void Construct(LevelRegistry levelRegistry, GameInstanceTransitionHandler gameInstanceTransitionHandler)
     {
-        this.run = run;
         this.levelRegistry = levelRegistry;
         this.gameInstanceTransitionHandler = gameInstanceTransitionHandler;
     }
@@ -50,7 +48,7 @@ public class RunLevelHandler : MonoBehaviour
         LoadNewLevel(nextLevelID, onCompleted: () =>
         {
             CurrentLevel += 1;
-            UpdateDifficulty();
+            runDifficultyHandler.ApplyStageDifficultyJump();
         });
     }
 
@@ -87,11 +85,6 @@ public class RunLevelHandler : MonoBehaviour
     public void EndLevel()
     {
         OnLevelEnd?.Invoke(new LevelEndEvent());
-    }
-
-    private void UpdateDifficulty()
-    {
-        run.Difficulty += difficulty.DifficultyPerLevel * CurrentLevel;
     }
 
     private void LoadNewLevel(string levelID, Action onCompleted = null)

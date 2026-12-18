@@ -48,26 +48,26 @@ namespace Zeke.Items
 
         private readonly List<UIWindow> spawnedOptionWindows = new List<UIWindow>();
 
-        private readonly Run.PauseID pauseID = new Run.PauseID();
-
         private IObjectResolver resolver;
 
-        private Run run;
+        private GameTimeHandler gameTimeHandler;
         private RunEventBus runEventBus;
         private IRunScreenCanvas screenCanvas;
         private RunItemRegistry itemRegistry;
+        private RunDifficultyHandler runDifficultyHandler;
 
         private bool selectionEnabled = false;
 
         [Inject]
-        public void Construct(IObjectResolver resolver, Run run, RunEventBus runEventBus, IRunScreenCanvas screenCanvas, RunItemRegistry itemRegistry)
+        public void Construct(IObjectResolver resolver, IRunScreenCanvas screenCanvas, RunEventBus runEventBus, RunItemRegistry itemRegistry, GameTimeHandler gameTimeHandler, RunDifficultyHandler runDifficultyHandler)
         {
             this.resolver = resolver;
-
-            this.run = run;
-            this.runEventBus = runEventBus;
             this.screenCanvas = screenCanvas;
+
+            this.runEventBus = runEventBus;
             this.itemRegistry = itemRegistry;
+            this.gameTimeHandler = gameTimeHandler;
+            this.runDifficultyHandler = runDifficultyHandler;
         }
 
         public abstract bool CanSelect(GameObject source);
@@ -92,7 +92,7 @@ namespace Zeke.Items
 
         protected virtual void Start()
         {
-            int newValue = Mathf.FloorToInt(baseCost * run.CostMultiplier);
+            int newValue = Mathf.FloorToInt(baseCost * runDifficultyHandler.PriceMultiplier);
 
             if (baseCost >= 1 && newValue <= 0)
             {
@@ -165,7 +165,7 @@ namespace Zeke.Items
                 spawnedOptionWindows.Add(window);
             }
 
-            run.Pause(pauseID);
+            gameTimeHandler.RequestPause(this);
         }
 
         private UIWindow CreateItemOptionUIWindow(Transform root, ItemData generatedItem, GameObject source)
@@ -225,7 +225,7 @@ namespace Zeke.Items
                 spawnedOptionWindows.Clear();
             }
 
-            run.Unpause(pauseID);
+            gameTimeHandler.ReleasePause(this);
         }
 
         private void PlayOptionAppearAnimation(GameObject window, float delay)

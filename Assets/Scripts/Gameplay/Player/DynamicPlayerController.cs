@@ -41,13 +41,13 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private bool inputEnabled = false;
 
-    private Run run;
+    private GameTimeHandler gameTimeHandler;
     private IPlayerCamera playerCamera;
 
     [Inject]
-    public void Construct(Run run, IPlayerCamera playerCamera)
+    public void Construct(GameTimeHandler gameTimeHandler, IPlayerCamera playerCamera)
     {
-        this.run = run;
+        this.gameTimeHandler = gameTimeHandler;
         this.playerCamera = playerCamera;
     }
 
@@ -89,16 +89,16 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void Start()
     {
-        run.OnPause += UpdateInputState;
-        run.OnResume += UpdateInputState;
+        gameTimeHandler.OnPause += UpdateInputState;
+        gameTimeHandler.OnResume += UpdateInputState;
     }
 
     private void OnDestroy()
     {
-        if (run != null)
+        if (gameTimeHandler != null)
         {
-            run.OnPause -= UpdateInputState;
-            run.OnResume -= UpdateInputState;
+            gameTimeHandler.OnPause -= UpdateInputState;
+            gameTimeHandler.OnResume -= UpdateInputState;
         }
     }
 
@@ -121,9 +121,9 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
 
     private void UpdateInputState()
     {
-        if (run == null) return;
+        if (gameTimeHandler == null) return;
 
-        bool newInputState = !run.IsPaused && enabled;
+        bool newInputState = !gameTimeHandler.IsPaused && enabled;
 
         if (inputEnabled != newInputState)
         {

@@ -41,11 +41,8 @@ namespace Zeke.Items
         private SlotData selectedSlot;
 
         private IObjectResolver resolver;
-
-        private Run run;
         private IRunScreenCanvas screenCanvas;
-
-        private readonly Run.PauseID pauseID = new Run.PauseID();
+        private GameTimeHandler gameTimeHandler;
 
         private class SlotData
         {
@@ -60,12 +57,11 @@ namespace Zeke.Items
         }
 
         [Inject]
-        public void Construct(IObjectResolver resolver, Run run, IRunScreenCanvas screenCanvas)
+        public void Construct(IObjectResolver resolver, IRunScreenCanvas screenCanvas, GameTimeHandler gameTimeHandler)
         {
             this.resolver = resolver;
-
-            this.run = run;
             this.screenCanvas = screenCanvas;
+            this.gameTimeHandler = gameTimeHandler;
         }
 
         public bool CanSelect(GameObject source)
@@ -87,7 +83,7 @@ namespace Zeke.Items
 
         private void CreateMenu(GameObject source)
         {
-            run.Pause(pauseID);
+            gameTimeHandler.RequestPause(this);
 
             windowInstance = resolver.Instantiate(itemSelectionWindow, screenCanvas.Root);
             windowInstance.TryGetElement<Button>("Close Button").onClick.AddListener(OnCloseMenu);
@@ -184,7 +180,7 @@ namespace Zeke.Items
 
             //cache this somehow and then update it for optimization
             Destroy(windowInstance.gameObject);
-            run.Unpause(pauseID);
+            gameTimeHandler.ReleasePause(this);
         }
     }
 }

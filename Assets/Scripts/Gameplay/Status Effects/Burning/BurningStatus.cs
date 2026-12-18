@@ -33,7 +33,7 @@ namespace Zeke.StatusEffects
         private readonly int stacksRequired;
         private readonly float increasePerStacksRequired;
 
-        private Run run;
+        private RunDifficultyHandler runDifficultyHandler;
         private StatusEffectParticlesPool particlesPool;
 
         public BurningStatus(StatusEffectHandler statusEffectHandler, GameObject receiver, GameObject source, BurningStatusData effectData)
@@ -55,9 +55,9 @@ namespace Zeke.StatusEffects
         }
 
         [Inject]
-        public void Construct(Run run, StatusEffectParticlesPool particlesPool)
+        public void Construct(RunDifficultyHandler runDifficultyHandler, StatusEffectParticlesPool particlesPool)
         {
-            this.run = run;
+            this.runDifficultyHandler = runDifficultyHandler;
             this.particlesPool = particlesPool;
         }
 
@@ -110,7 +110,7 @@ namespace Zeke.StatusEffects
 
             if (timer >= tickTime)
             {
-                float scaledDamage = damage * (1 + run.Difficulty);
+                float scaledDamage = damage * (1 + runDifficultyHandler.Difficulty);
                 DamageInfo damageInfo = new DamageInfo(scaledDamage, 0f, 0f) { hit = false };
                 damageable.DealDamage(damageInfo, source, null);
                 UpdateTicks();

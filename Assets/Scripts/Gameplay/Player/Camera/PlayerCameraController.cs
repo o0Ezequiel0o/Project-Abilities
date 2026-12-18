@@ -39,12 +39,12 @@ public class PlayerCameraController : MonoBehaviour, IPlayerCamera
     private float defaultSize;
 
     private Camera camera;
-    private Run run;
+    private GameTimeHandler gameTimeHandler;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(GameTimeHandler gameTimeHandler)
     {
-        this.run = run;
+        this.gameTimeHandler = gameTimeHandler;
     }
 
     public void SetTarget(Transform target)
@@ -61,7 +61,7 @@ public class PlayerCameraController : MonoBehaviour, IPlayerCamera
 
     private void Update()
     {
-        if (HasTarget && camera != null && !run.IsPaused)
+        if (HasTarget && camera != null && !gameTimeHandler.IsPaused)
         {
             UpdateMouseWorldPosition();
             Follow();

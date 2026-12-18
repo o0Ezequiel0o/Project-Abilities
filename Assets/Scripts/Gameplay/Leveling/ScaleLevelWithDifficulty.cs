@@ -9,12 +9,12 @@ public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListen
     [SerializeField] private LevelHandler levelHandler;
     [SerializeField] private ScaleLevelWithDifficultySettings settings;
 
-    private Run run;
+    private RunDifficultyHandler runDifficultyHandler;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(RunDifficultyHandler runDifficultyHandler)
     {
-        this.run = run;
+        this.runDifficultyHandler = runDifficultyHandler;
     }
 
     public void OnRetrievedFromPool()
@@ -36,7 +36,7 @@ public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListen
 
     private void ScaleLevel()
     {
-        int levels = Mathf.FloorToInt(settings.LevelPerDifficulty * run.Difficulty);
+        int levels = Mathf.FloorToInt(settings.LevelPerDifficulty * runDifficultyHandler.Difficulty);
         levelHandler.IncreaseLevel(levels);
     }
 }

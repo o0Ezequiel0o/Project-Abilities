@@ -10,6 +10,7 @@ using Zeke.UI.MenuManagment;
 public class GameLifetimeScope : LifetimeScope
 {
     [SerializeField] private TransitionHandler transitionHandler;
+    [SerializeField] private GameTimeHandler gameTimeHandler;
     [SerializeField] private Tooltip tooltip;
     [SerializeField] private MenuManager menuManager;
     [SerializeField] private WwiseCuePlayer wwiseCuePlayer;
@@ -21,6 +22,7 @@ public class GameLifetimeScope : LifetimeScope
     {
         builder.RegisterInstance(new GameTransitionHandler(transitionHandler, this));
 
+        builder.RegisterComponent(gameTimeHandler);
         builder.RegisterComponent(tooltip);
         builder.RegisterComponent(menuManager);
         builder.RegisterComponent(wwiseCuePlayer).As<ICuePlayer>();

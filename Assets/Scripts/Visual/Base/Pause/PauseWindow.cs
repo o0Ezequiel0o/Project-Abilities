@@ -7,14 +7,12 @@ public class PauseWindow : MonoBehaviour
 {
     [SerializeField] private UIWindow uiWindow;
 
-    private readonly Run.PauseID pauseID = new Run.PauseID();
-
-    private Run run;
+    private GameTimeHandler gameTimeHandler;
 
     [Inject]
-    public void Construct(Run run)
+    public void Construct(GameTimeHandler gameTimeHandler)
     {
-        this.run = run;
+        this.gameTimeHandler = gameTimeHandler;
     }
 
     private void Reset()
@@ -24,9 +22,9 @@ public class PauseWindow : MonoBehaviour
 
     private void Start()
     {
-        if (!run.IsPaused && uiWindow.IsVisible)
+        if (!gameTimeHandler.IsPaused && uiWindow.IsVisible)
         {
-            run.Pause(pauseID);
+            gameTimeHandler.RequestPause(this);
         }
     }
 
@@ -44,13 +42,13 @@ public class PauseWindow : MonoBehaviour
 
     private void OnWindowOpened(UIWindow _)
     {
-        if (run == null) return;
-        run.Pause(pauseID);
+        if (gameTimeHandler == null) return;
+        gameTimeHandler.RequestPause(this);
     }
 
     private void OnWindowClosed(UIWindow _)
     {
-        if (run == null) return;
-        run.Unpause(pauseID);
+        if (gameTimeHandler == null) return;
+        gameTimeHandler.ReleasePause(this);
     }
 }

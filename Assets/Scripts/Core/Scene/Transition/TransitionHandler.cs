@@ -8,7 +8,7 @@ namespace Zeke.Scenes.Transitions
     public class TransitionHandler : MonoBehaviour
     {
         private static readonly HashSet<SceneHandle> claimedSceneHandles = new HashSet<SceneHandle>();
-        [SerializeField] private List<Transition> activeTransitions = new List<Transition>(); //make readonly again and not serialized
+        private readonly List<Transition> activeTransitions = new List<Transition>();
 
         private bool isDestroyed = false;
 
