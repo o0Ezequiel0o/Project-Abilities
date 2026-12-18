@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.DamageSystem;
 
-[ExecuteAlways]
 public class SpriteModularBar : MonoBehaviour
 {
     [SerializeField] protected Transform root;
@@ -33,10 +32,26 @@ public class SpriteModularBar : MonoBehaviour
 
         for (int i = 0; i < bars.Count; i++)
         {
-            Destroy(bars[i].bar.transform.gameObject);
+            if (bars[i].bar.transform != null)
+            {
+                Destroy(bars[i].bar.transform.gameObject);
+            }
         }
 
         bars.Clear();
+    }
+
+    public virtual void ResetAllBars()
+    {
+        combinedValue = 0f;
+        combinedMaxValue = 0f;
+
+        for (int i = 0; i < bars.Count; i++)
+        {
+            Bar bar = bars[i].bar;
+            bar.values = new StatusBarValue(0f, 0f);
+            bar.transform.gameObject.SetActive(false);
+        }
     }
 
     public virtual void ChangeSize(Vector2 size)
@@ -91,11 +106,13 @@ public class SpriteModularBar : MonoBehaviour
     {
         public StatusBarValue values;
         public Transform transform;
+        public SpriteRenderer spriteRenderer;
 
-        public Bar(StatusBarValue values, Transform transform)
+        public Bar(StatusBarValue values, Transform transform, SpriteRenderer spriteRenderer)
         {
             this.values = values;
             this.transform = transform;
+            this.spriteRenderer = spriteRenderer;
         }
     }
 
@@ -139,22 +156,31 @@ public class SpriteModularBar : MonoBehaviour
 
     public SpriteModularBar AddBar(HealthType id, Color color, Sprite sprite)
     {
-        return AddBar(id, color, 0f, 0f, sprite);
+        return AddBar(id, color, 0f, 0f, sprite, true);
     }
 
-    public virtual SpriteModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
+    public virtual SpriteModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite, bool updateRendering = true)
     {
+        if (TryGetBar(id, out Bar existing))
+        {
+            existing.spriteRenderer.color = color;
+            existing.spriteRenderer.sprite = sprite;
+
+            ResetBar(id, current, max, updateRendering);
+            return this;
+        }
+
         GameObject go = new GameObject("bar", typeof(SpriteRenderer));
         StatusBarValue values = new StatusBarValue(current, max);
 
         SpriteRenderer spriteRenderer = go.GetComponent<SpriteRenderer>();
-
         spriteRenderer.color = color;
         spriteRenderer.sprite = sprite;
 
         go.transform.SetParent(barsRoot.transform, false);
+        go.SetActive(max > 0f);
 
-        Bar bar = new Bar(values, go.transform);
+        Bar bar = new Bar(values, go.transform, spriteRenderer);
         bars.Add(new BarIDPair(id, bar));
 
         bars.Sort((a, b) => a.id.DamagePriority.CompareTo(b.id.DamagePriority));
@@ -162,9 +188,23 @@ public class SpriteModularBar : MonoBehaviour
         combinedMaxValue += max;
         combinedValue += current;
 
-        UpdateBarRendering();
+        if (updateRendering) UpdateBarRendering();
 
         return this;
+    }
+
+    public virtual void SetOrAddBar(HealthType id, Color color, float current, float max, Sprite sprite, bool updateRendering = false)
+    {
+        if (TryGetBar(id, out Bar existing))
+        {
+            existing.spriteRenderer.color = color;
+            existing.spriteRenderer.sprite = sprite;
+            ResetBar(id, current, max, updateRendering);
+        }
+        else
+        {
+            AddBar(id, color, current, max, sprite, updateRendering);
+        }
     }
 
     public bool HasBar(HealthType id)
@@ -189,6 +229,28 @@ public class SpriteModularBar : MonoBehaviour
         UpdateBarRendering();
     }
 
+    public void UpdateBarRendering()
+    {
+        if (barsRoot == null || barsRoot.gameObject == null) return;
+
+        float xStartPosition = -0.5f;
+
+        for (int i = 0; i < bars.Count; i++)
+        {
+            Bar bar = bars[i].bar;
+            if (!bar.transform.gameObject.activeSelf) continue;
+
+            float width = combinedMaxValue > 0f
+                ? bar.values.Percentage * (bar.values.maxValue / combinedMaxValue)
+                : 0f;
+
+            bar.transform.localScale = new Vector2(width, 1f);
+            bar.transform.localPosition = new Vector2(xStartPosition + width * 0.5f, 0f);
+
+            xStartPosition += width;
+        }
+    }
+
     protected void SetBar(HealthType id, float current, float max)
     {
         if (TryGetBar(id, out Bar bar))
@@ -196,11 +258,10 @@ public class SpriteModularBar : MonoBehaviour
             StatusBarValue oldValues = bar.values;
             bar.values = new StatusBarValue(current, max);
 
-            float currentDifference = current - oldValues.value;
-            float maxDifference = max - oldValues.maxValue;
+            combinedValue = Mathf.Max(0f, combinedValue + (current - oldValues.value));
+            combinedMaxValue = Mathf.Max(0f, combinedMaxValue + (max - oldValues.maxValue));
 
-            combinedValue += currentDifference;
-            combinedMaxValue += maxDifference;
+            bar.transform.gameObject.SetActive(max > 0f);
         }
     }
 
@@ -217,31 +278,5 @@ public class SpriteModularBar : MonoBehaviour
 
         bar = null;
         return false;
-    }
-
-    protected void UpdateBarRendering()
-    {
-        if (barsRoot == null || barsRoot.gameObject == null) return;
-
-        float xStartPosition = -0.5f;
-
-        for (int i = 0; i < bars.Count; i++)
-        {
-            float width;
-
-            if (combinedMaxValue > 0f)
-            {
-                width = bars[i].bar.values.Percentage * (bars[i].bar.values.maxValue / combinedMaxValue);
-            }
-            else
-            {
-                width = 0f;
-            }
-
-            bars[i].bar.transform.localScale = new Vector2(width, 1f);
-            bars[i].bar.transform.localPosition = new Vector2(xStartPosition + width * 0.5f, 0f);
-
-            xStartPosition += width;
-        }
     }
 }

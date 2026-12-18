@@ -37,7 +37,7 @@ public class HealthBarRenderer : MonoBehaviour
     private void Reset()
     {
         damageable = GetComponentInChildren<Damageable>();
-        center = GetComponentInChildren<Transform>();
+        center = transform;
     }
 
     private void Awake()
@@ -172,17 +172,20 @@ public class HealthBarRenderer : MonoBehaviour
 
     private void SetUpHealthBar()
     {
+        healthBar.ResetValues();
         healthBar.ChangeSize(size);
-        healthBar.Clear();
+        healthBar.ResetAllBars();
 
         for (int i = 0; i < damageable.HealthLayers.Count; i++)
         {
             HealthLayer extraHealth = damageable.HealthLayers[i];
             HealthType extraHealthType = extraHealth.Type;
+            float current = Mathf.Min(extraHealth.Max.Value, GetTrackedOldValue(extraHealthType));
 
-            healthBar.AddBar(extraHealthType, extraHealthType.Color, sprite);
-            healthBar.ResetBar(extraHealthType, Mathf.Min(extraHealth.Max.Value, GetTrackedOldValue(extraHealthType)), extraHealth.Max.Value, false);
+            healthBar.SetOrAddBar(extraHealthType, extraHealthType.Color, current, extraHealth.Max.Value, sprite, false);
         }
+
+        healthBar.UpdateBarRendering();
     }
 
     private void UpdateHealthBar()

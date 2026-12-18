@@ -10,17 +10,15 @@ public class SpriteHealthBar : SpriteModularBar
 
     private float chipStart = 1f;
     private float chipTimer = 0f;
-
     private bool chipping = false;
 
-    public override void ResetBar(HealthType id, float current, float max)
+    private float SafeCombinedFill => CombinedMaxValue > 0f ? Mathf.Clamp01(CombinedValue / CombinedMaxValue) : 0f;
+
+    public override void ResetAllBars()
     {
-        chipStart = 1f;
-        chipTimer = 0f;
-
-        chipping = false;
-
-        base.ResetBar(id, current, max);
+        base.ResetAllBars();
+        StopChipping();
+        UpdateChip(0f);
     }
 
     public override void ResetValues()
@@ -29,10 +27,19 @@ public class SpriteHealthBar : SpriteModularBar
         StopChipping();
     }
 
+    public override void ResetBar(HealthType id, float current, float max)
+    {
+        StopChipping();
+        base.ResetBar(id, current, max);
+    }
+
     public override void ResetBar(HealthType id, float current, float max, bool updateRendering)
     {
         base.ResetBar(id, current, max, updateRendering);
-        UpdateChip(CombinedValue / CombinedMaxValue);
+        if (!chipping)
+        {
+            UpdateChip(SafeCombinedFill);
+        }
     }
 
     public override void UpdateBar(HealthType id, float current, float max)
@@ -42,35 +49,43 @@ public class SpriteHealthBar : SpriteModularBar
 
         base.UpdateBar(id, current, max);
 
-        if (chipping) return;
+        if (chipping)
+        {
+            // Keep chip snapped if health healed past it or max health changed mid-chip
+            if (chip.localScale.x < SafeCombinedFill || !Mathf.Approximately(CombinedMaxValue, combinedOldMaxValue))
+            {
+                StopChipping();
+                UpdateChip(SafeCombinedFill);
+            }
+            return;
+        }
 
         if (combinedOldValue > CombinedValue)
         {
-            StartChipping(Mathf.Min(combinedOldValue, max) / CombinedMaxValue);
+            float startFill = CombinedMaxValue > 0f
+                ? Mathf.Min(combinedOldValue, CombinedMaxValue) / CombinedMaxValue
+                : 0f;
+
+            StartChipping(startFill);
         }
-        else if (CombinedMaxValue > combinedOldMaxValue)
+        else if (!Mathf.Approximately(CombinedMaxValue, combinedOldMaxValue) || CombinedValue > combinedOldValue)
         {
-            UpdateChip(CombinedValue / CombinedMaxValue);
+            UpdateChip(SafeCombinedFill);
         }
     }
 
-    public override SpriteModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite)
+    public override SpriteModularBar AddBar(HealthType id, Color color, float current, float max, Sprite sprite, bool updateRendering = true)
     {
         float combinedOldMaxValue = CombinedMaxValue;
 
-        SpriteModularBar modularBar = base.AddBar(id, color, current, max, sprite);
+        SpriteModularBar modularBar = base.AddBar(id, color, current, max, sprite, updateRendering);
 
-        if (CombinedMaxValue > combinedOldMaxValue)
+        if (!chipping && !Mathf.Approximately(CombinedMaxValue, combinedOldMaxValue))
         {
-            UpdateChip(CombinedValue / CombinedMaxValue);
+            UpdateChip(SafeCombinedFill);
         }
 
         return modularBar;
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
     }
 
     private void Update()
@@ -84,14 +99,19 @@ public class SpriteHealthBar : SpriteModularBar
 
     private void UpdateChip(float percentage)
     {
-        chip.transform.localScale = new Vector2(percentage, 1f);
-        chip.transform.localPosition = new Vector2((percentage - 1f) * 0.5f, 0f);
+        if (chip == null) return;
+
+        percentage = Mathf.Clamp01(percentage);
+        chip.localScale = new Vector2(percentage, 1f);
+        chip.localPosition = new Vector2((percentage - 1f) * 0.5f, 0f);
     }
 
     protected void StartChipping(float start)
     {
-        chipStart = start;
+        chipStart = Mathf.Clamp01(start);
+        chipTimer = 0f;
         chipping = true;
+        UpdateChip(chipStart);
     }
 
     protected void StopChipping()
@@ -102,12 +122,17 @@ public class SpriteHealthBar : SpriteModularBar
 
     protected void UpdateChipBarFill()
     {
-        float targetFill = CombinedValue / CombinedMaxValue;
-        UpdateChip(Mathf.Lerp(chipStart, targetFill, chipTimer / settings.ChipTime));
+        float targetFill = SafeCombinedFill;
+        float t = settings.ChipTime > 0f ? Mathf.Clamp01(chipTimer / settings.ChipTime) : 1f;
+        float currentFill = Mathf.Lerp(chipStart, targetFill, t);
 
-        if (chipTimer >= settings.ChipTime || chip.transform.localScale.x < targetFill)
+        if (t >= 1f || currentFill <= targetFill)
         {
             StopChipping();
+            UpdateChip(targetFill);
+            return;
         }
+
+        UpdateChip(currentFill);
     }
 }
