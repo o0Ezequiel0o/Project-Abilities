@@ -19,11 +19,11 @@ namespace Zeke.DamageSystem
             new Stat(0f, 0f, float.NegativeInfinity, float.PositiveInfinity),
             new Stat(1f, 0f, float.NegativeInfinity, float.PositiveInfinity));
 
+        [SerializeField] private Dictionary<HealthType, Health> extraHealthTypes = new Dictionary<HealthType, Health>();
+
         [field: SerializeField] public Stat Armor { get; private set; }
         [field: SerializeField] public Stat DamageReceivedMultiplier { get; private set; }
         [field: SerializeField] public Stat HealingReceivedMultiplier { get; private set; }
-
-        [SerializeField] private Dictionary<HealthType, Health> extraHealthTypes = new Dictionary<HealthType, Health>();
 
         public IReadOnlyDictionary<HealthType, Health> ExtraHealthTypes => extraHealthTypes;
         public IReadOnlyList<Health> ExtraHealthTypesList => extraHealthTypesList;
