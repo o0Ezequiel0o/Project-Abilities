@@ -36,7 +36,6 @@ namespace Zeke.DamageSystem
             private set => health.Current = value;
         }
 
-        //TODO: Dirty flag or precalculate?
         public float CombinedHealth
         {
             get
@@ -58,12 +57,14 @@ namespace Zeke.DamageSystem
             {
                 if (maxCombinedHealthDirty)
                 {
-                    maxCombinedHealth = 0f;
+                    maxCombinedHealth = health.Max.Value;
 
                     for (int i = 0; i < extraHealthTypesList.Count; i++)
                     {
                         maxCombinedHealth += extraHealthTypesList[i].Max.Value;
                     }
+
+                    maxCombinedHealthDirty = false;
                 }
 
                 return maxCombinedHealth;
@@ -101,10 +102,7 @@ namespace Zeke.DamageSystem
 
         private DamageableEventPool damageableEventPool;
 
-        private bool combinedHealthDirty = false;
         private bool maxCombinedHealthDirty = false;
-
-        private float combinedHealth = 0f;
         private float maxCombinedHealth = 0f;
 
         public class ImmunitySourceID { }
@@ -413,9 +411,12 @@ namespace Zeke.DamageSystem
             extraHealthTypes.Add(type, extraHealth);
             extraHealthTypesList.Add(extraHealth);
             SortExtraHealthsByPriority();
-            OnHealthAdded?.Invoke(extraHealth);
+
             HookHealthToEvents(extraHealth);
             FlagMaxCombinedValueDirty();
+
+            OnHealthAdded?.Invoke(extraHealth);
+            NotifyHealthUpdate();
             return extraHealth;
         }
 
@@ -465,32 +466,6 @@ namespace Zeke.DamageSystem
 
                 regenTimer = 0f;
             }
-        }
-    }
-
-    public readonly struct DamageTakenInfo
-    {
-        public readonly Health health;
-        public readonly float damage;
-        public readonly bool emptied;
-
-        public DamageTakenInfo(Health health, float damage, bool emptied)
-        {
-            this.health = health;
-            this.damage = damage;
-            this.emptied = emptied;
-        }
-    }
-
-    public readonly struct HealthHealedInfo
-    {
-        public readonly Health health;
-        public readonly float healed;
-
-        public HealthHealedInfo(Health health, float healed)
-        {
-            this.health = health;
-            this.healed = healed;
         }
     }
 }

@@ -1,0 +1,11 @@
+﻿namespace Zeke.DamageSystem
+{
+    public interface IHealthBehaviour
+    {
+        public IHealthBehaviour Create();
+
+        public void Initialize(HealthType type, Health health, Damageable damageable);
+
+        public bool UpdateRegen(float delta);
+    }
+}
