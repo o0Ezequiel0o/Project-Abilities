@@ -46,10 +46,10 @@ namespace Zeke.Items
             if (!hasRequiredComponents) return;
 
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
-            if (damageEvent.ProcChainBranch.Contains(Data)) return;
+            if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
-            float healing = damageEvent.Value * data.DamageHealRatio.GetValue(stacks);
+            float healing = damageEvent.Damage * data.DamageHealRatio.GetValue(stacks);
 
             HealInfo heal = new HealInfo(healing, data.ProcCoefficient, data.HealthType);
             damageable.GiveHealing(heal, source, source, newProcChainBranch);

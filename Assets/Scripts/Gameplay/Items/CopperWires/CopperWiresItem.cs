@@ -57,7 +57,7 @@ namespace Zeke.Items
         {
             if (!RollProc(data.ProcChance, damageEvent.ProcCoefficient, itemHandler.Luck.ValueInt)) return;
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
-            if (damageEvent.ProcChainBranch.Contains(Data)) return;
+            if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             hits.Clear();
             procTargets.Clear();
@@ -97,7 +97,7 @@ namespace Zeke.Items
                     }
 
                     List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
-                    DamageInfo damage = new DamageInfo(damageEvent.BaseValue, data.ArmorPenetration, data.ProcCoefficient)
+                    DamageInfo damage = new DamageInfo(damageEvent.BaseDamage, data.ArmorPenetration, data.ProcCoefficient)
                     {
                         hit = true,
                         direction = direction

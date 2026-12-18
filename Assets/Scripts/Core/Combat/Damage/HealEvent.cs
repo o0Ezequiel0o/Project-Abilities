@@ -20,11 +20,11 @@ namespace Zeke.DamageSystem
             public bool IsRejected { get; set; }
 
             // Data
-            public List<IProcSource> ProcChainBranch { get; private set; } = new List<IProcSource>();
+            public IReadOnlyList<IProcSource> ProcChainBranch => procChainBranch;
 
             // Damage
-            public float BaseValue { get; private set; }
-            public float Value { get; private set; }
+            public float BaseHealing { get; private set; }
+            public float Healing { get; private set; }
 
             //Modifiers
             public float FlatAccumulator { get; set; }
@@ -39,6 +39,7 @@ namespace Zeke.DamageSystem
             private readonly DamageableEventPool pool;
 
             private readonly List<HealthHealedInfo> healthHealed = new List<HealthHealedInfo>();
+            private readonly List<IProcSource> procChainBranch = new List<IProcSource>();
 
             private bool hasTargetHealth = false;
             private HealthType targetHealth = null;
@@ -53,15 +54,15 @@ namespace Zeke.DamageSystem
                 IsHit = healInfo.hit;
 
                 healthHealed.Clear();
-                ProcChainBranch.Clear();
+                procChainBranch.Clear();
 
                 if (procChain != null)
                 {
-                    ProcChainBranch.AddRange(procChain);
+                    procChainBranch.AddRange(procChain);
                 }
 
-                Value = healInfo.baseHealing;
-                BaseValue = healInfo.baseHealing;
+                Healing = healInfo.baseHealing;
+                BaseHealing = healInfo.baseHealing;
                 ProcCoefficient = healInfo.procCoefficient;
 
                 Direction = healInfo.direction;
@@ -104,7 +105,7 @@ namespace Zeke.DamageSystem
 
                     HandlePreHealingEvents();
 
-                    if (IsRejected || Value <= 0f) return;
+                    if (IsRejected || Healing <= 0f) return;
 
                     float healthHealed = HandleHealing();
 
@@ -139,16 +140,16 @@ namespace Zeke.DamageSystem
             public HealEventSnapshot GetSnapshot()
             {
                 return new HealEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsRejected,
-                    new List<IProcSource>(ProcChainBranch), BaseValue, Value, FlatAccumulator, Multiplier.Value, 
+                    new List<IProcSource>(ProcChainBranch), BaseHealing, Healing, FlatAccumulator, Multiplier.Value, 
                     TotalHealthHealed, new List<HealthHealedInfo>(healthHealed));
             }
 
             private float HandleHealing()
             {
-                Value = Receiver.CalculateHealing(this);
+                Healing = Receiver.CalculateHealing(this);
 
-                if (hasTargetHealth) Receiver.ReceiveHealing(Value, healthHealed, targetHealth);
-                else Receiver.ReceiveHealing(Value, healthHealed);
+                if (hasTargetHealth) Receiver.ReceiveHealing(Healing, healthHealed, targetHealth);
+                else Receiver.ReceiveHealing(Healing, healthHealed);
 
                 for (int i = 0; i < healthHealed.Count; i++)
                 {
@@ -160,14 +161,14 @@ namespace Zeke.DamageSystem
 
             private void HandlePreHealingEvents()
             {
-                if (Value <= 0f) return;
+                if (Healing <= 0f) return;
 
                 if (isHealEventListener)
                 {
                     healEventListener.CallHealHealthEvent(this);
                 }
 
-                if (Value <= 0f) return;
+                if (Healing <= 0f) return;
 
                 Receiver.onReceiveHealth?.Invoke(this);
             }

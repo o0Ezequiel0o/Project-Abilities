@@ -40,7 +40,7 @@ namespace Zeke.Items
 
             if (damageEvent.Receiver.TryGetComponent(out Physics physics))
             {
-                float damageRatio = damageEvent.BaseValue / damageEvent.Receiver.MaxCombinedHealth;
+                float damageRatio = damageEvent.BaseDamage / damageEvent.Receiver.MaxCombinedHealth;
                 physics.AddForce(damageEvent.Direction * (data.Knockback.GetValue(stacks) * damageRatio));
             }
         }

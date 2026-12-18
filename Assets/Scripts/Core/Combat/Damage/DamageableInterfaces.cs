@@ -17,10 +17,7 @@ namespace Zeke.DamageSystem
             public bool IsHit { get; }
             public bool IsRejected { get; }
 
-            public float BaseValue { get; }
-            public float Value { get; }
-
-            public List<IProcSource> ProcChainBranch { get; }
+            public IReadOnlyList<IProcSource> ProcChainBranch { get; }
 
             public float FlatAccumulator { get; }
             public Stat Multiplier { get; }
@@ -32,8 +29,13 @@ namespace Zeke.DamageSystem
             new public float FlatAccumulator { get; set; }
         }
 
+        //DAMAGE EVENT
+
         public interface IDamageEvent : IDamageableEvent
         {
+            public float BaseDamage { get; }
+            public float Damage { get; }
+
             public bool IsLethal { get; }
             public float ArmorPenetration { get; }
         }
@@ -43,41 +45,48 @@ namespace Zeke.DamageSystem
             new public float ArmorPenetration { get; set; }
         }
 
+        public interface IDamageEventResult : IDamageEvent
+        {
+            public float TotalDamageDealt { get; }
+            public float GetDamageDealt(HealthType type);
+            public IReadOnlyList<DamageTakenInfo> GetDamageDealt();
+            public float OverflowDamage => Mathf.Max(0f, Damage - TotalDamageDealt);
+            public float UncappedDamageDealt => TotalDamageDealt + OverflowDamage;
+
+            public bool DeathBlow { get; }
+
+            public DamageEventSnapshot GetSnapshot();
+        }
+
         public interface IHitDamageEvent : IModifiableDamageEvent { }
         public interface IDealDamageEvent : IModifiableDamageEvent { }
 
         public interface IDealtDamageEvent : IDamageEventResult { }
         public interface IKillEvent : IDamageEventResult { }
 
-        public interface IHitHealEvent : IModifiableDamageableEvent { }
-        public interface IHealHealthEvent : IModifiableDamageableEvent { }
-        public interface IHealedHealthEvent : IHealEventResult { }
+        //HEAL EVENT
 
-        public interface IDamageEventResult : IDamageEvent
+        public interface IHealEvent : IDamageableEvent
         {
-            // Results & State
-            public float TotalDamageDealt { get; }
-            public float GetDamageDealt(HealthType type);
-            public IReadOnlyList<DamageTakenInfo> GetDamageDealt();
-            public float OverflowDamage => Mathf.Max(0f, Value - TotalDamageDealt);
-            public float UncappedDamageDealt => TotalDamageDealt + OverflowDamage;
-
-            // Output
-            public bool DeathBlow { get; }
-
-            public DamageEventSnapshot GetSnapshot();
+            public float BaseHealing { get; }
+            public float Healing { get; }
         }
 
-        public interface IHealEventResult : IDamageableEvent
+        public interface IModifiableHealEvent : IModifiableDamageableEvent, IHealEvent { }
+
+        public interface IHealEventResult : IHealEvent
         {
-            // Results & State
             public float TotalHealthHealed { get; }
             public float GetHealthHealed(HealthType type);
             public IReadOnlyList<HealthHealedInfo> GetHealthHealed();
-            public float OverflowHealing => Mathf.Max(0f, Value - TotalHealthHealed);
+            public float OverflowHealing => Mathf.Max(0f, Healing - TotalHealthHealed);
             public float UncappedHealing => TotalHealthHealed + OverflowHealing;
 
             public HealEventSnapshot GetSnapshot();
         }
+
+        public interface IHitHealEvent : IModifiableHealEvent { }
+        public interface IHealHealthEvent : IModifiableHealEvent { }
+        public interface IHealedHealthEvent : IHealEventResult { }
     }
 }

@@ -21,11 +21,11 @@ namespace Zeke.DamageSystem
             public bool IsRejected { get; set; }
 
             // Data
-            public List<IProcSource> ProcChainBranch { get; private set; } = new List<IProcSource>();
+            public IReadOnlyList<IProcSource> ProcChainBranch => procChainBranch;
 
             // Damage
-            public float BaseValue { get; private set; }
-            public float Value { get; private set; }
+            public float BaseDamage { get; private set; }
+            public float Damage { get; private set; }
 
             //Modifiers
             public float FlatAccumulator { get; set; }
@@ -51,27 +51,28 @@ namespace Zeke.DamageSystem
             private readonly DamageableEventPool pool;
 
             private readonly List<DamageTakenInfo> damageTaken = new List<DamageTakenInfo>();
+            private readonly List<IProcSource> procChainBranch = new List<IProcSource>();
 
             public DamageEvent(DamageableEventPool pool)
             {
                 this.pool = pool;
             }
 
-            public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
+            public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
             {
                 IsHit = damageInfo.hit;
                 IsLethal = damageInfo.lethal;
 
                 damageTaken.Clear();
-                ProcChainBranch.Clear();
+                procChainBranch.Clear();
 
                 if (procChain != null)
                 {
-                    ProcChainBranch.AddRange(procChain);
+                    procChainBranch.AddRange(procChain);
                 }
 
-                Value = damageInfo.baseDamage;
-                BaseValue = damageInfo.baseDamage;
+                Damage = damageInfo.baseDamage;
+                BaseDamage = damageInfo.baseDamage;
                 ProcCoefficient = damageInfo.procCoefficient;
                 ArmorPenetration = damageInfo.armorPenetration;
 
@@ -116,7 +117,7 @@ namespace Zeke.DamageSystem
 
                     HandlePreDamageEvents();
 
-                    if (IsRejected || Value <= 0f) return;
+                    if (IsRejected || Damage <= 0f) return;
 
                     HandleDamage();
 
@@ -162,7 +163,7 @@ namespace Zeke.DamageSystem
             public DamageEventSnapshot GetSnapshot()
             {
                 return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
-                    new List<IProcSource>(ProcChainBranch), BaseValue, Value, FlatAccumulator, Multiplier.Value, ArmorPenetration, 
+                    new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration, 
                     new List<DamageTakenInfo>(damageTaken), DeathBlow);
             }
 
@@ -174,8 +175,8 @@ namespace Zeke.DamageSystem
 
             private float HandleDamage()
             {
-                Value = Receiver.CalculateDamage(this);
-                Receiver.TakeDamage(Value, IsLethal, damageTaken);
+                Damage = Receiver.CalculateDamage(this);
+                Receiver.TakeDamage(Damage, IsLethal, damageTaken);
 
                 for (int i = 0; i < damageTaken.Count; i++)
                 {
@@ -187,14 +188,14 @@ namespace Zeke.DamageSystem
 
             private void HandlePreDamageEvents()
             {
-                if (Value <= 0f) return;
+                if (Damage <= 0f) return;
 
                 if (isDamageEventListener)
                 {
                     damageEventListener.CallDealDamageEvent(this);
                 }
 
-                if (Value <= 0f) return;
+                if (Damage <= 0f) return;
 
                 Receiver.onTakeDamage?.Invoke(this);
             }
@@ -245,7 +246,7 @@ namespace Zeke.DamageSystem
             public readonly bool isRejected;
 
             // Data
-            public readonly List<IProcSource> procChainBranch;
+            public readonly IReadOnlyList<IProcSource> procChainBranch;
 
             // Damage
             public readonly float baseDamage;

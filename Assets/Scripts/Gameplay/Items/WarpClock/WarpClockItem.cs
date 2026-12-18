@@ -77,7 +77,7 @@ namespace Zeke.Items
             RemoveExpiredDamageInstances();
             cooldownTimer = 0f;
 
-            storedDamageInstances.Add(new DamageInstance(damageEvent.Value, currentTime));
+            storedDamageInstances.Add(new DamageInstance(damageEvent.Damage, currentTime));
         }
 
         private void RemoveExpiredDamageInstances()

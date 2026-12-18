@@ -90,8 +90,8 @@ namespace Zeke.Items
         {
             if (damageEvent.SourceUser != null && damageEvent.SourceUser == source) return;
 
-            float reducedDamage = Mathf.Min(damageEvent.Value * data.DamageReductionRatio, reserveHealth);
-            float reducedDamageRatio = reducedDamage / damageEvent.Value;
+            float reducedDamage = Mathf.Min(damageEvent.Damage * data.DamageReductionRatio, reserveHealth);
+            float reducedDamageRatio = reducedDamage / damageEvent.Damage;
 
             damageEvent.Multiplier.Multiply(1 - reducedDamageRatio);
             reserveHealth -= reducedDamage;

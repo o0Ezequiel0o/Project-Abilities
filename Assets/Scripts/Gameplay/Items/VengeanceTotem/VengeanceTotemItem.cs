@@ -38,7 +38,7 @@ namespace Zeke.Items
         private void OnTakenDamage(Damageable.IDealtDamageEvent damageEvent)
         {
             if (damageEvent.SourceUser == null || damageEvent.SourceUser == source) return;
-            if (damageEvent.ProcChainBranch.Contains(Data)) return;
+            if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             if (damageEvent.SourceUser.TryGetComponent(out Damageable damageable))
             {

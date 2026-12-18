@@ -50,7 +50,7 @@ namespace Zeke.Items
         private void OnKill(Damageable.IKillEvent damageEvent)
         {
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
-            if (damageEvent.ProcChainBranch.Contains(data)) return;
+            if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             hits.Clear();
 

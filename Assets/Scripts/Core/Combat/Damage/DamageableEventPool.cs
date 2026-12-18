@@ -10,7 +10,7 @@ namespace Zeke.DamageSystem
         private readonly Stack<DamageEvent> damageEvents = new Stack<DamageEvent>();
         private readonly Stack<HealEvent> healEvents = new Stack<HealEvent>();
 
-        public DamageEvent GetDamage(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
+        public DamageEvent GetDamage(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
         {
             if (damageEvents.Count == 0)
             {

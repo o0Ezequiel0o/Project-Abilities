@@ -41,8 +41,8 @@ namespace Zeke.Items
 
         private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
-            if (damageEvent.SourceUser != null & damageEvent.SourceUser == source) return;
-            if (damageEvent.ProcChainBranch.Contains(data)) return;
+            if (damageEvent.SourceUser != null && damageEvent.SourceUser == source) return;
+            if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
             HealInfo heal = new HealInfo(data.Healing.GetValue(stacks), data.ProcCoefficient, data.HealthType);

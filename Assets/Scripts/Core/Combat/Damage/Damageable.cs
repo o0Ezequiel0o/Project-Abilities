@@ -171,7 +171,7 @@ namespace Zeke.DamageSystem
         public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject)
             => DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, null));
 
-        public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
+        public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
             => DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, procChain));
 
         public IDamageEventResult DealDamage(DamageEvent damageEvent)
@@ -229,13 +229,13 @@ namespace Zeke.DamageSystem
 
         private float CalculateDamage(DamageEvent damageEvent)
         {
-            float damage = Mathf.Max(0f, (damageEvent.Value + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
+            float damage = Mathf.Max(0f, (damageEvent.Damage + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
             return CalculateDamage(damage, damageEvent.ArmorPenetration);
         }
 
         private float CalculateHealing(HealEvent healingEvent)
         {
-            float healing = Mathf.Max(0f, (healingEvent.Value + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
+            float healing = Mathf.Max(0f, (healingEvent.Healing + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
             return CalculateHealing(healing);
         }
 

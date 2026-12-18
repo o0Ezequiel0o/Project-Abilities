@@ -52,9 +52,9 @@ namespace Zeke.Items
         {
             if (!RollProc(data.ProcChance, damageEvent.ProcCoefficient, itemHandler.Luck.ValueInt)) return;
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
-            if (damageEvent.ProcChainBranch.Contains(Data)) return;
+            if (InProcChain(damageEvent.ProcChainBranch)) return;
 
-            float damage = damageEvent.BaseValue * data.DamageMult.GetValue(stacks);
+            float damage = damageEvent.BaseDamage * data.DamageMult.GetValue(stacks);
             Vector2 direction = GetRelativeDirection(data.SpawnDirection, source.transform.up);
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };

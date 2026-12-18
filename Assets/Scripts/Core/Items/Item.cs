@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
@@ -7,20 +8,37 @@ namespace Zeke.Items
     {
         public static bool RollProc(float chance, float coefficient, int luck)
         {
-            if (coefficient == 0 || chance == 0) return false;
+            float effectiveChance = chance * coefficient;
 
-            bool rollSucess = chance * coefficient > Random.Range(0f, 100f - Mathf.Epsilon);
+            if (effectiveChance <= 0f) return false;
+            if (effectiveChance >= 100f) return true;
 
-            if (luck < 0 && rollSucess)
+            int totalRolls = 1 + Mathf.Abs(luck);
+            bool targetOutcome = luck >= 0;
+
+            for (int i = 0; i < totalRolls; i++)
             {
-                return RollProc(chance, coefficient, luck + 1);
-            }
-            if (luck > 0 && !rollSucess)
-            {
-                return RollProc(chance, coefficient, luck - 1);
+                bool rolled = effectiveChance > Random.Range(0f, 100f);
+                if (rolled == targetOutcome)
+                {
+                    return targetOutcome;
+                }
             }
 
-            return rollSucess;
+            return !targetOutcome;
+        }
+
+        public static bool InProcChain(ItemData data, IReadOnlyList<IProcSource> procChain)
+        {
+            for (int i = 0; i < procChain.Count; i++)
+            {
+                if (ReferenceEquals(procChain[i], data))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public abstract ItemData Data { get; }
@@ -41,5 +59,10 @@ namespace Zeke.Items
         public virtual void OnStacksRemoved(int amount) { }
 
         public virtual void OnUpdate() { }
+
+        protected bool InProcChain(IReadOnlyList<IProcSource> procChain)
+        {
+            return InProcChain(Data, procChain);
+        }
     }
 }
