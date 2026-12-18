@@ -2,24 +2,17 @@ using UnityEngine;
 
 namespace Zeke.DamageSystem
 {
-    public struct HealInfo
+    public readonly struct HealInfo
     {
-        public float baseHealing;
-        public float procCoefficient;
+        public readonly float baseHealing;
+        public readonly float procCoefficient;
 
-        public bool hit;
+        public readonly bool hit;
 
-        public Vector3 direction;
+        public readonly Vector3 direction;
 
-        public HealInfo(Damageable.HealEvent healEvent)
-        {
-            baseHealing = healEvent.BaseHealing;
-            procCoefficient = healEvent.ProcCoefficient;
-
-            hit = healEvent.IsHit;
-
-            direction = healEvent.Direction;
-        }
+        public readonly HealthType targetHealth;
+        public readonly bool hasTargetHealth;
 
         public HealInfo(float baseHealing, float procCoefficient)
         {
@@ -27,8 +20,22 @@ namespace Zeke.DamageSystem
             this.procCoefficient = procCoefficient;
 
             hit = true;
-
             direction = Vector3.zero;
+
+            targetHealth = null;
+            hasTargetHealth = false;
+        }
+
+        public HealInfo(float baseHealing, float procCoefficient, HealthType targetHealth)
+        {
+            this.baseHealing = baseHealing;
+            this.procCoefficient = procCoefficient;
+
+            hit = true;
+            direction = Vector3.zero;
+
+            this.targetHealth = targetHealth;
+            hasTargetHealth = targetHealth != null;
         }
     }
 }

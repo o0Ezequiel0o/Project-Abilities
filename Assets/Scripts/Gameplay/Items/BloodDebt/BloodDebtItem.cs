@@ -45,7 +45,7 @@ namespace Zeke.Items
             if (damageEvent.ProcChainBranch.Contains(data)) return;
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
-            HealInfo heal = new HealInfo(data.Healing.GetValue(stacks), data.ProcCoefficient);
+            HealInfo heal = new HealInfo(data.Healing.GetValue(stacks), data.ProcCoefficient, data.HealthType);
             damageable.GiveHealing(heal, source, source, newProcChainBranch);
         }
     }

@@ -6,6 +6,8 @@ using VContainer;
 
 public class HealAreaEffect : AreaEffect
 {
+    [SerializeField] private HealthType healthType;
+
     protected float healing = 0f;
     protected float procCoefficient = 0f;
 
@@ -43,7 +45,7 @@ public class HealAreaEffect : AreaEffect
 
             if (receiver.TryGetComponent(out Damageable damageable))
             {
-                HealInfo heal = new HealInfo(healing, procCoefficient);
+                HealInfo heal = new HealInfo(healing, procCoefficient, healthType);
                 damageable.GiveHealing(heal, source, gameObject);
             }
         }

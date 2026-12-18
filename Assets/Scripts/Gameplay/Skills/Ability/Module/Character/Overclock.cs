@@ -51,7 +51,10 @@ namespace Zeke.Abilities.Modules.Characters
             hasRequiredComponents = true;
         }
 
-        public override bool CanActivate() => true;
+        public override bool CanActivate()
+        {
+            return damageable.TryGetHealth(data.ShieldType, out Health _);
+        }
 
         public override void Activate(bool holding)
         {
@@ -66,7 +69,12 @@ namespace Zeke.Abilities.Modules.Characters
         {
             if (!hasRequiredComponents) return;
 
-            if (disableNextTick || damageable.MaxShield.Value <= 0f)
+            if (disableNextTick || damageable.TryGetHealth(data.ShieldType, out Health shield))
+            {
+                ability.TryDeactivate();
+                return;
+            }
+            else if (shield.Max.Value <= 0f)
             {
                 ability.TryDeactivate();
                 return;
@@ -76,7 +84,7 @@ namespace Zeke.Abilities.Modules.Characters
 
             if (timer >= data.TickDuration)
             {
-                Tick();
+                Tick(shield);
                 timer = 0f;
                 currentTick += 1;
             }
@@ -104,15 +112,15 @@ namespace Zeke.Abilities.Modules.Characters
             rechargeRatioPerShield.Upgrade(levels);
         }
 
-        private void Tick()
+        private void Tick(Health shield)
         {
             float currentShieldUsageRampUp = Mathf.Max(0f, currentTick - data.RampUpStartTick) * data.UsageRampUpRatio;
             float currentShieldUsageRatio = shieldUsageRatio.Value + currentShieldUsageRampUp;
 
-            float targetShieldConsumption = damageable.MaxShield.Value * currentShieldUsageRatio;
+            float targetShieldConsumption = shield.Max.Value * currentShieldUsageRatio;
 
-            float shieldDamage = Mathf.Min(damageable.Shield, targetShieldConsumption);
-            bool usedRemainingShield = Mathf.Approximately(shieldDamage, damageable.Shield);
+            float shieldDamage = Mathf.Min(shield.Current, targetShieldConsumption);
+            bool usedRemainingShield = Mathf.Approximately(shieldDamage, shield.Current);
 
             DamageInfo damageInfo = new DamageInfo(shieldDamage, data.Penetration, data.ProcCoefficient) { hit = false };
             damageable.DealDamage(damageInfo, source, source);

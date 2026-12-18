@@ -507,8 +507,27 @@ MonoBehaviour:
     valueLimits:
       min: -Infinity
       max: Infinity
-  shieldType: {fileID: 0}
-  extraHealthTypes: []
+  extraHealthTypes:
+  - key: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
+    value:
+      <Max>k__BackingField:
+        baseValue: 50
+        increase: 0
+        valueLimits:
+          min: 0
+          max: Infinity
+      <Regen>k__BackingField:
+        baseValue: 0
+        increase: 0
+        valueLimits:
+          min: 0
+          max: Infinity
+      <HealingMultiplier>k__BackingField:
+        baseValue: 1
+        increase: 0
+        valueLimits:
+          min: 0
+          max: Infinity
 --- !u!114 &1194936845695977804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -760,12 +779,29 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5218312312708394220}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ff4b722fd3d1c4849ad6e8a42ffd2309, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddBarWithClick
   damageable: {fileID: 3571629176375247297}
   healthType: {fileID: 11400000, guid: fcf084063c94f0148962c529104ded8d, type: 2}
-  max: 25
-  regen: 1
+  template:
+    <Max>k__BackingField:
+      baseValue: 35
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity
+    <Regen>k__BackingField:
+      baseValue: 1
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity
+    <HealingMultiplier>k__BackingField:
+      baseValue: 1
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity

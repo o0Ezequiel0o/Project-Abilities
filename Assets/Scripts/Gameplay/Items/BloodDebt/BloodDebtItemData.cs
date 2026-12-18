@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -6,6 +7,7 @@ namespace Zeke.Items
     [CreateAssetMenu(fileName = "Blood Debt", menuName = "Item/Items/BloodDebt", order = 1)]
     public class BloodDebtItemData : ItemData
     {
+        [field: SerializeField] public HealthType HealthType { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Healing { get; private set; }
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
 

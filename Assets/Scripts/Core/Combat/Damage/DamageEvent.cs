@@ -22,7 +22,6 @@ namespace Zeke.DamageSystem
             public bool IsRejected { get; set; }
 
             // Data
-            public List<DamageTakenInfo> damageTaken = new List<DamageTakenInfo>();
             public List<IProcSource> ProcChainBranch { get; private set; } = new List<IProcSource>();
 
             // Damage
@@ -51,6 +50,8 @@ namespace Zeke.DamageSystem
             private bool isDamageEventListener = false;
 
             private readonly DamageableEventPool pool;
+
+            private readonly List<DamageTakenInfo> damageTaken = new List<DamageTakenInfo>();
 
             public DamageEvent(DamageableEventPool pool)
             {

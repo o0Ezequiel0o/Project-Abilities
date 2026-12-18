@@ -61,7 +61,7 @@ namespace Zeke.Abilities.Modules
                 }
             }
 
-            HealInfo heal = new HealInfo(healingToReceive, data.ProcCoefficient);
+            HealInfo heal = new HealInfo(healingToReceive, data.ProcCoefficient, data.HealthType);
             damageable.GiveHealing(heal, source, source);
         }
 

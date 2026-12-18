@@ -36,6 +36,7 @@ MonoBehaviour:
     m_LocalVariables: []
   <Rarity>k__BackingField: 2
   <ProcPriority>k__BackingField: 0
+  <HealthType>k__BackingField: {fileID: 11400000, guid: 80a3048163c0b1848ad171bb7c9e6575, type: 2}
   <Healing>k__BackingField:
     rid: 2308103107532554320
   <ProcCoefficient>k__BackingField: 1

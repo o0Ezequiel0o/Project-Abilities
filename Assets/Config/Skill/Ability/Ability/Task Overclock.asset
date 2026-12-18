@@ -63,6 +63,7 @@ MonoBehaviour:
       data:
         <AffectedAbilities>k__BackingField: 01000000i
         <TickDuration>k__BackingField: 1
+        <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
         baseRechargeRatioBoost:
           baseValue: 0.09
           increase: 0.01

@@ -40,6 +40,7 @@ MonoBehaviour:
     rid: 1633593162037461068
   <ExtraArmor>k__BackingField:
     rid: 1633593162037461069
+  <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
   <ShieldRatioRequired>k__BackingField: 0.1
   references:
     version: 2

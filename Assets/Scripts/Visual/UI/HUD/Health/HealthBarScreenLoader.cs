@@ -62,8 +62,10 @@ public class HealthBarScreenLoader : MonoBehaviour
         if (healthBar != null)
         {
             HealthType healthType = health.Type;
-            healthBar.AddBar(healthType, healthType.Color);
+            healthBar.AddBar(healthType, healthType.Color, health.Current, health.Max.Value, null);
         }
+
+        UpdateBar();
     }
 
     private void UpdateBar()

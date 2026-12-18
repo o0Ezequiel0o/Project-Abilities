@@ -46,6 +46,20 @@ namespace Zeke.DamageSystem
             HealingMultiplier = healingMultiplier;
         }
 
+        public Health(Health original)
+        {
+            Max = original.Max.DeepCopy();
+            Regen = original.Regen.DeepCopy();
+            HealingMultiplier = original.HealingMultiplier.DeepCopy();
+        }
+
+        public void Add(Health other)
+        {
+            Max.ApplyFlatModifier(other.Max.Value);
+            Regen.ApplyFlatModifier(other.Regen.Value);
+            HealingMultiplier.ApplyFlatModifier(other.HealingMultiplier.Value);
+        }
+
         public void Initialize(HealthType type, Damageable damageable, float startRatio)
         {
             Type = type;

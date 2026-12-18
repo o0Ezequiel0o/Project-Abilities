@@ -8,6 +8,7 @@ namespace Zeke.DamageSystem
         [field: SerializeField] public string Name { get; private set; }
         [field: SerializeField] public Color Color { get; private set; }
         [field: SerializeField] public int DamagePriority { get; private set; }
+        [field: SerializeField] public bool CanHeal { get; private set; }
         [SerializeReference, SerializeReferenceDropdown] private IHealthBehaviour behaviour;
 
         public IHealthBehaviour CreateBehaviour() => behaviour.Create();

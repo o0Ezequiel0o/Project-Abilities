@@ -1,11 +1,12 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 using Zeke.VFX;
 
 [CreateAssetMenu(fileName = "Defense System", menuName = "ScriptableObjects/Passives/DefenseSystem", order = 1)]
 public class DefenseSystemSkillData : PassiveData
 {
-    [field: Space]
+    [field: Header("Visual")]
 
     [field: SerializeField] public GameObject AreaVisual { get; private set; }
     [field: SerializeField] public ChainLightningVFX ChainLightingVFX { get; private set; }
@@ -13,8 +14,9 @@ public class DefenseSystemSkillData : PassiveData
     [field: SerializeField] public float ChainLightingDuration { get; private set; }
     [field: SerializeField] public float LightingSparkInterval { get; private set; }
 
-    [field: Space]
+    [field: Header("Values")]
 
+    [field: SerializeField] public HealthType ShieldType { get; private set; }
     [field: SerializeField] public LayerMask HitLayers { get; private set; }
     [field: SerializeField] public float DamageInterval { get; private set; }
 

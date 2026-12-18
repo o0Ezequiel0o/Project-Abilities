@@ -253,9 +253,11 @@ namespace Zeke.DamageSystem
             public Stat Multiplier { get; }
 
             // Results & State
-            public float HealthHealed { get; }
-            public float OverflowHealing => Mathf.Max(0f, Healing - HealthHealed);
-            public float UncappedHealing => HealthHealed + OverflowHealing;
+            public float TotalHealthHealed { get; }
+            public float GetHealthHealed(HealthType type);
+            public IReadOnlyList<HealthHealedInfo> GetHealthHealed();
+            public float OverflowHealing => Mathf.Max(0f, Healing - TotalHealthHealed);
+            public float UncappedHealing => TotalHealthHealed + OverflowHealing;
         }
 
         public interface IHealEvent
@@ -283,9 +285,11 @@ namespace Zeke.DamageSystem
             public Stat Multiplier { get; }
 
             // Results & State
-            public float HealthHealed { get; }
-            public float OverflowHealing => Mathf.Max(0f, Healing - HealthHealed);
-            public float UncappedHealing => HealthHealed + OverflowHealing;
+            public float TotalHealthHealed { get; }
+            public float GetHealthHealed(HealthType type);
+            public IReadOnlyList<HealthHealedInfo> GetHealthHealed();
+            public float OverflowHealing => Mathf.Max(0f, Healing - TotalHealthHealed);
+            public float UncappedHealing => TotalHealthHealed + OverflowHealing;
 
             public HealEventSnapshot GetSnapshot();
         }

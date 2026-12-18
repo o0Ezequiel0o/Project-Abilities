@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -7,6 +8,7 @@ namespace Zeke.Items
     public class MagneticRoundsItemData : ItemData
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultiplier { get; private set; }
+        [field: SerializeField] public HealthType ShieldType { get; private set; }
 
         public override string Description
         {

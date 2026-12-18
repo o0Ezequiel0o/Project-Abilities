@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -6,6 +7,7 @@ namespace Zeke.Items
     [CreateAssetMenu(fileName = "Shield Generator", menuName = "Item/Items/ShieldGenerator", order = 1)]
     public class ShieldGeneratorItemData : ItemData
     {
+        [field: SerializeField] public HealthType ShieldType { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ExtraShieldRegen { get; private set; }
 
         public override string Description

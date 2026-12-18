@@ -34,7 +34,7 @@ namespace Zeke.DamageSystem
 
         private Damageable damageable;
 
-        public IHealthBehaviour Create() => new HealthBehaviour();
+        public IHealthBehaviour Create() => new ShieldBehaviour();
 
         public void Initialize(HealthType type, Health health, Damageable damageable)
         {

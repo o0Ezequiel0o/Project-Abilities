@@ -36,6 +36,7 @@ MonoBehaviour:
   <ImpactVFX>k__BackingField: {fileID: 2360964230948564700, guid: 67ecb3e54aa85ff4da20affbc141a57c, type: 3}
   <ChainLightingDuration>k__BackingField: 0.3
   <LightingSparkInterval>k__BackingField: 0
+  <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
   <HitLayers>k__BackingField:
     serializedVersion: 2
     m_Bits: 256

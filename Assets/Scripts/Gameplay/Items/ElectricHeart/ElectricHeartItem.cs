@@ -46,10 +46,12 @@ namespace Zeke.Items
 
         private void UpdateRegenValue()
         {
-            float healthShieldRatio = damageable.MaxShield.Value / damageable.MaxHealth.Value;
+            Health shield = damageable.GetOrAddHealth(data.ShieldType);
+
+            float healthShieldRatio = shield.Max.Value / damageable.MaxHealth.Value;
             float healthRegen = data.HealthRegen.GetValue(stacks) * healthShieldRatio;
 
-            if (damageable.Shield < damageable.MaxShield.Value)
+            if (shield.Current < shield.Max.Value)
             {
                 healthRegen = 0f;
             }

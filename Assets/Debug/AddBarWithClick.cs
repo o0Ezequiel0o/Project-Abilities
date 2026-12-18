@@ -8,16 +8,13 @@ public class AddBarWithClick : MonoBehaviour
 
     [Space]
 
-    [SerializeField] private float max = 25f;
-    [SerializeField] private float regen = 1f;
+    [SerializeField] private Health template;
 
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.K))
         {
-            Health newHealth = damageable.GetOrAddHealth(healthType);
-            newHealth.Max.ApplyFlatModifier(max);
-            newHealth.Regen.ApplyFlatModifier(regen);
+            damageable.GetOrAddHealthWithValues(healthType, template);
         }
     }
 }

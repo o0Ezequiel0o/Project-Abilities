@@ -62,23 +62,25 @@ namespace Zeke.Items
         public override void OnUpdate()
         {
             if (!hasRequiredComponents) return;
-            if (damageable.MaxShield.Value <= 0f) return;
 
-            float shieldRatio = damageable.Shield / damageable.MaxShield.Value;
+            if (!damageable.TryGetHealth(data.ShieldType, out Health shield) || shield.Max.Value <= 0f)
+            {
+                RemoveArmorBuff();
+                return;
+            }
 
-            if (damageable.MaxShield.Value > 0f && shieldRatio > data.ShieldRatioRequired)
+            float shieldRatio = shield.Current / shield.Max.Value;
+
+            if (shield.Max.Value > 0f && shieldRatio > data.ShieldRatioRequired)
             {
                 if (!buffApplied)
                 {
                     ApplyArmorBuff();
                 }
             }
-            else
+            else if (buffApplied)
             {
-                if (buffApplied)
-                {
-                    RemoveArmorBuff();
-                }
+                RemoveArmorBuff();
             }
         }
 
@@ -108,9 +110,10 @@ namespace Zeke.Items
 
         private void UpdateShield()
         {
+            Health shield = damageable.GetOrAddHealth(data.ShieldType);
             float oldFlatModifier = shieldFlatModifier;
             shieldFlatModifier = data.ExtraShield.GetValue(stacks);
-            damageable.MaxShield.ApplyFlatModifier(-oldFlatModifier, shieldFlatModifier);
+            shield.Max.ApplyFlatModifier(-oldFlatModifier, shieldFlatModifier);
         }
     }
 }

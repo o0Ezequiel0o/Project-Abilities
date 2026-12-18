@@ -131,7 +131,8 @@ public class DefenseSystemSkill : PassiveBase
 
     private void DealDamage()
     {
-        float damage = Mathf.Max(data.MinDamage, damageable.MaxShield.Value * data.MaxShieldDamageRatio);
+        float maxShield = damageable.TryGetHealth(data.ShieldType, out Health shield) ? shield.Max.Value : 0f;
+        float damage = Mathf.Max(data.MinDamage, maxShield * data.MaxShieldDamageRatio);
 
         Vector3 position = cachedTransform.position;
 

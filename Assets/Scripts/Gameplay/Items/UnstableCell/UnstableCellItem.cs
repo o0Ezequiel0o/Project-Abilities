@@ -70,25 +70,38 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
+                Health shield = damageable.GetOrAddHealth(data.ShieldType);
+
                 float oldFlatModifier = flatModifier;
                 flatModifier = data.ExtraShield.GetValue(stacks);
 
-                damageable.MaxShield.ApplyFlatModifier(-oldFlatModifier);
-                damageable.MaxShield.ApplyFlatModifier(flatModifier);
+                shield.Max.ApplyFlatModifier(-oldFlatModifier);
+                shield.Max.ApplyFlatModifier(flatModifier);
             }
+        }
+
+        private bool HasDestroyedShield(IReadOnlyList<DamageTakenInfo> damageTaken)
+        {
+            for (int i = 0; i < damageTaken.Count; i++)
+            {
+                if (damageTaken[i].health.Type == data.ShieldType && damageTaken[i].emptied)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
             if (timer < data.ExplosionCooldown.GetValue(stacks)) return;
-            //TODO: if (!damageEvent.DestroyedShield || damageEvent.Receiver.CurrentShield > 0) return;
-
-            hits.Clear();
+            if (!HasDestroyedShield(damageEvent.GetDamageDealt())) return;
 
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.HitLayers, useLayerMask = true };
-            Physics2D.OverlapCircle(source.transform.position, data.ExplosionRadius, contactFilter, hits);
+            int count = Physics2D.OverlapCircle(source.transform.position, data.ExplosionRadius, contactFilter, hits);
 
-            for (int i = 0; i < hits.Count; i++)
+            for (int i = 0; i < count; i++)
             {
                 if (hits[i].gameObject == source) continue;
                 if (teamManager.IsAlly(source, hits[i].gameObject)) continue;

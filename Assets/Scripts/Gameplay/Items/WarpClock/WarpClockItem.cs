@@ -120,7 +120,7 @@ namespace Zeke.Items
             if (tickTimer > data.HealTickTime)
             {
                 float healing = damageStored * data.DamageHealRatio.GetValue(stacks);
-                HealInfo heal = new HealInfo(healing, data.ProcCoefficient);
+                HealInfo heal = new HealInfo(healing, data.ProcCoefficient, data.HealthType);
                 damageable.GiveHealing(heal, source, source);
 
                 tickTimer = 0f;

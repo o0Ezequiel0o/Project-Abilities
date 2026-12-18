@@ -2,6 +2,7 @@
 using UnityEngine;
 using System;
 using Zeke.Stats;
+using Zeke.DamageSystem;
 
 namespace Zeke.Abilities.Modules.Characters
 {
@@ -12,6 +13,7 @@ namespace Zeke.Abilities.Modules.Characters
 
         [field: Header("Settings")]
         [field: SerializeField] public float TickDuration { get; private set; } = 1f;
+        [field: SerializeField] public HealthType ShieldType { get; private set; }
 
         [field: Header("Recharge Boost")]
         [Tooltip("The base ratio bonus for recharge speed")]

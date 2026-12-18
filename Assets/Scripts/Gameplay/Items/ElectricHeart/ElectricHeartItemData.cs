@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -8,6 +9,7 @@ namespace Zeke.Items
     {
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat HealthRegen { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat ShieldRegen { get; private set; }
+        [field: SerializeField] public HealthType ShieldType { get; private set; }
         [field: SerializeField] public float ShieldRegenInterval { get; private set; }
 
         public override string Description

@@ -36,6 +36,7 @@ MonoBehaviour:
     m_LocalVariables: []
   <Rarity>k__BackingField: 0
   <ProcPriority>k__BackingField: 0
+  <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
   <ExtraShield>k__BackingField:
     rid: 2308103066509115475
   references:

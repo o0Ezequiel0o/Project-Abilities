@@ -1,13 +1,15 @@
-using UnityEngine;
 using System;
-using Zeke.Stats;
 using System.Collections.Generic;
+using UnityEngine;
+using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules
 {
     [Serializable]
     public class HealData : AbilityModuleData
     {
+        [field: SerializeField] public HealthType HealthType { get; private set; }
         [SerializeField] protected Stat amount;
         [field: SerializeField] public float ProcCoefficient { get; private set; }
 

@@ -147,11 +147,11 @@ public class DebugEnemyViewer : MonoBehaviour
         if (damageable != null)
         {
             windowInstance.TryGetElement<TextMeshProUGUI>("Max Health").text = damageable.MaxHealth.ToString();
-            windowInstance.TryGetElement<TextMeshProUGUI>("Max Shield").text = damageable.MaxShield.ToString();
+            //windowInstance.TryGetElement<TextMeshProUGUI>("Max Shield").text = damageable.MaxShield.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Health").text = damageable.CurrentHealth.ToString();
-            windowInstance.TryGetElement<TextMeshProUGUI>("Shield").text = damageable.Shield.ToString();
+            //windowInstance.TryGetElement<TextMeshProUGUI>("Shield").text = damageable.Shield.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Health Regen").text = damageable.HealthRegen.ToString();
-            windowInstance.TryGetElement<TextMeshProUGUI>("Shield Regen").text = damageable.ShieldRegen.ToString();
+            //windowInstance.TryGetElement<TextMeshProUGUI>("Shield Regen").text = damageable.ShieldRegen.ToString();
             windowInstance.TryGetElement<TextMeshProUGUI>("Armor").text = damageable.Armor.ToString();
 
             string damageReductionText = (Damageable.CalculateDamageReduction(damageable.Armor.Value) * 100f).ToString() + "%";

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -13,6 +14,7 @@ namespace Zeke.Items
 
         [field: Space]
 
+        [field: SerializeField] public HealthType HealthType { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageHealRatio { get; private set; }
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
         [field: SerializeField] public float HealTickTime { get; private set; }

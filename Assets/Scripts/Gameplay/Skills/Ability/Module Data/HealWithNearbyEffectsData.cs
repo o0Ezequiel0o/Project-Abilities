@@ -1,6 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 using Zeke.StatusEffects;
 
@@ -13,8 +14,9 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public bool ConsumesEffects { get; private set; } = true;
         [field: SerializeField] public List<StatusEffectData> Effects { get; private set; }
 
-        [Space]
+        [field: Space]
 
+        [field: SerializeField] public HealthType HealthType { get; private set; }
         [SerializeField] private Stat healingPerStack;
         [field: SerializeField] public float ProcCoefficient { get; private set; }
         [SerializeField] private Stat radius;

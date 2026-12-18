@@ -143,8 +143,7 @@ public class HealthBarRenderer : MonoBehaviour
         if (healthBar != null)
         {
             HealthType healthType = health.Type;
-            healthBar.AddBar(healthType, healthType.Color, sprite);
-            healthBar.ResetBar(healthType, health.Current, health.Max.Value);
+            healthBar.AddBar(healthType, healthType.Color, health.Current, health.Max.Value, sprite);
         }
     }
 

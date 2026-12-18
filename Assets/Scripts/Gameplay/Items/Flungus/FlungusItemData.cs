@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.DamageSystem;
 using Zeke.Stats;
 
 namespace Zeke.Items
@@ -7,6 +8,7 @@ namespace Zeke.Items
     public class FlungusItemData : ItemData
     {
         [field: Space]
+        [field: SerializeField] public HealthType HealthType { get; private set; }
         [field: SerializeField] public float HealCooldown { get; private set; }
         [field: SerializeField] public float ActivateDelay { get; private set; }
         [field: SerializeField] public GameObject Particles { get; private set; }

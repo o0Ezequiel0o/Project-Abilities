@@ -34,11 +34,13 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
+                Health shield = damageable.GetOrAddHealth(data.ShieldType);
+
                 float oldFlatModifier = flatModifier;
                 flatModifier = data.ExtraShield.GetValue(stacks);
 
-                damageable.MaxShield.ApplyFlatModifier(-oldFlatModifier);
-                damageable.MaxShield.ApplyFlatModifier(flatModifier);
+                shield.Max.ApplyFlatModifier(-oldFlatModifier);
+                shield.Max.ApplyFlatModifier(flatModifier);
             }
         }
     }

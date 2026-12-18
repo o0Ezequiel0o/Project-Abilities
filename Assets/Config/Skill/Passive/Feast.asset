@@ -31,6 +31,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  <HealthType>k__BackingField: {fileID: 11400000, guid: 80a3048163c0b1848ad171bb7c9e6575, type: 2}
   healAmount:
     baseValue: 1
     increase: 1

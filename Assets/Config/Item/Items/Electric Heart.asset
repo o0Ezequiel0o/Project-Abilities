@@ -40,6 +40,7 @@ MonoBehaviour:
     rid: 2308103083634196571
   <ShieldRegen>k__BackingField:
     rid: 1633593148161130575
+  <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
   <ShieldRegenInterval>k__BackingField: 1
   references:
     version: 2
