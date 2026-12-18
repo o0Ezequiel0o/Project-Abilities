@@ -494,7 +494,7 @@ MonoBehaviour:
       valueLimits:
         min: -Infinity
         max: Infinity
-  healthTypes:
+  layers:
   - key: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
     value:
       <Max>k__BackingField:

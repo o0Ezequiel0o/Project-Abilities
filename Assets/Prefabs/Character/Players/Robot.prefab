@@ -141,6 +141,22 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: layers.Array.data[0].value.<Max>k__BackingField.increase
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: layers.Array.data[0].value.<Max>k__BackingField.baseValue
+      value: 125
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: layers.Array.data[0].value.<Regen>k__BackingField.increase
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: layers.Array.data[0].value.<Regen>k__BackingField.baseValue
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: healthTypes.Array.data[0].value.<Max>k__BackingField.increase
       value: 15
       objectReference: {fileID: 0}

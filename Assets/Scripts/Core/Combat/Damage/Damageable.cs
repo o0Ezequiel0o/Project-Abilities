@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using VContainer;
 using Zeke.Collections;
 using Zeke.Stats;
@@ -20,13 +21,12 @@ namespace Zeke.DamageSystem
             new Stat(0f, 0f, float.NegativeInfinity, float.PositiveInfinity),
             new Stat(1f, 0f, float.NegativeInfinity, float.PositiveInfinity));
 
-        [SerializeField] private Dictionary<HealthType, HealthLayer> healthTypes = new Dictionary<HealthType, HealthLayer>();
+        [SerializeField] private Dictionary<HealthType, HealthLayer> layers = new Dictionary<HealthType, HealthLayer>();
 
         [field: SerializeField] public Stat Armor { get; private set; }
         [field: SerializeField] public Stat DamageReceivedMultiplier { get; private set; }
         [field: SerializeField] public Stat HealingReceivedMultiplier { get; private set; }
 
-        public IReadOnlyDictionary<HealthType, HealthLayer> HealthTypes => healthTypes;
         public IReadOnlyList<HealthLayer> HealthLayers => healthLayers;
 
         public HealthLayer Health => health;
@@ -110,12 +110,12 @@ namespace Zeke.DamageSystem
 
         public bool TryGetHealth(HealthType type, out HealthLayer targetHealth)
         {
-            return healthTypes.TryGetValue(type, out targetHealth);
+            return layers.TryGetValue(type, out targetHealth);
         }
 
         public HealthLayer GetOrAddHealth(HealthType type)
         {
-            if (!healthTypes.TryGetValue(type, out HealthLayer existing))
+            if (!layers.TryGetValue(type, out HealthLayer existing))
             {
                 return AddHealth(type, HealthLayer.Default);
             }
@@ -130,7 +130,7 @@ namespace Zeke.DamageSystem
 
         public HealthLayer GetOrAddHealthWithValues(HealthType type, HealthLayer extraHealth, bool combineValues)
         {
-            if (!healthTypes.TryGetValue(type, out HealthLayer existing))
+            if (!layers.TryGetValue(type, out HealthLayer existing))
             {
                 existing = new HealthLayer(extraHealth);
                 return AddHealth(type, existing);
@@ -336,9 +336,9 @@ namespace Zeke.DamageSystem
 
         private void InitializeHealths()
         {
-            healthTypes[Settings.Health] = health;
+            layers[Settings.Health] = health;
 
-            foreach (KeyValuePair<HealthType, HealthLayer> kvp in healthTypes)
+            foreach (KeyValuePair<HealthType, HealthLayer> kvp in layers)
             {
                 HealthLayer layer = kvp.Value;
                 healthLayers.Add(layer);
@@ -354,7 +354,7 @@ namespace Zeke.DamageSystem
         private HealthLayer AddHealth(HealthType type, HealthLayer newHealth)
         {
             newHealth.Initialize(type, this, 1f);
-            healthTypes.Add(type, newHealth);
+            layers.Add(type, newHealth);
             healthLayers.Add(newHealth);
             SortHealthsByPriority();
 
