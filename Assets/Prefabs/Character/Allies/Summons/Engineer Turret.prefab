@@ -25,6 +25,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3220386045857683405, guid: 15c47a48665e8314d8a017ae4beab109, type: 3}
+      propertyPath: <Armor>k__BackingField.baseValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220386045857683405, guid: 15c47a48665e8314d8a017ae4beab109, type: 3}
       propertyPath: <MaxHealth>k__BackingField.increase
       value: 10
       objectReference: {fileID: 0}
