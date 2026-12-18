@@ -6,7 +6,7 @@ namespace Zeke.DamageSystem
 {
     public partial class Damageable
     {
-        public interface IHitDamageEvent
+        public interface IDamageableEvent
         {
             // Context
             public Damageable Receiver { get; }
@@ -17,62 +17,49 @@ namespace Zeke.DamageSystem
 
             // Flags
             public bool IsHit { get; }
-            public bool IsLethal { get; }
-            public bool IsRejected { get; set; }
-
-            // Data
-            public List<IProcSource> ProcChainBranch { get; }
-
-            // Damage
-            public float BaseDamage { get; }
-            public float Damage { get; }
-
-            // Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; }
-            public float ArmorPenetration { get; set; }
-        }
-
-        public interface IDealDamageEvent
-        {
-            // Context 
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
-            // Flags
-            public bool IsHit { get; }
-            public bool IsLethal { get; }
-            public bool IsRejected { get; set; }
-
-            // Data
-            public List<IProcSource> ProcChainBranch { get; }
-
-            // Damage
-            public float BaseDamage { get; }
-            public float Damage { get; }
-
-            // Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; }
-            public float ArmorPenetration { get; set; }
-        }
-
-        public interface IDealtDamageEvent
-        {
-            // Context
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
-            // Flags
-            public bool IsHit { get; }
-            public bool IsLethal { get; }
             public bool IsRejected { get; }
+        }
+
+        public interface IHitDamageEvent : IDamageableEvent
+        {
+            // Flags
+            public bool IsLethal { get; }
+
+            // Data
+            public List<IProcSource> ProcChainBranch { get; }
+
+            // Damage
+            public float BaseDamage { get; }
+            public float Damage { get; }
+
+            // Modifiers
+            public float FlatAccumulator { get; set; }
+            public Stat Multiplier { get; }
+            public float ArmorPenetration { get; set; }
+        }
+
+        public interface IDealDamageEvent : IDamageableEvent
+        {
+            // Flags
+            public bool IsLethal { get; }
+
+            // Data
+            public List<IProcSource> ProcChainBranch { get; }
+
+            // Damage
+            public float BaseDamage { get; }
+            public float Damage { get; }
+
+            // Modifiers
+            public float FlatAccumulator { get; set; }
+            public Stat Multiplier { get; }
+            public float ArmorPenetration { get; set; }
+        }
+
+        public interface IDealtDamageEvent : IDamageableEvent
+        {
+            // Flags
+            public bool IsLethal { get; }
 
             // Data
             public List<IProcSource> ProcChainBranch { get; }
@@ -97,19 +84,10 @@ namespace Zeke.DamageSystem
             public bool DeathBlow { get; }
         }
 
-        public interface IKillEvent
+        public interface IKillEvent : IDamageableEvent
         {
-            // Context
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
             // Flags
-            public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IsRejected { get; }
 
             // Data
             public List<IProcSource> ProcChainBranch { get; }
@@ -134,19 +112,10 @@ namespace Zeke.DamageSystem
             public bool DeathBlow { get; }
         }
 
-        public interface IDamageEvent
+        public interface IDamageEvent : IDamageableEvent
         {
-            // Context
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
             // Flags
-            public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IsRejected { get; }
 
             // Data
             public List<IProcSource> ProcChainBranch { get; }
@@ -173,19 +142,8 @@ namespace Zeke.DamageSystem
             public DamageEventSnapshot GetSnapshot();
         }
 
-        public interface IHitHealEvent
+        public interface IHitHealEvent : IDamageableEvent
         {
-            // Context
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
-            // Flags
-            public bool IsHit { get; }
-            public bool IsRejected { get; set; }
-
             // Data
             public List<IProcSource> ProcChainBranch { get; }
 
@@ -198,19 +156,8 @@ namespace Zeke.DamageSystem
             public Stat Multiplier { get; }
         }
 
-        public interface IHealHealthEvent
+        public interface IHealHealthEvent : IDamageableEvent
         {
-            // Context 
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
-            // Flags
-            public bool IsHit { get; }
-            public bool IsRejected { get; set; }
-
             // Data
             public List<IProcSource> ProcChainBranch { get; }
 
@@ -223,19 +170,8 @@ namespace Zeke.DamageSystem
             public Stat Multiplier { get; }
         }
 
-        public interface IHealedHealthEvent
+        public interface IHealedHealthEvent : IDamageableEvent
         {
-            // Context
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
-            // Flags
-            public bool IsHit { get; }
-            public bool IsRejected { get; }
-
             // Data
             public List<IProcSource> ProcChainBranch { get; }
 
@@ -255,19 +191,8 @@ namespace Zeke.DamageSystem
             public float UncappedHealing => TotalHealthHealed + OverflowHealing;
         }
 
-        public interface IHealEvent
+        public interface IHealEvent : IDamageableEvent
         {
-            // Context
-            public Damageable Receiver { get; }
-            public GameObject SourceUser { get; }
-            public GameObject SourceObject { get; }
-            public Vector2 Direction { get; }
-            public float ProcCoefficient { get; }
-
-            // Flags
-            public bool IsHit { get; }
-            public bool IsRejected { get; }
-
             // Data
             public List<IProcSource> ProcChainBranch { get; }
 

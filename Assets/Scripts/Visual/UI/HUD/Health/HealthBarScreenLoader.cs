@@ -46,9 +46,6 @@ public class HealthBarScreenLoader : MonoBehaviour
 
     private void InitializeBar()
     {
-        HealthType healthType = damageable.Settings.Health;
-        healthBar.AddBar(healthType, healthType.Color);
-
         for (int i = 0; i < damageable.HealthTypesList.Count; i++)
         {
             Health extraHealth = damageable.HealthTypesList[i];
@@ -70,9 +67,6 @@ public class HealthBarScreenLoader : MonoBehaviour
 
     private void UpdateBar()
     {
-        HealthType healthType = damageable.Settings.Health;
-        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.Health.Max.Value);
-
         for (int i = 0; i < damageable.HealthTypesList.Count; i++)
         {
             Health extraHealth = damageable.HealthTypesList[i];

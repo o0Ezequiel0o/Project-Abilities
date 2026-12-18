@@ -203,30 +203,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Settings>k__BackingField: {fileID: 11400000, guid: c03ba7e5c27cbc34e8f85743214d536b, type: 2}
-  <MaxHealth>k__BackingField:
-    baseValue: 300
-    increase: 75
-    valueLimits:
-      min: 0
-      max: Infinity
-  <MaxShield>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
-  <HealthRegen>k__BackingField:
-    baseValue: 0
-    increase: 0
-    valueLimits:
-      min: 0
-      max: Infinity
-  <ShieldRegen>k__BackingField:
-    baseValue: 0
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
+  health:
+    <Max>k__BackingField:
+      baseValue: 200
+      increase: 0
+      valueLimits:
+        min: 0
+        max: Infinity
+    <Regen>k__BackingField:
+      baseValue: 0
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity
+    <HealingMultiplier>k__BackingField:
+      baseValue: 1
+      increase: 0
+      valueLimits:
+        min: -Infinity
+        max: Infinity
+  healthTypes: []
   <Armor>k__BackingField:
     baseValue: 50
     increase: 0
@@ -245,12 +241,6 @@ MonoBehaviour:
     valueLimits:
       min: 0
       max: Infinity
-  <ShieldReceivedMultiplier>k__BackingField:
-    baseValue: 1
-    increase: 0
-    valueLimits:
-      min: -Infinity
-      max: Infinity
 --- !u!114 &8988160911524051868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -265,6 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damageable: {fileID: 1735273188120366476}
   healthBarPrefab: {fileID: -5166309099191704705, guid: 7388052792a6cbc4dabd9a5403378c29, type: 3}
+  sprite: {fileID: 21300000, guid: eb164d515e67baa4eb092a21e2850e57, type: 3}
   center: {fileID: 7183042244788256241}
   offset: {x: 0, y: 0, z: 0}
   size: {x: 1, y: 1}

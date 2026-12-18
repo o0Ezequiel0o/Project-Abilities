@@ -37,6 +37,10 @@ PrefabInstance:
       value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 3685242802834864705, guid: 15c47a48665e8314d8a017ae4beab109, type: 3}
+      propertyPath: sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: eb164d515e67baa4eb092a21e2850e57, type: 3}
+    - target: {fileID: 3685242802834864705, guid: 15c47a48665e8314d8a017ae4beab109, type: 3}
       propertyPath: healthBarPrefab
       value: 
       objectReference: {fileID: -5166309099191704705, guid: 7388052792a6cbc4dabd9a5403378c29, type: 3}

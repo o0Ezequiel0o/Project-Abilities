@@ -123,9 +123,6 @@ public class HealthBarRenderer : MonoBehaviour
     {
         if (healthBar == null && !pendingHealthBar)
         {
-            HealthType healthType = damageable.Settings.Health;
-            trackedValues[healthType] = damageable.CurrentHealth + damageEvent.GetDamageDealt(healthType);
-
             for (int i = 0; i < damageable.HealthTypesList.Count; i++)
             {
                 Health extraHealth = damageable.HealthTypesList[i];
@@ -145,12 +142,16 @@ public class HealthBarRenderer : MonoBehaviour
             HealthType healthType = health.Type;
             healthBar.AddBar(healthType, healthType.Color, health.Current, health.Max.Value, sprite);
         }
+        else if (pendingHealthBar)
+        {
+            trackedValues[health.Type] = health.Current;
+        }
     }
 
     private void RequestHealthBar()
     {
-        healthBarRequestID = pool.StaggeredGet(healthBarPrefab, OnHealthBarReceived);
         pendingHealthBar = true;
+        healthBarRequestID = pool.StaggeredGet(healthBarPrefab, OnHealthBarReceived);
     }
 
     private void OnHealthBarReceived(SpriteHealthBar instance)
@@ -174,10 +175,6 @@ public class HealthBarRenderer : MonoBehaviour
         healthBar.ChangeSize(size);
         healthBar.Clear();
 
-        HealthType healthType = damageable.Settings.Health;
-        healthBar.AddBar(healthType, healthType.Color, sprite);
-        healthBar.ResetBar(healthType, Mathf.Min(damageable.Health.Max.Value, GetTrackedOldValue(healthType)), damageable.Health.Max.Value, false);
-
         for (int i = 0; i < damageable.HealthTypesList.Count; i++)
         {
             Health extraHealth = damageable.HealthTypesList[i];
@@ -191,9 +188,6 @@ public class HealthBarRenderer : MonoBehaviour
     private void UpdateHealthBar()
     {
         if (healthBar == null) return;
-
-        HealthType healthType = damageable.Settings.Health;
-        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.Health.Max.Value);
 
         for (int i = 0; i < damageable.HealthTypesList.Count; i++)
         {
