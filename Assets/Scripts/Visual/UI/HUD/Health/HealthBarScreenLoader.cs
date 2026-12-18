@@ -48,13 +48,13 @@ public class HealthBarScreenLoader : MonoBehaviour
     {
         for (int i = 0; i < damageable.HealthTypesList.Count; i++)
         {
-            Health extraHealth = damageable.HealthTypesList[i];
+            HealthLayer extraHealth = damageable.HealthTypesList[i];
             HealthType extraHealthType = extraHealth.Type;
             healthBar.AddBar(extraHealthType, extraHealthType.Color);
         }
     }
 
-    private void OnHealthAdded(Health health)
+    private void OnHealthAdded(HealthLayer health)
     {
         if (healthBar != null)
         {
@@ -69,7 +69,7 @@ public class HealthBarScreenLoader : MonoBehaviour
     {
         for (int i = 0; i < damageable.HealthTypesList.Count; i++)
         {
-            Health extraHealth = damageable.HealthTypesList[i];
+            HealthLayer extraHealth = damageable.HealthTypesList[i];
             healthBar.UpdateBar(extraHealth.Type, extraHealth.Current, extraHealth.Max.Value);
         }
     }

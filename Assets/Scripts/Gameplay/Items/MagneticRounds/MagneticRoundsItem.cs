@@ -38,7 +38,7 @@ namespace Zeke.Items
         {
             if (damageEvent.Receiver.gameObject == source) return;
 
-            if (damageEvent.Receiver.TryGetHealth(data.ShieldType, out Health shield) && shield.Current > 0)
+            if (damageEvent.Receiver.TryGetHealth(data.ShieldType, out HealthLayer shield) && shield.Current > 0)
             {
                 damageEvent.Multiplier.Multiply(data.DamageMultiplier.GetValue(stacks));
             }

@@ -22,7 +22,7 @@ namespace Zeke.Items
 
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out Damageable damageable) && damageable.TryGetHealth(data.ShieldType, out Health shield))
+            if (source.TryGetComponent(out Damageable damageable) && damageable.TryGetHealth(data.ShieldType, out HealthLayer shield))
             {
                 shield.Regen.ApplyFlatModifier(-flatModifier);
             }
@@ -42,7 +42,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                Health shield = damageable.GetOrAddHealth(data.ShieldType);
+                HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
 
                 float oldFlatModifier = flatModifier;
                 flatModifier = data.ExtraShieldRegen.GetValue(stacks);

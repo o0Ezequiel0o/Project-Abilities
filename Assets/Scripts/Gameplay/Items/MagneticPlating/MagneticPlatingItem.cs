@@ -63,7 +63,7 @@ namespace Zeke.Items
         {
             if (!hasRequiredComponents) return;
 
-            if (!damageable.TryGetHealth(data.ShieldType, out Health shield) || shield.Max.Value <= 0f)
+            if (!damageable.TryGetHealth(data.ShieldType, out HealthLayer shield) || shield.Max.Value <= 0f)
             {
                 RemoveArmorBuff();
                 return;
@@ -110,7 +110,7 @@ namespace Zeke.Items
 
         private void UpdateShield()
         {
-            Health shield = damageable.GetOrAddHealth(data.ShieldType);
+            HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
             float oldFlatModifier = shieldFlatModifier;
             shieldFlatModifier = data.ExtraShield.GetValue(stacks);
             shield.Max.ApplyFlatModifier(-oldFlatModifier, shieldFlatModifier);

@@ -2,10 +2,10 @@
 {
     public readonly struct HealthHealedInfo
     {
-        public readonly Health health;
+        public readonly HealthLayer health;
         public readonly float healed;
 
-        public HealthHealedInfo(Health health, float healed)
+        public HealthHealedInfo(HealthLayer health, float healed)
         {
             this.health = health;
             this.healed = healed;

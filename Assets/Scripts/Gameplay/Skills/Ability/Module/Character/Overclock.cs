@@ -53,7 +53,7 @@ namespace Zeke.Abilities.Modules.Characters
 
         public override bool CanActivate()
         {
-            return damageable.TryGetHealth(data.ShieldType, out Health _);
+            return damageable.TryGetHealth(data.ShieldType, out HealthLayer _);
         }
 
         public override void Activate(bool holding)
@@ -69,7 +69,7 @@ namespace Zeke.Abilities.Modules.Characters
         {
             if (!hasRequiredComponents) return;
 
-            if (disableNextTick || damageable.TryGetHealth(data.ShieldType, out Health shield))
+            if (disableNextTick || damageable.TryGetHealth(data.ShieldType, out HealthLayer shield))
             {
                 ability.TryDeactivate();
                 return;
@@ -112,7 +112,7 @@ namespace Zeke.Abilities.Modules.Characters
             rechargeRatioPerShield.Upgrade(levels);
         }
 
-        private void Tick(Health shield)
+        private void Tick(HealthLayer shield)
         {
             float currentShieldUsageRampUp = Mathf.Max(0f, currentTick - data.RampUpStartTick) * data.UsageRampUpRatio;
             float currentShieldUsageRatio = shieldUsageRatio.Value + currentShieldUsageRampUp;

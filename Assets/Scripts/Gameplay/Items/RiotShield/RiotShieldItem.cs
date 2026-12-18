@@ -25,7 +25,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                Health shield = damageable.GetOrAddHealth(data.ShieldType);
+                HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
                 UpdateShieldRegenValue(shield);
                 UpdateShieldValue(shield);
             }
@@ -35,20 +35,20 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                Health shield = damageable.GetOrAddHealth(data.ShieldType);
+                HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
                 UpdateShieldRegenValue(shield);
                 UpdateShieldValue(shield);
             }
         }
 
-        private void UpdateShieldRegenValue(Health shield)
+        private void UpdateShieldRegenValue(HealthLayer shield)
         {
             float oldFlatModifier = regenFlatModifier;
             regenFlatModifier = data.ExtraShieldRegen.GetValue(stacks);
             shield.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
         }
 
-        private void UpdateShieldValue(Health shield)
+        private void UpdateShieldValue(HealthLayer shield)
         {
             float oldFlatModifier = shieldFlatModifier;
             shieldFlatModifier = data.ExtraShield.GetValue(stacks);

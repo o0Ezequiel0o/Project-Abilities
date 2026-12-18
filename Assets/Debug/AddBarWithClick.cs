@@ -8,7 +8,7 @@ public class AddBarWithClick : MonoBehaviour
 
     [Space]
 
-    [SerializeField] private Health template;
+    [SerializeField] private HealthLayer template;
 
     private void Update()
     {

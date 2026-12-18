@@ -5,7 +5,7 @@ using Zeke.Stats;
 namespace Zeke.DamageSystem
 {
     [Serializable]
-    public class Health
+    public class HealthLayer
     {
         [field: SerializeField] public Stat Max { get; private set; }
         [field: SerializeField] public Stat Regen { get; private set; }
@@ -25,11 +25,11 @@ namespace Zeke.DamageSystem
         private IHealthBehaviour behaviour;
         private float current = 0f;
 
-        public static Health Default
+        public static HealthLayer Default
         {
             get
             {
-                return new Health(
+                return new HealthLayer(
                     new Stat(0f, 0f, 0f, float.PositiveInfinity),
                     new Stat(0f, 0f, float.NegativeInfinity, float.PositiveInfinity),
                     new Stat(1f, 0f, float.NegativeInfinity, float.PositiveInfinity)
@@ -37,21 +37,21 @@ namespace Zeke.DamageSystem
             }
         }
 
-        public Health(Stat max, Stat regen, Stat healingMultiplier)
+        public HealthLayer(Stat max, Stat regen, Stat healingMultiplier)
         {
             Max = max;
             Regen = regen;
             HealingMultiplier = healingMultiplier;
         }
 
-        public Health(Health original)
+        public HealthLayer(HealthLayer original)
         {
             Max = original.Max.DeepCopy();
             Regen = original.Regen.DeepCopy();
             HealingMultiplier = original.HealingMultiplier.DeepCopy();
         }
 
-        public void Add(Health other)
+        public void Add(HealthLayer other)
         {
             Max.ApplyFlatModifier(other.Max.Value);
             Regen.ApplyFlatModifier(other.Regen.Value);
