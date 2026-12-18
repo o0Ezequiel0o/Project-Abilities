@@ -17,7 +17,6 @@ namespace Zeke.DamageSystem
 
             // Flags
             public bool IsHit { get; }
-            public bool IsRejected { get; }
 
             // Data
             public List<IProcSource> ProcChainBranch { get; }
@@ -27,6 +26,7 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
+            public bool IsRejected { get; set; }
 
             // Damage
             public float BaseDamage { get; }
@@ -42,6 +42,7 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
+            public bool IsRejected { get; set; }
 
             // Damage
             public float BaseDamage { get; }
@@ -57,6 +58,7 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
+            public bool IsRejected { get; }
 
             // Damage
             public float BaseDamage { get; }
@@ -82,6 +84,7 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
+            public bool IsRejected { get; }
 
             // Damage
             public float BaseDamage { get; }
@@ -107,6 +110,7 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
+            public bool IsRejected { get; }
 
             // Damage
             public float BaseDamage { get; }
@@ -132,6 +136,9 @@ namespace Zeke.DamageSystem
 
         public interface IHitHealEvent : IDamageableEvent
         {
+            // Flags
+            public bool IsRejected { get; set; }
+
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
@@ -143,6 +150,9 @@ namespace Zeke.DamageSystem
 
         public interface IHealHealthEvent : IDamageableEvent
         {
+            // Flags
+            public bool IsRejected { get; set; }
+
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
@@ -154,6 +164,9 @@ namespace Zeke.DamageSystem
 
         public interface IHealedHealthEvent : IDamageableEvent
         {
+            // Flags
+            public bool IsRejected { get; }
+
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
@@ -172,6 +185,9 @@ namespace Zeke.DamageSystem
 
         public interface IHealEvent : IDamageableEvent
         {
+            // Flags
+            public bool IsRejected { get; }
+
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
