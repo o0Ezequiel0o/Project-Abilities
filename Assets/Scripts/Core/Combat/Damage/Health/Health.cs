@@ -22,8 +22,6 @@ namespace Zeke.DamageSystem
             }
         }
 
-        public event Action CurrentUpdated;
-
         private IHealthBehaviour behaviour;
         private float current = 0f;
 
@@ -69,12 +67,7 @@ namespace Zeke.DamageSystem
             behaviour.Initialize(type, this, damageable);
         }
 
-        public bool UpdateRegen(float delta)
-        {
-            bool updated = behaviour.UpdateRegen(delta);
-            if (updated) CurrentUpdated?.Invoke();
-            return updated;
-        }
+        public bool UpdateRegen(float delta) => behaviour.UpdateRegen(delta);
 
         public void Upgrade(int levels)
         {

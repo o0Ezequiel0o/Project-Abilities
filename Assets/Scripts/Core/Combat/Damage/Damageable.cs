@@ -194,7 +194,7 @@ namespace Zeke.DamageSystem
 
         public IHealEvent GiveHealing(HealInfo healInfo)
         {
-            return GiveHealing(damageableEventPool.GetHeal(healInfo, null, null, null, new List<IProcSource>()));
+            return GiveHealing(damageableEventPool.GetHeal(healInfo, this, null, null, new List<IProcSource>()));
         }
 
         public IHealEvent GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject)
@@ -238,6 +238,8 @@ namespace Zeke.DamageSystem
         {
             Armor.Upgrade(levels);
             DamageReceivedMultiplier.Upgrade(levels);
+
+            Health.Upgrade(levels);
 
             for (int i = 0; i < extraHealthTypesList.Count; i++)
             {
@@ -449,7 +451,7 @@ namespace Zeke.DamageSystem
 
             if (regenTimer >= Settings.RegenInterval)
             {
-                bool updatedHealth = false;
+                bool updatedHealth = health.UpdateRegen(regenTimer);
 
                 for (int i = 0; i < extraHealthTypesList.Count; i++)
                 {
