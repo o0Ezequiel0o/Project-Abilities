@@ -15,7 +15,7 @@ namespace Zeke.DamageSystem
 
         public DamageInfo(Damageable.DamageEvent damageEvent)
         {
-            baseDamage = damageEvent.BaseDamage;
+            baseDamage = damageEvent.BaseValue;
             procCoefficient = damageEvent.ProcCoefficient;
             armorPenetration = damageEvent.ArmorPenetration;
 

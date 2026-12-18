@@ -6,7 +6,7 @@ namespace Zeke.DamageSystem
 {
     public partial class Damageable
     {
-        public class DamageEvent : IDamageEvent, IDealtDamageEvent, IDealDamageEvent, IKillEvent, IHitDamageEvent
+        public class DamageEvent : IDamageEventResult, IDealtDamageEvent, IDealDamageEvent, IKillEvent, IHitDamageEvent
         {
             // Context
             public Damageable Receiver { get; private set; }
@@ -24,8 +24,8 @@ namespace Zeke.DamageSystem
             public List<IProcSource> ProcChainBranch { get; private set; } = new List<IProcSource>();
 
             // Damage
-            public float BaseDamage { get; private set; }
-            public float Damage { get; private set; }
+            public float BaseValue { get; private set; }
+            public float Value { get; private set; }
 
             //Modifiers
             public float FlatAccumulator { get; set; }
@@ -70,8 +70,8 @@ namespace Zeke.DamageSystem
                     ProcChainBranch.AddRange(procChain);
                 }
 
-                Damage = damageInfo.baseDamage;
-                BaseDamage = damageInfo.baseDamage;
+                Value = damageInfo.baseDamage;
+                BaseValue = damageInfo.baseDamage;
                 ProcCoefficient = damageInfo.procCoefficient;
                 ArmorPenetration = damageInfo.armorPenetration;
 
@@ -116,7 +116,7 @@ namespace Zeke.DamageSystem
 
                     HandlePreDamageEvents();
 
-                    if (IsRejected || Damage <= 0f) return;
+                    if (IsRejected || Value <= 0f) return;
 
                     HandleDamage();
 
@@ -162,7 +162,7 @@ namespace Zeke.DamageSystem
             public DamageEventSnapshot GetSnapshot()
             {
                 return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
-                    new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration, 
+                    new List<IProcSource>(ProcChainBranch), BaseValue, Value, FlatAccumulator, Multiplier.Value, ArmorPenetration, 
                     new List<DamageTakenInfo>(damageTaken), DeathBlow);
             }
 
@@ -174,8 +174,8 @@ namespace Zeke.DamageSystem
 
             private float HandleDamage()
             {
-                Damage = Receiver.CalculateDamage(this);
-                Receiver.TakeDamage(Damage, IsLethal, damageTaken);
+                Value = Receiver.CalculateDamage(this);
+                Receiver.TakeDamage(Value, IsLethal, damageTaken);
 
                 for (int i = 0; i < damageTaken.Count; i++)
                 {
@@ -187,14 +187,14 @@ namespace Zeke.DamageSystem
 
             private void HandlePreDamageEvents()
             {
-                if (Damage <= 0f) return;
+                if (Value <= 0f) return;
 
                 if (isDamageEventListener)
                 {
                     damageEventListener.CallDealDamageEvent(this);
                 }
 
-                if (Damage <= 0f) return;
+                if (Value <= 0f) return;
 
                 Receiver.onTakeDamage?.Invoke(this);
             }

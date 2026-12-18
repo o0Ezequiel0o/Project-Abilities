@@ -54,7 +54,7 @@ namespace Zeke.Items
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
             if (damageEvent.ProcChainBranch.Contains(Data)) return;
 
-            float damage = damageEvent.BaseDamage * data.DamageMult.GetValue(stacks);
+            float damage = damageEvent.BaseValue * data.DamageMult.GetValue(stacks);
             Vector2 direction = GetRelativeDirection(data.SpawnDirection, source.transform.up);
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };

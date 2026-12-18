@@ -97,7 +97,7 @@ namespace Zeke.Items
                     }
 
                     List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
-                    DamageInfo damage = new DamageInfo(damageEvent.BaseDamage, data.ArmorPenetration, data.ProcCoefficient)
+                    DamageInfo damage = new DamageInfo(damageEvent.BaseValue, data.ArmorPenetration, data.ProcCoefficient)
                     {
                         hit = true,
                         direction = direction

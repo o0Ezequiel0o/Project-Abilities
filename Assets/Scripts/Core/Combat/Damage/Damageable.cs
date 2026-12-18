@@ -165,31 +165,31 @@ namespace Zeke.DamageSystem
             this.damageableEventPool = damageableEventPool;
         }
 
-        public IDamageEvent DealDamage(DamageInfo damageInfo)
+        public IDamageEventResult DealDamage(DamageInfo damageInfo)
             => DealDamage(damageableEventPool.GetDamage(damageInfo, this, null, null, null));
 
-        public IDamageEvent DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject)
+        public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject)
             => DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, null));
 
-        public IDamageEvent DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
+        public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
             => DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, procChain));
 
-        public IDamageEvent DealDamage(DamageEvent damageEvent)
+        public IDamageEventResult DealDamage(DamageEvent damageEvent)
         {
             damageEvent.Execute();
             return damageEvent;
         }
 
-        public IHealEvent GiveHealing(HealInfo healInfo) 
+        public IHealEventResult GiveHealing(HealInfo healInfo) 
             => GiveHealing(damageableEventPool.GetHeal(healInfo, this, null, null, null));
 
-        public IHealEvent GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject) 
+        public IHealEventResult GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject) 
             => GiveHealing(damageableEventPool.GetHeal(healInfo, this, sourceUser, sourceObject, null));
 
-        public IHealEvent GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
+        public IHealEventResult GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
             => GiveHealing(damageableEventPool.GetHeal(healInfo, this, sourceUser, sourceObject, procChain));
 
-        public IHealEvent GiveHealing(HealEvent HealEvent)
+        public IHealEventResult GiveHealing(HealEvent HealEvent)
         {
             HealEvent.Execute();
             return HealEvent;
@@ -229,13 +229,13 @@ namespace Zeke.DamageSystem
 
         private float CalculateDamage(DamageEvent damageEvent)
         {
-            float damage = Mathf.Max(0f, (damageEvent.Damage + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
+            float damage = Mathf.Max(0f, (damageEvent.Value + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
             return CalculateDamage(damage, damageEvent.ArmorPenetration);
         }
 
         private float CalculateHealing(HealEvent healingEvent)
         {
-            float healing = Mathf.Max(0f, (healingEvent.Healing + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
+            float healing = Mathf.Max(0f, (healingEvent.Value + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
             return CalculateHealing(healing);
         }
 
