@@ -123,9 +123,9 @@ public class HealthBarRenderer : MonoBehaviour
     {
         if (healthBar == null && !pendingHealthBar)
         {
-            for (int i = 0; i < damageable.HealthTypesList.Count; i++)
+            for (int i = 0; i < damageable.HealthLayers.Count; i++)
             {
-                HealthLayer extraHealth = damageable.HealthTypesList[i];
+                HealthLayer extraHealth = damageable.HealthLayers[i];
                 trackedValues[extraHealth.Type] = extraHealth.Current + damageEvent.GetDamageDealt(extraHealth.Type);
             }
 
@@ -175,9 +175,9 @@ public class HealthBarRenderer : MonoBehaviour
         healthBar.ChangeSize(size);
         healthBar.Clear();
 
-        for (int i = 0; i < damageable.HealthTypesList.Count; i++)
+        for (int i = 0; i < damageable.HealthLayers.Count; i++)
         {
-            HealthLayer extraHealth = damageable.HealthTypesList[i];
+            HealthLayer extraHealth = damageable.HealthLayers[i];
             HealthType extraHealthType = extraHealth.Type;
 
             healthBar.AddBar(extraHealthType, extraHealthType.Color, sprite);
@@ -189,9 +189,9 @@ public class HealthBarRenderer : MonoBehaviour
     {
         if (healthBar == null) return;
 
-        for (int i = 0; i < damageable.HealthTypesList.Count; i++)
+        for (int i = 0; i < damageable.HealthLayers.Count; i++)
         {
-            HealthLayer extraHealth = damageable.HealthTypesList[i];
+            HealthLayer extraHealth = damageable.HealthLayers[i];
             healthBar.UpdateBar(extraHealth.Type, extraHealth.Current, extraHealth.Max.Value);
         }
     }

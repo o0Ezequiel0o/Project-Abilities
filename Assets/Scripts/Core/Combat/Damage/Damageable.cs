@@ -27,7 +27,7 @@ namespace Zeke.DamageSystem
         [field: SerializeField] public Stat HealingReceivedMultiplier { get; private set; }
 
         public IReadOnlyDictionary<HealthType, HealthLayer> HealthTypes => healthTypes;
-        public IReadOnlyList<HealthLayer> HealthTypesList => healthTypesList;
+        public IReadOnlyList<HealthLayer> HealthLayers => healthLayers;
 
         public HealthLayer Health => health;
 
@@ -43,9 +43,9 @@ namespace Zeke.DamageSystem
             {
                 float current = 0f;
 
-                for (int i = 0; i < healthTypesList.Count; i++)
+                for (int i = 0; i < healthLayers.Count; i++)
                 {
-                    current += healthTypesList[i].Current;
+                    current += healthLayers[i].Current;
                 }
 
                 return current;
@@ -60,9 +60,9 @@ namespace Zeke.DamageSystem
                 {
                     maxCombinedHealth = 0f;
 
-                    for (int i = 0; i < healthTypesList.Count; i++)
+                    for (int i = 0; i < healthLayers.Count; i++)
                     {
-                        maxCombinedHealth += healthTypesList[i].Max.Value;
+                        maxCombinedHealth += healthLayers[i].Max.Value;
                     }
 
                     maxCombinedHealthDirty = false;
@@ -97,7 +97,7 @@ namespace Zeke.DamageSystem
         public bool Immune => immunitySources.Count > 0;
 
         private readonly HashSet<ImmunitySourceID> immunitySources = new HashSet<ImmunitySourceID>();
-        private readonly List<HealthLayer> healthTypesList = new List<HealthLayer>();
+        private readonly List<HealthLayer> healthLayers = new List<HealthLayer>();
 
         private float regenTimer = 0f;
 
@@ -222,9 +222,9 @@ namespace Zeke.DamageSystem
             Armor.Upgrade(levels);
             DamageReceivedMultiplier.Upgrade(levels);
 
-            for (int i = 0; i < healthTypesList.Count; i++)
+            for (int i = 0; i < healthLayers.Count; i++)
             {
-                healthTypesList[i].Upgrade(levels);
+                healthLayers[i].Upgrade(levels);
             }
         }
 
@@ -248,11 +248,11 @@ namespace Zeke.DamageSystem
 
             float remainingDamage = Mathf.Min(CombinedHealth, damage);
 
-            for (int i = 0; i < healthTypesList.Count; i++)
+            for (int i = 0; i < healthLayers.Count; i++)
             {
                 if (remainingDamage <= 0f) break;
 
-                HealthLayer layer = healthTypesList[i];
+                HealthLayer layer = healthLayers[i];
                 float damageTaken = Mathf.Min(remainingDamage, layer.Current);
 
                 if (!lethal && layer == health && damageTaken >= layer.Current)
@@ -278,10 +278,10 @@ namespace Zeke.DamageSystem
 
             float remainingBaseHealing = healing;
 
-            for (int i = 0; i < healthTypesList.Count; i++)
+            for (int i = 0; i < healthLayers.Count; i++)
             {
                 if (remainingBaseHealing <= 0f) break;
-                remainingBaseHealing -= ApplyHealingToLayer(healthTypesList[i], remainingBaseHealing, output);
+                remainingBaseHealing -= ApplyHealingToLayer(healthLayers[i], remainingBaseHealing, output);
             }
 
             NotifyHealthUpdate();
@@ -326,9 +326,9 @@ namespace Zeke.DamageSystem
 
         private void OnDestroy()
         {
-            for (int i = 0; i < healthTypesList.Count; i++)
+            for (int i = 0; i < healthLayers.Count; i++)
             {
-                UnhookHealthToEvents(healthTypesList[i]);
+                UnhookHealthToEvents(healthLayers[i]);
             }
 
             OnDespawn?.Invoke(this);
@@ -341,7 +341,7 @@ namespace Zeke.DamageSystem
             foreach (KeyValuePair<HealthType, HealthLayer> kvp in healthTypes)
             {
                 HealthLayer layer = kvp.Value;
-                healthTypesList.Add(layer);
+                healthLayers.Add(layer);
                 layer.Initialize(kvp.Key, this, 1f);
                 HookHealthToEvents(layer);
             }
@@ -355,7 +355,7 @@ namespace Zeke.DamageSystem
         {
             newHealth.Initialize(type, this, 1f);
             healthTypes.Add(type, newHealth);
-            healthTypesList.Add(newHealth);
+            healthLayers.Add(newHealth);
             SortHealthsByPriority();
 
             HookHealthToEvents(newHealth);
@@ -386,7 +386,7 @@ namespace Zeke.DamageSystem
 
         private void SortHealthsByPriority()
         {
-            healthTypesList.Sort((a, b) => b.Type.DamagePriority.CompareTo(a.Type.DamagePriority));
+            healthLayers.Sort((a, b) => b.Type.DamagePriority.CompareTo(a.Type.DamagePriority));
         }
 
         private void UpdateRegeneration()
@@ -397,9 +397,9 @@ namespace Zeke.DamageSystem
             {
                 bool updatedHealth = false;
 
-                for (int i = 0; i < healthTypesList.Count; i++)
+                for (int i = 0; i < healthLayers.Count; i++)
                 {
-                    if (healthTypesList[i].UpdateRegen(regenTimer))
+                    if (healthLayers[i].UpdateRegen(regenTimer))
                     {
                         updatedHealth = true;
                     }
