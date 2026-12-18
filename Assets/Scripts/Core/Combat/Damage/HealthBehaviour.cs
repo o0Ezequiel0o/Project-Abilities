@@ -45,7 +45,7 @@ namespace Zeke.DamageSystem
 
         public bool UpdateRegen(float delta)
         {
-            if (damageable.CurrentHealth == damageable.MaxHealth.Value)
+            if (damageable.CurrentHealth == damageable.Health.Max.Value)
             {
                 float oldCurrent = health.Current;
                 health.Current += health.Regen.Value * delta;

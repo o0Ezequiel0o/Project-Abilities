@@ -30,7 +30,7 @@ namespace Zeke.Abilities.Modules.Characters
             this.data = data;
             this.shieldUsageRatio = shieldUsageRatio;
             this.baseRechargeRatioBoost = baseRechargeRatioBoost;
-            this.rechargeRatioPerShield = rechargeRatioPerShieldRatio;
+            rechargeRatioPerShield = rechargeRatioPerShieldRatio;
         }
 
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)

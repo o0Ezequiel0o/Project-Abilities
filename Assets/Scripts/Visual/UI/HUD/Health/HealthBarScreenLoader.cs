@@ -71,7 +71,7 @@ public class HealthBarScreenLoader : MonoBehaviour
     private void UpdateBar()
     {
         HealthType healthType = damageable.Settings.Health;
-        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.MaxHealth.Value);
+        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.Health.Max.Value);
 
         for (int i = 0; i < damageable.ExtraHealthTypes.Count; i++)
         {

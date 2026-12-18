@@ -77,7 +77,7 @@ namespace Zeke.StatusEffects
 
             if (timer >= tickTime)
             {
-                float damage = damageable.MaxHealth.Value * maxHealthRatio.GetValue(stacks);
+                float damage = damageable.Health.Max.Value * maxHealthRatio.GetValue(stacks);
                 damage = Mathf.Min(damage, maxDamage.GetValue(stacks));
                 DamageInfo damageInfo = new DamageInfo(damage, 0f, 0f) { hit = false };
                 damageable.DealDamage(damageInfo, source, null);

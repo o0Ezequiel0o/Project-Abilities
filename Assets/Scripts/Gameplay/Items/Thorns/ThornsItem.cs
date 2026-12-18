@@ -36,7 +36,7 @@ namespace Zeke.Items
             if (source.TryGetComponent(out Damageable damageable))
             {
                 damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
-                damageable.HealthRegen.ApplyFlatModifier(-regenFlatModifier);
+                damageable.Health.Regen.ApplyFlatModifier(-regenFlatModifier);
             }
         }
 
@@ -70,7 +70,7 @@ namespace Zeke.Items
         {
             float oldFlatModifier = regenFlatModifier;
             regenFlatModifier = data.ExtraHealthRegen.GetValue(stacks);
-            damageable.HealthRegen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
+            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
         }
     }
 }

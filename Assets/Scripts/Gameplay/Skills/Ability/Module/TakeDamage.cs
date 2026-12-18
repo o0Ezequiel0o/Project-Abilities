@@ -55,7 +55,7 @@ namespace Zeke.Abilities.Modules
             return valueType switch
             {
                 ValueType.Flat => amount,
-                ValueType.Ratio => damageable.MaxHealth.Value * amount,
+                ValueType.Ratio => damageable.Health.Max.Value * amount,
                 _ => 0f,
             };
         }

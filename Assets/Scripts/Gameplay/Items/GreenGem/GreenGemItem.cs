@@ -25,8 +25,8 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                damageable.HealthRegen.ApplyFlatModifier(-regenFlatModifier);
-                damageable.MaxHealth.ApplyFlatModifier(-healthFlatModifier);
+                damageable.Health.Regen.ApplyFlatModifier(-regenFlatModifier);
+                damageable.Health.Max.ApplyFlatModifier(-healthFlatModifier);
             }
         }
 
@@ -52,14 +52,14 @@ namespace Zeke.Items
         {
             float oldFlatModifier = regenFlatModifier;
             regenFlatModifier = data.ExtraHealthRegen.GetValue(stacks);
-            damageable.HealthRegen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
+            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
         }
 
         private void UpdateHealthValue(Damageable damageable)
         {
             float oldFlatModifier = healthFlatModifier;
             healthFlatModifier = data.ExtraHealth.GetValue(stacks);
-            damageable.MaxHealth.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
+            damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
         }
     }
 }

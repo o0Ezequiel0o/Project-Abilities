@@ -66,7 +66,7 @@ namespace Zeke.Abilities.Modules
 
                     if (sourceDamageable != null)
                     {
-                        totalDamage += sourceDamageable.MaxHealth.Value * healthPercentageDamageBoost.Value;
+                        totalDamage += sourceDamageable.Health.Max.Value * healthPercentageDamageBoost.Value;
                     }
 
                     damageRejected = damageable.DealDamage(new DamageInfo(totalDamage, data.ArmorPenetration, data.ProcCoefficient), source, source).IsRejected;

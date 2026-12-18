@@ -43,14 +43,14 @@ namespace Zeke.Items
         {
             float oldFlatModifier = regenFlatModifier;
             regenFlatModifier = data.ExtraHealthRegen.GetValue(stacks);
-            damageable.HealthRegen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
+            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
         }
 
         private void UpdateHealthValue(Damageable damageable)
         {
             float oldFlatModifier = healthFlatModifier;
             healthFlatModifier = data.ExtraHealth.GetValue(stacks);
-            damageable.MaxHealth.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
+            damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
         }
     }
 }

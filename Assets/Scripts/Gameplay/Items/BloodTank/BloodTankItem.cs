@@ -38,7 +38,7 @@ namespace Zeke.Items
 
             if (hasRequiredComponents)
             {
-                damageable.MaxHealth.OnValueChanged += OnHealthStatChanged;
+                damageable.Health.Max.OnValueChanged += OnHealthStatChanged;
                 damageable.onTakeDamage.Subscribe(OnTakeDamage, data.ProcPriority);
             }
 
@@ -50,7 +50,7 @@ namespace Zeke.Items
             if (!hasRequiredComponents) return;
 
             damageable.onTakeDamage.Unsubscribe(OnTakeDamage);
-            damageable.MaxHealth.OnValueChanged -= OnHealthStatChanged;
+            damageable.Health.Max.OnValueChanged -= OnHealthStatChanged;
 
             if (statusEffectHandler != null)
             {
@@ -78,7 +78,7 @@ namespace Zeke.Items
 
             if (timer >= damageable.Settings.RegenInterval)
             {
-                float regen = damageable.HealthRegen.Value * timer;
+                float regen = damageable.Health.Regen.Value * timer;
                 reserveHealth = Mathf.Min(reserveHealth + regen, reserveHealthCap);
 
                 timer = 0f;
@@ -106,7 +106,7 @@ namespace Zeke.Items
 
         private void UpdateReserveHealthCap()
         {
-            reserveHealthCap = damageable.MaxHealth.Value * data.HealthInheritRatio.GetValue(stacks);
+            reserveHealthCap = damageable.Health.Max.Value * data.HealthInheritRatio.GetValue(stacks);
             reserveHealth = Mathf.Min(reserveHealth, reserveHealthCap);
             UpdateDisplayer();
         }

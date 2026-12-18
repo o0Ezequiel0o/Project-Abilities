@@ -176,7 +176,7 @@ public class HealthBarRenderer : MonoBehaviour
 
         HealthType healthType = damageable.Settings.Health;
         healthBar.AddBar(healthType, healthType.Color, sprite);
-        healthBar.ResetBar(healthType, Mathf.Min(damageable.MaxHealth.Value, GetTrackedOldValue(healthType)), damageable.MaxHealth.Value, false);
+        healthBar.ResetBar(healthType, Mathf.Min(damageable.Health.Max.Value, GetTrackedOldValue(healthType)), damageable.Health.Max.Value, false);
 
         for (int i = 0; i < damageable.ExtraHealthTypesList.Count; i++)
         {
@@ -193,7 +193,7 @@ public class HealthBarRenderer : MonoBehaviour
         if (healthBar == null) return;
 
         HealthType healthType = damageable.Settings.Health;
-        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.MaxHealth.Value);
+        healthBar.UpdateBar(healthType, damageable.CurrentHealth, damageable.Health.Max.Value);
 
         for (int i = 0; i < damageable.ExtraHealthTypesList.Count; i++)
         {

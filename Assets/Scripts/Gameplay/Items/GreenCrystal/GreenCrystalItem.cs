@@ -24,7 +24,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                damageable.MaxHealth.ApplyFlatModifier(-flatModifier);
+                damageable.Health.Max.ApplyFlatModifier(-flatModifier);
             }
         }
 
@@ -45,7 +45,7 @@ namespace Zeke.Items
                 float oldFlatModifier = flatModifier;
                 flatModifier = data.ExtraHealth.GetValue(stacks);
 
-                damageable.MaxHealth.ApplyFlatModifier(-oldFlatModifier, flatModifier);
+                damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, flatModifier);
             }
         }
     }

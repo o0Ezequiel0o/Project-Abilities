@@ -37,8 +37,8 @@ namespace Zeke.Items
                 float oldFlatModifier = flatModifier;
                 flatModifier = data.ExtraHealthRegen.GetValue(stacks);
 
-                damageable.HealthRegen.ApplyFlatModifier(-oldFlatModifier);
-                damageable.HealthRegen.ApplyFlatModifier(flatModifier);
+                damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier);
+                damageable.Health.Regen.ApplyFlatModifier(flatModifier);
             }
         }
     }

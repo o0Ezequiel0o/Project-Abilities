@@ -37,7 +37,7 @@ namespace Zeke.Items
         private void OnHit(Damageable.IHitDamageEvent damageEvent)
         {
             if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
-            float missingHealthRatio = 1f - (damageEvent.Receiver.CurrentHealth / damageEvent.Receiver.MaxHealth.Value);
+            float missingHealthRatio = 1f - (damageEvent.Receiver.CurrentHealth / damageEvent.Receiver.Health.Max.Value);
 
             int effectStacks = Mathf.FloorToInt(missingHealthRatio / data.MissingHealthRatioForStack);
             damageEvent.Multiplier.Multiply(1f + (effectStacks * data.DamageMultPerStack.GetValue(stacks)));

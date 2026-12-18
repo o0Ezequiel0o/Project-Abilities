@@ -19,7 +19,7 @@ namespace Zeke.Abilities.Modules.Stats
 
             if (source.TryGetComponent(out Damageable damageable))
             {
-                stat = damageable.HealthRegen;
+                stat = damageable.Health.Regen;
             }
 
             return stat;

@@ -70,7 +70,7 @@ namespace Zeke.Items
         {
             float oldFlatModifier = healthFlatModifier;
             healthFlatModifier = data.ExtraHealth.GetValue(stacks) * effectStacks;
-            damageable.MaxHealth.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
+            damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
         }
     }
 }

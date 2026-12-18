@@ -21,6 +21,7 @@ namespace Zeke.DamageSystem
 
         [field: SerializeField] public Stat Armor { get; private set; }
         [field: SerializeField] public Stat DamageReceivedMultiplier { get; private set; }
+        [field: SerializeField] public Stat HealingReceivedMultiplier { get; private set; }
 
         [SerializeField] private Dictionary<HealthType, Health> extraHealthTypes = new Dictionary<HealthType, Health>();
 
@@ -28,11 +29,6 @@ namespace Zeke.DamageSystem
         public IReadOnlyList<Health> ExtraHealthTypesList => extraHealthTypesList;
 
         public Health Health => health;
-
-        //TODO: Remove these 3    ^      use health instead.
-        public Stat MaxHealth => health.Max;
-        public Stat HealthRegen => health.Regen;
-        public Stat HealingReceivedMultiplier => health.HealingMultiplier;
 
         public float CurrentHealth
         {
@@ -53,6 +49,24 @@ namespace Zeke.DamageSystem
                 }
 
                 return current;
+            }
+        }
+
+        public float MaxCombinedHealth
+        {
+            get
+            {
+                if (maxCombinedHealthDirty)
+                {
+                    maxCombinedHealth = 0f;
+
+                    for (int i = 0; i < extraHealthTypesList.Count; i++)
+                    {
+                        maxCombinedHealth += extraHealthTypesList[i].Max.Value;
+                    }
+                }
+
+                return maxCombinedHealth;
             }
         }
 
@@ -86,6 +100,12 @@ namespace Zeke.DamageSystem
         private float regenTimer = 0f;
 
         private DamageableEventPool damageableEventPool;
+
+        private bool combinedHealthDirty = false;
+        private bool maxCombinedHealthDirty = false;
+
+        private float combinedHealth = 0f;
+        private float maxCombinedHealth = 0f;
 
         public class ImmunitySourceID { }
 
@@ -344,7 +364,7 @@ namespace Zeke.DamageSystem
 
         private void Awake()
         {
-            CurrentHealth = MaxHealth.Value;
+            CurrentHealth = health.Max.Value;
             IsAlive = true;
 
             MarkedForDeath = false;
@@ -383,6 +403,7 @@ namespace Zeke.DamageSystem
             }
 
             SortExtraHealthsByPriority();
+            FlagMaxCombinedValueDirty();
             NotifyHealthUpdate();
         }
 
@@ -394,20 +415,26 @@ namespace Zeke.DamageSystem
             SortExtraHealthsByPriority();
             OnHealthAdded?.Invoke(extraHealth);
             HookHealthToEvents(extraHealth);
+            FlagMaxCombinedValueDirty();
             return extraHealth;
         }
 
         private void NotifyHealthUpdate(Stat.StatUpdate _) => OnAnyHealthUpdate?.Invoke();
         private void NotifyHealthUpdate() => OnAnyHealthUpdate?.Invoke();
 
+        private void FlagMaxCombinedValueDirty(Stat.StatUpdate _) => FlagMaxCombinedValueDirty();
+        private void FlagMaxCombinedValueDirty() => maxCombinedHealthDirty = true;
+
         private void HookHealthToEvents(Health health)
         {
             health.Max.OnValueChanged += NotifyHealthUpdate;
+            health.Max.OnValueChanged += FlagMaxCombinedValueDirty;
         }
 
         private void UnhookHealthToEvents(Health health)
         {
             health.Max.OnValueChanged -= NotifyHealthUpdate;
+            health.Max.OnValueChanged -= FlagMaxCombinedValueDirty;
         }
 
         private void SortExtraHealthsByPriority()

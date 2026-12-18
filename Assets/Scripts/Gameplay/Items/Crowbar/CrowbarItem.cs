@@ -40,7 +40,7 @@ namespace Zeke.Items
 
             if (damageEvent.Receiver.TryGetComponent(out Damageable damageable))
             {
-                float healthRatio = damageable.CurrentHealth / damageable.MaxHealth.Value;
+                float healthRatio = damageable.CurrentHealth / damageable.Health.Max.Value;
 
                 if (healthRatio >= data.HealthThreshold)
                 {

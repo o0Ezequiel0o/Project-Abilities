@@ -33,7 +33,7 @@ namespace Zeke.Items
         public override void OnRemoved()
         {
             if (!hasRequiredComponents) return;
-            damageable.HealthRegen.ApplyFlatModifier(-regenFlatModifier);
+            damageable.Health.Regen.ApplyFlatModifier(-regenFlatModifier);
         }
 
         public override void OnUpdate()
@@ -48,7 +48,7 @@ namespace Zeke.Items
         {
             Health shield = damageable.GetOrAddHealth(data.ShieldType);
 
-            float healthShieldRatio = shield.Max.Value / damageable.MaxHealth.Value;
+            float healthShieldRatio = shield.Max.Value / damageable.Health.Max.Value;
             float healthRegen = data.HealthRegen.GetValue(stacks) * healthShieldRatio;
 
             if (shield.Current < shield.Max.Value)
@@ -59,7 +59,7 @@ namespace Zeke.Items
             float oldFlatModifier = regenFlatModifier;
             regenFlatModifier = healthRegen;
 
-            damageable.HealthRegen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
+            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
         }
 
         private void UpdateShieldRegen()
@@ -68,7 +68,8 @@ namespace Zeke.Items
 
             if (timer >= data.ShieldRegenInterval)
             {
-                //TODO: damageable.GiveShield(data.ShieldRegen.GetValue(stacks), source, source);
+                HealInfo healInfo = new HealInfo(data.ShieldRegen.GetValue(stacks), 0f, data.ShieldType);
+                damageable.GiveHealing(healInfo, source, source);
                 timer = 0f;
             }
         }
