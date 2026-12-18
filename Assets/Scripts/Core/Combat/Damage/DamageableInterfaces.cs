@@ -17,40 +17,48 @@ namespace Zeke.DamageSystem
 
             // Flags
             public bool IsHit { get; }
+            public bool IsRejected { get; }
 
             // Data
             public List<IProcSource> ProcChainBranch { get; }
+
+            // Modifiers
+            public float FlatAccumulator { get; }
+            public Stat Multiplier { get; }
         }
 
-        public interface IHitDamageEvent : IDamageableEvent
+        public interface IMutableDamageableEvent : IDamageableEvent
+        {
+            // Flags
+            new public bool IsRejected { get; set; }
+
+            // Modifiers
+            new public float FlatAccumulator { get; set; }
+        }
+
+        public interface IHitDamageEvent : IMutableDamageableEvent
         {
             // Flags
             public bool IsLethal { get; }
-            public bool IsRejected { get; set; }
 
             // Damage
             public float BaseDamage { get; }
             public float Damage { get; }
 
             // Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; }
             public float ArmorPenetration { get; set; }
         }
 
-        public interface IDealDamageEvent : IDamageableEvent
+        public interface IDealDamageEvent : IMutableDamageableEvent
         {
             // Flags
             public bool IsLethal { get; }
-            public bool IsRejected { get; set; }
 
             // Damage
             public float BaseDamage { get; }
             public float Damage { get; }
 
             // Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; }
             public float ArmorPenetration { get; set; }
         }
 
@@ -58,15 +66,12 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
-            public bool IsRejected { get; }
 
             // Damage
             public float BaseDamage { get; }
             public float Damage { get; }
 
             // Modifiers
-            public float FlatAccumulator { get; }
-            public Stat Multiplier { get; }
             public float ArmorPenetration { get; }
 
             // Results & State
@@ -84,15 +89,12 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
-            public bool IsRejected { get; }
 
             // Damage
             public float BaseDamage { get; }
             public float Damage { get; }
 
             // Modifiers
-            public float FlatAccumulator { get; }
-            public Stat Multiplier { get; }
             public float ArmorPenetration { get; }
 
             // Results & State
@@ -110,15 +112,12 @@ namespace Zeke.DamageSystem
         {
             // Flags
             public bool IsLethal { get; }
-            public bool IsRejected { get; }
 
             // Damage
             public float BaseDamage { get; }
             public float Damage { get; }
 
             // Modifiers
-            public float FlatAccumulator { get; }
-            public Stat Multiplier { get; }
             public float ArmorPenetration { get; }
 
             // Results & State
@@ -134,46 +133,25 @@ namespace Zeke.DamageSystem
             public DamageEventSnapshot GetSnapshot();
         }
 
-        public interface IHitHealEvent : IDamageableEvent
+        public interface IHitHealEvent : IMutableDamageableEvent
         {
-            // Flags
-            public bool IsRejected { get; set; }
-
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
-
-            // Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; }
         }
 
-        public interface IHealHealthEvent : IDamageableEvent
+        public interface IHealHealthEvent : IMutableDamageableEvent
         {
-            // Flags
-            public bool IsRejected { get; set; }
-
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
-
-            // Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; }
         }
 
         public interface IHealedHealthEvent : IDamageableEvent
         {
-            // Flags
-            public bool IsRejected { get; }
-
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
-
-            // Modifiers
-            public float FlatAccumulator { get; }
-            public Stat Multiplier { get; }
 
             // Results & State
             public float TotalHealthHealed { get; }
@@ -185,16 +163,9 @@ namespace Zeke.DamageSystem
 
         public interface IHealEvent : IDamageableEvent
         {
-            // Flags
-            public bool IsRejected { get; }
-
             // Damage
             public float BaseHealing { get; }
             public float Healing { get; }
-
-            // Modifiers
-            public float FlatAccumulator { get; }
-            public Stat Multiplier { get; }
 
             // Results & State
             public float TotalHealthHealed { get; }
