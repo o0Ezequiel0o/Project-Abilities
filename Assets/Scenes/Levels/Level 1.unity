@@ -759,6 +759,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameLevelInstance
   <BoundsCollider>k__BackingField: {fileID: 7960438754825292285}
+  <MapGenerator>k__BackingField: {fileID: 5742243308131310052}
   spawnpoints:
   - {fileID: 1734067509905108097}
 --- !u!1660057539 &9223372036854775807

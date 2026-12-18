@@ -166,6 +166,7 @@ public class RunLevelHandler : MonoBehaviour
         Scene scene = result.scene;
         GameObject[] rootGameObjects = scene.GetRootGameObjects();
 
+        CurrentLevelInstance = null;
         LifetimeScope childScope = null;
 
         for (int i = 0; i < rootGameObjects.Length; i++)

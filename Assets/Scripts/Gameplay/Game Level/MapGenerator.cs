@@ -47,8 +47,8 @@ public class MapGenerator : MonoBehaviour
     private void Start()
     {
         currentSpawnCredits = spawnCredits;
-
         CreateGraph();
+
         GenerateMapObjects();
     }
 

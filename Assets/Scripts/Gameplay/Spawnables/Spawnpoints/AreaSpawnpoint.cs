@@ -35,6 +35,24 @@ public class AreaSpawnpoint : Spawnpoint
         onFinishedProcessing?.Invoke(false);
     }
 
+    protected override bool TryGetSpawnPositionImmediately(out Vector3 position, ContactFilter2D contactFilter)
+    {
+        position = Vector3.zero;
+
+        Physics2D.OverlapBox(transform.position, bounds, Quaternion.identity.eulerAngles.z, contactFilter, hits);
+
+        for (int i = 0; i < hits.Count; i++)
+        {
+            if (teamManager.IsEnemy(team, hits[i].gameObject))
+            {
+                return false;
+            }
+        }
+
+        position = GetRandomPositionInBounds();
+        return true;
+    }
+
     public override GameObject Spawn(GameObject prefab)
     {
         return Spawn(prefab, null);
@@ -45,7 +63,7 @@ public class AreaSpawnpoint : Spawnpoint
         return Spawn(prefab, GetRandomPositionInBounds(), Quaternion.identity, parent);
     }
 
-    Vector3 GetRandomPositionInBounds()
+    private Vector3 GetRandomPositionInBounds()
     {
         return transform.position + new Vector3(RandomXinBounds, RandomYinBounds, 0f);
     }

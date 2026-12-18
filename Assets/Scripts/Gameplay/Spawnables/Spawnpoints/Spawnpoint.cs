@@ -44,6 +44,14 @@ public abstract class Spawnpoint : MonoBehaviour, IWeighted
         ProcessBlockState(onFinishedProcessing, contactFilter);
     }
 
+    public bool TryGetSpawnPositionImmediately(out Vector3 position)
+    {
+        ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = blockLayers, useLayerMask = true };
+        return TryGetSpawnPositionImmediately(out position, contactFilter);
+    }
+
+    protected abstract bool TryGetSpawnPositionImmediately(out Vector3 position, ContactFilter2D contactFilter);
+
     protected abstract void ProcessBlockState(Action<bool> onFinishedProcessing, ContactFilter2D contactFilter);
 
     public bool Includes(Spawnable waveSpawnable)

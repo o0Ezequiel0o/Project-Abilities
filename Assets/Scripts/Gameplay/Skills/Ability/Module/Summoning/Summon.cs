@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
+using Zeke.Entities;
 using Zeke.Stats;
 
 namespace Zeke.Abilities.Modules.Summoning
@@ -91,6 +92,7 @@ namespace Zeke.Abilities.Modules.Summoning
             }
 
             TrackSummonInstanceDestruction(summonInstance);
+            SetSummonInstanceOwnership(summonInstance);
             summons.Add(summonInstance);
         }
 
@@ -102,6 +104,16 @@ namespace Zeke.Abilities.Modules.Summoning
             }
 
             trackSummonDestruction.OnDestroyed += OnSummonDestroyed;
+        }
+
+        private void SetSummonInstanceOwnership(GameObject summonInstance)
+        {
+            if (!summonInstance.TryGetComponent(out EntityOwnership ownership))
+            {
+                ownership = summonInstance.AddComponent<EntityOwnership>();
+            }
+
+            ownership.SetOwner(source);
         }
 
         protected bool IsBlocked(Vector3 position, float radius, LayerMask layers)

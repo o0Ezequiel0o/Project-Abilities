@@ -47,6 +47,51 @@ public class MapSpawnpoint : Spawnpoint
         mapGenerator.Graph.GetValidNodes(avaibleNodes);
     }
 
+    protected override bool TryGetSpawnPositionImmediately(out Vector3 position, ContactFilter2D contactFilter)
+    {
+        bool validSpawn = false;
+        position = Vector3.zero;
+
+        float sqrMinDistance = minDistanceFromPlayer * minDistanceFromPlayer;
+
+        while (!validSpawn)
+        {
+            if (avaibleNodes.Count == 0 && blockedNodesStored.Count > 0)
+            {
+                avaibleNodes.AddRange(blockedNodesStored);
+                blockedNodesStored.Clear();
+            }
+
+            if (avaibleNodes.Count == 0)
+            {
+                avaibleNodes.AddRange(blockedNodesNow);
+                blockedNodesStored.AddRange(blockedNodesNow);
+                blockedNodesNow.Clear();
+
+                return false;
+            }
+
+            int randomIndex = UnityEngine.Random.Range(0, avaibleNodes.Count);
+            Node randomNode = avaibleNodes[randomIndex];
+
+            validSpawn = !InPlayerRange(randomNode, sqrMinDistance);
+
+            if (!validSpawn)
+            {
+                avaibleNodes[randomIndex] = avaibleNodes[^1];
+                avaibleNodes.RemoveAt(avaibleNodes.Count - 1);
+                blockedNodesNow.Push(randomNode);
+            }
+            else
+            {
+                selectedNode = randomNode;
+            }
+        }
+
+        position = selectedNode.position;
+        return true;
+    }
+
     public override GameObject Spawn(GameObject prefab)
     {
         return Spawn(prefab);

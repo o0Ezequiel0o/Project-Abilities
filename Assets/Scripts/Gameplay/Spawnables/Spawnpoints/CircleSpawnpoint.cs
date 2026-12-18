@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using VContainer;
 using Zeke.TeamSystem;
+using static Unity.U2D.Physics.PhysicsShape;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -38,6 +40,24 @@ public class CircleSpawnpoint : Spawnpoint
         onFinishedProcessing?.Invoke(false);
     }
 
+    protected override bool TryGetSpawnPositionImmediately(out Vector3 position, ContactFilter2D contactFilter)
+    {
+        position = Vector3.zero;
+
+        Physics2D.OverlapCircle(transform.position, radius, contactFilter, hits);
+
+        for (int i = 0; i < hits.Count; i++)
+        {
+            if (teamManager.IsEnemy(team, hits[i].gameObject))
+            {
+                return false;
+            }
+        }
+
+        position = GetRandomPositionInBounds();
+        return true;
+    }
+
     public override GameObject Spawn(GameObject prefab)
     {
         return Spawn(prefab, null);
@@ -48,7 +68,7 @@ public class CircleSpawnpoint : Spawnpoint
         return Spawn(prefab, GetRandomPositionInBounds(), Quaternion.identity, parent);
     }
 
-    Vector3 GetRandomPositionInBounds()
+    private Vector3 GetRandomPositionInBounds()
     {
         return transform.position + RandomDirection * RandomDistanceFromCenter;
     }
