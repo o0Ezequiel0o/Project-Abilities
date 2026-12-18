@@ -18,7 +18,6 @@ namespace Zeke.DamageSystem
             // Flags
             public bool IsHit { get; private set; }
             public bool IsLethal { get; private set; }
-            public bool IgnoresShield { get; private set; }
             public bool IsRejected { get; set; }
 
             // Data
@@ -62,11 +61,14 @@ namespace Zeke.DamageSystem
             {
                 IsHit = damageInfo.hit;
                 IsLethal = damageInfo.lethal;
-                IgnoresShield = damageInfo.ignoresShield;
 
                 damageTaken.Clear();
                 ProcChainBranch.Clear();
-                ProcChainBranch.AddRange(procChain);
+
+                if (procChain != null)
+                {
+                    ProcChainBranch.AddRange(procChain);
+                }
 
                 Damage = damageInfo.baseDamage;
                 BaseDamage = damageInfo.baseDamage;
@@ -159,7 +161,7 @@ namespace Zeke.DamageSystem
 
             public DamageEventSnapshot GetSnapshot()
             {
-                return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IgnoresShield, IsRejected,
+                return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
                     new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration, 
                     new List<DamageTakenInfo>(damageTaken), DeathBlow);
             }
@@ -240,7 +242,6 @@ namespace Zeke.DamageSystem
             // Flags
             public readonly bool isHit;
             public readonly bool isLethal;
-            public readonly bool ignoresShield;
             public readonly bool isRejected;
 
             // Data
@@ -265,8 +266,8 @@ namespace Zeke.DamageSystem
             public readonly bool deathBlow;
 
             public DamageEventSnapshot(Damageable receiver, GameObject sourceUser, GameObject sourceObject, Vector2 direction, float procCoefficient, bool isHit,
-                bool isLethal, bool ignoresShield, bool isRejected, List<IProcSource> procChainBranch, float baseDamage, float damage, float flatAccumulator,
-                float multiplier, float armorPenetration, List<DamageTakenInfo> damageTaken, bool deathBlow)
+                bool isLethal, bool isRejected, List<IProcSource> procChainBranch, float baseDamage, float damage, float flatAccumulator, float multiplier, 
+                float armorPenetration, List<DamageTakenInfo> damageTaken, bool deathBlow)
             {
                 this.receiver = receiver;
                 this.sourceUser = sourceUser;
@@ -275,7 +276,6 @@ namespace Zeke.DamageSystem
                 this.procCoefficient = procCoefficient;
                 this.isHit = isHit;
                 this.isLethal = isLethal;
-                this.ignoresShield = ignoresShield;
                 this.isRejected = isRejected;
                 this.procChainBranch = procChainBranch;
                 this.baseDamage = baseDamage;

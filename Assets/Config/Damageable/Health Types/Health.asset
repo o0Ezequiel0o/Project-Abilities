@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Zeke.Core::Zeke.DamageSystem.HealthType
   <Name>k__BackingField: Health
   <Color>k__BackingField: {r: 1, g: 0, b: 0.02745098, a: 1}
-  <DamagePriority>k__BackingField: 0
+  <DamagePriority>k__BackingField: -1000
+  <CanHeal>k__BackingField: 0
   behaviour:
     rid: 5010030683987378267
   references:

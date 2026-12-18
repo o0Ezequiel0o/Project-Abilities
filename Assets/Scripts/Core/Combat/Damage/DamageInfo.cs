@@ -8,7 +8,6 @@ namespace Zeke.DamageSystem
         public float procCoefficient;
         public float armorPenetration;
 
-        public bool ignoresShield;
         public bool lethal;
         public bool hit;
 
@@ -20,7 +19,6 @@ namespace Zeke.DamageSystem
             procCoefficient = damageEvent.ProcCoefficient;
             armorPenetration = damageEvent.ArmorPenetration;
 
-            ignoresShield = damageEvent.IgnoresShield;
             lethal = damageEvent.IsLethal;
             hit = damageEvent.IsHit;
 
@@ -33,7 +31,6 @@ namespace Zeke.DamageSystem
             this.armorPenetration = armorPenetration;
             this.procCoefficient = procCoefficient;
 
-            ignoresShield = false;
             lethal = true;
             hit = true;
 

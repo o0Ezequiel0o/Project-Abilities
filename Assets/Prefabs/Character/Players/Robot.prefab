@@ -105,12 +105,20 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: health.<Max>k__BackingField.increase
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: <HealthRegen>k__BackingField.increase
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: <ShieldRegen>k__BackingField.increase
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: health.<Max>k__BackingField.baseValue
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: <HealthRegen>k__BackingField.baseValue
@@ -121,8 +129,32 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: health.<Regen>k__BackingField.increase
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: health.<Regen>k__BackingField.baseValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: customHealths.Array.data[1].value.max.baseValue
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: healthTypes.Array.data[0].value.<Max>k__BackingField.increase
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: healthTypes.Array.data[0].value.<Max>k__BackingField.baseValue
+      value: 125
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: healthTypes.Array.data[0].value.<Regen>k__BackingField.increase
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
+      propertyPath: healthTypes.Array.data[0].value.<Regen>k__BackingField.baseValue
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3787346725820631185, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: setPassives.Array.size

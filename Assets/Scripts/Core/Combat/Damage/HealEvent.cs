@@ -54,7 +54,11 @@ namespace Zeke.DamageSystem
 
                 healthHealed.Clear();
                 ProcChainBranch.Clear();
-                ProcChainBranch.AddRange(procChain);
+
+                if (procChain != null)
+                {
+                    ProcChainBranch.AddRange(procChain);
+                }
 
                 Healing = healInfo.baseHealing;
                 BaseHealing = healInfo.baseHealing;

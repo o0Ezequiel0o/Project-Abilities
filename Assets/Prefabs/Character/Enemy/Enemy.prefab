@@ -447,7 +447,7 @@ MonoBehaviour:
   health:
     <Max>k__BackingField:
       baseValue: 100
-      increase: 0
+      increase: 25
       valueLimits:
         min: 0
         max: Infinity
@@ -463,6 +463,7 @@ MonoBehaviour:
       valueLimits:
         min: -Infinity
         max: Infinity
+  healthTypes: []
   <Armor>k__BackingField:
     baseValue: 0
     increase: 0
@@ -475,8 +476,12 @@ MonoBehaviour:
     valueLimits:
       min: -Infinity
       max: Infinity
-  shieldType: {fileID: 0}
-  extraHealthTypes: []
+  <HealingReceivedMultiplier>k__BackingField:
+    baseValue: 1
+    increase: 0
+    valueLimits:
+      min: -Infinity
+      max: Infinity
 --- !u!114 &2288504394844029370
 MonoBehaviour:
   m_ObjectHideFlags: 0

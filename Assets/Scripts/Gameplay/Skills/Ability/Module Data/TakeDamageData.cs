@@ -13,7 +13,6 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public float ArmorPenetration { get; private set; }
 
         [field: SerializeField] public bool Lethal { get; private set; } = true;
-        [field: SerializeField] public bool IgnoresShield { get; private set; } = false;
 
         public override string Key => "takeDamage";
 

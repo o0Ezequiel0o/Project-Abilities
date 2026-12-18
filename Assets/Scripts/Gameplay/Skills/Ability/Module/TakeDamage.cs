@@ -40,7 +40,6 @@ namespace Zeke.Abilities.Modules
             { 
                 hit = false, 
                 lethal = data.Lethal,
-                ignoresShield = data.IgnoresShield
             };
             damageable.DealDamage(damageInfo, source, source);
         }

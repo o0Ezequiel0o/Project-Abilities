@@ -162,7 +162,6 @@ GameObject:
   - component: {fileID: 2278308551691039682}
   - component: {fileID: -549456992416598927}
   - component: {fileID: 5562861826131366279}
-  - component: {fileID: 2297985328066571716}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -479,13 +478,13 @@ MonoBehaviour:
   health:
     <Max>k__BackingField:
       baseValue: 100
-      increase: 0
+      increase: 25
       valueLimits:
         min: 0
         max: Infinity
     <Regen>k__BackingField:
-      baseValue: 0
-      increase: 0
+      baseValue: 1
+      increase: 0.2
       valueLimits:
         min: -Infinity
         max: Infinity
@@ -495,6 +494,27 @@ MonoBehaviour:
       valueLimits:
         min: -Infinity
         max: Infinity
+  healthTypes:
+  - key: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
+    value:
+      <Max>k__BackingField:
+        baseValue: 0
+        increase: 0
+        valueLimits:
+          min: 0
+          max: Infinity
+      <Regen>k__BackingField:
+        baseValue: 1
+        increase: 0.2
+        valueLimits:
+          min: -Infinity
+          max: Infinity
+      <HealingMultiplier>k__BackingField:
+        baseValue: 1
+        increase: 0
+        valueLimits:
+          min: -Infinity
+          max: Infinity
   <Armor>k__BackingField:
     baseValue: 0
     increase: 0
@@ -513,7 +533,6 @@ MonoBehaviour:
     valueLimits:
       min: -Infinity
       max: Infinity
-  extraHealthTypes: []
 --- !u!114 &1194936845695977804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,36 +777,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClampToLevelBounds
   rigidBody: {fileID: 2582979104109749263}
---- !u!114 &2297985328066571716
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5218312312708394220}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ff4b722fd3d1c4849ad6e8a42ffd2309, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AddBarWithClick
-  damageable: {fileID: 3571629176375247297}
-  healthType: {fileID: 11400000, guid: fcf084063c94f0148962c529104ded8d, type: 2}
-  template:
-    <Max>k__BackingField:
-      baseValue: 35
-      increase: 0
-      valueLimits:
-        min: -Infinity
-        max: Infinity
-    <Regen>k__BackingField:
-      baseValue: 1
-      increase: 0
-      valueLimits:
-        min: -Infinity
-        max: Infinity
-    <HealingMultiplier>k__BackingField:
-      baseValue: 1
-      increase: 0
-      valueLimits:
-        min: -Infinity
-        max: Infinity

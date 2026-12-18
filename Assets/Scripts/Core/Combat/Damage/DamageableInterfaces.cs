@@ -18,7 +18,6 @@ namespace Zeke.DamageSystem
             // Flags
             public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IgnoresShield { get; }
             public bool IsRejected { get; set; }
 
             // Data
@@ -46,7 +45,6 @@ namespace Zeke.DamageSystem
             // Flags
             public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IgnoresShield { get; }
             public bool IsRejected { get; set; }
 
             // Data
@@ -74,7 +72,6 @@ namespace Zeke.DamageSystem
             // Flags
             public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IgnoresShield { get; }
             public bool IsRejected { get; }
 
             // Data
@@ -112,7 +109,6 @@ namespace Zeke.DamageSystem
             // Flags
             public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IgnoresShield { get; }
             public bool IsRejected { get; }
 
             // Data
@@ -150,7 +146,6 @@ namespace Zeke.DamageSystem
             // Flags
             public bool IsHit { get; }
             public bool IsLethal { get; }
-            public bool IgnoresShield { get; }
             public bool IsRejected { get; }
 
             // Data
