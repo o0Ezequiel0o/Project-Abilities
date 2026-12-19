@@ -61,8 +61,6 @@ public class LevelEnemySpawnDirector : MonoBehaviour
     {
         SubscribeToEvents();
 
-        Debug.Log(runLevelHandler.CurrentLevelInstance);
-
         if (runLevelHandler.CurrentLevelInstance != null)
         {
             spawnpoints = new List<Spawnpoint>(runLevelHandler.CurrentLevelInstance.Spawnpoints);
