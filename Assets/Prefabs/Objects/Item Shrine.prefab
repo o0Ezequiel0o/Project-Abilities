@@ -152,9 +152,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0229e6c194ddb234ab9323a3b3a8bccc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemShrine
-  slotAnimations: {fileID: 11400000, guid: b3df23bc7f279b24f81d46d47fd9e6d9, type: 2}
   itemSettings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   drops: {fileID: 11400000, guid: dbdc7ca8d8345a14c9e896a8898da446, type: 2}
+  slotAnimator:
+    settings: {fileID: 11400000, guid: b3df23bc7f279b24f81d46d47fd9e6d9, type: 2}
   <InteractOverlay>k__BackingField: {fileID: -2413806693520163455, guid: ebe73ca9363db456bacf42c025bb4847, type: 3}
   itemSelectionWindow: {fileID: 5283664177091368193, guid: 15b69a7c7671b5f43bdee276a4731e4a, type: 3}
   itemOptionWindow: {fileID: 6831720364878063803, guid: 089f68913f42ad848ba1bde62a68f74d, type: 3}
