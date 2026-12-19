@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36479e42030c93b4d929998f0eb21ffb, type: 3}
+  m_Name: Item Slot Animation Settings
+  m_EditorClassIdentifier: Zeke.Gameplay::Zeke.Items.Animations.ItemSlotAnimationSettings
+  <OptionAppearDuration>k__BackingField: 0.2
+  <NeutralBackColor>k__BackingField: {r: 0.16, g: 0.16, b: 0.21, a: 1}
+  <HiddenBorderColor>k__BackingField: {r: 0.18, g: 0.18, b: 0.22, a: 1}
+  <FlashWhiteBlend>k__BackingField: 0.45
+  <SheenWhiteBlend>k__BackingField: 0.7
+  <FlashFadeDuration>k__BackingField: 0.28
+  <SheenAngleZ>k__BackingField: -20
+  <SheenSweepDistance>k__BackingField: 260
+  <SheenSweepDuration>k__BackingField: 0.45
+  <SheenStartDelay>k__BackingField: 0.14
+  <IdleSwayHalfCycleDuration>k__BackingField: 1.4
+  <IdleSwayStartDelay>k__BackingField: 0.35
+  revealProfiles:
+  - key: 0
+    value:
+      AnticipationDuration: 0.06
+      ShakeStrength: 0
+      FlipHalfDuration: 0.09
+      EdgeHoldDuration: 0
+      LandScale: 1.04
+      FlashPeakAlpha: 0.25
+      UseColorSurge: 0
+      UseTeaseRarity: 0
+      TeaseRarity: 0
+      ExtraSpin: 0
+      PostSwapTiltZ: 0
+      UseSheen: 0
+      SheenPeakAlpha: 0
+      UseIdleSway: 0
+      IdleSwayAngle: 0
+  - key: 1
+    value:
+      AnticipationDuration: 0.14
+      ShakeStrength: 2.5
+      FlipHalfDuration: 0.11
+      EdgeHoldDuration: 0.03
+      LandScale: 1.08
+      FlashPeakAlpha: 0.45
+      UseColorSurge: 0
+      UseTeaseRarity: 0
+      TeaseRarity: 0
+      ExtraSpin: 0
+      PostSwapTiltZ: 0
+      UseSheen: 0
+      SheenPeakAlpha: 0
+      UseIdleSway: 0
+      IdleSwayAngle: 0
+  - key: 2
+    value:
+      AnticipationDuration: 0.24
+      ShakeStrength: 5
+      FlipHalfDuration: 0.13
+      EdgeHoldDuration: 0.06
+      LandScale: 1.13
+      FlashPeakAlpha: 0.65
+      UseColorSurge: 1
+      UseTeaseRarity: 1
+      TeaseRarity: 1
+      ExtraSpin: 0
+      PostSwapTiltZ: -5
+      UseSheen: 1
+      SheenPeakAlpha: 0.32
+      UseIdleSway: 0
+      IdleSwayAngle: 0
+  - key: 3
+    value:
+      AnticipationDuration: 0.36
+      ShakeStrength: 8
+      FlipHalfDuration: 0.15
+      EdgeHoldDuration: 0.1
+      LandScale: 1.18
+      FlashPeakAlpha: 0.85
+      UseColorSurge: 1
+      UseTeaseRarity: 1
+      TeaseRarity: 2
+      ExtraSpin: 1
+      PostSwapTiltZ: -5
+      UseSheen: 1
+      SheenPeakAlpha: 0.55
+      UseIdleSway: 1
+      IdleSwayAngle: 1.6
+  - key: 4
+    value:
+      AnticipationDuration: 0.45
+      ShakeStrength: 11
+      FlipHalfDuration: 0.16
+      EdgeHoldDuration: 0.13
+      LandScale: 1.22
+      FlashPeakAlpha: 0.95
+      UseColorSurge: 1
+      UseTeaseRarity: 1
+      TeaseRarity: 3
+      ExtraSpin: 1
+      PostSwapTiltZ: -5
+      UseSheen: 1
+      SheenPeakAlpha: 0.55
+      UseIdleSway: 1
+      IdleSwayAngle: 1.6

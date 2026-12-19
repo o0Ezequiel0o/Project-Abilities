@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using PrimeTween;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,9 +14,11 @@ namespace Zeke.Items
 {
     public abstract class ItemGenerator : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
     {
-        [SerializeField] protected ItemSlotAnimationSettings slotAnimations;
         [SerializeField] protected ItemSettings itemSettings;
         [SerializeField] protected ItemGeneratorDrops drops;
+
+        [Header("Animation")]
+        [SerializeField] private ItemSlotAnimator slotAnimator = new ItemSlotAnimator();
 
         [field: Header("Visual - Object")]
         [field: SerializeField] public Sprite InteractOverlay { get; private set; }
@@ -46,8 +46,6 @@ namespace Zeke.Items
         private UIWindow windowInstance;
 
         private readonly List<UIWindow> spawnedOptionWindows = new List<UIWindow>();
-        private readonly List<Sequence> activeRevealSequences = new List<Sequence>();
-        private readonly List<Tween> activeIdleTweens = new List<Tween>();
 
         private IObjectResolver resolver;
 
@@ -149,28 +147,26 @@ namespace Zeke.Items
             windowInstance = resolver.Instantiate(itemSelectionWindow, screenCanvas.Root);
             LayoutGroup layoutGroupRoot = windowInstance.TryGetElement<LayoutGroup>("Layout Group");
 
-            activeRevealSequences.Clear();
-            activeIdleTweens.Clear();
+            slotAnimator.StopAll();
             float cumulativeDelay = 0f;
 
             for (int i = 0; i < generatedItems.Count; i++)
             {
                 ItemData item = generatedItems[i];
                 UIWindow window = CreateItemOptionUIWindow(layoutGroupRoot.transform, item, source);
-                ItemRevealProfile profile = slotAnimations.GetRevealProfile(item.Rarity);
+                ItemRevealProfile profile = slotAnimator.GetRevealProfile(item.Rarity);
                 bool lastOption = i == generatedItems.Count - 1;
 
-                Sequence seq = PlayOptionAppearAnimation(
+                slotAnimator.PlayReveal(
                     window,
                     item.Rarity,
                     profile,
+                    itemSettings,
                     cumulativeDelay,
                     lastOption ? () => selectionEnabled = true : null);
 
-                activeRevealSequences.Add(seq);
                 spawnedOptionWindows.Add(window);
-
-                cumulativeDelay += slotAnimations.OptionAppearDuration + (profile.AnticipationDuration * 0.5f);
+                cumulativeDelay += slotAnimator.OptionAppearDuration + (profile.AnticipationDuration * 0.5f);
             }
 
             gameTimeHandler.RequestPause(this);
@@ -211,37 +207,22 @@ namespace Zeke.Items
                 {
                     runEventBus.Invoke(new OnItemSelectedEvent(this, generatedItem));
 
-                    PlayOptionSelectAnimation(window.gameObject, () =>
+                    slotAnimator.PlaySelect(window.gameObject, () =>
                     {
-                        PlayOptionDisappearAnimation(window.gameObject);
-                        PlayMenuPopOutAnimation(windowInstance.gameObject, CloseOptionsWindow);
+                        slotAnimator.PlayDisappear(window.gameObject);
+                        slotAnimator.PlayMenuPopOut(windowInstance.gameObject, CloseOptionsWindow);
                     });
                 }
                 else
                 {
-                    PlayOptionDisappearAnimation(window.gameObject);
+                    slotAnimator.PlayDisappear(window.gameObject);
                 }
             }
         }
+
         private void CloseOptionsWindow()
         {
-            for (int i = 0; i < activeRevealSequences.Count; i++)
-            {
-                if (activeRevealSequences[i].isAlive)
-                {
-                    activeRevealSequences[i].Stop();
-                }
-            }
-            activeRevealSequences.Clear();
-
-            for (int i = 0; i < activeIdleTweens.Count; i++)
-            {
-                if (activeIdleTweens[i].isAlive)
-                {
-                    activeIdleTweens[i].Stop();
-                }
-            }
-            activeIdleTweens.Clear();
+            slotAnimator.StopAll();
 
             if (windowInstance != null)
             {
@@ -250,205 +231,6 @@ namespace Zeke.Items
             }
 
             gameTimeHandler.ReleasePause(this);
-        }
-
-        private Sequence PlayOptionAppearAnimation(UIWindow optionWindow, ItemRarity rarity, ItemRevealProfile profile, float delay, Action callback)
-        {
-            CanvasGroup rootGroup = optionWindow.GetComponent<CanvasGroup>();
-            RectTransform cardVisual = optionWindow.TryGetElement<RectTransform>("CardVisual");
-            GameObject cardBack = optionWindow.TryGetElement<RectTransform>("CardBack").gameObject;
-            GameObject cardFront = optionWindow.TryGetElement<RectTransform>("CardFront").gameObject;
-            Image cardBackImage = cardBack.GetComponent<Image>();
-            Image borderImage = optionWindow.TryGetElement<Image>("Border");
-            Image flashOverlay = optionWindow.TryGetElement<Image>("FlashOverlay");
-            Image sheenBar = optionWindow.TryGetElement<Image>("SheenBar");
-            CanvasGroup nameGroup = optionWindow.TryGetElement<TextMeshProUGUI>("Name").GetComponent<CanvasGroup>();
-            CanvasGroup descGroup = optionWindow.TryGetElement<TextMeshProUGUI>("Description").GetComponent<CanvasGroup>();
-
-            Color rarityColor = itemSettings.GetRarityColor(rarity);
-            Color neutralBack = slotAnimations.NeutralBackColor;
-
-            rootGroup.alpha = 0f;
-            cardVisual.localScale = Vector3.one * 0.65f;
-            cardVisual.localEulerAngles = Vector3.zero;
-            cardBack.SetActive(true);
-            cardFront.SetActive(false);
-            cardBackImage.color = neutralBack;
-            borderImage.color = slotAnimations.HiddenBorderColor;
-
-            Color flashColor = Color.Lerp(rarityColor, Color.white, slotAnimations.FlashWhiteBlend);
-            flashColor.a = 0f;
-            flashOverlay.color = flashColor;
-
-            RectTransform sheenRect = sheenBar.rectTransform;
-            Color sheenColor = Color.Lerp(rarityColor, Color.white, slotAnimations.SheenWhiteBlend);
-            sheenColor.a = 0f;
-            sheenBar.color = sheenColor;
-            sheenRect.localEulerAngles = new Vector3(0f, 0f, slotAnimations.SheenAngleZ);
-            sheenRect.anchoredPosition = new Vector2(-slotAnimations.SheenSweepDistance, 0f);
-
-            nameGroup.alpha = 0f;
-            descGroup.alpha = 0f;
-
-            Sequence seq = Sequence.Create(useUnscaledTime: true);
-
-            if (delay > 0f)
-            {
-                seq.ChainDelay(delay);
-            }
-
-            seq.Chain(Tween.Alpha(rootGroup, startValue: 0f, endValue: 1f, duration: 0.12f, ease: Ease.OutSine))
-               .Group(Tween.Scale(cardVisual, startValue: Vector3.one * 0.65f, endValue: Vector3.one * 0.96f, duration: 0.16f, ease: Ease.OutCubic));
-
-            if (profile.ShakeStrength > 0f)
-            {
-                seq.Chain(Tween.ShakeLocalPosition(
-                        cardVisual,
-                        strength: new Vector3(profile.ShakeStrength, profile.ShakeStrength * 0.6f, 0f),
-                        duration: profile.AnticipationDuration,
-                        frequency: 28f))
-                   .Group(Tween.Scale(cardVisual, endValue: Vector3.one * 1.05f, duration: profile.AnticipationDuration, ease: Ease.InQuad));
-
-                if (profile.UseColorSurge)
-                {
-                    Color teaseColor = profile.UseTeaseRarity
-                        ? itemSettings.GetRarityColor(profile.TeaseRarity)
-                        : Color.Lerp(neutralBack, rarityColor, 0.5f);
-
-                    Sequence surge = Sequence.Create(useUnscaledTime: true)
-                        .Chain(Tween.Color(
-                            cardBackImage,
-                            startValue: neutralBack,
-                            endValue: teaseColor,
-                            duration: profile.AnticipationDuration * 0.45f,
-                            ease: Ease.OutQuad))
-                        .Chain(Tween.Color(
-                            cardBackImage,
-                            startValue: teaseColor,
-                            endValue: rarityColor,
-                            duration: profile.AnticipationDuration * 0.55f,
-                            ease: Ease.InExpo));
-
-                    seq.Group(surge);
-                }
-            }
-            else
-            {
-                seq.ChainDelay(profile.AnticipationDuration);
-            }
-
-            seq.Chain(Tween.LocalEulerAngles(
-                cardVisual,
-                startValue: Vector3.zero,
-                endValue: new Vector3(0f, 90f, 0f),
-                duration: profile.FlipHalfDuration,
-                ease: Ease.InCubic));
-
-            if (profile.EdgeHoldDuration > 0f)
-            {
-                seq.ChainDelay(profile.EdgeHoldDuration);
-            }
-
-            float postSwapY = profile.ExtraSpin ? -270f : -90f;
-            float postSwapZ = profile.PostSwapTiltZ;
-
-            seq.ChainCallback(() =>
-            {
-                cardBack.SetActive(false);
-                cardFront.SetActive(true);
-                borderImage.color = rarityColor;
-                cardVisual.localEulerAngles = new Vector3(0f, postSwapY, postSwapZ);
-
-                Tween.Alpha(nameGroup, startValue: 0f, endValue: 1f, duration: 0.14f, ease: Ease.OutSine, startDelay: 0.06f, useUnscaledTime: true);
-                Tween.Alpha(descGroup, startValue: 0f, endValue: 1f, duration: 0.16f, ease: Ease.OutSine, startDelay: 0.12f, useUnscaledTime: true);
-
-                if (profile.UseSheen)
-                {
-                    Color activeSheen = sheenBar.color;
-                    activeSheen.a = profile.SheenPeakAlpha;
-                    sheenBar.color = activeSheen;
-
-                    Tween sheenTween = Tween.UIAnchoredPositionX(
-                        sheenRect,
-                        startValue: -slotAnimations.SheenSweepDistance,
-                        endValue: slotAnimations.SheenSweepDistance,
-                        duration: slotAnimations.SheenSweepDuration,
-                        ease: Ease.OutCubic,
-                        startDelay: slotAnimations.SheenStartDelay,
-                        useUnscaledTime: true)
-                        .OnComplete(() =>
-                        {
-                            if (sheenBar == null) return;
-                            Color faded = sheenBar.color;
-                            faded.a = 0f;
-                            sheenBar.color = faded;
-                        });
-
-                    activeIdleTweens.Add(sheenTween);
-                }
-
-                if (profile.UseIdleSway && profile.IdleSwayAngle > 0f)
-                {
-                    Tween idleSway = Tween.LocalEulerAngles(
-                        cardVisual,
-                        startValue: new Vector3(0f, 0f, -profile.IdleSwayAngle),
-                        endValue: new Vector3(0f, 0f, profile.IdleSwayAngle),
-                        duration: slotAnimations.IdleSwayHalfCycleDuration,
-                        ease: Ease.InOutSine,
-                        cycles: -1,
-                        cycleMode: CycleMode.Yoyo,
-                        startDelay: slotAnimations.IdleSwayStartDelay,
-                        useUnscaledTime: true);
-
-                    activeIdleTweens.Add(idleSway);
-                }
-            });
-
-            seq.Chain(Tween.LocalEulerAngles(
-                    cardVisual,
-                    startValue: new Vector3(0f, postSwapY, postSwapZ),
-                    endValue: Vector3.zero,
-                    duration: profile.FlipHalfDuration * 1.45f,
-                    ease: Ease.OutBack))
-               .Group(Tween.Scale(cardVisual, startValue: Vector3.one * profile.LandScale, endValue: Vector3.one, duration: 0.24f, ease: Ease.OutBack))
-               .Group(Tween.Alpha(flashOverlay, startValue: profile.FlashPeakAlpha, endValue: 0f, duration: slotAnimations.FlashFadeDuration, ease: Ease.OutQuad))
-               .ChainCallback(() => callback?.Invoke());
-
-            return seq;
-        }
-
-        private void PlayOptionDisappearAnimation(GameObject window)
-        {
-            RectTransform rectTransform = window.GetComponent<RectTransform>();
-            CanvasGroup canvasGroup = window.GetComponent<CanvasGroup>();
-
-            Sequence.Create(useUnscaledTime: true)
-                .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: Vector3.zero, duration: 0.3f, ease: Ease.InBack))
-                .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 0f, duration: 0.3f, ease: Ease.InSine));
-        }
-
-        private void PlayMenuPopOutAnimation(GameObject window, Action onComplete)
-        {
-            RectTransform rectTransform = window.GetComponent<RectTransform>();
-            CanvasGroup canvasGroup = window.GetComponent<CanvasGroup>();
-
-            Sequence.Create(useUnscaledTime: true)
-                .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: rectTransform.localScale * 1.05f, duration: 0.15f, ease: Ease.OutQuad))
-                .Chain(Tween.Scale(rectTransform, startValue: rectTransform.localScale * 1.05f, endValue: Vector3.zero, duration: 0.2f, ease: Ease.InBack))
-                .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 0f, duration: 0.15f, ease: Ease.InSine))
-                .ChainCallback(() => onComplete?.Invoke());
-        }
-
-        private void PlayOptionSelectAnimation(GameObject window, Action onAnimationFinish)
-        {
-            RectTransform rectTransform = window.GetComponent<RectTransform>();
-            CanvasGroup canvasGroup = window.GetComponent<CanvasGroup>();
-
-            Sequence.Create(useUnscaledTime: true)
-                .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: Vector3.one * 1.15f, duration: 0.25f, ease: Ease.OutBack))
-                .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 1f, duration: 0.2f))
-                .ChainDelay(0.3f)
-                .ChainCallback(() => onAnimationFinish?.Invoke());
         }
 
         public readonly struct OnOptionGeneratedEvent : IEvent
