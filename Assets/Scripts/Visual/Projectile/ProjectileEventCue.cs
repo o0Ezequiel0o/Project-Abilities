@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using VContainer;
-using Zeke.EventSystem;
 using Zeke.Projectiles;
 
 namespace Zeke.SoundSystem.Projectiles
@@ -26,7 +25,7 @@ namespace Zeke.SoundSystem.Projectiles
 
         protected void PlayCue(Vector3 position)
         {
-            GlobalEventBus.Invoke(new CueTriggerEvent(cue, transform.position)); ;
+            cuePlayer.PlayOneShot(new CueTriggerEvent(cue, position));
         }
     }
 }
