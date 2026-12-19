@@ -6,6 +6,10 @@ public class LevelEnemySpawnDirector : MonoBehaviour
 {
     [Header("Settings")]
     [SerializeField] private SpawnDirectorGlobalSettings settings;
+    [SerializeField] private GameLevelInstance gameLevelInstance;
+
+    [Space]
+
     [SerializeField] private List<Character> whitelist = new List<Character>();
 
     private readonly List<Character> characters = new List<Character>();
@@ -57,18 +61,20 @@ public class LevelEnemySpawnDirector : MonoBehaviour
         enemyRegistry.FilterCharacters(this.characters, whitelist, EnemyRegistry.Filter.Whitelist);
     }
 
+    private void Reset()
+    {
+        gameLevelInstance = GetComponentInParent<GameLevelInstance>();
+    }
+
     private void Start()
     {
         SubscribeToEvents();
 
-        if (runLevelHandler.CurrentLevelInstance != null)
-        {
-            spawnpoints = new List<Spawnpoint>(runLevelHandler.CurrentLevelInstance.Spawnpoints);
-            spawn = true;
-        }
-
         enemyRegistry.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
+        spawnpoints = new List<Spawnpoint>(gameLevelInstance.Spawnpoints);
         currentPoints = settings.StartingPoints;
+
+        spawn = true;
     }
 
     private void OnDestroy()
