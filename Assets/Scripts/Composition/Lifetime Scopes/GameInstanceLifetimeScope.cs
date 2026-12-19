@@ -20,7 +20,6 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private RunItemRegistry itemRegistry;
     [SerializeField] private RunLevelHandler runLevelHandler;
     [SerializeField] private RunDifficultyHandler runDifficultyHandler;
-    [SerializeField] private MinionLevelHandler minionLevelHandler;
     [SerializeField] private Run run;
     [SerializeField] private TeamManager teamManager;
     [SerializeField] private PlayerProvider playerProvider;
@@ -49,7 +48,6 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(itemRegistry);
         builder.RegisterComponent(runLevelHandler);
         builder.RegisterComponent(runDifficultyHandler);
-        builder.RegisterComponent(minionLevelHandler);
         builder.RegisterComponent(run);
         builder.RegisterComponent(teamManager);
         builder.RegisterComponent(playerProvider).AsImplementedInterfaces();

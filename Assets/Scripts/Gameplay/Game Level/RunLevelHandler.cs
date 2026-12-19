@@ -4,11 +4,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using VContainer;
 using VContainer.Unity;
+using Zeke.Entities;
 using Zeke.Scenes.Transitions;
 
 public class RunLevelHandler : MonoBehaviour
 {
+    [Header("Dependency")]
     [SerializeField] private RunDifficultyHandler runDifficultyHandler;
+
+    [Header("Minions")]
+    [SerializeField] private float fallbackRelocateRadius = 1.5f;
 
     public int CurrentLevel { get; private set; }
     public GameLevel CurrentGameLevel { get; private set; }
@@ -26,12 +31,19 @@ public class RunLevelHandler : MonoBehaviour
     public event Action<LevelStartEvent> OnLevelStart;
 
     private LevelRegistry levelRegistry;
+    private IPlayerProvider playerProvider;
     private GameInstanceTransitionHandler gameInstanceTransitionHandler;
 
+    private MapGenerator subscribedMapGenerator;
+
+    private readonly List<Spawnpoint> checkedSpawnpoints = new List<Spawnpoint>(8);
+    private readonly List<EntityOwnership> entitiesOwnedLeft = new List<EntityOwnership>(64);
+
     [Inject]
-    public void Construct(LevelRegistry levelRegistry, GameInstanceTransitionHandler gameInstanceTransitionHandler)
+    public void Construct(LevelRegistry levelRegistry, IPlayerProvider playerProvider, GameInstanceTransitionHandler gameInstanceTransitionHandler)
     {
         this.levelRegistry = levelRegistry;
+        this.playerProvider = playerProvider;
         this.gameInstanceTransitionHandler = gameInstanceTransitionHandler;
     }
 
@@ -87,6 +99,11 @@ public class RunLevelHandler : MonoBehaviour
         OnLevelEnd?.Invoke(new LevelEndEvent());
     }
 
+    private void OnDisable()
+    {
+        UnsubscribeFromMapGenerator();
+    }
+
     private void LoadNewLevel(string levelID, Action onCompleted = null)
     {
         if (IsTransitioning) return;
@@ -130,6 +147,7 @@ public class RunLevelHandler : MonoBehaviour
     private ISceneTransition CreateUnloadStep(TransitionHandler handler, GameLevelInstance levelInstance, Action onStepFinished = null)
     {
         OnUnloadLevel?.Invoke(new LevelUnloadEvent(levelInstance));
+        UnsubscribeFromMapGenerator();
 
         return new UnloadScene(handler, levelInstance.gameObject.scene, _ =>
         {
@@ -195,6 +213,174 @@ public class RunLevelHandler : MonoBehaviour
 
         OnLoadedLevel?.Invoke(new LevelLoadedEvent(CurrentLevelInstance, CurrentGameLevel));
         OnLevelStart?.Invoke(new LevelStartEvent());
+
+        HandleLevelMinions();
+    }
+
+    private void HandleLevelMinions()
+    {
+        FilterAndDestroyNonAllyMinions();
+
+        if (entitiesOwnedLeft.Count == 0 || CurrentLevelInstance == null) return;
+
+        MapGenerator mapGenerator = CurrentLevelInstance.MapGenerator;
+
+        if (mapGenerator == null || mapGenerator.LootGenerated)
+        {
+            ProcessRemainingMinions();
+        }
+        else
+        {
+            subscribedMapGenerator = mapGenerator;
+            subscribedMapGenerator.OnLootGenerated += OnLootGenerated;
+        }
+    }
+
+    private void FilterAndDestroyNonAllyMinions()
+    {
+        entitiesOwnedLeft.Clear();
+        entitiesOwnedLeft.AddRange(FindObjectsByType<EntityOwnership>(FindObjectsInactive.Exclude));
+
+        GameObject playerObject = playerProvider.LocalPlayer == null
+            ? null : playerProvider.LocalPlayer.gameObject;
+
+        for (int i = entitiesOwnedLeft.Count - 1; i >= 0; i--)
+        {
+            EntityOwnership ownership = entitiesOwnedLeft[i];
+
+            if (ownership == null)
+            {
+                entitiesOwnedLeft.RemoveAt(i);
+                continue;
+            }
+
+            GameObject ownedEntity = ownership.gameObject;
+
+            if (playerObject == null || ownership.Owner != playerObject || !ownedEntity.TryGetComponent(out EntityTypeIdentifier entityType) || entityType.Type != EntityType.Minion)
+            {
+                Destroy(ownedEntity);
+                entitiesOwnedLeft.RemoveAt(i);
+            }
+        }
+    }
+
+    private void ProcessRemainingMinions()
+    {
+        GameObject playerObject = playerProvider.LocalPlayer == null 
+            ? null : playerProvider.LocalPlayer.gameObject;
+
+        for (int i = entitiesOwnedLeft.Count - 1; i >= 0; i--)
+        {
+            EntityOwnership ownership = entitiesOwnedLeft[i];
+            if (ownership == null || ownership.gameObject == null)
+            {
+                entitiesOwnedLeft.RemoveAt(i);
+            }
+            else if (playerObject == null)
+            {
+                Destroy(ownership.gameObject);
+                entitiesOwnedLeft.RemoveAt(i);
+            }
+        }
+
+        if (entitiesOwnedLeft.Count == 0) return;
+
+        IReadOnlyList<Spawnpoint> spawnpoints = CurrentLevelInstance.Spawnpoints;
+        checkedSpawnpoints.Clear();
+
+        if (spawnpoints != null && spawnpoints.Count > 0)
+        {
+            checkedSpawnpoints.AddRange(spawnpoints);
+            ProcessRelocation();
+        }
+        else
+        {
+            Debug.LogWarning($"Can't relocate ally minions, no spawnpoints detected in level '{CurrentGameLevel.name}'. Falling back to player position.");
+        }
+
+        if (entitiesOwnedLeft.Count > 0)
+        {
+            FallbackRelocateToPlayer(playerObject);
+        }
+    }
+
+    private void ProcessRelocation()
+    {
+        for (int i = entitiesOwnedLeft.Count - 1; i >= 0; i--)
+        {
+            bool relocated = false;
+
+            while (checkedSpawnpoints.Count > 0)
+            {
+                int randomIndex = UnityEngine.Random.Range(0, checkedSpawnpoints.Count);
+                Spawnpoint randomSpawnpoint = checkedSpawnpoints[randomIndex];
+
+                if (randomSpawnpoint.TryGetSpawnPositionImmediately(out Vector3 spawnPosition))
+                {
+                    GameObject entity = entitiesOwnedLeft[i].gameObject;
+                    entitiesOwnedLeft.RemoveAt(i);
+
+                    RelocateEntity(entity, spawnPosition);
+                    relocated = true;
+                    break;
+                }
+
+                checkedSpawnpoints.RemoveAt(randomIndex);
+            }
+
+            if (!relocated) return;
+        }
+    }
+
+    private void FallbackRelocateToPlayer(GameObject playerObject)
+    {
+        for (int i = entitiesOwnedLeft.Count - 1; i >= 0; i--)
+        {
+            GameObject entity = entitiesOwnedLeft[i].gameObject;
+            entitiesOwnedLeft.RemoveAt(i);
+
+            if (playerObject == null)
+            {
+                Destroy(entity);
+                continue;
+            }
+
+            Vector2 offset2D = UnityEngine.Random.insideUnitCircle * fallbackRelocateRadius;
+            Vector3 fallbackPosition = playerObject.transform.position + new Vector3(offset2D.x, offset2D.y, 0f);
+
+            RelocateEntity(entity, fallbackPosition);
+        }
+    }
+
+    private void RelocateEntity(GameObject entity, Vector3 targetPosition)
+    {
+        if (entity.TryGetComponent(out Rigidbody2D rigidbody2D))
+        {
+            rigidbody2D.position = targetPosition;
+            rigidbody2D.linearVelocity = Vector2.zero;
+            rigidbody2D.angularVelocity = 0f;
+        }
+
+        entity.transform.position = targetPosition;
+    }
+
+    private void OnLootGenerated()
+    {
+        UnsubscribeFromMapGenerator();
+
+        if (CurrentLevelInstance != null)
+        {
+            ProcessRemainingMinions();
+        }
+    }
+
+    private void UnsubscribeFromMapGenerator()
+    {
+        if (subscribedMapGenerator != null)
+        {
+            subscribedMapGenerator.OnLootGenerated -= OnLootGenerated;
+            subscribedMapGenerator = null;
+        }
     }
 
     public readonly struct LevelEndEvent { }
