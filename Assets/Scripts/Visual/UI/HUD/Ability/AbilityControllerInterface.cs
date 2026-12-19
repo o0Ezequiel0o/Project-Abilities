@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Globalization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +21,9 @@ namespace Zeke.Abilities.UI
         private readonly Dictionary<IAbility, AbilityDisplaySlot> usedAbilityDisplaySlots = new Dictionary<IAbility, AbilityDisplaySlot>();
 
         private IObjectResolver resolver;
+
+        private const float CooldownBarLockedFull = 1f;
+        private const float DurationBarEmpty = 0f;
 
         [Inject]
         public void Construct(IObjectResolver resolver)
@@ -47,32 +48,34 @@ namespace Zeke.Abilities.UI
 
         public void UpdateAbilitySlotRender(IAbility ability)
         {
-            if (usedAbilityDisplaySlots.TryGetValue(ability, out AbilityDisplaySlot abilityDisplaySlot))
+            if (!usedAbilityDisplaySlots.TryGetValue(ability, out AbilityDisplaySlot slot))
             {
-                if (ability.CooldownTime > 0 || ability.Charges > 0)
-                {
-                    abilityDisplaySlot.UpdateUseState(ability.Charges, ability.DurationActive);
-                }
+                return;
+            }
 
-                if (ability.DurationActive)
-                {
-                    abilityDisplaySlot.UpdateDurationBar(ability.DurationPercentage);
-                    abilityDisplaySlot.UpdateCooldownBar(1f);
-                }
-                else
-                {
-                    abilityDisplaySlot.UpdateDurationBar(0f);
-                    abilityDisplaySlot.UpdateCooldownBar(ability.ChargePercentage);
-                }
+            if (ability.CooldownTime > 0f || ability.Charges > 0)
+            {
+                slot.UpdateUseState(ability.Charges, ability.DurationActive);
+            }
 
-                if (ability.MaxCharges > 1)
-                {
-                    abilityDisplaySlot.UpdateChargesText(ability.Charges);
-                }
-                else
-                {
-                    abilityDisplaySlot.ClearChargesText();
-                }
+            float durationFill = ability.DurationActive
+                ? ability.DurationPercentage
+                : DurationBarEmpty;
+
+            float cooldownFill = ability.DurationActive
+                ? CooldownBarLockedFull
+                : ability.ChargePercentage;
+
+            slot.UpdateDurationBar(durationFill);
+            slot.UpdateCooldownBar(cooldownFill);
+
+            if (ability.MaxCharges > 1)
+            {
+                slot.UpdateChargesText(ability.Charges);
+            }
+            else
+            {
+                slot.ClearChargesText();
             }
         }
 
@@ -107,7 +110,7 @@ namespace Zeke.Abilities.UI
 
         private void RefreshAbilitySlotData(AbilityDisplaySlot abilityDisplaySlot, AbilityData abilityData)
         {
-            abilityDisplaySlot.CooldowSprite = abilityData.Icon;
+            abilityDisplaySlot.CooldownSprite = abilityData.Icon;
             abilityDisplaySlot.UsableSprite = abilityData.Icon;
             abilityDisplaySlot.Background = abilityData.Icon;
         }

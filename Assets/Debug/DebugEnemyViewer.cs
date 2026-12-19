@@ -275,7 +275,7 @@ public class DebugEnemyViewer : MonoBehaviour
 
     private void SetAbilitySlotIcons(AbilityDisplaySlot abilityDisplaySlot, AbilityData abilityData)
     {
-        abilityDisplaySlot.CooldowSprite = abilityData.Icon;
+        abilityDisplaySlot.CooldownSprite = abilityData.Icon;
         abilityDisplaySlot.UsableSprite = abilityData.Icon;
         abilityDisplaySlot.Background = abilityData.Icon;
     }
