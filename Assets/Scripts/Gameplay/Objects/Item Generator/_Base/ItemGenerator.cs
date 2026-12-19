@@ -10,11 +10,13 @@ using Zeke.InteractionSystem;
 using VContainer;
 using VContainer.Unity;
 using UnityEngine.Localization;
+using Zeke.Items.Animations;
 
 namespace Zeke.Items
 {
     public abstract class ItemGenerator : MonoBehaviour, IInteractable, IInteractableTooltipRenderer
     {
+        [SerializeField] protected ItemSlotAnimationSettings slotAnimations;
         [SerializeField] protected ItemSettings itemSettings;
         [SerializeField] protected ItemGeneratorDrops drops;
 
@@ -34,9 +36,6 @@ namespace Zeke.Items
 
         [Header("Selection")]
         [SerializeField] protected int options = 3;
-
-        [Header("Animation")]
-        [SerializeField] private float optionAppearDuration = 0.2f;
 
         public string Name => objectName.GetLocalizedString();
 
@@ -71,7 +70,6 @@ namespace Zeke.Items
             this.gameTimeHandler = gameTimeHandler;
             this.runDifficultyHandler = runDifficultyHandler;
         }
-
         public abstract bool CanSelect(GameObject source);
 
         public abstract bool CanInteract(GameObject source);
@@ -159,7 +157,7 @@ namespace Zeke.Items
             {
                 ItemData item = generatedItems[i];
                 UIWindow window = CreateItemOptionUIWindow(layoutGroupRoot.transform, item, source);
-                RevealProfile profile = GetRevealProfile(item.Rarity);
+                ItemRevealProfile profile = slotAnimations.GetRevealProfile(item.Rarity);
                 bool lastOption = i == generatedItems.Count - 1;
 
                 Sequence seq = PlayOptionAppearAnimation(
@@ -172,7 +170,7 @@ namespace Zeke.Items
                 activeRevealSequences.Add(seq);
                 spawnedOptionWindows.Add(window);
 
-                cumulativeDelay += optionAppearDuration + (profile.AnticipationDuration * 0.5f);
+                cumulativeDelay += slotAnimations.OptionAppearDuration + (profile.AnticipationDuration * 0.5f);
             }
 
             gameTimeHandler.RequestPause(this);
@@ -185,7 +183,6 @@ namespace Zeke.Items
             optionWindowInstance.TryGetElement<Image>("Image").sprite = generatedItem.Icon;
             optionWindowInstance.TryGetElement<TextMeshProUGUI>("Name").text = generatedItem.Name;
             optionWindowInstance.TryGetElement<TextMeshProUGUI>("Description").text = generatedItem.Description;
-            optionWindowInstance.TryGetElement<Image>("Border").color = itemSettings.GetRarityColor(generatedItem.Rarity);
 
             Button button = optionWindowInstance.TryGetElement<Button>("Button");
             button.onClick.AddListener(() => OnOptionSelected(source, generatedItem, optionWindowInstance));
@@ -255,12 +252,7 @@ namespace Zeke.Items
             gameTimeHandler.ReleasePause(this);
         }
 
-        private Sequence PlayOptionAppearAnimation(
-            UIWindow optionWindow,
-            ItemRarity rarity,
-            RevealProfile profile,
-            float delay,
-            Action callback)
+        private Sequence PlayOptionAppearAnimation(UIWindow optionWindow, ItemRarity rarity, ItemRevealProfile profile, float delay, Action callback)
         {
             CanvasGroup rootGroup = optionWindow.GetComponent<CanvasGroup>();
             RectTransform cardVisual = optionWindow.TryGetElement<RectTransform>("CardVisual");
@@ -274,10 +266,7 @@ namespace Zeke.Items
             CanvasGroup descGroup = optionWindow.TryGetElement<TextMeshProUGUI>("Description").GetComponent<CanvasGroup>();
 
             Color rarityColor = itemSettings.GetRarityColor(rarity);
-            bool isHighTier = rarity >= ItemRarity.Epic;
-            bool isTopTier = rarity >= ItemRarity.Legendary;
-
-            Color neutralBack = new Color(0.16f, 0.16f, 0.21f, 1f);
+            Color neutralBack = slotAnimations.NeutralBackColor;
 
             rootGroup.alpha = 0f;
             cardVisual.localScale = Vector3.one * 0.65f;
@@ -285,18 +274,18 @@ namespace Zeke.Items
             cardBack.SetActive(true);
             cardFront.SetActive(false);
             cardBackImage.color = neutralBack;
-            borderImage.color = new Color(0.18f, 0.18f, 0.22f, 1f);
+            borderImage.color = slotAnimations.HiddenBorderColor;
 
-            Color flashColor = Color.Lerp(rarityColor, Color.white, 0.45f);
+            Color flashColor = Color.Lerp(rarityColor, Color.white, slotAnimations.FlashWhiteBlend);
             flashColor.a = 0f;
             flashOverlay.color = flashColor;
 
             RectTransform sheenRect = sheenBar.rectTransform;
-            Color sheenColor = Color.Lerp(rarityColor, Color.white, 0.7f);
+            Color sheenColor = Color.Lerp(rarityColor, Color.white, slotAnimations.SheenWhiteBlend);
             sheenColor.a = 0f;
             sheenBar.color = sheenColor;
-            sheenRect.localEulerAngles = new Vector3(0f, 0f, -20f);
-            sheenRect.anchoredPosition = new Vector2(-260f, 0f);
+            sheenRect.localEulerAngles = new Vector3(0f, 0f, slotAnimations.SheenAngleZ);
+            sheenRect.anchoredPosition = new Vector2(-slotAnimations.SheenSweepDistance, 0f);
 
             nameGroup.alpha = 0f;
             descGroup.alpha = 0f;
@@ -320,10 +309,10 @@ namespace Zeke.Items
                         frequency: 28f))
                    .Group(Tween.Scale(cardVisual, endValue: Vector3.one * 1.05f, duration: profile.AnticipationDuration, ease: Ease.InQuad));
 
-                if (isHighTier)
+                if (profile.UseColorSurge)
                 {
-                    Color teaseColor = isTopTier
-                        ? itemSettings.GetRarityColor(ItemRarity.Rare)
+                    Color teaseColor = profile.UseTeaseRarity
+                        ? itemSettings.GetRarityColor(profile.TeaseRarity)
                         : Color.Lerp(neutralBack, rarityColor, 0.5f);
 
                     Sequence surge = Sequence.Create(useUnscaledTime: true)
@@ -360,8 +349,8 @@ namespace Zeke.Items
                 seq.ChainDelay(profile.EdgeHoldDuration);
             }
 
-            float postSwapY = isTopTier ? -270f : -90f;
-            float postSwapZ = isHighTier ? -5f : 0f;
+            float postSwapY = profile.ExtraSpin ? -270f : -90f;
+            float postSwapZ = profile.PostSwapTiltZ;
 
             seq.ChainCallback(() =>
             {
@@ -373,19 +362,19 @@ namespace Zeke.Items
                 Tween.Alpha(nameGroup, startValue: 0f, endValue: 1f, duration: 0.14f, ease: Ease.OutSine, startDelay: 0.06f, useUnscaledTime: true);
                 Tween.Alpha(descGroup, startValue: 0f, endValue: 1f, duration: 0.16f, ease: Ease.OutSine, startDelay: 0.12f, useUnscaledTime: true);
 
-                if (isHighTier)
+                if (profile.UseSheen)
                 {
                     Color activeSheen = sheenBar.color;
-                    activeSheen.a = isTopTier ? 0.55f : 0.32f;
+                    activeSheen.a = profile.SheenPeakAlpha;
                     sheenBar.color = activeSheen;
 
                     Tween sheenTween = Tween.UIAnchoredPositionX(
                         sheenRect,
-                        startValue: -260f,
-                        endValue: 260f,
-                        duration: 0.45f,
+                        startValue: -slotAnimations.SheenSweepDistance,
+                        endValue: slotAnimations.SheenSweepDistance,
+                        duration: slotAnimations.SheenSweepDuration,
                         ease: Ease.OutCubic,
-                        startDelay: 0.14f,
+                        startDelay: slotAnimations.SheenStartDelay,
                         useUnscaledTime: true)
                         .OnComplete(() =>
                         {
@@ -398,17 +387,17 @@ namespace Zeke.Items
                     activeIdleTweens.Add(sheenTween);
                 }
 
-                if (isTopTier)
+                if (profile.UseIdleSway && profile.IdleSwayAngle > 0f)
                 {
                     Tween idleSway = Tween.LocalEulerAngles(
                         cardVisual,
-                        startValue: new Vector3(0f, 0f, -1.6f),
-                        endValue: new Vector3(0f, 0f, 1.6f),
-                        duration: 1.4f,
+                        startValue: new Vector3(0f, 0f, -profile.IdleSwayAngle),
+                        endValue: new Vector3(0f, 0f, profile.IdleSwayAngle),
+                        duration: slotAnimations.IdleSwayHalfCycleDuration,
                         ease: Ease.InOutSine,
                         cycles: -1,
                         cycleMode: CycleMode.Yoyo,
-                        startDelay: 0.35f,
+                        startDelay: slotAnimations.IdleSwayStartDelay,
                         useUnscaledTime: true);
 
                     activeIdleTweens.Add(idleSway);
@@ -422,7 +411,7 @@ namespace Zeke.Items
                     duration: profile.FlipHalfDuration * 1.45f,
                     ease: Ease.OutBack))
                .Group(Tween.Scale(cardVisual, startValue: Vector3.one * profile.LandScale, endValue: Vector3.one, duration: 0.24f, ease: Ease.OutBack))
-               .Group(Tween.Alpha(flashOverlay, startValue: profile.FlashPeakAlpha, endValue: 0f, duration: 0.28f, ease: Ease.OutQuad))
+               .Group(Tween.Alpha(flashOverlay, startValue: profile.FlashPeakAlpha, endValue: 0f, duration: slotAnimations.FlashFadeDuration, ease: Ease.OutQuad))
                .ChainCallback(() => callback?.Invoke());
 
             return seq;
@@ -445,10 +434,8 @@ namespace Zeke.Items
 
             Sequence.Create(useUnscaledTime: true)
                 .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: rectTransform.localScale * 1.05f, duration: 0.15f, ease: Ease.OutQuad))
-
                 .Chain(Tween.Scale(rectTransform, startValue: rectTransform.localScale * 1.05f, endValue: Vector3.zero, duration: 0.2f, ease: Ease.InBack))
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 0f, duration: 0.15f, ease: Ease.InSine))
-
                 .ChainCallback(() => onComplete?.Invoke());
         }
 
@@ -462,42 +449,6 @@ namespace Zeke.Items
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 1f, duration: 0.2f))
                 .ChainDelay(0.3f)
                 .ChainCallback(() => onAnimationFinish?.Invoke());
-        }
-
-        private static RevealProfile GetRevealProfile(ItemRarity rarity) => rarity switch
-        {
-            ItemRarity.Common => new RevealProfile(0.06f, 0f, 0.09f, 0.00f, 1.04f, 0.25f),
-            ItemRarity.Rare => new RevealProfile(0.14f, 2.5f, 0.11f, 0.03f, 1.08f, 0.45f),
-            ItemRarity.Epic => new RevealProfile(0.24f, 5f, 0.13f, 0.06f, 1.13f, 0.65f),
-            ItemRarity.Legendary => new RevealProfile(0.36f, 8f, 0.15f, 0.10f, 1.18f, 0.85f),
-            ItemRarity.Unique => new RevealProfile(0.45f, 11f, 0.16f, 0.13f, 1.22f, 0.95f),
-            _ => new RevealProfile(0.06f, 0f, 0.09f, 0.00f, 1.04f, 0.25f)
-        };
-
-        private readonly struct RevealProfile
-        {
-            public readonly float AnticipationDuration;
-            public readonly float ShakeStrength;
-            public readonly float FlipHalfDuration;
-            public readonly float EdgeHoldDuration;
-            public readonly float LandScale;
-            public readonly float FlashPeakAlpha;
-
-            public RevealProfile(
-                float anticipationDuration,
-                float shakeStrength,
-                float flipHalfDuration,
-                float edgeHoldDuration,
-                float landScale,
-                float flashPeakAlpha)
-            {
-                AnticipationDuration = anticipationDuration;
-                ShakeStrength = shakeStrength;
-                FlipHalfDuration = flipHalfDuration;
-                EdgeHoldDuration = edgeHoldDuration;
-                LandScale = landScale;
-                FlashPeakAlpha = flashPeakAlpha;
-            }
         }
 
         public readonly struct OnOptionGeneratedEvent : IEvent
