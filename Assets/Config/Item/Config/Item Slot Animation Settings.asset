@@ -69,7 +69,7 @@ MonoBehaviour:
       FlashPeakAlpha: 0.65
       UseColorSurge: 1
       UseTeaseRarity: 1
-      TeaseRarity: 1
+      TeaseRarity: 2
       ExtraSpin: 0
       PostSwapTiltZ: -5
       UseSheen: 1
