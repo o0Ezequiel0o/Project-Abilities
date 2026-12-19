@@ -69,7 +69,7 @@ namespace Zeke.Abilities.Modules.Characters
         {
             if (!hasRequiredComponents) return;
 
-            if (disableNextTick || damageable.TryGetHealth(data.ShieldType, out HealthLayer shield))
+            if (disableNextTick || !damageable.TryGetHealth(data.ShieldType, out HealthLayer shield))
             {
                 ability.TryDeactivate();
                 return;
