@@ -2,29 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
-public class EnemySpawnDirector : MonoBehaviour
+public class LevelEnemySpawnDirector : MonoBehaviour
 {
-    [Header("Dependency")]
-    [SerializeField] private RunDifficultyHandler runDifficultyHandler;
-    [SerializeField] private RunLevelHandler runLevelHandler;
-
     [Header("Settings")]
-    [SerializeField] private float startingPoints = 1f;
-
-    [Header("Points per Second")]
-    [SerializeField] private float basePointGeneration = 1f;
-    [SerializeField] private float pointGenerationDifficultyRatio = 0f;
-
-    [Header("Spawning")]
-    [SerializeField] private int maxAliveSpawnables = 1000;
-
-    [Space]
-
-    [SerializeField] private List<Character> whitelist;
+    [SerializeField] private SpawnDirectorGlobalSettings settings;
+    [SerializeField] private List<Character> whitelist = new List<Character>();
 
     private readonly List<Character> characters = new List<Character>();
+    private readonly HashSet<Character> cachedCharactersRef = new HashSet<Character>();
 
-    private readonly Dictionary<CachedCharacterData, Character> cachedCharactersRef = new Dictionary<CachedCharacterData, Character>();
     private readonly List<CachedCharacterData> cachedCharacters = new List<CachedCharacterData>();
     private readonly List<GameObject> aliveCharacters = new List<GameObject>();
 
@@ -36,31 +22,46 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private EnemyRegistry enemyRegistry;
 
+    private RunDifficultyHandler runDifficultyHandler;
+    private RunLevelHandler runLevelHandler;
+
     private bool spawn = false;
 
     [Inject]
-    public void Construct(EnemyRegistry enemyRegistry)
+    public void Construct(EnemyRegistry enemyRegistry, RunLevelHandler runLevelHandler, RunDifficultyHandler runDifficultyHandler)
     {
         this.enemyRegistry = enemyRegistry;
+        this.runLevelHandler = runLevelHandler;
+        this.runDifficultyHandler = runDifficultyHandler;
     }
 
     public void WhitelistSpawnable(Character character)
     {
-        whitelist.Add(character);
-        enemyRegistry.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
+        if (!whitelist.Contains(character))
+        {
+            whitelist.Add(character);
+            enemyRegistry.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
+        }
     }
 
     public void WhitelistSpawnables(List<Character> characters)
     {
         for (int i = 0; i < characters.Count; i++)
         {
-            whitelist.Add(characters[i]);
-        }  
+            if (!whitelist.Contains(characters[i]))
+            {
+                whitelist.Add(characters[i]);
+            }
+        }
+
+        enemyRegistry.FilterCharacters(this.characters, whitelist, EnemyRegistry.Filter.Whitelist);
     }
 
     private void Start()
     {
         SubscribeToEvents();
+
+        Debug.Log(runLevelHandler.CurrentLevelInstance);
 
         if (runLevelHandler.CurrentLevelInstance != null)
         {
@@ -69,12 +70,18 @@ public class EnemySpawnDirector : MonoBehaviour
         }
 
         enemyRegistry.FilterCharacters(characters, whitelist, EnemyRegistry.Filter.Whitelist);
-        currentPoints = startingPoints;
+        currentPoints = settings.StartingPoints;
     }
 
     private void OnDestroy()
     {
+        tempSpawnpoints.Clear();
+
+        spawn = false;
+        processingSpawnpoints = false;
+
         UnsubscribeFromEvents();
+        DestroyAllSpawnedCharacters();
     }
 
     private void Update()
@@ -89,7 +96,6 @@ public class EnemySpawnDirector : MonoBehaviour
     private void SubscribeToEvents()
     {
         runLevelHandler.OnLevelEnd += OnLevelEnd;
-        runLevelHandler.OnLevelStart += OnLevelStart;
         runLevelHandler.OnUnloadLevel += OnUnloadLevel;
     }
 
@@ -98,7 +104,6 @@ public class EnemySpawnDirector : MonoBehaviour
         if (runLevelHandler != null)
         {
             runLevelHandler.OnLevelEnd -= OnLevelEnd;
-            runLevelHandler.OnLevelStart -= OnLevelStart;
             runLevelHandler.OnUnloadLevel -= OnUnloadLevel;
         }
     }
@@ -106,14 +111,6 @@ public class EnemySpawnDirector : MonoBehaviour
     private void OnLevelEnd(RunLevelHandler.LevelEndEvent @event)
     {
         spawn = false;
-    }
-
-    private void OnLevelStart(RunLevelHandler.LevelStartEvent @event)
-    {
-        spawnpoints = new List<Spawnpoint>(runLevelHandler.CurrentLevelInstance.Spawnpoints);
-        cachedCharactersRef.Clear();
-        cachedCharacters.Clear();
-        spawn = true;
     }
 
     private void OnUnloadLevel(RunLevelHandler.LevelUnloadEvent @event)
@@ -124,14 +121,14 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private void UpdatePoints()
     {
-        float points = (basePointGeneration + pointGenerationDifficultyRatio * runDifficultyHandler.Difficulty) * Time.deltaTime;
+        float points = (settings.BasePointGeneration + settings.PointGenerationDifficultyRatio * runDifficultyHandler.Difficulty) * Time.deltaTime;
         currentPoints += points;
     }
 
     private void UpdateSpawning()
     {
         if (processingSpawnpoints) return;
-        if (aliveCharacters.Count >= maxAliveSpawnables) return;
+        if (aliveCharacters.Count >= settings.MaxAliveSpawnables) return;
 
         float debt = Mathf.Max(currentPoints * -1f, 0f);
 
@@ -169,6 +166,7 @@ public class EnemySpawnDirector : MonoBehaviour
         if (spawnpoint == null)
         {
             Debug.LogWarning("There are no avaible spawnpoints");
+            processingSpawnpoints = false;
         }
         else
         {
@@ -178,6 +176,13 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private void OnSpawnPointProcessed(CachedCharacterData cachedCharacter, Spawnpoint spawnpoint, bool blocked)
     {
+        if (this == null || !spawn)
+        {
+            processingSpawnpoints = false;
+            tempSpawnpoints.Clear();
+            return;
+        }
+
         tempSpawnpoints.Remove(spawnpoint);
 
         if (blocked)
@@ -215,14 +220,21 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private void OnSpawnableDeath(GameObject spawnableInstance)
     {
+        if (spawnableInstance != null && spawnableInstance.TryGetComponent(out DestroyEventTracker tracker))
+        {
+            tracker.OnDestroyed -= OnSpawnableDeath;
+        }
+
         aliveCharacters.Remove(spawnableInstance);
     }
 
     private void UpdateCachedCharactersByDifficulty()
     {
+        float difficulty = runDifficultyHandler.Difficulty;
+
         for (int i = cachedCharacters.Count - 1; i >= 0; i--)
         {
-            if (runDifficultyHandler.Difficulty > cachedCharacters[i].MaxDifficulty)
+            if (difficulty < cachedCharacters[i].MinDifficulty || difficulty >= cachedCharacters[i].MaxDifficulty)
             {
                 RemoveCachedCharacter(cachedCharacters[i]);
             }
@@ -232,9 +244,9 @@ public class EnemySpawnDirector : MonoBehaviour
 
         for (int i = 0; i < oldIndex; i++)
         {
-            if (runDifficultyHandler.Difficulty >= characters[i].MinDifficulty && runDifficultyHandler.Difficulty < characters[i].MaxDifficulty)
+            if (difficulty >= characters[i].MinDifficulty && difficulty < characters[i].MaxDifficulty)
             {
-                if (!cachedCharactersRef.ContainsValue(characters[i]))
+                if (!cachedCharactersRef.Contains(characters[i]))
                 {
                     CreateCachedCharacter(characters[i]);
                 }
@@ -244,33 +256,26 @@ public class EnemySpawnDirector : MonoBehaviour
 
     private void CreateCachedCharacter(Character character)
     {
-        List<Spawnpoint> avaibleSpawnpoints = new List<Spawnpoint>();
+        List<Spawnpoint> availableSpawnpoints = new List<Spawnpoint>();
 
         for (int i = 0; i < spawnpoints.Count; i++)
         {
             if (spawnpoints[i].Includes(character))
             {
-                avaibleSpawnpoints.Add(spawnpoints[i]);
+                availableSpawnpoints.Add(spawnpoints[i]);
             }
         }
 
-        if (avaibleSpawnpoints.Count <= 0)
-        {
-            CachedCharacterData cachedCharacter = new CachedCharacterData(character, avaibleSpawnpoints);
-            cachedCharactersRef.Add(cachedCharacter, character);
-            cachedCharacters.Add(cachedCharacter);
-        }
-        else
-        {
-            CachedCharacterData cachedCharacter = new CachedCharacterData(character, avaibleSpawnpoints);
-            cachedCharactersRef.Add(cachedCharacter, character);
-            cachedCharacters.Add(cachedCharacter);
-        }
+        if (availableSpawnpoints.Count <= 0) return;
+
+        CachedCharacterData cachedCharacter = new CachedCharacterData(character, availableSpawnpoints);
+        cachedCharactersRef.Add(character);
+        cachedCharacters.Add(cachedCharacter);
     }
 
     private void RemoveCachedCharacter(CachedCharacterData cachedSpawnable)
     {
-        cachedCharactersRef.Remove(cachedSpawnable);
+        cachedCharactersRef.Remove(cachedSpawnable.Character);
         cachedCharacters.Remove(cachedSpawnable);
     }
 
@@ -278,8 +283,18 @@ public class EnemySpawnDirector : MonoBehaviour
     {
         for (int i = aliveCharacters.Count - 1; i >= 0; i--)
         {
-            Destroy(aliveCharacters[i]);
+            GameObject instance = aliveCharacters[i];
+            if (instance == null) continue;
+
+            if (instance.TryGetComponent(out DestroyEventTracker tracker))
+            {
+                tracker.OnDestroyed -= OnSpawnableDeath;
+            }
+
+            Destroy(instance);
         }
+
+        aliveCharacters.Clear();
     }
 
     private class CachedCharacterData : IWeighted
@@ -293,47 +308,16 @@ public class EnemySpawnDirector : MonoBehaviour
         public float MinDifficulty => character.MinDifficulty;
         public float MaxDifficulty => character.MaxDifficulty;
 
+        public Character Character => character;
+
         private readonly List<Spawnpoint> spawnpoints;
 
-        private readonly int maxSpawnRollWeight;
         private readonly Character character;
 
         public CachedCharacterData(Character character, List<Spawnpoint> spawnpoints)
         {
             this.character = character;
             this.spawnpoints = spawnpoints;
-            maxSpawnRollWeight = GetMaxSpawnpointRollWeight();
-        }
-
-        public Spawnpoint GetRandomSpawnpoint()
-        {
-            int randomWeight = Random.Range(0, maxSpawnRollWeight);
-
-            for (int i = 0; i < spawnpoints.Count; i++)
-            {
-                if (spawnpoints[i].Weight > randomWeight)
-                {
-                    return spawnpoints[i];
-                }
-                else
-                {
-                    randomWeight -= spawnpoints[i].Weight;
-                }
-            }
-
-            return null;
-        }
-
-        private int GetMaxSpawnpointRollWeight()
-        {
-            int maxWeight = 0;
-
-            for (int i = 0; i < spawnpoints.Count; i++)
-            {
-                maxWeight += spawnpoints[i].Weight;
-            }
-
-            return maxWeight;
         }
     }
 }

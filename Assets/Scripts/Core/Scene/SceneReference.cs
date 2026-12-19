@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 
 namespace Zeke.Scenes
 {
-    [CreateAssetMenu(fileName = "Scene", menuName = "Scene Reference", order = 1)]
+    [CreateAssetMenu(fileName = "Scene", menuName = "Scene/Scene Reference", order = 1)]
     public class SceneReference : ScriptableObject
     {
         [field: SerializeField] public string Name { get; private set; }

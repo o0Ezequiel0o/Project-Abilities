@@ -23,7 +23,6 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private Run run;
     [SerializeField] private TeamManager teamManager;
     [SerializeField] private PlayerProvider playerProvider;
-    [SerializeField] private EnemySpawnDirector enemySpawnDirector;
     [SerializeField] private PlayerCameraController playerCameraController;
 
     [Header("Pools")]
@@ -51,7 +50,6 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(run);
         builder.RegisterComponent(teamManager);
         builder.RegisterComponent(playerProvider).AsImplementedInterfaces();
-        builder.RegisterComponent(enemySpawnDirector);
         builder.RegisterComponent(playerCameraController).As<IPlayerCamera>();
 
         builder.Register<RunEventBus>(Lifetime.Scoped);
