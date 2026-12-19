@@ -110,3 +110,9 @@ MonoBehaviour:
         <ArmorPenetration>k__BackingField: 0
         <ProcCoefficient>k__BackingField: 1
         <Knockback>k__BackingField: 15
+        <Pierce>k__BackingField:
+          baseValue: 0
+          increase: 0
+          valueLimits:
+            min: -1
+            max: Infinity

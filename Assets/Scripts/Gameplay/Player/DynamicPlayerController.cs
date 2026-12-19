@@ -100,6 +100,8 @@ public class DynamicPlayerController : MonoBehaviour, IEntityController
             gameTimeHandler.OnPause -= UpdateInputState;
             gameTimeHandler.OnResume -= UpdateInputState;
         }
+
+        DisableInput();
     }
 
     private void Update()

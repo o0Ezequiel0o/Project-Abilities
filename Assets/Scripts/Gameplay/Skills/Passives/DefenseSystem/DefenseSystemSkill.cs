@@ -250,7 +250,10 @@ public class DefenseSystemSkill : PassiveBase
     {
         for (int i = 0; i < targeted.Count; i++)
         {
-            targeted[i].vfx.gameObject.SetActive(false);
+            GameObject vfxObject = targeted[i].vfx.gameObject;
+
+            if (vfxObject == null) return;
+            vfxObject.SetActive(false);
         }
 
         targeted.Clear();

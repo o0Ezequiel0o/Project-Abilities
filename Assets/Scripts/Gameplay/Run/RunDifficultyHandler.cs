@@ -5,8 +5,8 @@ public class RunDifficultyHandler : MonoBehaviour
     [Header("Dependency")]
     [SerializeField] private GameDifficulty difficulty;
 
-    public float Difficulty { get; set; } = 0f;
-    public float PriceMultiplier { get; set; } = 1f;
+    public float Difficulty { get; private set; } = 0f;
+    public float PriceMultiplier { get; private set; } = 1f;
 
     private float difficultyRamp = 0f;
 
