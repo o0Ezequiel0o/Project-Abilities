@@ -97,8 +97,6 @@ namespace Zeke.Abilities
                 {
                     allAbilities.Add(abilityTypeSlot.Abilities[i]);
                 }
-
-                RefreshSelectedAbilities();
             }
 
             return allAbilities;
@@ -241,11 +239,6 @@ namespace Zeke.Abilities
                 if (newAbility.Level < level)
                 {
                     newAbility.QueueUpgrade(level - newAbility.Level);
-                }
-
-                if (abilityTypeSlot == abilityTypeSlot.CurrentAbilitySlot)
-                {
-                    OnAbilityOverriden?.Invoke(new AbilityOverrideData(newAbility, replaceAbility, true));
                 }
 
                 OnAbilityAdded?.Invoke(newAbility);

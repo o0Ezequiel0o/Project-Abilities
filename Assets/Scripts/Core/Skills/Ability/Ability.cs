@@ -333,7 +333,7 @@ namespace Zeke.Abilities
             durationTime.Upgrade(levels);
             maxCharges.Upgrade(levels);
 
-            Level += 1;
+            Level += levels;
         }
 
         private void UpdateActiveBase()
