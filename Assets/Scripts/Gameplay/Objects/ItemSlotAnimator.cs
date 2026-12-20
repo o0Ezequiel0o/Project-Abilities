@@ -4,6 +4,7 @@ using PrimeTween;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zeke.Shaders.Animations.Items;
 using Zeke.UI;
 
 namespace Zeke.Items.Animations
@@ -11,10 +12,24 @@ namespace Zeke.Items.Animations
     [Serializable]
     public class ItemSlotAnimator
     {
+        private readonly struct SpawnedOverlay
+        {
+            public readonly ItemSlotShaderOverlay Effect;
+            public readonly Material Material;
+
+            public SpawnedOverlay(ItemSlotShaderOverlay effect, Material material)
+            {
+                Effect = effect;
+                Material = material;
+            }
+        }
+
         [SerializeField] private ItemSlotAnimationSettings settings;
 
         private readonly List<Sequence> activeRevealSequences = new List<Sequence>();
         private readonly List<Tween> activeIdleTweens = new List<Tween>();
+        private readonly List<Material> runtimeMaterials = new List<Material>();
+        private readonly List<GameObject> runtimeOverlayObjects = new List<GameObject>();
 
         public float OptionAppearDuration => settings != null ? settings.OptionAppearDuration : 0.2f;
 
@@ -36,7 +51,7 @@ namespace Zeke.Items.Animations
             };
         }
 
-        public void StopAll()
+        public void StopTweens()
         {
             for (int i = 0; i < activeRevealSequences.Count; i++)
             {
@@ -57,6 +72,70 @@ namespace Zeke.Items.Animations
             activeIdleTweens.Clear();
         }
 
+        public void Clear()
+        {
+            StopTweens();
+
+            for (int i = 0; i < runtimeOverlayObjects.Count; i++)
+            {
+                if (runtimeOverlayObjects[i] != null)
+                {
+                    UnityEngine.Object.Destroy(runtimeOverlayObjects[i]);
+                }
+            }
+            runtimeOverlayObjects.Clear();
+
+            for (int i = 0; i < runtimeMaterials.Count; i++)
+            {
+                if (runtimeMaterials[i] != null)
+                {
+                    UnityEngine.Object.Destroy(runtimeMaterials[i]);
+                }
+            }
+            runtimeMaterials.Clear();
+        }
+
+        private List<SpawnedOverlay> CreateOverlays(Transform cardFrontTransform, ItemRevealProfile profile, Color rarityColor)
+        {
+            List<SpawnedOverlay> spawned = new List<SpawnedOverlay>();
+            if (profile.OverlayEffects == null) return spawned;
+
+            for (int i = 0; i < profile.OverlayEffects.Count; i++)
+            {
+                ItemSlotShaderOverlay effect = profile.OverlayEffects[i];
+                if (effect == null) continue;
+
+                Material material = effect.CreateMaterial();
+                if (material == null) continue;
+
+                effect.Setup(material, rarityColor);
+
+                GameObject overlayGo = new GameObject(
+                    $"Overlay_{effect.GetType().Name}",
+                    typeof(RectTransform),
+                    typeof(Image));
+                overlayGo.transform.SetParent(cardFrontTransform, worldPositionStays: false);
+                overlayGo.transform.SetAsLastSibling();
+
+                RectTransform rect = overlayGo.GetComponent<RectTransform>();
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = Vector2.zero;
+                rect.offsetMax = Vector2.zero;
+                rect.pivot = new Vector2(0.5f, 0.5f);
+
+                Image image = overlayGo.GetComponent<Image>();
+                image.material = material;
+                image.raycastTarget = false;
+
+                runtimeMaterials.Add(material);
+                runtimeOverlayObjects.Add(overlayGo);
+                spawned.Add(new SpawnedOverlay(effect, material));
+            }
+
+            return spawned;
+        }
+
         public Sequence PlayReveal(UIWindow optionWindow, ItemRarity rarity, ItemRevealProfile profile, ItemSettings itemSettings, float delay, Action callback)
         {
             CanvasGroup rootGroup = optionWindow.GetComponent<CanvasGroup>();
@@ -66,7 +145,6 @@ namespace Zeke.Items.Animations
             Image cardBackImage = cardBack.GetComponent<Image>();
             Image borderImage = optionWindow.TryGetElement<Image>("Border");
             Image flashOverlay = optionWindow.TryGetElement<Image>("FlashOverlay");
-            Image sheenBar = optionWindow.TryGetElement<Image>("SheenBar");
             CanvasGroup nameGroup = optionWindow.TryGetElement<TextMeshProUGUI>("Name").GetComponent<CanvasGroup>();
             CanvasGroup descGroup = optionWindow.TryGetElement<TextMeshProUGUI>("Description").GetComponent<CanvasGroup>();
 
@@ -85,15 +163,10 @@ namespace Zeke.Items.Animations
             flashColor.a = 0f;
             flashOverlay.color = flashColor;
 
-            RectTransform sheenRect = sheenBar.rectTransform;
-            Color sheenColor = Color.Lerp(rarityColor, Color.white, settings.SheenWhiteBlend);
-            sheenColor.a = 0f;
-            sheenBar.color = sheenColor;
-            sheenRect.localEulerAngles = new Vector3(0f, 0f, settings.SheenAngleZ);
-            sheenRect.anchoredPosition = new Vector2(-settings.SheenSweepDistance, 0f);
-
             nameGroup.alpha = 0f;
             descGroup.alpha = 0f;
+
+            List<SpawnedOverlay> spawnedOverlays = CreateOverlays(cardFront.transform, profile, rarityColor);
 
             Sequence seq = Sequence.Create(useUnscaledTime: true);
 
@@ -167,29 +240,15 @@ namespace Zeke.Items.Animations
                 Tween.Alpha(nameGroup, startValue: 0f, endValue: 1f, duration: 0.14f, ease: Ease.OutSine, startDelay: 0.06f, useUnscaledTime: true);
                 Tween.Alpha(descGroup, startValue: 0f, endValue: 1f, duration: 0.16f, ease: Ease.OutSine, startDelay: 0.12f, useUnscaledTime: true);
 
-                if (profile.UseSheen)
+                for (int i = 0; i < spawnedOverlays.Count; i++)
                 {
-                    Color activeSheen = sheenBar.color;
-                    activeSheen.a = profile.SheenPeakAlpha;
-                    sheenBar.color = activeSheen;
-
-                    Tween sheenTween = Tween.UIAnchoredPositionX(
-                        sheenRect,
-                        startValue: -settings.SheenSweepDistance,
-                        endValue: settings.SheenSweepDistance,
-                        duration: settings.SheenSweepDuration,
-                        ease: Ease.OutCubic,
-                        startDelay: settings.SheenStartDelay,
-                        useUnscaledTime: true)
-                        .OnComplete(() =>
-                        {
-                            if (sheenBar == null) return;
-                            Color faded = sheenBar.color;
-                            faded.a = 0f;
-                            sheenBar.color = faded;
-                        });
-
-                    activeIdleTweens.Add(sheenTween);
+                    SpawnedOverlay overlay = spawnedOverlays[i];
+                    ItemSlotOverlayContext context = new ItemSlotOverlayContext() { material = overlay.Material, rarityColor = rarityColor };
+                    Tween effectTween = overlay.Effect.Play(context);
+                    if (effectTween.isAlive)
+                    {
+                        activeIdleTweens.Add(effectTween);
+                    }
                 }
 
                 if (profile.UseIdleSway && profile.IdleSwayAngle > 0f)

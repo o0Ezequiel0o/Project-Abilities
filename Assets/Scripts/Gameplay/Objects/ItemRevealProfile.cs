@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
+using Zeke.Shaders.Animations.Items;
 
 namespace Zeke.Items.Animations
 {
     [Serializable]
-    public struct ItemRevealProfile
+    public class ItemRevealProfile
     {
         [Header("Timing & Shake")]
         public float AnticipationDuration;
@@ -22,9 +24,9 @@ namespace Zeke.Items.Animations
         public ItemRarity TeaseRarity;
         public bool ExtraSpin;
         public float PostSwapTiltZ;
-        public bool UseSheen;
-        [Range(0f, 1f)] public float SheenPeakAlpha;
         public bool UseIdleSway;
         public float IdleSwayAngle;
+
+        [SerializeReference, SerializeReferenceDropdown] public List<ItemSlotShaderOverlay> OverlayEffects = new List<ItemSlotShaderOverlay>();
     }
 }
