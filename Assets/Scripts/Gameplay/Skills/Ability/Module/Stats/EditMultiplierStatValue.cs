@@ -12,7 +12,7 @@ namespace Zeke.Abilities.Modules.Stats
 
         private Stat statReference;
 
-        private Stat.Multiplier multiplier;
+        private StatMultiplier multiplier;
 
         public EditMultiplierStatValue(EditMultiplierStatValueData data, GetStatStrategy stat, Stat amount)
         {
@@ -24,7 +24,7 @@ namespace Zeke.Abilities.Modules.Stats
         public override void OnInitialization(AbilityController controller, Transform spawn, GameObject source, Ability ability, IModuleTicker ticker)
         {
             statReference = stat.GetStat(source);
-            multiplier = new Stat.Multiplier(amount.Value);
+            multiplier = new StatMultiplier(amount.Value);
 
             if (statReference != null)
             {

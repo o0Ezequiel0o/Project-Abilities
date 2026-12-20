@@ -14,7 +14,7 @@ public class EngineerExosuit : Exosuit
     [SerializeField] private float flatMoveSpeedBoost = 0f;
     [SerializeField] private float moveSpeedMultiplier = 1f;
 
-    private Stat.Multiplier moveSpeedStatMultiplier;
+    private StatMultiplier moveSpeedStatMultiplier;
 
     private readonly List<IAbility> abilitiesInstance = new List<IAbility>();
 
@@ -36,7 +36,7 @@ public class EngineerExosuit : Exosuit
 
     private void Awake()
     {
-        moveSpeedStatMultiplier = new Stat.Multiplier(moveSpeedMultiplier);
+        moveSpeedStatMultiplier = new StatMultiplier(moveSpeedMultiplier);
     }
 
     private void ApplyExoBuffs(GameObject source)

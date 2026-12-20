@@ -14,7 +14,7 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private readonly Stat.Multiplier experienceMultiplier;
+        private readonly StatMultiplier experienceMultiplier;
         private float extraTomeExperience;
 
         public KnowledgeBookItem(KnowledgeBookItemData data, ItemHandler itemHandler, GameObject source)
@@ -23,7 +23,7 @@ namespace Zeke.Items
             this.source = source;
             this.itemHandler = itemHandler;
 
-            experienceMultiplier = new Stat.Multiplier(1f);
+            experienceMultiplier = new StatMultiplier(1f);
         }
 
         public override void Initialize()

@@ -18,7 +18,7 @@ namespace Zeke.StatusEffects
         private float duration;
         private float timer = 0f;
 
-        private readonly Stat.Multiplier zeroMultiplier = new Stat.Multiplier(0f);
+        private readonly StatMultiplier zeroMultiplier = new StatMultiplier(0f);
         private readonly AbilityLock abilityLock = new AbilityLock(Ability.AbilityTypes);
 
         private EntityMove entityMove;

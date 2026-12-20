@@ -23,7 +23,7 @@ namespace Zeke.StatusEffects
         private ParticleController particles;
         private ParticleController trailParticles;
 
-        private readonly Stat.Multiplier damageReceivedMultiplier = new Stat.Multiplier(1);
+        private readonly StatMultiplier damageReceivedMultiplier = new StatMultiplier(1);
 
         private int damage;
 

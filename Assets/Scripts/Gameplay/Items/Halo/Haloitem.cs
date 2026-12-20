@@ -12,7 +12,7 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private readonly Stat.Multiplier healthReceivedMultiplier = new Stat.Multiplier(1f);
+        private readonly StatMultiplier healthReceivedMultiplier = new StatMultiplier(1f);
 
         public HaloItem(HaloItemData data, ItemHandler itemHandler, GameObject source)
         {

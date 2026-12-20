@@ -21,7 +21,7 @@ namespace Zeke.Items
         private float timer = 0f;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
-        private readonly Stat.Multiplier moveSpeedMultiplier = new Stat.Multiplier();
+        private readonly StatMultiplier moveSpeedMultiplier = new StatMultiplier();
 
         private bool hasRequiredComponents = false;
         

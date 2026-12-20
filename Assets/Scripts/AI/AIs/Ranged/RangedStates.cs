@@ -86,7 +86,7 @@ public class RangedAttackState : State
 
     private readonly RangedAI ai;
     private readonly AbilityIndicator abilityIndicator;
-    private readonly Stat.Multiplier aimSpeedMultiplier;
+    private readonly StatMultiplier aimSpeedMultiplier;
 
     private AbilityType selectedAbility;
     private AttackPhase attackPhase = AttackPhase.WindUp;
@@ -97,7 +97,7 @@ public class RangedAttackState : State
     {
         this.ai = ai;
         this.abilityIndicator = abilityIndicator;
-        aimSpeedMultiplier = new Stat.Multiplier(1f);
+        aimSpeedMultiplier = new StatMultiplier(1f);
     }
 
     public override void Enter()

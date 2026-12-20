@@ -38,6 +38,8 @@ namespace Zeke.Stats
 
         public int Level { get; private set; } = 1;
 
+        public event Action OnClear;
+
         ///<summary>When you want to read the real value of a stat.</summary>
         public event Action<StatUpdate> OnValueChanged;
 
@@ -56,8 +58,8 @@ namespace Zeke.Stats
 
         private float ScaledBaseValue => baseValue + (increase * (Level - 1));
 
-        private readonly List<Multiplier> standardMultipliers = new List<Multiplier>();
-        private readonly List<Multiplier> derivedMultipliers = new List<Multiplier>();
+        private readonly List<StatMultiplier> standardMultipliers = new List<StatMultiplier>();
+        private readonly List<StatMultiplier> derivedMultipliers = new List<StatMultiplier>();
 
         public Stat() { }
 
@@ -136,14 +138,14 @@ namespace Zeke.Stats
             }
         }
 
-        public Multiplier Multiply(float value)
+        public StatMultiplier Multiply(float value)
         {
-            Multiplier multiplier = new Multiplier(value);
+            StatMultiplier multiplier = new StatMultiplier(value);
             AddMultiplier(multiplier);
             return multiplier;
         }
 
-        public void AddMultiplier(Multiplier statMultiplier)
+        public void AddMultiplier(StatMultiplier statMultiplier)
         {
             if (!standardMultipliers.Contains(statMultiplier))
             {
@@ -154,7 +156,7 @@ namespace Zeke.Stats
             }
         }
 
-        public void RemoveMultiplier(Multiplier statMultiplier)
+        public void RemoveMultiplier(StatMultiplier statMultiplier)
         {
             if (!standardMultipliers.Remove(statMultiplier)) return;
             statMultiplier.OnValueChanged -= RecalculateStandardMultiplierValue;
@@ -162,14 +164,14 @@ namespace Zeke.Stats
             RecalculateStandardMultiplierValue();
         }
 
-        public Multiplier MultiplyDerived(float value)
+        public StatMultiplier MultiplyDerived(float value)
         {
-            Multiplier multiplier = new Multiplier(value);
+            StatMultiplier multiplier = new StatMultiplier(value);
             AddDerivedMultiplier(multiplier);
             return multiplier;
         }
 
-        public void AddDerivedMultiplier(Multiplier statMultiplier)
+        public void AddDerivedMultiplier(StatMultiplier statMultiplier)
         {
             if (!derivedMultipliers.Contains(statMultiplier))
             {
@@ -180,7 +182,7 @@ namespace Zeke.Stats
             }
         }
 
-        public void RemoveDerivedMultiplier(Multiplier statMultiplier)
+        public void RemoveDerivedMultiplier(StatMultiplier statMultiplier)
         {
             if (!derivedMultipliers.Remove(statMultiplier)) return;
             statMultiplier.OnValueChanged -= RecalculateDerivedMultiplierValue;
@@ -232,6 +234,19 @@ namespace Zeke.Stats
 
         public void Clear()
         {
+            OnClear?.Invoke();
+            OnClear = null;
+
+            for (int i = 0; i < standardMultipliers.Count; i++)
+            {
+                standardMultipliers[i].OnValueChanged -= RecalculateStandardMultiplierValue;
+            }
+
+            for (int i = 0; i < derivedMultipliers.Count; i++)
+            {
+                derivedMultipliers[i].OnValueChanged -= RecalculateDerivedMultiplierValue;
+            }
+
             OnValueChanged = null;
             OnNonDerivedValueChanged = null;
             standardMultipliers.Clear();
@@ -247,29 +262,6 @@ namespace Zeke.Stats
         public Stat DeepCopy()
         {
             return new Stat(baseValue, increase, valueLimits.Min, valueLimits.Max);
-        }
-
-        public class Multiplier
-        {
-            public float Value { get; protected set; } = 1f;
-
-            public event Action OnValueChanged;
-
-            public Multiplier() : this(1f) { }
-
-            public Multiplier(float multiplier)
-            {
-                Value = multiplier;
-            }
-
-            public virtual void UpdateMultiplier(float newMultiplierValue)
-            {
-                if (Value != newMultiplierValue)
-                {
-                    Value = newMultiplierValue;
-                    OnValueChanged?.Invoke();
-                }
-            }
         }
 
         public readonly struct StatUpdate

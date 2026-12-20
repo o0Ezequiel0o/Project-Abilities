@@ -16,7 +16,7 @@ namespace Zeke.Items
 
         private Damageable damageable;
 
-        private readonly Stat.Multiplier multiplier = new Stat.Multiplier(1f);
+        private readonly StatMultiplier multiplier = new StatMultiplier(1f);
 
         private float timer = 0f;
 

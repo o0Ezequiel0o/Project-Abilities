@@ -23,7 +23,7 @@ namespace Zeke.Abilities.Modules.Characters
         private bool disableNextTick = false;
         private bool hasRequiredComponents = false;
 
-        private readonly Stat.Multiplier multiplier = new Stat.Multiplier(1f);
+        private readonly StatMultiplier multiplier = new StatMultiplier(1f);
 
         public Overclock(OverclockData data, Stat shieldUsageRatio, Stat baseRechargeRatioBoost, Stat rechargeRatioPerShieldRatio)
         {

@@ -14,8 +14,8 @@ namespace Zeke.StatusEffects
         private readonly GameObject receiver;
         private readonly GameObject source;
 
-        private readonly Stat.Multiplier moveMultiplier;
-        private readonly Stat.Multiplier aimMultiplier;
+        private readonly StatMultiplier moveMultiplier;
+        private readonly StatMultiplier aimMultiplier;
 
         private EntityMove entityMove;
         private EntityAim entityAim;
@@ -33,8 +33,8 @@ namespace Zeke.StatusEffects
 
             this.effectData = effectData;
 
-            moveMultiplier = new Stat.Multiplier(moveSpeedMultiplier);
-            aimMultiplier = new Stat.Multiplier(aimSpeedMultiplier);
+            moveMultiplier = new StatMultiplier(moveSpeedMultiplier);
+            aimMultiplier = new StatMultiplier(aimSpeedMultiplier);
 
             duration = effectData.Duration;
         }
