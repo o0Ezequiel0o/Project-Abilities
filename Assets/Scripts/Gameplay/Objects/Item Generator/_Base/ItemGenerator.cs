@@ -101,6 +101,11 @@ namespace Zeke.Items
             cost = newValue;
         }
 
+        protected virtual void OnDestroy()
+        {
+            slotAnimator?.StopTweens();
+        }
+
         protected void GenerateOptions(GameObject source, int amount)
         {
             List<ItemData> generatedItems = RollItems(amount);
