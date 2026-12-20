@@ -74,8 +74,15 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
         Vector2 endPos = hovered ? baseAnchoredPos + new Vector2(0f, hoverLiftY) : baseAnchoredPos;
         Ease ease = hovered ? Ease.OutQuad : Ease.OutSine;
 
-        scaleTween = Tween.Scale(target, endScale, duration, ease, useUnscaledTime: true);
-        moveTween = Tween.UIAnchoredPosition(target, endPos, duration, ease, useUnscaledTime: true);
+        if ((target.localScale - endScale).sqrMagnitude > 0.000001f)
+        {
+            scaleTween = Tween.Scale(target, endScale, duration, ease, useUnscaledTime: true);
+        }
+
+        if ((target.anchoredPosition - endPos).sqrMagnitude > 0.0001f)
+        {
+            moveTween = Tween.UIAnchoredPosition(target, endPos, duration, ease, useUnscaledTime: true);
+        }
     }
 
     private void OnDisable()
