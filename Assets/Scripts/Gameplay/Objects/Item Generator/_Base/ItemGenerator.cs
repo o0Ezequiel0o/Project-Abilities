@@ -217,6 +217,8 @@ namespace Zeke.Items
 
                 if (window == null) continue;
 
+                GameObject windowGraphic = window.GraphicRoot;
+
                 if (window == selectedWindow)
                 {
                     runEventBus.Invoke(new OnItemSelectedEvent(this, generatedItem));
@@ -224,12 +226,12 @@ namespace Zeke.Items
                     slotAnimator.PlaySelect(window.gameObject, () =>
                     {
                         slotAnimator.PlayDisappear(window.gameObject);
-                        slotAnimator.PlayMenuPopOut(windowInstance.gameObject, CloseOptionsWindow);
+                        slotAnimator.PlayMenuPopOut(windowInstance.GraphicRoot, CloseOptionsWindow);
                     });
                 }
                 else
                 {
-                    slotAnimator.PlayDisappear(window.gameObject);
+                    slotAnimator.PlayDisappear(windowGraphic);
                 }
             }
         }

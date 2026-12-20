@@ -11,6 +11,7 @@ namespace Zeke.UI
 
         [HideInInspector, SerializeField] private Dictionary<string, UIElement> elements = new Dictionary<string, UIElement>();
 
+        public GameObject GraphicRoot => graphicRoot == null ? gameObject : graphicRoot;
         public IReadOnlyDictionary<string, UIElement> Elements => elements;
 
         public bool IsVisibleInHierarchy => graphicRoot != null ? graphicRoot.activeInHierarchy : gameObject.activeInHierarchy;
