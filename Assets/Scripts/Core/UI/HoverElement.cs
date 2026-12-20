@@ -14,7 +14,9 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     private bool interactable;
     private bool isHovered;
+
     private Vector2 baseAnchoredPos;
+
     private Tween scaleTween;
     private Tween moveTween;
 
