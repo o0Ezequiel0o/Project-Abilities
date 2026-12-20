@@ -1,7 +1,7 @@
 using UnityEngine;
 using VContainer;
 
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Physics))]
 public class ClampToLevelBounds : MonoBehaviour
 {
     [SerializeField] private Physics physics;
@@ -48,10 +48,8 @@ public class ClampToLevelBounds : MonoBehaviour
         float clampedX = Mathf.Clamp(position.x, bounds.min.x, bounds.max.x);
         float clampedY = Mathf.Clamp(position.y, bounds.min.y, bounds.max.y);
 
-        if (clampedX != position.x || clampedY != position.y)
-        {
-            physics.MovePosition(new Vector2(clampedX, clampedY));
-        }
+        bool outOfBounds = clampedX != position.x || clampedY != position.y;
+        if (outOfBounds) physics.MovePosition(new Vector2(clampedX, clampedY));
 
         if (position.x <= bounds.min.x) physics.BlockDirection(Vector2.right);
         else if (position.x >= bounds.max.x) physics.BlockDirection(Vector2.left);
