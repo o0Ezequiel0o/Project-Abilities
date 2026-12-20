@@ -39,6 +39,9 @@ namespace Zeke.Items.UI
 
         protected readonly Dictionary<ItemData, GameObject> dummyWindows = new Dictionary<ItemData, GameObject>();
 
+        private readonly List<Sequence> activeSequences = new List<Sequence>();
+        private readonly List<Tween> activeTweens = new List<Tween>();
+
         private float xOffset = 0f;
 
         private IObjectResolver resolver;
@@ -47,6 +50,65 @@ namespace Zeke.Items.UI
         public void Construct(IObjectResolver resolver)
         {
             this.resolver = resolver;
+        }
+
+        protected virtual void OnDestroy()
+        {
+            StopAllTweens();
+        }
+
+        private void StopAllTweens()
+        {
+            for (int i = 0; i < activeSequences.Count; i++)
+            {
+                if (activeSequences[i].isAlive)
+                {
+                    activeSequences[i].Stop();
+                }
+            }
+
+            for (int i = 0; i < activeTweens.Count; i++)
+            {
+                if (activeTweens[i].isAlive)
+                {
+                    activeTweens[i].Stop();
+                }
+            }
+
+            activeSequences.Clear();
+            activeTweens.Clear();
+        }
+
+        private void TrackSequence(Sequence seq)
+        {
+            for (int i = activeSequences.Count - 1; i >= 0; i--)
+            {
+                if (!activeSequences[i].isAlive)
+                {
+                    activeSequences.RemoveAt(i);
+                }
+            }
+
+            if (seq.isAlive)
+            {
+                activeSequences.Add(seq);
+            }
+        }
+
+        private void TrackTween(Tween tween)
+        {
+            for (int i = activeTweens.Count - 1; i >= 0; i--)
+            {
+                if (!activeTweens[i].isAlive)
+                {
+                    activeTweens.RemoveAt(i);
+                }
+            }
+
+            if (tween.isAlive)
+            {
+                activeTweens.Add(tween);
+            }
         }
 
         public void AddMissingItems(ItemHandler itemHandler)
@@ -133,7 +195,6 @@ namespace Zeke.Items.UI
 
             return windowInstance;
         }
-
         protected virtual void OnModifiedItem(ItemData itemData)
         {
             CenterOnItem(itemData);
@@ -195,16 +256,15 @@ namespace Zeke.Items.UI
             itemCanvasGroup.alpha = 0f;
             itemRect.localScale = Vector3.zero;
 
-            Sequence.Create(useUnscaledTime: true)
+            Sequence seq = Sequence.Create(useUnscaledTime: true)
                 .Group(Tween.UIAnchoredPosition(itemRect, targetPosition, flyInDuration, Ease.OutQuad))
                 .Group(Tween.Alpha(itemCanvasGroup, 1f, flyInDuration * 0.25f, Ease.InSine))
                 .Group(Tween.Alpha(itemCanvasGroup, 0f, flyInDuration * 0.5f, Ease.InSine, startDelay: flyInDuration * 0.25f))
                 .Group(Tween.Scale(itemRect, Vector3.one * 1.4f, flyInDuration * 0.3f, Ease.OutQuad))
                 .Group(Tween.Scale(itemRect, Vector3.one * 0.5f, flyInDuration * 0.7f, Ease.InQuad, startDelay: flyInDuration * 0.3f))
-                .OnComplete(() =>
-                {
-                    windowInstance.DestroyWindow();
-                });
+                .OnComplete(windowInstance, target => target.DestroyWindow());
+
+            TrackSequence(seq);
 
             xOffset = -(xOffset + (xOffsetPerSpawn * Mathf.Sign(xOffset)));
         }
@@ -251,7 +311,8 @@ namespace Zeke.Items.UI
 
             RectTransform rectTransform = element.GetComponent<RectTransform>();
 
-            Tween.ShakeLocalRotation(rectTransform, strength: new Vector3(0f, 0f, maxRotation), duration: effectDuration, frequency: frequency);
+            Tween shake = Tween.ShakeLocalRotation(rectTransform, strength: new Vector3(0f, 0f, maxRotation), duration: effectDuration, frequency: frequency);
+            TrackTween(shake);
         }
 
         private void Update()
@@ -282,15 +343,14 @@ namespace Zeke.Items.UI
             Vector2 peakPos = startPos + new Vector2(randomXOffset * 0.5f, randomizedJump);
             Vector2 endPos = startPos + new Vector2(randomXOffset, -fallDepth);
 
-            Sequence.Create(useUnscaledTime: true)
+            Sequence seq = Sequence.Create(useUnscaledTime: true)
                 .Group(Tween.UIAnchoredPosition(itemRect, peakPos, randomizedDuration * 0.3f, Ease.OutQuad))
                 .Chain(Tween.UIAnchoredPosition(itemRect, endPos, randomizedDuration * 0.7f, Ease.InQuad))
                 .Group(Tween.Rotation(itemRect, Quaternion.Euler(0, 0, randomizedRotation), randomizedDuration * 0.7f, Ease.InQuad))
                 .Group(Tween.Alpha(canvasGroup, 0f, randomizedAlphaDuration, Ease.InSine))
-                .OnComplete(() =>
-                {
-                    callback?.Invoke(itemRect);
-                });;
+                .OnComplete(itemRect, target => callback?.Invoke(target));
+
+            TrackSequence(seq);
         }
 
         private void CreateDummyItemSlotAtIndex(RectTransform root, int index)
@@ -301,11 +361,10 @@ namespace Zeke.Items.UI
             dummy.transform.SetSiblingIndex(index);
             float startingWidth = dummyRect.rect.width;
 
-            Tween.Custom(dummy, startingWidth, 0f, duration, (target, val) => { dummyRect.sizeDelta = new Vector2(val, dummyRect.sizeDelta.y); }, Ease.InExpo, useUnscaledTime: true)
-                .OnComplete(() =>
-                {
-                    Destroy(dummy);
-                });
+            Tween widthTween = Tween.Custom(dummy, startingWidth, 0f, duration, (target, val) => { dummyRect.sizeDelta = new Vector2(val, dummyRect.sizeDelta.y); }, Ease.InExpo, useUnscaledTime: true)
+                .OnComplete(dummy, target => Destroy(target));
+
+            TrackTween(widthTween);
         }
     }
 }

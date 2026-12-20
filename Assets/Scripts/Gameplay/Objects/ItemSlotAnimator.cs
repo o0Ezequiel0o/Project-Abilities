@@ -180,6 +180,7 @@ namespace Zeke.Items.Animations
                             duration: profile.AnticipationDuration * 0.55f,
                             ease: Ease.InExpo));
 
+                    activeSequences.Add(surge);
                     seq.Group(surge);
                 }
             }
@@ -203,15 +204,15 @@ namespace Zeke.Items.Animations
             float postSwapY = profile.ExtraSpin ? -270f : -90f;
             float postSwapZ = profile.PostSwapTiltZ;
 
-            seq.ChainCallback(() =>
+            seq.ChainCallback(cardVisual, target =>
             {
                 cardBack.SetActive(false);
                 cardFront.SetActive(true);
                 borderImage.color = rarityColor;
-                cardVisual.localEulerAngles = new Vector3(0f, postSwapY, postSwapZ);
+                target.localEulerAngles = new Vector3(0f, postSwapY, postSwapZ);
 
-                Tween.Alpha(nameGroup, startValue: 0f, endValue: 1f, duration: 0.14f, ease: Ease.OutSine, startDelay: 0.06f, useUnscaledTime: true);
-                Tween.Alpha(descGroup, startValue: 0f, endValue: 1f, duration: 0.16f, ease: Ease.OutSine, startDelay: 0.12f, useUnscaledTime: true);
+                activeTweens.Add(Tween.Alpha(nameGroup, startValue: 0f, endValue: 1f, duration: 0.14f, ease: Ease.OutSine, startDelay: 0.06f, useUnscaledTime: true));
+                activeTweens.Add(Tween.Alpha(descGroup, startValue: 0f, endValue: 1f, duration: 0.16f, ease: Ease.OutSine, startDelay: 0.12f, useUnscaledTime: true));
 
                 for (int i = 0; i < spawnedOverlays.Count; i++)
                 {
@@ -227,7 +228,7 @@ namespace Zeke.Items.Animations
                 if (profile.UseIdleSway && profile.IdleSwayAngle > 0f)
                 {
                     Tween idleSway = Tween.LocalEulerAngles(
-                        cardVisual,
+                        target,
                         startValue: new Vector3(0f, 0f, -profile.IdleSwayAngle),
                         endValue: new Vector3(0f, 0f, profile.IdleSwayAngle),
                         duration: settings.IdleSwayHalfCycleDuration,
@@ -249,7 +250,7 @@ namespace Zeke.Items.Animations
                     ease: Ease.OutBack))
                .Group(Tween.Scale(cardVisual, startValue: Vector3.one * profile.LandScale, endValue: Vector3.one, duration: 0.24f, ease: Ease.OutBack))
                .Group(Tween.Alpha(flashOverlay, startValue: profile.FlashPeakAlpha, endValue: 0f, duration: settings.FlashFadeDuration, ease: Ease.OutQuad))
-               .ChainCallback(() => callback?.Invoke());
+               .ChainCallback(optionWindow, _ => callback?.Invoke());
 
             activeSequences.Add(seq);
             return seq;
@@ -276,7 +277,7 @@ namespace Zeke.Items.Animations
                 .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: rectTransform.localScale * 1.05f, duration: 0.15f, ease: Ease.OutQuad))
                 .Chain(Tween.Scale(rectTransform, startValue: rectTransform.localScale * 1.05f, endValue: Vector3.zero, duration: 0.2f, ease: Ease.InBack))
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 0f, duration: 0.15f, ease: Ease.InSine))
-                .ChainCallback(() => onComplete?.Invoke());
+                .ChainCallback(window, _ => onComplete?.Invoke());
 
             activeSequences.Add(seq);
         }
@@ -290,7 +291,7 @@ namespace Zeke.Items.Animations
                 .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: Vector3.one * 1.15f, duration: 0.25f, ease: Ease.OutBack))
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 1f, duration: 0.2f))
                 .ChainDelay(0.3f)
-                .ChainCallback(() => onAnimationFinish?.Invoke());
+                .ChainCallback(window, _ => onAnimationFinish?.Invoke());
 
             activeSequences.Add(seq);
         }
