@@ -12,6 +12,7 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     [SerializeField] private float hoverLiftY = 8f;
     [SerializeField] private float duration = 0.12f;
 
+    private bool pointerInside;
     private bool interactable;
     private bool isHovered;
 
@@ -32,7 +33,12 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     {
         interactable = enabled;
 
-        if (!enabled && isHovered)
+        if (enabled && pointerInside && !isHovered && target != null)
+        {
+            isHovered = true;
+            AnimateState(hovered: true);
+        }
+        else if (!enabled && isHovered)
         {
             isHovered = false;
             AnimateState(hovered: false);
@@ -41,6 +47,8 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        pointerInside = true;
+
         if (!interactable || target == null) return;
 
         isHovered = true;
@@ -49,6 +57,8 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        pointerInside = false;
+
         if (!isHovered || target == null) return;
 
         isHovered = false;
@@ -70,6 +80,8 @@ public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
 
     private void OnDisable()
     {
+        pointerInside = false;
+        isHovered = false;
         scaleTween.Stop();
         moveTween.Stop();
     }
