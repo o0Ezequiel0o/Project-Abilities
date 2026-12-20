@@ -53,7 +53,7 @@ namespace Zeke.Abilities.Modules.Characters
 
         public override bool CanActivate()
         {
-            return damageable.TryGetHealth(data.ShieldType, out HealthLayer _);
+            return hasRequiredComponents && damageable.TryGetHealth(data.ShieldType, out HealthLayer _);
         }
 
         public override void Activate(bool holding)
@@ -62,7 +62,7 @@ namespace Zeke.Abilities.Modules.Characters
             disableNextTick = false;
 
             currentTick = 0;
-            timer = 1f;
+            timer = data.TickDuration;
         }
 
         public void UpdateActive()
@@ -128,7 +128,7 @@ namespace Zeke.Abilities.Modules.Characters
             float shieldConsumedRatio = shieldDamage / targetShieldConsumption;
             float consumptionRechargeBoost = shieldDamage * shieldConsumedRatio * rechargeRatioPerShield.Value;
 
-            multiplier.UpdateMultiplier(1f + consumptionRechargeBoost);
+            multiplier.UpdateMultiplier(1f + baseRechargeRatioBoost.Value + consumptionRechargeBoost);
 
             if (usedRemainingShield)
             {
