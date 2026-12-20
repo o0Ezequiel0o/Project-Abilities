@@ -15,8 +15,8 @@ namespace Zeke.Items.Animations
     {
         [SerializeField] private ItemSlotAnimationSettings settings;
 
-        private readonly List<Sequence> activeRevealSequences = new List<Sequence>();
-        private readonly List<Tween> activeIdleTweens = new List<Tween>();
+        private readonly List<Sequence> activeSequences = new List<Sequence>();
+        private readonly List<Tween> activeTweens = new List<Tween>();
 
         public float OptionAppearDuration => settings != null ? settings.OptionAppearDuration : 0.2f;
 
@@ -52,24 +52,24 @@ namespace Zeke.Items.Animations
 
         public void StopTweens()
         {
-            for (int i = 0; i < activeRevealSequences.Count; i++)
+            for (int i = 0; i < activeSequences.Count; i++)
             {
-                if (activeRevealSequences[i].isAlive)
+                if (activeSequences[i].isAlive)
                 {
-                    activeRevealSequences[i].Stop();
+                    activeSequences[i].Stop();
                 }
             }
 
-            for (int i = 0; i < activeIdleTweens.Count; i++)
+            for (int i = 0; i < activeTweens.Count; i++)
             {
-                if (activeIdleTweens[i].isAlive)
+                if (activeTweens[i].isAlive)
                 {
-                    activeIdleTweens[i].Stop();
+                    activeTweens[i].Stop();
                 }
             }
 
-            activeRevealSequences.Clear();
-            activeIdleTweens.Clear();
+            activeSequences.Clear();
+            activeTweens.Clear();
         }
 
         private List<SpawnedOverlay> CreateOverlays(Transform cardFrontTransform, ItemRevealProfile profile, Color rarityColor)
@@ -220,7 +220,7 @@ namespace Zeke.Items.Animations
                     Tween effectTween = overlay.Effect.Play(context);
                     if (effectTween.isAlive)
                     {
-                        activeIdleTweens.Add(effectTween);
+                        activeTweens.Add(effectTween);
                     }
                 }
 
@@ -237,7 +237,7 @@ namespace Zeke.Items.Animations
                         startDelay: settings.IdleSwayStartDelay,
                         useUnscaledTime: true);
 
-                    activeIdleTweens.Add(idleSway);
+                    activeTweens.Add(idleSway);
                 }
             });
 
@@ -251,7 +251,7 @@ namespace Zeke.Items.Animations
                .Group(Tween.Alpha(flashOverlay, startValue: profile.FlashPeakAlpha, endValue: 0f, duration: settings.FlashFadeDuration, ease: Ease.OutQuad))
                .ChainCallback(() => callback?.Invoke());
 
-            activeRevealSequences.Add(seq);
+            activeSequences.Add(seq);
             return seq;
         }
 
@@ -260,9 +260,11 @@ namespace Zeke.Items.Animations
             RectTransform rectTransform = window.GetComponent<RectTransform>();
             CanvasGroup canvasGroup = window.GetComponent<CanvasGroup>();
 
-            Sequence.Create(useUnscaledTime: true)
+            Sequence seq = Sequence.Create(useUnscaledTime: true)
                 .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: Vector3.zero, duration: 0.3f, ease: Ease.InBack))
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 0f, duration: 0.3f, ease: Ease.InSine));
+
+            activeSequences.Add(seq);
         }
 
         public void PlayMenuPopOut(GameObject window, Action onComplete)
@@ -270,11 +272,13 @@ namespace Zeke.Items.Animations
             RectTransform rectTransform = window.GetComponent<RectTransform>();
             CanvasGroup canvasGroup = window.GetComponent<CanvasGroup>();
 
-            Sequence.Create(useUnscaledTime: true)
+            Sequence seq = Sequence.Create(useUnscaledTime: true)
                 .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: rectTransform.localScale * 1.05f, duration: 0.15f, ease: Ease.OutQuad))
                 .Chain(Tween.Scale(rectTransform, startValue: rectTransform.localScale * 1.05f, endValue: Vector3.zero, duration: 0.2f, ease: Ease.InBack))
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 0f, duration: 0.15f, ease: Ease.InSine))
                 .ChainCallback(() => onComplete?.Invoke());
+
+            activeSequences.Add(seq);
         }
 
         public void PlaySelect(GameObject window, Action onAnimationFinish)
@@ -282,11 +286,13 @@ namespace Zeke.Items.Animations
             RectTransform rectTransform = window.GetComponent<RectTransform>();
             CanvasGroup canvasGroup = window.GetComponent<CanvasGroup>();
 
-            Sequence.Create(useUnscaledTime: true)
+            Sequence seq = Sequence.Create(useUnscaledTime: true)
                 .Group(Tween.Scale(rectTransform, startValue: rectTransform.localScale, endValue: Vector3.one * 1.15f, duration: 0.25f, ease: Ease.OutBack))
                 .Group(Tween.Alpha(canvasGroup, startValue: canvasGroup.alpha, endValue: 1f, duration: 0.2f))
                 .ChainDelay(0.3f)
                 .ChainCallback(() => onAnimationFinish?.Invoke());
+
+            activeSequences.Add(seq);
         }
     }
 }
