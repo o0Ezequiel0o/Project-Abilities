@@ -776,4 +776,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e05cbce14b7a6454a81cfc1bc1f9596e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClampToLevelBounds
-  rigidBody: {fileID: 2582979104109749263}
+  physics: {fileID: -7882419045995171510}

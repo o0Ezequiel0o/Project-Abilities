@@ -46,47 +46,19 @@ namespace Zeke.Entities
             physics = GetComponentInChildren<EntityPhysics>();
         }
 
-        private Vector2 GetForceForDesiredMoveSpeed(Vector2 desiredMoveSpeed)
+        private Vector2 GetForceForDesiredMoveSpeed(Vector2 desiredVelocity)
         {
-            Vector2 forceToReachDesiredSpeed = Vector2.zero;
+            Vector2 current = physics.MoveForces;
 
-            forceToReachDesiredSpeed.x = GetForceForDesiredMoveSpeed(desiredMoveSpeed.x, physics.MoveForces.x, physics.MovingDirection.x);
-            forceToReachDesiredSpeed.y = GetForceForDesiredMoveSpeed(desiredMoveSpeed.y, physics.MoveForces.y, physics.MovingDirection.y);
+            Vector2 clampedCurrent = Vector2.ClampMagnitude(current, MoveSpeed.Value);
+            Vector2 overflowCorrection = clampedCurrent - current;
 
-            return forceToReachDesiredSpeed;
-        }
+            bool isAccelerating = desiredVelocity.sqrMagnitude > 0f;
+            float ratio = isAccelerating ? accelerationRatio : brakingRatio;
+            float maxStep = MoveSpeed.Value * ratio * Time.fixedDeltaTime;
 
-        private float GetForceForDesiredMoveSpeed(float desiredForcesAxis, float currentForcesAxis, float currentDirection)
-        {
-            if (desiredForcesAxis != 0f)
-            {
-                float maxForceRequired = desiredForcesAxis - currentForcesAxis;
-                float accelerationStep = MoveSpeed.Value * accelerationRatio * Time.deltaTime;
-                accelerationStep += GetOverflowSpeedStep(currentForcesAxis, currentDirection);
-
-                return Mathf.MoveTowards(0f, maxForceRequired, accelerationStep);
-            }
-            else
-            {
-                float brakingStep = MoveSpeed.Value * brakingRatio * Time.deltaTime;
-                brakingStep += GetOverflowSpeedStep(currentForcesAxis, currentDirection);
-
-                float maxForceRequired = -currentForcesAxis;
-                return Mathf.MoveTowards(0f, maxForceRequired, brakingStep);
-            }
-        }
-
-        private float GetOverflowSpeedStep(float currentForce, float currentDirection)
-        {
-            float step = 0f;
-
-            if ((currentForce < 0 && MoveSpeed.Value * currentDirection > currentForce) ||
-                currentForce > 0 && MoveSpeed.Value * currentDirection < currentForce)
-            {
-                step = Mathf.Abs(currentForce - (MoveSpeed.Value * currentDirection));
-            }
-
-            return step;
+            Vector2 next = Vector2.MoveTowards(clampedCurrent, desiredVelocity, maxStep);
+            return overflowCorrection + (next - clampedCurrent);
         }
     }
 }

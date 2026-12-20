@@ -1,11 +1,10 @@
 using UnityEngine;
 using VContainer;
-using Zeke.EventSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class ClampToLevelBounds : MonoBehaviour
 {
-    [SerializeField] private Rigidbody2D rigidBody;
+    [SerializeField] private Physics physics;
 
     private GameLevelInstance levelInstance;
     private RunLevelHandler runLevelHandler;
@@ -18,7 +17,7 @@ public class ClampToLevelBounds : MonoBehaviour
 
     private void Reset()
     {
-        rigidBody = GetComponent<Rigidbody2D>();
+        physics = GetComponent<Physics>();
     }
 
     private void Start()
@@ -43,31 +42,22 @@ public class ClampToLevelBounds : MonoBehaviour
     {
         if (levelInstance == null || levelInstance.BoundsCollider == null) return;
 
-        Vector2 position = rigidBody.position;
+        Vector2 position = physics.Position;
         Bounds bounds = levelInstance.BoundsCollider.bounds;
 
         float clampedX = Mathf.Clamp(position.x, bounds.min.x, bounds.max.x);
         float clampedY = Mathf.Clamp(position.y, bounds.min.y, bounds.max.y);
 
-        bool isAtXBoundary = IsAtBoundary(position.x, rigidBody.linearVelocity.x, bounds.min.x, bounds.max.x);
-        bool isAtYBoundary = IsAtBoundary(position.y, rigidBody.linearVelocity.y, bounds.min.y, bounds.max.y);
-
-        if (position.x != clampedX || position.y != clampedY)
+        if (clampedX != position.x || clampedY != position.y)
         {
-            rigidBody.MovePosition(new Vector2(clampedX, clampedY));
+            physics.MovePosition(new Vector2(clampedX, clampedY));
         }
 
-        Vector2 linearVelocity = rigidBody.linearVelocity;
+        if (position.x <= bounds.min.x) physics.BlockDirection(Vector2.right);
+        else if (position.x >= bounds.max.x) physics.BlockDirection(Vector2.left);
 
-        if (isAtXBoundary) linearVelocity.x = 0;
-        if (isAtYBoundary) linearVelocity.y = 0;
-
-        rigidBody.linearVelocity = linearVelocity;
-    }
-
-    private bool IsAtBoundary(float position, float velocity, float boundsMin, float boundsMax)
-    {
-        return (position <= boundsMin && velocity < 0) || (position >= boundsMax && velocity > 0);
+        if (position.y <= bounds.min.y) physics.BlockDirection(Vector2.up);
+        else if (position.y >= bounds.max.y) physics.BlockDirection(Vector2.down);
     }
 
     private void OnLevelLoaded(RunLevelHandler.LevelLoadedEvent @event)

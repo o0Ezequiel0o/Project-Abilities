@@ -5,10 +5,15 @@ namespace Zeke.Entities
     public class EntityPhysics : Physics
     {
         public Vector2 MoveForces => moveForces;
-
         public Vector2 MovingDirection => moveForces.normalized;
 
         private Vector2 moveForces;
+
+        public override void BlockDirection(Vector2 normal)
+        {
+            moveForces = RemoveAgainstNormal(moveForces, normal);
+            base.BlockDirection(normal);
+        }
 
         public void AddMoveForce(Vector2 moveForces)
         {
