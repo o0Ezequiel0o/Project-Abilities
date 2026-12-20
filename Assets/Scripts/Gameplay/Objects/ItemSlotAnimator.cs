@@ -1,9 +1,10 @@
-﻿using System;
+﻿using PrimeTween;
+using System;
 using System.Collections.Generic;
-using PrimeTween;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Zeke.Shaders.Animations;
 using Zeke.Shaders.Animations.Items;
 using Zeke.UI;
 
@@ -12,26 +13,24 @@ namespace Zeke.Items.Animations
     [Serializable]
     public class ItemSlotAnimator
     {
+        [SerializeField] private ItemSlotAnimationSettings settings;
+
+        private readonly List<Sequence> activeRevealSequences = new List<Sequence>();
+        private readonly List<Tween> activeIdleTweens = new List<Tween>();
+
+        public float OptionAppearDuration => settings != null ? settings.OptionAppearDuration : 0.2f;
+
         private readonly struct SpawnedOverlay
         {
-            public readonly ItemSlotShaderOverlay Effect;
+            public readonly ItemOptionShaderOverlay Effect;
             public readonly Material Material;
 
-            public SpawnedOverlay(ItemSlotShaderOverlay effect, Material material)
+            public SpawnedOverlay(ItemOptionShaderOverlay effect, Material material)
             {
                 Effect = effect;
                 Material = material;
             }
         }
-
-        [SerializeField] private ItemSlotAnimationSettings settings;
-
-        private readonly List<Sequence> activeRevealSequences = new List<Sequence>();
-        private readonly List<Tween> activeIdleTweens = new List<Tween>();
-        private readonly List<Material> runtimeMaterials = new List<Material>();
-        private readonly List<GameObject> runtimeOverlayObjects = new List<GameObject>();
-
-        public float OptionAppearDuration => settings != null ? settings.OptionAppearDuration : 0.2f;
 
         public ItemRevealProfile GetRevealProfile(ItemRarity rarity)
         {
@@ -60,7 +59,6 @@ namespace Zeke.Items.Animations
                     activeRevealSequences[i].Stop();
                 }
             }
-            activeRevealSequences.Clear();
 
             for (int i = 0; i < activeIdleTweens.Count; i++)
             {
@@ -69,30 +67,9 @@ namespace Zeke.Items.Animations
                     activeIdleTweens[i].Stop();
                 }
             }
+
+            activeRevealSequences.Clear();
             activeIdleTweens.Clear();
-        }
-
-        public void Clear()
-        {
-            StopTweens();
-
-            for (int i = 0; i < runtimeOverlayObjects.Count; i++)
-            {
-                if (runtimeOverlayObjects[i] != null)
-                {
-                    UnityEngine.Object.Destroy(runtimeOverlayObjects[i]);
-                }
-            }
-            runtimeOverlayObjects.Clear();
-
-            for (int i = 0; i < runtimeMaterials.Count; i++)
-            {
-                if (runtimeMaterials[i] != null)
-                {
-                    UnityEngine.Object.Destroy(runtimeMaterials[i]);
-                }
-            }
-            runtimeMaterials.Clear();
         }
 
         private List<SpawnedOverlay> CreateOverlays(Transform cardFrontTransform, ItemRevealProfile profile, Color rarityColor)
@@ -102,7 +79,7 @@ namespace Zeke.Items.Animations
 
             for (int i = 0; i < profile.OverlayEffects.Count; i++)
             {
-                ItemSlotShaderOverlay effect = profile.OverlayEffects[i];
+                ItemOptionShaderOverlay effect = profile.OverlayEffects[i];
                 if (effect == null) continue;
 
                 Material material = effect.CreateMaterial();
@@ -110,12 +87,11 @@ namespace Zeke.Items.Animations
 
                 effect.Setup(material, rarityColor);
 
-                GameObject overlayGo = new GameObject(
-                    $"Overlay_{effect.GetType().Name}",
-                    typeof(RectTransform),
-                    typeof(Image));
+                GameObject overlayGo = new GameObject($"Overlay_{effect.GetType().Name}", typeof(RectTransform), typeof(Image), typeof(RuntimeMaterialOwner));
                 overlayGo.transform.SetParent(cardFrontTransform, worldPositionStays: false);
                 overlayGo.transform.SetAsLastSibling();
+
+                overlayGo.GetComponent<RuntimeMaterialOwner>().Initialize(material);
 
                 RectTransform rect = overlayGo.GetComponent<RectTransform>();
                 rect.anchorMin = Vector2.zero;
@@ -128,14 +104,11 @@ namespace Zeke.Items.Animations
                 image.material = material;
                 image.raycastTarget = false;
 
-                runtimeMaterials.Add(material);
-                runtimeOverlayObjects.Add(overlayGo);
                 spawned.Add(new SpawnedOverlay(effect, material));
             }
 
             return spawned;
         }
-
         public Sequence PlayReveal(UIWindow optionWindow, ItemRarity rarity, ItemRevealProfile profile, ItemSettings itemSettings, float delay, Action callback)
         {
             CanvasGroup rootGroup = optionWindow.GetComponent<CanvasGroup>();

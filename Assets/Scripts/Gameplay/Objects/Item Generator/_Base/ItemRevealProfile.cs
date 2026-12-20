@@ -27,6 +27,6 @@ namespace Zeke.Items.Animations
         public bool UseIdleSway;
         public float IdleSwayAngle;
 
-        [SerializeReference, SerializeReferenceDropdown] public List<ItemSlotShaderOverlay> OverlayEffects = new List<ItemSlotShaderOverlay>();
+        [SerializeReference, SerializeReferenceDropdown] public List<ItemOptionShaderOverlay> OverlayEffects = new List<ItemOptionShaderOverlay>();
     }
 }

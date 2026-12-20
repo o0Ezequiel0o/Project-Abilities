@@ -1,0 +1,74 @@
+using PrimeTween;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class HoverElement : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+{
+    [SerializeField] private RectTransform target;
+
+    [Space]
+
+    [SerializeField] private float hoverScale = 1.05f;
+    [SerializeField] private float hoverLiftY = 8f;
+    [SerializeField] private float duration = 0.12f;
+
+    private bool interactable;
+    private bool isHovered;
+    private Vector2 baseAnchoredPos;
+    private Tween scaleTween;
+    private Tween moveTween;
+
+    private void Awake()
+    {
+        if (target != null)
+        {
+            baseAnchoredPos = target.anchoredPosition;
+        }
+    }
+
+    public void SetInteractable(bool enabled)
+    {
+        interactable = enabled;
+
+        if (!enabled && isHovered)
+        {
+            isHovered = false;
+            AnimateState(hovered: false);
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (!interactable || target == null) return;
+
+        isHovered = true;
+        AnimateState(hovered: true);
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        if (!isHovered || target == null) return;
+
+        isHovered = false;
+        AnimateState(hovered: false);
+    }
+
+    private void AnimateState(bool hovered)
+    {
+        scaleTween.Stop();
+        moveTween.Stop();
+
+        Vector3 endScale = hovered ? Vector3.one * hoverScale : Vector3.one;
+        Vector2 endPos = hovered ? baseAnchoredPos + new Vector2(0f, hoverLiftY) : baseAnchoredPos;
+        Ease ease = hovered ? Ease.OutQuad : Ease.OutSine;
+
+        scaleTween = Tween.Scale(target, endScale, duration, ease, useUnscaledTime: true);
+        moveTween = Tween.UIAnchoredPosition(target, endPos, duration, ease, useUnscaledTime: true);
+    }
+
+    private void OnDisable()
+    {
+        scaleTween.Stop();
+        moveTween.Stop();
+    }
+}

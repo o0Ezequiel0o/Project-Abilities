@@ -38,10 +38,9 @@ MonoBehaviour:
       TeaseRarity: 0
       ExtraSpin: 0
       PostSwapTiltZ: 0
-      UseSheen: 0
-      SheenPeakAlpha: 0
       UseIdleSway: 0
       IdleSwayAngle: 0
+      OverlayEffects: []
   - key: 1
     value:
       AnticipationDuration: 0.14
@@ -55,10 +54,9 @@ MonoBehaviour:
       TeaseRarity: 0
       ExtraSpin: 0
       PostSwapTiltZ: 0
-      UseSheen: 0
-      SheenPeakAlpha: 0
       UseIdleSway: 0
       IdleSwayAngle: 0
+      OverlayEffects: []
   - key: 2
     value:
       AnticipationDuration: 0.24
@@ -69,13 +67,13 @@ MonoBehaviour:
       FlashPeakAlpha: 0.65
       UseColorSurge: 1
       UseTeaseRarity: 1
-      TeaseRarity: 2
+      TeaseRarity: 1
       ExtraSpin: 0
       PostSwapTiltZ: -5
-      UseSheen: 1
-      SheenPeakAlpha: 0.32
       UseIdleSway: 0
       IdleSwayAngle: 0
+      OverlayEffects:
+      - rid: 5010030731459559524
   - key: 3
     value:
       AnticipationDuration: 0.36
@@ -86,13 +84,13 @@ MonoBehaviour:
       FlashPeakAlpha: 0.85
       UseColorSurge: 1
       UseTeaseRarity: 1
-      TeaseRarity: 2
+      TeaseRarity: 1
       ExtraSpin: 1
       PostSwapTiltZ: -5
-      UseSheen: 1
-      SheenPeakAlpha: 0.55
       UseIdleSway: 1
       IdleSwayAngle: 1.6
+      OverlayEffects:
+      - rid: 5010030731459559525
   - key: 4
     value:
       AnticipationDuration: 0.45
@@ -103,10 +101,49 @@ MonoBehaviour:
       FlashPeakAlpha: 0.95
       UseColorSurge: 1
       UseTeaseRarity: 1
-      TeaseRarity: 3
+      TeaseRarity: 1
       ExtraSpin: 1
       PostSwapTiltZ: -5
-      UseSheen: 1
-      SheenPeakAlpha: 0.55
       UseIdleSway: 1
       IdleSwayAngle: 1.6
+      OverlayEffects:
+      - rid: 5010030731459559526
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030731459559524
+      type: {class: ItemOptionSheenOverlay, ns: Zeke.Shaders.Animations.Items, asm: Zeke.Gameplay}
+      data:
+        shader: {fileID: -6465566751694194690, guid: 3d061b014e39d0d4c9996fa3d43beab0, type: 3}
+        whiteBlend: 0.7
+        peakAlpha: 0.7
+        width: 0.18
+        angle: -20
+        startProgress: -1
+        endProgress: 1
+        duration: 0.45
+        startDelay: 0.14
+    - rid: 5010030731459559525
+      type: {class: ItemOptionSheenOverlay, ns: Zeke.Shaders.Animations.Items, asm: Zeke.Gameplay}
+      data:
+        shader: {fileID: -6465566751694194690, guid: 3d061b014e39d0d4c9996fa3d43beab0, type: 3}
+        whiteBlend: 1
+        peakAlpha: 0.7
+        width: 0.18
+        angle: -20
+        startProgress: -1
+        endProgress: 1
+        duration: 0.45
+        startDelay: 0.14
+    - rid: 5010030731459559526
+      type: {class: ItemOptionSheenOverlay, ns: Zeke.Shaders.Animations.Items, asm: Zeke.Gameplay}
+      data:
+        shader: {fileID: -6465566751694194690, guid: 3d061b014e39d0d4c9996fa3d43beab0, type: 3}
+        whiteBlend: 0.7
+        peakAlpha: 0.7
+        width: 0.18
+        angle: -20
+        startProgress: -1
+        endProgress: 1
+        duration: 0.45
+        startDelay: 0.14

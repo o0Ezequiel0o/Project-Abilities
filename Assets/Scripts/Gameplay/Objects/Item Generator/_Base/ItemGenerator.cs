@@ -68,6 +68,7 @@ namespace Zeke.Items
             this.gameTimeHandler = gameTimeHandler;
             this.runDifficultyHandler = runDifficultyHandler;
         }
+
         public abstract bool CanSelect(GameObject source);
 
         public abstract bool CanInteract(GameObject source);
@@ -147,23 +148,21 @@ namespace Zeke.Items
             windowInstance = resolver.Instantiate(itemSelectionWindow, screenCanvas.Root);
             LayoutGroup layoutGroupRoot = windowInstance.TryGetElement<LayoutGroup>("Layout Group");
 
-            slotAnimator.StopAll();
+            slotAnimator?.StopTweens();
             float cumulativeDelay = 0f;
 
             for (int i = 0; i < generatedItems.Count; i++)
             {
                 ItemData item = generatedItems[i];
                 UIWindow window = CreateItemOptionUIWindow(layoutGroupRoot.transform, item, source);
+
                 ItemRevealProfile profile = slotAnimator.GetRevealProfile(item.Rarity);
                 bool lastOption = i == generatedItems.Count - 1;
 
-                slotAnimator.PlayReveal(
-                    window,
-                    item.Rarity,
-                    profile,
-                    itemSettings,
-                    cumulativeDelay,
-                    lastOption ? () => selectionEnabled = true : null);
+                slotAnimator.PlayReveal(window, item.Rarity, profile, itemSettings, cumulativeDelay, 
+                    lastOption
+                        ? () => { selectionEnabled = true; SetHoverInteractable(true); } 
+                        : null);
 
                 spawnedOptionWindows.Add(window);
                 cumulativeDelay += slotAnimator.OptionAppearDuration + (profile.AnticipationDuration * 0.5f);
@@ -186,11 +185,21 @@ namespace Zeke.Items
             return optionWindowInstance;
         }
 
+        private void SetHoverInteractable(bool enabled)
+        {
+            for (int i = 0; i < spawnedOptionWindows.Count; i++)
+            {
+                UIWindow window = spawnedOptionWindows[i];
+                window.TryGetElement<HoverElement>("Hover").SetInteractable(enabled);
+            }
+        }
+
         private void OnOptionSelected(GameObject source, ItemData generatedItem, UIWindow selectedWindow)
         {
             if (!selectionEnabled) return;
 
             selectionEnabled = false;
+            SetHoverInteractable(false);
 
             if (source.TryGetComponent(out ItemHandler itemHandler))
             {
@@ -222,7 +231,7 @@ namespace Zeke.Items
 
         private void CloseOptionsWindow()
         {
-            slotAnimator.StopAll();
+            slotAnimator?.StopTweens();
 
             if (windowInstance != null)
             {

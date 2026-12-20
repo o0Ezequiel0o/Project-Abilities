@@ -67,8 +67,6 @@ namespace Zeke.Items.Animations
                     TeaseRarity = ItemRarity.Epic,
                     ExtraSpin = false,
                     PostSwapTiltZ = -5f,
-                    UseSheen = true,
-                    SheenPeakAlpha = 0.32f,
                     UseIdleSway = false,
                     IdleSwayAngle = 0f
                 }
@@ -88,8 +86,6 @@ namespace Zeke.Items.Animations
                     TeaseRarity = ItemRarity.Epic,
                     ExtraSpin = true,
                     PostSwapTiltZ = -5f,
-                    UseSheen = true,
-                    SheenPeakAlpha = 0.55f,
                     UseIdleSway = true,
                     IdleSwayAngle = 1.6f
                 }
@@ -109,8 +105,6 @@ namespace Zeke.Items.Animations
                     TeaseRarity = ItemRarity.Epic,
                     ExtraSpin = true,
                     PostSwapTiltZ = -5f,
-                    UseSheen = true,
-                    SheenPeakAlpha = 0.55f,
                     UseIdleSway = true,
                     IdleSwayAngle = 1.6f
                 }
