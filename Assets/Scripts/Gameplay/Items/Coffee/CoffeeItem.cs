@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.Abilities;
 using Zeke.Entities;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -9,64 +10,46 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly CoffeeItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float chargeSpeedFlatModifier = 0f;
-        private float moveSpeedFlatModifier = 0f;
+        private StatFlatModifier chargeSpeedModifier;
+        private StatFlatModifier moveSpeedModifier;
 
-        public CoffeeItem(CoffeeItemData data, ItemHandler itemHandler, GameObject source)
+        public CoffeeItem(CoffeeItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
+        }
+
+        public override void Initialize()
+        {
+            base.Initialize();
+
+            if (source.TryGetComponent(out AbilityController abilityController))
+            {
+                Stat targetStat = abilityController.AbilityTypeSlots[data.AbilityType].RechargeSpeed;
+                chargeSpeedModifier = new StatFlatModifier().Apply(targetStat);
+            }
+
+            if (source.TryGetComponent(out EntityMove entityMove))
+            {
+                moveSpeedModifier = new StatFlatModifier().Apply(entityMove.MoveSpeed);
+            }
         }
 
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out AbilityController abilityController))
-            {
-                abilityController.AbilityTypeSlots[data.AbilityType].RechargeSpeed.ApplyFlatModifier(-chargeSpeedFlatModifier);
-            }
-
-            if (source.TryGetComponent(out EntityMove entityMove))
-            {
-                entityMove.MoveSpeed.ApplyFlatModifier(-moveSpeedFlatModifier);
-            }
+            chargeSpeedModifier?.Remove();
+            moveSpeedModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
+
+        private void UpdateModifiers()
         {
-            UpdateChargeSpeedValue();
-            UpdateMoveSpeedValue();
-        }
-
-        public override void OnStacksRemoved(int amount)
-        {
-            UpdateChargeSpeedValue();
-            UpdateMoveSpeedValue();
-        }
-
-        private void UpdateMoveSpeedValue()
-        {
-            if (source.TryGetComponent(out AbilityController abilityController))
-            {
-                float oldFlatModifier = chargeSpeedFlatModifier;
-                chargeSpeedFlatModifier = data.ExtraChargeSpeed.GetValue(stacks);
-
-                abilityController.AbilityTypeSlots[data.AbilityType].RechargeSpeed.ApplyFlatModifier(-oldFlatModifier, chargeSpeedFlatModifier);
-            }
-        }
-
-        private void UpdateChargeSpeedValue()
-        {
-            if (source.TryGetComponent(out EntityMove entityMove))
-            {
-                float oldFlatModifier = moveSpeedFlatModifier;
-                moveSpeedFlatModifier = data.ExtraMoveSpeed.GetValue(stacks);
-
-                entityMove.MoveSpeed.ApplyFlatModifier(-oldFlatModifier, moveSpeedFlatModifier);
-            }
+            chargeSpeedModifier?.UpdateValue(data.ExtraChargeSpeed.GetValue(stacks));
+            moveSpeedModifier?.UpdateValue(data.ExtraMoveSpeed.GetValue(stacks));
         }
     }
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -11,7 +12,7 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float flatModifier = 0f;
+        private StatFlatModifier shieldRegenModifier;
 
         public ShieldGeneratorItem(ShieldGeneratorItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -20,35 +21,28 @@ namespace Zeke.Items
             this.itemHandler = itemHandler;
         }
 
-        public override void OnRemoved()
+        public override void Initialize()
         {
-            if (source.TryGetComponent(out Damageable damageable) && damageable.TryGetHealth(data.ShieldType, out HealthLayer shield))
-            {
-                shield.Regen.ApplyFlatModifier(-flatModifier);
-            }
-        }
+            base.Initialize();
 
-        public override void OnStacksAdded(int amount)
-        {
-            UpdateHealthValue();
-        }
-
-        public override void OnStacksRemoved(int amount)
-        {
-            UpdateHealthValue();
-        }
-
-        private void UpdateHealthValue()
-        {
             if (source.TryGetComponent(out Damageable damageable))
             {
                 HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
-
-                float oldFlatModifier = flatModifier;
-                flatModifier = data.ExtraShieldRegen.GetValue(stacks);
-
-                shield.Regen.ApplyFlatModifier(-oldFlatModifier, flatModifier);
+                shieldRegenModifier = new StatFlatModifier().Apply(shield.Regen);
             }
+        }
+
+        public override void OnRemoved()
+        {
+            shieldRegenModifier?.Remove();
+        }
+
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
+
+        private void UpdateModifiers()
+        {
+            shieldRegenModifier?.UpdateValue(data.ExtraShieldRegen.GetValue(stacks));
         }
     }
 }

@@ -1,8 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 using Zeke.StatusEffects;
-
-using static Zeke.DamageSystem.Damageable;
 
 namespace Zeke.Items
 {
@@ -14,7 +13,8 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float regenFlatModifier = 0;
+        private StatFlatModifier regenModifier;
+        private Damageable damageable;
 
         public ThornsItem(ThornsItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -25,38 +25,26 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                damageable.onTakenDamage.Subscribe(OnTakenDamage, data.ProcPriority);
-            }
+            base.Initialize();
+
+            if (!source.TryGetComponent(out damageable)) return;
+
+            damageable.onTakenDamage.Subscribe(OnTakenDamage, data.ProcPriority);
+            regenModifier = new StatFlatModifier().Apply(damageable.Health.Regen);
         }
 
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
-                damageable.Health.Regen.ApplyFlatModifier(-regenFlatModifier);
-            }
+            if (damageable == null) return;
+
+            damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
+            regenModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
-        {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                UpdateHealthRegenValue(damageable);
-            }
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        public override void OnStacksRemoved(int amount)
-        {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                UpdateHealthRegenValue(damageable);
-            }
-        }
-
-        private void OnTakenDamage(IDealtDamageEvent damageEvent)
+        private void OnTakenDamage(Damageable.IDealtDamageEvent damageEvent)
         {
             if (damageEvent.SourceUser == null || damageEvent.SourceUser == source) return;
 
@@ -66,11 +54,9 @@ namespace Zeke.Items
             }
         }
 
-        private void UpdateHealthRegenValue(Damageable damageable)
+        private void UpdateModifiers()
         {
-            float oldFlatModifier = regenFlatModifier;
-            regenFlatModifier = data.ExtraHealthRegen.GetValue(stacks);
-            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
+            regenModifier?.UpdateValue(data.ExtraHealthRegen.GetValue(stacks));
         }
     }
 }

@@ -29,7 +29,7 @@ namespace Zeke.Items
 
         public abstract string Description { get; }
 
-        public abstract Item CreateItem(ItemHandler itemHandler, GameObject source);
+        public abstract Item CreateItem(GameObject source);
 
         public virtual string GetDetailedStatDescription(int stacks)
         {

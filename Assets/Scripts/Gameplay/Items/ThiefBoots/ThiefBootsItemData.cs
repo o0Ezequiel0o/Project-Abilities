@@ -15,7 +15,7 @@ namespace Zeke.Items
 
         public override string Description => throw new System.NotImplementedException();
 
-        public override Item CreateItem(ItemHandler itemHandler, GameObject source)
+        public override Item CreateItem(GameObject source)
         {
             return new ThiefBootsItem(this, itemHandler, source);
         }

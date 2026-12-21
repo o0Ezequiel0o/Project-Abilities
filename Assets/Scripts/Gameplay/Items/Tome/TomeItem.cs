@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 using Zeke.UpgradeSystem;
 
 namespace Zeke.Items
@@ -9,9 +10,8 @@ namespace Zeke.Items
         private readonly TomeItemData data;
 
         private readonly GameObject source;
-        private LevelHandler levelHandler;
 
-        private float flatModifier = 0f;
+        private StatFlatModifier xpMultiplierflatModifier;
 
         public TomeItem(TomeItemData data, ItemHandler _, GameObject source)
         {
@@ -21,32 +21,25 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            levelHandler = source.GetComponent<LevelHandler>();
+            base.Initialize();
+
+            if (source.TryGetComponent(out LevelHandler levelHandler))
+            {
+                xpMultiplierflatModifier = new StatFlatModifier().Apply(levelHandler.ExperienceMultiplier);
+            }
         }
 
         public override void OnRemoved()
         {
-            levelHandler.ExperienceMultiplier.ApplyFlatModifier(-flatModifier);
+            xpMultiplierflatModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
+
+        private void UpdateModifiers()
         {
-            UpdateFlatModifier();
-        }
-
-        public override void OnStacksRemoved(int amount)
-        {
-            UpdateFlatModifier();
-        }
-
-        private void UpdateFlatModifier()
-        {
-            if (levelHandler == null) return;
-
-            float oldFlatModifier = flatModifier;
-            flatModifier = data.XPFlatMult.GetValue(stacks);
-
-            levelHandler.ExperienceMultiplier.ApplyFlatModifier(-oldFlatModifier, flatModifier);
+            xpMultiplierflatModifier?.UpdateValue(data.XPFlatMult.GetValue(stacks));
         }
     }
 }

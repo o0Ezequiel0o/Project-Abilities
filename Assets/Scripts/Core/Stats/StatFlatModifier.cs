@@ -5,33 +5,42 @@
         public float Value => value;
         public bool IsApplied => applied;
 
-        private readonly Stat targetStat;
+        private Stat linkedStat;
         private readonly bool derived;
 
         private float value;
         private bool applied;
 
-        public StatFlatModifier(Stat stat, float value, bool derived = false)
+        public StatFlatModifier(bool derived = false) : this(0f, derived) { }
+
+        public StatFlatModifier(float value, bool derived = false)
         {
-            targetStat = stat;
             this.value = value;
             this.derived = derived;
         }
 
-        public void Apply()
+        public StatFlatModifier Apply(Stat stat)
         {
-            if (applied) return;
-            applied = true;
+            if (linkedStat == stat) return this;
+            if (linkedStat != null) Remove();
+
+            linkedStat = stat;
             ApplyDelta(value);
-            targetStat.OnClear += OnStatCleared;
+            linkedStat.OnClear += OnStatCleared;
+            applied = true;
+
+            return this;
         }
 
         public void Remove()
         {
-            if (!applied) return;
-            applied = false;
-            ApplyDelta(-value);
-            targetStat.OnClear -= OnStatCleared;
+            if (applied)
+            {
+                applied = false;
+                linkedStat.OnClear -= OnStatCleared;
+                ApplyDelta(-value);
+                linkedStat = null;
+            }
         }
 
         public void UpdateValue(float newValue)
@@ -41,7 +50,7 @@
             float delta = newValue - value;
             value = newValue;
 
-            if (applied && targetStat != null)
+            if (applied && linkedStat != null)
             {
                 ApplyDelta(delta);
             }
@@ -49,14 +58,15 @@
 
         private void ApplyDelta(float delta)
         {
-            if (derived) targetStat.ApplyDerivedFlatModifier(delta);
-            else targetStat.ApplyFlatModifier(delta);
+            if (derived) linkedStat.ApplyDerivedFlatModifier(delta);
+            else linkedStat.ApplyFlatModifier(delta);
         }
 
         private void OnStatCleared()
         {
             applied = false;
-            targetStat.OnClear -= OnStatCleared;
+            linkedStat.OnClear -= OnStatCleared;
+            linkedStat = null;
         }
     }
 }

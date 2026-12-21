@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.Abilities;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -11,7 +12,7 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float flatModifier = 0f;
+        private StatFlatModifier chargeSpeedModifier;
 
         public InjectorItem(InjectorItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -20,33 +21,28 @@ namespace Zeke.Items
             this.itemHandler = itemHandler;
         }
 
+        public override void Initialize()
+        {
+            base.Initialize();
+
+            if (source.TryGetComponent(out AbilityController abilityController))
+            {
+                Stat targetStat = abilityController.AbilityTypeSlots[data.AbilityType].RechargeSpeed;
+                chargeSpeedModifier = new StatFlatModifier().Apply(targetStat);
+            }
+        }
+
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out AbilityController abilityController))
-            {
-                abilityController.AbilityTypeSlots[data.AbilityType].RechargeSpeed.ApplyFlatModifier(-flatModifier);
-            }
+            chargeSpeedModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
-        {
-            UpdateChargeSpeedValue();
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        public override void OnStacksRemoved(int amount)
+        private void UpdateModifiers()
         {
-            UpdateChargeSpeedValue();
-        }
-
-        private void UpdateChargeSpeedValue()
-        {
-            if (source.TryGetComponent(out AbilityController abilityController))
-            {
-                float oldFlatModifier = flatModifier;
-                flatModifier = data.ExtraChargeSpeed.GetValue(stacks);
-
-                abilityController.AbilityTypeSlots[data.AbilityType].RechargeSpeed.ApplyFlatModifier(-oldFlatModifier, flatModifier);
-            }
+            chargeSpeedModifier?.UpdateValue(data.ExtraChargeSpeed.GetValue(stacks));
         }
     }
 }

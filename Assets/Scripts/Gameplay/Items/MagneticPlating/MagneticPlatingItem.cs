@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -13,11 +14,10 @@ namespace Zeke.Items
 
         private Damageable damageable;
 
-        private bool buffApplied = false;
-        private bool hasRequiredComponents = false;
+        private StatFlatModifier shieldModifier;
+        private StatFlatModifier armorModifier;
 
-        private float shieldFlatModifier = 0f;
-        private float armorFlatModifier = 0f;
+        private HealthLayer shield;
 
         public MagneticPlatingItem(MagneticPlatingItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -28,92 +28,58 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            hasRequiredComponents = source.TryGetComponent(out damageable);
+            base.Initialize();
+
+            if (source.TryGetComponent(out damageable))
+            {
+                shield = damageable.GetOrAddHealth(data.ShieldType);
+                shieldModifier = new StatFlatModifier().Apply(shield.Max);
+                armorModifier = new StatFlatModifier();
+            }
         }
 
         public override void OnRemoved()
         {
-            if (buffApplied)
-            {
-                RemoveArmorBuff();
-            }
+            shieldModifier?.Remove();
+            armorModifier?.Remove();
         }
 
         public override void OnStacksAdded(int amount)
         {
-            UpdateShield();
-
-            if (buffApplied)
-            {
-                UpdateArmorBuff();
-            }
+            shieldModifier?.UpdateValue(data.ExtraShield.GetValue(stacks));
+            UpdateArmorBuff();
         }
 
         public override void OnStacksRemoved(int amount)
         {
-            UpdateShield();
-
-            if (buffApplied)
-            {
-                UpdateArmorBuff();
-            }
+            shieldModifier?.UpdateValue(data.ExtraShield.GetValue(stacks));
+            UpdateArmorBuff();
         }
 
         public override void OnUpdate()
         {
-            if (!hasRequiredComponents) return;
-
-            if (!damageable.TryGetHealth(data.ShieldType, out HealthLayer shield) || shield.Max.Value <= 0f)
+            if (damageable == null || shield == null || shield.Max.Value <= 0f)
             {
-                RemoveArmorBuff();
+                armorModifier?.Remove();
                 return;
             }
 
             float shieldRatio = shield.Current / shield.Max.Value;
+            bool shouldApply = shieldRatio > data.ShieldRatioRequired;
 
-            if (shield.Max.Value > 0f && shieldRatio > data.ShieldRatioRequired)
+            if (shouldApply && !armorModifier.IsApplied)
             {
-                if (!buffApplied)
-                {
-                    ApplyArmorBuff();
-                }
+                armorModifier.Apply(damageable.Armor);
             }
-            else if (buffApplied)
+            else if (!shouldApply && armorModifier.IsApplied)
             {
-                RemoveArmorBuff();
+                armorModifier.Remove();
             }
-        }
-
-        private void ApplyArmorBuff()
-        {
-            float oldFlatModifier = armorFlatModifier;
-            armorFlatModifier = data.ExtraArmor.GetValue(stacks);
-            damageable.Armor.ApplyFlatModifier(-oldFlatModifier, armorFlatModifier);
-
-            buffApplied = true;
-        }
-
-        private void RemoveArmorBuff()
-        {
-            damageable.Armor.ApplyFlatModifier(-data.ExtraArmor.GetValue(stacks));
-            armorFlatModifier = 0f;
-
-            buffApplied = false;
         }
 
         private void UpdateArmorBuff()
         {
-            float oldFlatModifier = armorFlatModifier;
-            armorFlatModifier = data.ExtraArmor.GetValue(stacks);
-            damageable.Armor.ApplyFlatModifier(-oldFlatModifier, armorFlatModifier);
-        }
-
-        private void UpdateShield()
-        {
-            HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
-            float oldFlatModifier = shieldFlatModifier;
-            shieldFlatModifier = data.ExtraShield.GetValue(stacks);
-            shield.Max.ApplyFlatModifier(-oldFlatModifier, shieldFlatModifier);
+            armorModifier?.UpdateValue(data.ExtraArmor.GetValue(stacks));
         }
     }
 }

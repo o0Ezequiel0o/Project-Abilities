@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -8,45 +9,37 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly GreenCrystalItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float flatModifier = 0f;
+        private StatFlatModifier healthModifier;
 
-        public GreenCrystalItem(GreenCrystalItemData data, ItemHandler itemHandler, GameObject source)
+        public GreenCrystalItem(GreenCrystalItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
+        }
+
+        public override void Initialize()
+        {
+            base.Initialize();
+
+            if (source.TryGetComponent(out Damageable damageable))
+            {
+                healthModifier = new StatFlatModifier().Apply(damageable.Health.Max);
+            }
         }
 
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                damageable.Health.Max.ApplyFlatModifier(-flatModifier);
-            }
+            healthModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
-        {
-            UpdateHealthValue();
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        public override void OnStacksRemoved(int amount)
+        private void UpdateModifiers()
         {
-            UpdateHealthValue();
-        }
-
-        private void UpdateHealthValue()
-        {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                float oldFlatModifier = flatModifier;
-                flatModifier = data.ExtraHealth.GetValue(stacks);
-
-                damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, flatModifier);
-            }
+            healthModifier?.UpdateValue(data.ExtraHealth.GetValue(stacks));
         }
     }
 }

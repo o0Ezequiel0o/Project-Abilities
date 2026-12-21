@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -11,12 +12,10 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private Damageable damageable;
+        private DamageableEventListener eventListener;
 
-        private float healthFlatModifier = 0f;
+        private StatFlatModifier healthModifier;
         private int effectStacks = 0;
-
-        private bool hasRequiredComponents = false;
 
         public MonsterFangsItem(MonsterFangsItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -27,50 +26,41 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            hasRequiredComponents = source.TryGetComponent(out damageable);
+            base.Initialize();
 
-            if (source.TryGetComponent(out DamageableEventListener eventListener))
-            {
-                eventListener.OnKill.Subscribe(OnKill, data.ProcPriority);
-            }
+            if (!source.TryGetComponent(out Damageable damageable)) return;
+            if (!source.TryGetComponent(out eventListener)) return;
+
+            healthModifier = new StatFlatModifier().Apply(damageable.Health.Max);
+            eventListener.OnKill.Subscribe(OnKill, data.ProcPriority);
         }
 
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out DamageableEventListener eventListener))
+            if (eventListener != null)
             {
                 eventListener.OnKill.Unsubscribe(OnKill);
             }
+
+            healthModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
-        {
-            if (!hasRequiredComponents) return;
-            UpdateHealthValue();
-        }
-
-        public override void OnStacksRemoved(int amount)
-        {
-            if (!hasRequiredComponents) return;
-            effectStacks = Mathf.FloorToInt(Mathf.Min(effectStacks, data.MaxStacks.GetValue(stacks)));
-            UpdateHealthValue();
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifier();
+        public override void OnStacksRemoved(int amount) => UpdateModifier();
 
         private void OnKill(Damageable.IKillEvent damageEvent)
         {
-            if (!hasRequiredComponents) return;
-            if (effectStacks >= data.MaxStacks.GetValue(stacks)) return;
             if (damageEvent.Receiver != null && damageEvent.Receiver == source) return;
+            if (effectStacks >= data.MaxStacks.GetValue(stacks)) return;            
 
             effectStacks += 1;
-            UpdateHealthValue();
+            UpdateModifier();
         }
 
-        private void UpdateHealthValue()
+        private void UpdateModifier()
         {
-            float oldFlatModifier = healthFlatModifier;
-            healthFlatModifier = data.ExtraHealth.GetValue(stacks) * effectStacks;
-            damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
+            effectStacks = Mathf.Min(effectStacks, Mathf.FloorToInt(data.MaxStacks.GetValue(stacks)));
+            healthModifier?.UpdateValue(data.ExtraHealth.GetValue(stacks) * effectStacks);
         }
     }
 }

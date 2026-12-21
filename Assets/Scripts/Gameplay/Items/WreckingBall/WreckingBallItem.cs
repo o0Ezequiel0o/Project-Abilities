@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -14,9 +15,7 @@ namespace Zeke.Items
         private Physics physics;
         private Damageable damageable;
 
-        private float flatModifier = 0f;
-
-        private bool hasRequiredComponents = true;
+        private StatFlatModifier armorModifier;
 
         public WreckingBallItem(WreckingBallItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -27,27 +26,27 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            if (!source.TryGetComponent(out physics)) hasRequiredComponents = false;
-            if (!source.TryGetComponent(out damageable)) hasRequiredComponents = false;
+            base.Initialize();
+
+            if (source.TryGetComponent(out physics) && source.TryGetComponent(out damageable))
+            {
+                armorModifier = new StatFlatModifier(derived : true).Apply(damageable.Armor);
+            }
         }
 
         public override void OnRemoved()
         {
-            if (!hasRequiredComponents) return;
-            damageable.Armor.ApplyFlatModifier(-flatModifier);
+            armorModifier?.Remove();
         }
 
         public override void OnUpdate()
         {
-            if (!hasRequiredComponents) return;
+            if (physics == null || damageable == null) return;
 
             float speed = physics.Velocity.magnitude;
             float armor = data.ArmorPerMeter.GetValue(stacks);
 
-            float oldModifier = flatModifier;
-            flatModifier = armor * speed;
-
-            damageable.Armor.ApplyFlatModifier(-oldModifier, flatModifier);
+            armorModifier?.UpdateValue(armor * speed);
         }
     }
 }

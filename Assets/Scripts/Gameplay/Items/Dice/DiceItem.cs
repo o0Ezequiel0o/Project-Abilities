@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -10,7 +11,7 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float flatModifier = 0f;
+        private StatFlatModifier luckModifier;
 
         public DiceItem(DiceItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -19,27 +20,23 @@ namespace Zeke.Items
             this.itemHandler = itemHandler;
         }
 
+        public override void Initialize()
+        {
+            base.Initialize();
+            luckModifier = new StatFlatModifier().Apply(itemHandler.Luck);
+        }
+
         public override void OnRemoved()
         {
-            itemHandler.Luck.ApplyFlatModifier(-flatModifier);
+            luckModifier?.Remove();
         }
 
-        public override void OnStacksAdded(int amount)
-        {
-            UpdateLuckValue();
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        public override void OnStacksRemoved(int amount)
+        private void UpdateModifiers()
         {
-            UpdateLuckValue();
-        }
-
-        private void UpdateLuckValue()
-        {
-            float oldFlatModifier = flatModifier;
-            flatModifier = data.ExtraLuck.GetValue(stacks);
-
-            itemHandler.Luck.ApplyFlatModifier(-oldFlatModifier, flatModifier);
+            luckModifier?.UpdateValue(data.ExtraLuck.GetValue(stacks));
         }
     }
 }

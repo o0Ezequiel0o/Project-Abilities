@@ -35,19 +35,18 @@ namespace Zeke.Stats
         public int ValueInt => Mathf.FloorToInt(Value);
         public float ExtraValue => Value - ScaledBaseValue;
         public float Increase => increase;
-
         public int Level { get; private set; } = 1;
 
         public event Action OnClear;
 
-        ///<summary>When you want to read the real value of a stat.</summary>
+        /// <summary>When you want to read the real value of a stat.</summary>
         public event Action<StatUpdate> OnValueChanged;
 
-        ///<summary>When you update a Derived value to avoid circular dependency (like a stat scaling based on another). Does not calculate other derived values. </summary>
+        /// <summary>When you update a Derived value to avoid circular dependency (like a stat scaling based on another). Does not calculate other derived values.</summary>
         public event Action<StatUpdate> OnNonDerivedValueChanged;
 
-        private float standardFlatModifier = 0f;
-        private float derivedFlatModifier = 0f;
+        private float standardFlatModifier;
+        private float derivedFlatModifier;
 
         private float standardMultiplier = 1f;
         private float derivedMultiplier = 1f;
@@ -58,12 +57,10 @@ namespace Zeke.Stats
 
         private float ScaledBaseValue => baseValue + (increase * (Level - 1));
 
-        private readonly List<StatMultiplier> standardMultipliers = new List<StatMultiplier>();
-        private readonly List<StatMultiplier> derivedMultipliers = new List<StatMultiplier>();
+        private readonly List<StatMultiplier> standardMultipliers = new();
+        private readonly List<StatMultiplier> derivedMultipliers = new();
 
         public Stat() { }
-
-        public Stat(Stat original) : this(original.baseValue, original.increase, original.valueLimits.Min, original.valueLimits.Max) { }
 
         public Stat(float baseValue, float increase, float min, float max)
         {
@@ -73,150 +70,76 @@ namespace Zeke.Stats
             isDirty = true;
         }
 
-        private void RecalculateValues()
-        {
-            float basePlusFlat = ScaledBaseValue + standardFlatModifier;
-            cachedValueWithoutDerived = Mathf.Clamp(basePlusFlat * standardMultiplier, valueLimits.Min, valueLimits.Max);
-            cachedValue = Mathf.Clamp((basePlusFlat + derivedFlatModifier) * standardMultiplier * derivedMultiplier, valueLimits.Min, valueLimits.Max);
-            isDirty = false;
-        }
+        public Stat DeepCopy() => new(baseValue, increase, valueLimits.Min, valueLimits.Max);
 
         public void OnBeforeSerialize() { }
+        public void OnAfterDeserialize() => isDirty = true;
+        public override string ToString() => Value.ToString();
 
-        public void OnAfterDeserialize()
+        public void ApplyFlatModifier(float delta)
         {
-            isDirty = true;
-        }
+            if (delta == 0f) return;
 
-        public override string ToString()
-        {
-            return Value.ToString();
-        }
-
-        public void ApplyFlatModifier(params float[] increase)
-        {
             float oldValue = Value;
-            bool updated = false;
-
-            for (int i = 0; increase.Length > i; i++)
-            {
-                standardFlatModifier += increase[i];
-
-                if (increase[i] != 0f)
-                {
-                    updated = true;
-                }
-            }
-
-            if (updated)
-            {
-                isDirty = true;
-                OnValueChanged?.Invoke(new StatUpdate(oldValue));
-                OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
-            }
+            standardFlatModifier += delta;
+            NotifyChanged(oldValue, includeNonDerived: true);
         }
 
-        public void ApplyDerivedFlatModifier(params float[] increase)
+        public void ApplyDerivedFlatModifier(float delta)
         {
+            if (delta == 0f) return;
+
             float oldValue = Value;
-            bool updated = false;
-
-            for (int i = 0; increase.Length > i; i++)
-            {
-                derivedFlatModifier += increase[i];
-
-                if (increase[i] != 0f)
-                {
-                    updated = true;
-                }
-            }
-
-            if (updated)
-            {
-                isDirty = true;
-                OnValueChanged?.Invoke(new StatUpdate(oldValue));
-            }
+            derivedFlatModifier += delta;
+            NotifyChanged(oldValue, includeNonDerived: false);
         }
 
         public StatMultiplier Multiply(float value)
         {
-            StatMultiplier multiplier = new StatMultiplier(value);
+            StatMultiplier multiplier = new(value);
             AddMultiplier(multiplier);
             return multiplier;
         }
 
         public void AddMultiplier(StatMultiplier statMultiplier)
         {
-            if (!standardMultipliers.Contains(statMultiplier))
-            {
-                standardMultipliers.Add(statMultiplier);
-                statMultiplier.OnValueChanged += RecalculateStandardMultiplierValue;
+            if (standardMultipliers.Contains(statMultiplier)) return;
 
-                RecalculateStandardMultiplierValue();
-            }
+            standardMultipliers.Add(statMultiplier);
+            statMultiplier.OnValueChanged += RecalculateStandardMultiplierValue;
+            RecalculateStandardMultiplierValue();
         }
 
         public void RemoveMultiplier(StatMultiplier statMultiplier)
         {
             if (!standardMultipliers.Remove(statMultiplier)) return;
-            statMultiplier.OnValueChanged -= RecalculateStandardMultiplierValue;
 
+            statMultiplier.OnValueChanged -= RecalculateStandardMultiplierValue;
             RecalculateStandardMultiplierValue();
         }
 
         public StatMultiplier MultiplyDerived(float value)
         {
-            StatMultiplier multiplier = new StatMultiplier(value);
+            StatMultiplier multiplier = new(value);
             AddDerivedMultiplier(multiplier);
             return multiplier;
         }
 
         public void AddDerivedMultiplier(StatMultiplier statMultiplier)
         {
-            if (!derivedMultipliers.Contains(statMultiplier))
-            {
-                derivedMultipliers.Add(statMultiplier);
-                statMultiplier.OnValueChanged += RecalculateDerivedMultiplierValue;
+            if (derivedMultipliers.Contains(statMultiplier)) return;
 
-                RecalculateDerivedMultiplierValue();
-            }
+            derivedMultipliers.Add(statMultiplier);
+            statMultiplier.OnValueChanged += RecalculateDerivedMultiplierValue;
+            RecalculateDerivedMultiplierValue();
         }
 
         public void RemoveDerivedMultiplier(StatMultiplier statMultiplier)
         {
             if (!derivedMultipliers.Remove(statMultiplier)) return;
+
             statMultiplier.OnValueChanged -= RecalculateDerivedMultiplierValue;
-
             RecalculateDerivedMultiplierValue();
-        }
-
-        private void RecalculateStandardMultiplierValue()
-        {
-            float oldValue = Value;
-            standardMultiplier = 1f;
-
-            for (int i = 0; standardMultipliers.Count > i; i++)
-            {
-                standardMultiplier *= standardMultipliers[i].Value;
-            }
-
-            isDirty = true;
-            OnValueChanged?.Invoke(new StatUpdate(oldValue));
-            OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
-        }
-
-        private void RecalculateDerivedMultiplierValue()
-        {
-            float oldValue = Value;
-            derivedMultiplier = 1f;
-
-            for (int i = 0; derivedMultipliers.Count > i; i++)
-            {
-                derivedMultiplier *= derivedMultipliers[i].Value;
-            }
-
-            isDirty = true;
-            OnValueChanged?.Invoke(new StatUpdate(oldValue));
         }
 
         public void Upgrade(int levels)
@@ -226,9 +149,7 @@ namespace Zeke.Stats
 
             if (increase != 0f)
             {
-                isDirty = true;
-                OnValueChanged?.Invoke(new StatUpdate(oldValue));
-                OnNonDerivedValueChanged?.Invoke(new StatUpdate(oldValue));
+                NotifyChanged(oldValue, includeNonDerived: true);
             }
         }
 
@@ -236,6 +157,8 @@ namespace Zeke.Stats
         {
             OnClear?.Invoke();
             OnClear = null;
+            OnValueChanged = null;
+            OnNonDerivedValueChanged = null;
 
             for (int i = 0; i < standardMultipliers.Count; i++)
             {
@@ -247,8 +170,6 @@ namespace Zeke.Stats
                 derivedMultipliers[i].OnValueChanged -= RecalculateDerivedMultiplierValue;
             }
 
-            OnValueChanged = null;
-            OnNonDerivedValueChanged = null;
             standardMultipliers.Clear();
             derivedMultipliers.Clear();
             standardFlatModifier = 0f;
@@ -259,9 +180,44 @@ namespace Zeke.Stats
             isDirty = true;
         }
 
-        public Stat DeepCopy()
+        private void RecalculateValues()
         {
-            return new Stat(baseValue, increase, valueLimits.Min, valueLimits.Max);
+            float basePlusFlat = ScaledBaseValue + standardFlatModifier;
+            cachedValueWithoutDerived = Mathf.Clamp(basePlusFlat * standardMultiplier, valueLimits.Min, valueLimits.Max);
+            cachedValue = Mathf.Clamp((basePlusFlat + derivedFlatModifier) * standardMultiplier * derivedMultiplier, valueLimits.Min, valueLimits.Max);
+            isDirty = false;
+        }
+
+        private void RecalculateStandardMultiplierValue()
+        {
+            float oldValue = Value;
+            standardMultiplier = ComputeProduct(standardMultipliers);
+            NotifyChanged(oldValue, includeNonDerived: true);
+        }
+
+        private void RecalculateDerivedMultiplierValue()
+        {
+            float oldValue = Value;
+            derivedMultiplier = ComputeProduct(derivedMultipliers);
+            NotifyChanged(oldValue, includeNonDerived: false);
+        }
+
+        private void NotifyChanged(float oldValue, bool includeNonDerived)
+        {
+            isDirty = true;
+            StatUpdate update = new(oldValue);
+            OnValueChanged?.Invoke(update);
+            if (includeNonDerived) OnNonDerivedValueChanged?.Invoke(update);
+        }
+
+        private static float ComputeProduct(List<StatMultiplier> list)
+        {
+            float product = 1f;
+            for (int i = 0; i < list.Count; i++)
+            {
+                product *= list[i].Value;
+            }
+            return product;
         }
 
         public readonly struct StatUpdate

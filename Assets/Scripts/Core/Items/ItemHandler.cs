@@ -175,7 +175,7 @@ namespace Zeke.Items
         {
             if (stacks == 0) return;
 
-            Item item = itemData.CreateItem(this, gameObject);
+            Item item = itemData.CreateItem(gameObject);
 
             items.Add(item);
             itemsData.Add(itemData);

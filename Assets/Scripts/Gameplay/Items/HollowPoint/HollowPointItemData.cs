@@ -21,7 +21,7 @@ namespace Zeke.Items
             }
         }
 
-        public override Item CreateItem(ItemHandler itemHandler, GameObject source)
+        public override Item CreateItem(GameObject source)
         {
             return new HollowPointItem(this, itemHandler, source);
         }

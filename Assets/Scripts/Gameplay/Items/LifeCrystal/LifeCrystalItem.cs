@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -8,49 +9,41 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly LifeCrystalItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float regenFlatModifier = 0;
-        private float healthFlatModifier = 0;
+        private StatFlatModifier regenModifier;
+        private StatFlatModifier healthModifier;
 
-        public LifeCrystalItem(LifeCrystalItemData data, ItemHandler itemHandler, GameObject source)
+        public LifeCrystalItem(LifeCrystalItemData data, ItemHandler _, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
-        public override void OnStacksAdded(int amount)
+        public override void Initialize()
         {
+            base.Initialize();
+
             if (source.TryGetComponent(out Damageable damageable))
             {
-                UpdateHealthRegenValue(damageable);
-                UpdateHealthValue(damageable);
+                regenModifier = new StatFlatModifier().Apply(damageable.Health.Regen);
+                healthModifier = new StatFlatModifier().Apply(damageable.Health.Max);
             }
         }
 
-        public override void OnStacksRemoved(int amount)
+        public override void OnRemoved()
         {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                UpdateHealthRegenValue(damageable);
-                UpdateHealthValue(damageable);
-            }
+            regenModifier?.Remove();
+            healthModifier?.Remove();
         }
 
-        private void UpdateHealthRegenValue(Damageable damageable)
-        {
-            float oldFlatModifier = regenFlatModifier;
-            regenFlatModifier = data.ExtraHealthRegen.GetValue(stacks);
-            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        private void UpdateHealthValue(Damageable damageable)
+        private void UpdateModifiers()
         {
-            float oldFlatModifier = healthFlatModifier;
-            healthFlatModifier = data.ExtraHealth.GetValue(stacks);
-            damageable.Health.Max.ApplyFlatModifier(-oldFlatModifier, healthFlatModifier);
+            regenModifier?.UpdateValue(data.ExtraHealthRegen.GetValue(stacks));
+            healthModifier?.UpdateValue(data.ExtraHealth.GetValue(stacks));
         }
     }
 }

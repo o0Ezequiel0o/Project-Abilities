@@ -1,6 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
-
+using Zeke.Stats;
 using static Zeke.DamageSystem.Damageable;
 
 namespace Zeke.Items
@@ -10,63 +10,55 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly GlassBallItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
-
         private GameObject visualInstance;
 
-        private float flatModifier = 0f;
+        private StatFlatModifier armorModifier;
+
         private bool active = false;
         private float timer = 0f;
 
-        public GlassBallItem(GlassBallItemData data, ItemHandler itemHandler, GameObject source)
+        private bool hasComponents = false;
+
+        public GlassBallItem(GlassBallItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
         {
-            visualInstance = Object.Instantiate(data.ActiveVisual, source.transform);
-            visualInstance.SetActive(false);
+            hasComponents = source.TryGetComponent(out damageable);
 
-            if (source.TryGetComponent(out damageable))
+            if (hasComponents)
             {
                 damageable.onTakenDamage.Subscribe(OnTakenDamage, data.ProcPriority);
+                visualInstance = Object.Instantiate(data.ActiveVisual, source.transform);
+                visualInstance.SetActive(false);
+
+                armorModifier = new StatFlatModifier();
             }
         }
 
         public override void OnRemoved()
         {
-            if (damageable != null)
+            if (hasComponents)
             {
                 damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
+                Object.Destroy(visualInstance);
 
-                if (active)
-                {
-                    damageable.Armor.ApplyFlatModifier(-flatModifier);
-                }
+                armorModifier?.Remove();
             }
-
-            Object.Destroy(visualInstance);
         }
 
-        public override void OnStacksAdded(int amount)
-        {
-            UpdateStacks();
-        }
-
-        public override void OnStacksRemoved(int amount)
-        {
-            UpdateStacks();
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifier();
+        public override void OnStacksRemoved(int amount) => UpdateModifier();
 
         public override void OnUpdate()
         {
-            if (active || damageable == null) return;
+            if (active || !hasComponents) return;
 
             timer += Time.deltaTime;
 
@@ -79,28 +71,21 @@ namespace Zeke.Items
 
         private void Activate()
         {
-            flatModifier = data.Armor.GetValue(stacks);
-            damageable.Armor.ApplyFlatModifier(flatModifier);
-
+            armorModifier?.Apply(damageable.Armor);
             visualInstance.SetActive(true);
             active = true;
         }
 
         private void Deactivate()
         {
-            damageable.Armor.ApplyFlatModifier(-flatModifier);
-
+            armorModifier?.Remove();
             visualInstance.SetActive(false);
             active = false;
         }
 
-        private void UpdateStacks()
+        private void UpdateModifier()
         {
-            if (!active) return;
-
-            float oldModifier = flatModifier;
-            flatModifier = data.Armor.GetValue(stacks);
-            damageable.Armor.ApplyFlatModifier(-oldModifier, flatModifier);
+            armorModifier?.UpdateValue(data.Armor.GetValue(stacks));
         }
 
         private void OnTakenDamage(IDealtDamageEvent _)

@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -11,8 +12,8 @@ namespace Zeke.Items
         private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        private float regenFlatModifier = 0;
-        private float shieldFlatModifier = 0;
+        private StatFlatModifier shieldRegenModifier;
+        private StatFlatModifier shieldModifier;
 
         public RiotShieldItem(RiotShieldItemData data, ItemHandler itemHandler, GameObject source)
         {
@@ -21,38 +22,25 @@ namespace Zeke.Items
             this.itemHandler = itemHandler;
         }
 
-        public override void OnStacksAdded(int amount)
+        public override void Initialize()
         {
+            base.Initialize();
+
             if (source.TryGetComponent(out Damageable damageable))
             {
                 HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
-                UpdateShieldRegenValue(shield);
-                UpdateShieldValue(shield);
+                shieldRegenModifier = new StatFlatModifier().Apply(shield.Regen);
+                shieldModifier = new StatFlatModifier().Apply(shield.Max);
             }
         }
 
-        public override void OnStacksRemoved(int amount)
-        {
-            if (source.TryGetComponent(out Damageable damageable))
-            {
-                HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
-                UpdateShieldRegenValue(shield);
-                UpdateShieldValue(shield);
-            }
-        }
+        public override void OnStacksAdded(int amount) => UpdateModifiers();
+        public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        private void UpdateShieldRegenValue(HealthLayer shield)
+        private void UpdateModifiers()
         {
-            float oldFlatModifier = regenFlatModifier;
-            regenFlatModifier = data.ExtraShieldRegen.GetValue(stacks);
-            shield.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
-        }
-
-        private void UpdateShieldValue(HealthLayer shield)
-        {
-            float oldFlatModifier = shieldFlatModifier;
-            shieldFlatModifier = data.ExtraShield.GetValue(stacks);
-            shield.Max.ApplyFlatModifier(-oldFlatModifier, shieldFlatModifier);
+            shieldRegenModifier?.UpdateValue(data.ExtraShieldRegen.GetValue(stacks));
+            shieldModifier?.UpdateValue(data.ExtraShield.GetValue(stacks));
         }
     }
 }
