@@ -158,7 +158,7 @@ public class MapSpawnpoint : Spawnpoint
             {
                 yield return null;
                 stopwatch.Restart();
-                UnityEngine.Debug.Log("mapSpawnpoint processing frame budget reached");
+                UnityEngine.Debug.LogWarning("mapSpawnpoint processing frame budget reached");
             }
         }
 

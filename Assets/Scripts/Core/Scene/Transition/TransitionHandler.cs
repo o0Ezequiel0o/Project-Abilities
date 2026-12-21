@@ -49,7 +49,7 @@ namespace Zeke.Scenes.Transitions
                     {
                         if (matchedScene.IsValid())
                         {
-                            Debug.Log($"'{matchedScene.name}' was loaded after the handler was destroyed. Cleaning up scene automatically." +
+                            Debug.LogWarning($"'{matchedScene.name}' was loaded after the handler was destroyed. Cleaning up scene automatically." +
                                 $"Ensure that the scene is unloaded at the end of transitions.");
 
                             claimedSceneHandles.Remove(matchedScene.handle);

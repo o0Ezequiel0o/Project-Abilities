@@ -11,9 +11,12 @@ namespace Zeke.Abilities
 
         public IReadOnlyList<AbilityType> AbilityLocks => abilityLocks;
 
-        private static readonly AbilityType[] abilityTypes = Ability.AbilityTypes;
+        public static AbilityLock All => new AbilityLock((AbilityType[])Ability.AbilityTypes.Clone());
 
-        public static AbilityLock All => new AbilityLock((AbilityType[])abilityTypes.Clone());
+        public AbilityLock(AbilityType abilityType)
+        {
+            abilityLocks.Add(abilityType);
+        }
 
         public AbilityLock(params AbilityType[] abilityTypes)
         {
@@ -21,10 +24,15 @@ namespace Zeke.Abilities
 
             for (int i = 0; i < abilityTypes.Length; i++)
             {
-                if (!abilityLocks.Contains(abilityTypes[i]))
-                {
-                    abilityLocks.Add(abilityTypes[i]);
-                }      
+                AddAbilityLock(abilityTypes[i]); 
+            }
+        }
+
+        private void AddAbilityLock(AbilityType abilityType)
+        {
+            if (!abilityLocks.Contains(abilityType))
+            {
+                abilityLocks.Add(abilityType);
             }
         }
     }

@@ -1,6 +1,6 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
 
 namespace Zeke.UI.MenuManagment
 {
@@ -11,7 +11,7 @@ namespace Zeke.UI.MenuManagment
 
         private readonly Dictionary<MenuIdentifier, List<Menu>> registeredMenus = new Dictionary<MenuIdentifier, List<Menu>>();
 
-        public void RegisterMenu(Menu menu) 
+        public void RegisterMenu(Menu menu)
         {
             if (menu.Identifier == null)
             {
@@ -21,16 +21,17 @@ namespace Zeke.UI.MenuManagment
 
             if (!registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
             {
-                registeredMenus.Add(menu.Identifier, new List<Menu>());
+                menus = new List<Menu>();
+                registeredMenus.Add(menu.Identifier, menus);
             }
 
-            if (registeredMenus[menu.Identifier].Contains(menu))
+            if (menus.Contains(menu))
             {
-                Debug.LogWarning("Duplicate key and menu pair");
+                Debug.LogWarning("Duplicate key and menu pair", menu);
                 return;
             }
 
-            registeredMenus[menu.Identifier].Add(menu);
+            menus.Add(menu);
 
             menu.OnMenuOpened += OnMenuOpened;
             menu.OnMenuClosed += OnMenuClosed;
@@ -38,12 +39,12 @@ namespace Zeke.UI.MenuManagment
 
         public void UnregisterMenu(Menu menu)
         {
-            if (!registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
+            if (menu.Identifier == null || !registeredMenus.TryGetValue(menu.Identifier, out List<Menu> menus))
             {
                 return;
             }
 
-            registeredMenus[menu.Identifier].Remove(menu);
+            menus.Remove(menu);
 
             menu.OnMenuOpened -= OnMenuOpened;
             menu.OnMenuClosed -= OnMenuClosed;
@@ -51,33 +52,40 @@ namespace Zeke.UI.MenuManagment
 
         public bool CanOpen(Menu menu)
         {
-            return TryPerformAction(menu, constraints => constraints.avoidsOpening);
+            return TryPerformAction(menu, checkOpen: true);
         }
 
         public bool CanClose(Menu menu)
         {
-            return TryPerformAction(menu, constraints => constraints.avoidsClosing);
+            return TryPerformAction(menu, checkOpen: false);
         }
 
-        private bool TryPerformAction(Menu menu, Func<MenuConstraint, bool> constraints)
+        private bool TryPerformAction(Menu menu, bool checkOpen)
         {
-            if (!this.constraints.TryGetValue(menu.Identifier, out List<MenuConstraint> menuConstraints))
+            if (constraints == null || menu.Identifier == null || !constraints.TryGetValue(menu.Identifier, out List<MenuConstraint> menuConstraints))
             {
                 return true;
             }
 
             for (int i = 0; i < menuConstraints.Count; i++)
             {
-                if (registeredMenus.TryGetValue(menuConstraints[i].menu, out List<Menu> menuInstances))
+                MenuConstraint constraint = menuConstraints[i];
+                bool blocksAction = checkOpen ? constraint.avoidsOpening : constraint.avoidsClosing;
+
+                if (!blocksAction) continue;
+
+                if (constraint.menu != null && registeredMenus.TryGetValue(constraint.menu, out List<Menu> menuInstances))
                 {
                     for (int x = 0; x < menuInstances.Count; x++)
                     {
-                        if (StateEquals(menuConstraints[i].state, menuInstances[x].Window) && constraints(menuConstraints[i]))
+                        if (StateEquals(constraint.state, menuInstances[x].Window))
                         {
-                            Debug.Log($"{menuInstances[x].name} ({menuInstances.Count - 1} duplicate keys) is not letting {menu} open.");
+#if UNITY_EDITOR
+                            string action = checkOpen ? "open" : "close";
+                            Debug.Log($"{menuInstances[x].name} ({menuInstances.Count - 1} duplicate keys) is not letting {menu} {action}.");
+#endif
                             return false;
                         }
-
                     }
                 }
             }
@@ -90,14 +98,15 @@ namespace Zeke.UI.MenuManagment
 
         private void ExecuteEvents(MenuState @event, Menu menu)
         {
-            if (interactions.TryGetValue(menu.Identifier, out Dictionary<MenuState, List<MenuInteraction>> menuInteractions))
+            if (interactions == null || menu.Identifier == null) return;
+
+            if (interactions.TryGetValue(menu.Identifier, out Dictionary<MenuState, List<MenuInteraction>> menuInteractions) &&
+                menuInteractions != null &&
+                menuInteractions.TryGetValue(@event, out List<MenuInteraction> interaction))
             {
-                if (menuInteractions.TryGetValue(@event, out List<MenuInteraction> interaction))
+                for (int i = 0; i < interaction.Count; i++)
                 {
-                    for (int i = 0; i < interaction.Count; i++)
-                    {
-                        ExecuteEvent(interaction[i]);
-                    }
+                    ExecuteEvent(interaction[i]);
                 }
             }
         }
@@ -118,7 +127,10 @@ namespace Zeke.UI.MenuManagment
 
         private void SetMenusVisibility(MenuIdentifier identifier, bool visibility)
         {
-            List<Menu> menus = registeredMenus[identifier];
+            if (identifier == null || !registeredMenus.TryGetValue(identifier, out List<Menu> menus))
+            {
+                return;
+            }
 
             for (int i = 0; i < menus.Count; i++)
             {
