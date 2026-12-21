@@ -22,7 +22,7 @@ namespace Zeke.Entities
             }
         }
 
-        public void Upgrade(int levels)
+        void IUpgradable.Upgrade(int levels)
         {
             damage.Upgrade(levels);
         }

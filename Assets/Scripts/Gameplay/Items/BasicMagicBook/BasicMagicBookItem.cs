@@ -43,7 +43,7 @@ namespace Zeke.Items
             {
                 validUpgradeTypes.Clear();
 
-                foreach (AbilityType abilityType in Enum.GetValues(typeof(AbilityType)))
+                foreach (AbilityType abilityType in Ability.AbilityTypes)
                 {
                     if (abilityController.AbilityTypeSlots[abilityType].Abilities.Count > 0)
                     {
@@ -54,7 +54,8 @@ namespace Zeke.Items
                 if (validUpgradeTypes.Count <= 0) return;
 
                 AbilityType randomAbilityType = validUpgradeTypes[UnityEngine.Random.Range(0, validUpgradeTypes.Count)];
-                abilityController.AbilityTypeSlots[randomAbilityType].UpgradeAbilityType(Mathf.FloorToInt(data.Levels.GetValue(stacks)));
+                IUpgradable upgradable = abilityController.AbilityTypeSlots[randomAbilityType];
+                upgradable.Upgrade(Mathf.FloorToInt(data.Levels.GetValue(stacks)));
             }
         }
     }

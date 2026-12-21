@@ -59,7 +59,7 @@ namespace Zeke.Abilities.UI
 
         private void UpdateSkillsInterface()
         {
-            foreach (AbilityController.AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
+            foreach (AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
             {
                 if (abilityTypeSlot.CurrentAbilitySlot == null) continue;
                 window.UpdateAbilitySlotRender(abilityTypeSlot.CurrentAbilitySlot);
@@ -71,7 +71,7 @@ namespace Zeke.Abilities.UI
             window.LoadData(abilityController.AbilityTypeSlots);
         }
 
-        private void OnAbilityOverriden(AbilityController.AbilityOverrideData abilityOverrideData)
+        private void OnAbilityOverriden(AbilityOverrideInfo abilityOverrideData)
         {
             window.RemoveAbilitySlot(abilityOverrideData.overridenAbility);
             window.AddAbilitySlot(abilityOverrideData.overrideAbility);

@@ -80,7 +80,7 @@ public class OrbCooldownReductionSkill : PassiveBase
 
     private void ReduceCooldowns()
     {
-        foreach(AbilityController.AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
+        foreach(AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
         {
             if (abilityTypeSlot.CurrentAbilitySlot == null) continue;
 

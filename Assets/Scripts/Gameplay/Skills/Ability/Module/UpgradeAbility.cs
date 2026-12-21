@@ -1,4 +1,5 @@
 using UnityEngine;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Abilities.Modules
 {
@@ -24,7 +25,8 @@ namespace Zeke.Abilities.Modules
 
         public override void Activate(bool holding)
         {
-            controller.GetAbilityTypeSlot(data.AbilityType).UpgradeAbilityType(data.Levels);
+            IUpgradable upgradable = controller.GetAbilityTypeSlot(data.AbilityType);
+            upgradable.Upgrade(data.Levels);
         }
     }
 }

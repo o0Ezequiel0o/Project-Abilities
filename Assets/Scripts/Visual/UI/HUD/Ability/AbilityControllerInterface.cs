@@ -37,7 +37,7 @@ namespace Zeke.Abilities.UI
             descriptionWindow.gameObject.SetActive(false);
         }
 
-        public void LoadData(IReadOnlyDictionary<AbilityType, AbilityController.AbilityTypeSlot> abilityTypeSlots)
+        public void LoadData(IReadOnlyDictionary<AbilityType, AbilityTypeSlot> abilityTypeSlots)
         {
             foreach (AbilityType abilityType in abilityTypeSlots.Keys)
             {

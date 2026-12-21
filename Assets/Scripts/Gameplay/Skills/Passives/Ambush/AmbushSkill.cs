@@ -35,7 +35,7 @@ public class AmbushSkill : PassiveBase
     {
         if (!hasRequiredComponents) return;
 
-        AbilityController.AbilityTypeSlot abilityTypeSlot = abilityController.AbilityTypeSlots[data.UpgradeType];
+        AbilityTypeSlot abilityTypeSlot = abilityController.AbilityTypeSlots[data.UpgradeType];
 
         if (abilityTypeSlot.CurrentAbilitySlot != null && abilityTypeSlot.CurrentAbilitySlot != abilityInstance)
         {

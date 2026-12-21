@@ -30,13 +30,13 @@ namespace Zeke.Entities
             desiredMoveDirection = Vector2.zero;
         }
 
-        public virtual void FixedUpdate()
+        public void FixedUpdate()
         {
             physics.AddMoveForce(GetForceForDesiredMoveSpeed(MoveSpeed.Value * desiredMoveDirection));
             moveDirection = desiredMoveDirection;
         }
 
-        public virtual void Upgrade(int levels)
+        void IUpgradable.Upgrade(int levels)
         {
             MoveSpeed.Upgrade(levels);
         }

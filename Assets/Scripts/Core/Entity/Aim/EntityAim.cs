@@ -23,7 +23,7 @@ namespace Zeke.Entities
             desiredAimDirection = AimDirection;
         }
 
-        public virtual void Upgrade(int levels)
+        void IUpgradable.Upgrade(int levels)
         {
             RotationSpeed.Upgrade(levels);
         }

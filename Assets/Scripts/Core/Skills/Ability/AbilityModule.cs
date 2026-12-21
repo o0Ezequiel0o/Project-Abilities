@@ -1,9 +1,10 @@
 using UnityEngine;
 using VContainer;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Abilities
 {
-    public abstract class AbilityModule
+    public abstract class AbilityModule : IUpgradable
     {
         //add a default implementation for Initialize and move OnInitialization after this
 

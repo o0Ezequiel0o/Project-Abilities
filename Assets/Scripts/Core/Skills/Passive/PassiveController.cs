@@ -48,7 +48,7 @@ public class PassiveController : MonoBehaviour, IUpgradable
         return false;
     }
 
-    public void Upgrade(int levels)
+    void IUpgradable.Upgrade(int levels)
     {
         for (int i = 0; i < passives.Count; i++)
         {

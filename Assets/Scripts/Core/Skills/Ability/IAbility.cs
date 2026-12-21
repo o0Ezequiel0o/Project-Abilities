@@ -1,8 +1,9 @@
 using VContainer;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Abilities
 {
-    public interface IAbility
+    public interface IAbility : IUpgradable
     {
         public AbilityData Data { get; }
 
@@ -49,7 +50,5 @@ namespace Zeke.Abilities
         public void LateUpdate();
 
         public void Destroy();
-
-        public void QueueUpgrade(int levels);
     }
 }

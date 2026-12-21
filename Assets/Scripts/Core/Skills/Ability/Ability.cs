@@ -3,16 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.Stats;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.Abilities
 {
-    public interface IModuleTicker
-    {
-        public void RegisterInactiveTickable(IInactiveTickableModule tickable);
-        public void RegisterActiveTickable(IActiveTickableModule tickable);
-        public void RegisterLateTickable(ILateTickableModule tickable);
-    }
-
     public class Ability : IAbility, IModuleTicker
     {
         public static readonly AbilityType[] AbilityTypes = (AbilityType[])Enum.GetValues(typeof(AbilityType));
@@ -46,7 +40,7 @@ namespace Zeke.Abilities
             }
         }
 
-        public float CooldownTime => cooldownTime.Value * CooldownMultiplier;
+        public float CooldownTime => cooldownTime.Value * slotCooldownMultiplier.Value;
         public float CooldownTimer { get; protected set; }
 
         public float DurationTime => durationTime.Value;
@@ -78,9 +72,7 @@ namespace Zeke.Abilities
         private readonly List<IActiveTickableModule> activeTickableModules = new List<IActiveTickableModule>();
         private readonly List<ILateTickableModule> lateTickableModules = new List<ILateTickableModule>();
 
-        private float CooldownMultiplier => abilitySlot.CooldownMultiplier.Value;
-
-        private readonly AbilityController.AbilityTypeSlot abilitySlot;
+        private readonly Stat slotCooldownMultiplier;
 
         private int queuedLevels = 0;
 
@@ -98,7 +90,7 @@ namespace Zeke.Abilities
             this.durationTime = durationTime.DeepCopy();
             this.maxCharges = maxCharges.DeepCopy();
 
-            abilitySlot = controller.AbilityTypeSlots[type];
+            slotCooldownMultiplier = controller.AbilityTypeSlots[type].CooldownMultiplier;
         }
 
         public void Inject(IObjectResolver resolver)
@@ -119,15 +111,6 @@ namespace Zeke.Abilities
             {
                 modules[i].OnInitialization(controller, spawn, source, this, this);
             }
-        }
-
-        public void RegisterInactiveTickable(IInactiveTickableModule module) => RegisterTickable(module, inactiveTickableModules);
-        public void RegisterActiveTickable(IActiveTickableModule module) => RegisterTickable(module, activeTickableModules);
-        public void RegisterLateTickable(ILateTickableModule module) => RegisterTickable(module, lateTickableModules);
-
-        public void RegisterTickable<T>(T module, List<T> list)
-        {
-            if (!list.Contains(module)) list.Add(module);
         }
 
         public void SetCharges(int amount)
@@ -212,18 +195,6 @@ namespace Zeke.Abilities
             }
         }
 
-        public void QueueUpgrade(int levels)
-        {
-            if (CanUpgrade())
-            {
-                Upgrade(levels);
-            }
-            else
-            {
-                queuedLevels += levels;
-            }
-        }
-
         public void Update()
         {
             CheckQueuedUpgrades();
@@ -272,6 +243,25 @@ namespace Zeke.Abilities
             return true;
         }
 
+        void IModuleTicker.RegisterInactiveTickable(IInactiveTickableModule module) => RegisterTickable(module, inactiveTickableModules);
+        void IModuleTicker.RegisterActiveTickable(IActiveTickableModule module) => RegisterTickable(module, activeTickableModules);
+        void IModuleTicker.RegisterLateTickable(ILateTickableModule module) => RegisterTickable(module, lateTickableModules);
+
+        void IUpgradable.Upgrade(int levels)
+        {
+            queuedLevels += levels;
+
+            if (CanUpgrade())
+            {
+                ApplyUpgrade();
+            }
+        }
+
+        private void RegisterTickable<T>(T module, List<T> list)
+        {
+            if (!list.Contains(module)) list.Add(module);
+        }
+
         private bool CanUpgrade()
         {
             for (int i = 0; i < modules.Count; i++)
@@ -283,6 +273,22 @@ namespace Zeke.Abilities
             }
 
             return true;
+        }
+
+        private void ApplyUpgrade()
+        {
+            for (int i = 0; i < modules.Count; i++)
+            {
+                modules[i].Upgrade(queuedLevels);
+            }
+
+            cooldownTime.Upgrade(queuedLevels);
+            durationTime.Upgrade(queuedLevels);
+            maxCharges.Upgrade(queuedLevels);
+
+            Level += queuedLevels;
+
+            queuedLevels = 0;
         }
 
         public void Destroy()
@@ -322,20 +328,6 @@ namespace Zeke.Abilities
             }
         }
 
-        private void Upgrade(int levels)
-        {
-            for (int i = 0; i < modules.Count; i++)
-            {
-                modules[i].Upgrade(levels);
-            }
-
-            cooldownTime.Upgrade(levels);
-            durationTime.Upgrade(levels);
-            maxCharges.Upgrade(levels);
-
-            Level += levels;
-        }
-
         private void UpdateActiveBase()
         {
             DurationTimer += Time.deltaTime;
@@ -356,28 +348,7 @@ namespace Zeke.Abilities
             if (queuedLevels == 0) return;
             if (!CanUpgrade()) return;
 
-            Upgrade(queuedLevels);
-
-            queuedLevels = 0;
-        }
-
-        public readonly struct ChargeInfo
-        {
-            public readonly IAbility ability;
-
-            public readonly int previousCharges;
-            public readonly int currentCharges;
-
-            public readonly int newCharges;
-
-            public ChargeInfo(IAbility ability, int previousCharges, int currentCharges, int newCharges)
-            {
-                this.ability = ability;
-
-                this.previousCharges = previousCharges;
-                this.currentCharges = currentCharges;
-                this.newCharges = newCharges;
-            }
+            ApplyUpgrade();
         }
     }
 }
