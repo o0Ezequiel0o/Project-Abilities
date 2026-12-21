@@ -32,7 +32,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
+                HealthLayer shield = damageable.GetOrAddHealthLayer(data.ShieldType);
 
                 float oldFlatModifier = flatModifier;
                 flatModifier = data.ExtraShield.GetValue(stacks);

@@ -28,7 +28,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                damageable.onTakeDamage.Subscribe(OnTakeDamage, data.ProcPriority);
+                damageable.onPreTakeDamage.Subscribe(OnTakeDamage, data.ProcPriority);
             }
 
             statusEffectHandler = source.GetComponent<StatusEffectHandler>();
@@ -38,7 +38,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out Damageable damageable))
             {
-                damageable.onTakeDamage.Unsubscribe(OnTakeDamage);
+                damageable.onPreTakeDamage.Unsubscribe(OnTakeDamage);
             }
 
             if (active) DeactivateEffect();

@@ -25,7 +25,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out damageable))
             {
-                damageable.onTakenDamage.Subscribe(OnTakenDamage, data.ProcPriority);
+                damageable.onPostTakeDamage.Subscribe(OnTakenDamage, data.ProcPriority);
             }
         }
 
@@ -33,7 +33,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out damageable))
             {
-                damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
+                damageable.onPostTakeDamage.Unsubscribe(OnTakenDamage);
             }
         }
 

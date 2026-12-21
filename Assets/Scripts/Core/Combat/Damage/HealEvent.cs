@@ -163,21 +163,21 @@ namespace Zeke.DamageSystem
 
             if (isHealEventListener)
             {
-                healEventListener.CallHealHealthEvent(this);
+                healEventListener.CallPreHealHealthEvent(this);
             }
 
             if (Healing <= 0f) return;
 
-            Receiver.onReceiveHealth?.Invoke(this);
+            Receiver.onPreReceiveHealth?.Invoke(this);
         }
 
         private void HandlePostHealingEvents()
         {
-            Receiver.onReceivedHealth?.Invoke(this);
+            Receiver.onPostReceiveHealth?.Invoke(this);
 
             if (isHealEventListener)
             {
-                healEventListener.CallHealedHealthEvent(this);
+                healEventListener.CallPostHealHealthEvent(this);
             }
         }
 

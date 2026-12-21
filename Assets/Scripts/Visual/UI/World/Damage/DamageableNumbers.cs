@@ -52,8 +52,8 @@ namespace Zeke.DamageSystem.VFX
         {
             if (TryGetComponent(out Damageable damageable))
             {
-                damageable.onTakenDamage.Subscribe(DisplayDamageNumber);
-                damageable.onReceivedHealth.Subscribe(DisplayHealNumber);
+                damageable.onPostTakeDamage.Subscribe(DisplayDamageNumber);
+                damageable.onPostReceiveHealth.Subscribe(DisplayHealNumber);
             }
         }
 

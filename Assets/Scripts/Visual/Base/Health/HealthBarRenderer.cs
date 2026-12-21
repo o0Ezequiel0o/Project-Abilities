@@ -107,14 +107,14 @@ public class HealthBarRenderer : MonoBehaviour
 
     private void SubscribeToEvents()
     {
-        damageable.onTakenDamage.Subscribe(OnDamageTaken);
+        damageable.onPostTakeDamage.Subscribe(OnDamageTaken);
         damageable.OnAnyHealthUpdate += UpdateHealthBar;
         damageable.OnHealthAdded += OnHealthAdded;
     }
 
     private void UnsubscribeFromEvents()
     {
-        damageable.onTakenDamage.Unsubscribe(OnDamageTaken);
+        damageable.onPostTakeDamage.Unsubscribe(OnDamageTaken);
         damageable.OnAnyHealthUpdate -= UpdateHealthBar;
         damageable.OnHealthAdded -= OnHealthAdded;
     }

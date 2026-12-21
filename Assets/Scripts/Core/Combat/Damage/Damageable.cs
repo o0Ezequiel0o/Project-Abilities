@@ -79,10 +79,10 @@ namespace Zeke.DamageSystem
         /// <summary> Called when healed, before any condition. </summary>
         public readonly OrderedAction<HealEvent> onHealEvent = new OrderedAction<HealEvent>();
 
-        public readonly OrderedAction<IDealDamageEvent> onTakeDamage = new OrderedAction<IDealDamageEvent>();
-        public readonly OrderedAction<IDealtDamageEvent> onTakenDamage = new OrderedAction<IDealtDamageEvent>();
-        public readonly OrderedAction<IHealHealthEvent> onReceiveHealth = new OrderedAction<IHealHealthEvent>();
-        public readonly OrderedAction<IHealedHealthEvent> onReceivedHealth = new OrderedAction<IHealedHealthEvent>();
+        public readonly OrderedAction<IDealDamageEvent> onPreTakeDamage = new OrderedAction<IDealDamageEvent>();
+        public readonly OrderedAction<IDealtDamageEvent> onPostTakeDamage = new OrderedAction<IDealtDamageEvent>();
+        public readonly OrderedAction<IHealHealthEvent> onPreReceiveHealth = new OrderedAction<IHealHealthEvent>();
+        public readonly OrderedAction<IHealedHealthEvent> onPostReceiveHealth = new OrderedAction<IHealedHealthEvent>();
 
         public readonly OrderedAction<IHitDamageEvent> onHitTaken = new OrderedAction<IHitDamageEvent>();
         public readonly OrderedAction<IHitHealEvent> onHealHitTaken = new OrderedAction<IHitHealEvent>();
@@ -107,12 +107,12 @@ namespace Zeke.DamageSystem
 
         public class ImmunitySourceID { }
 
-        public bool TryGetHealth(HealthType type, out HealthLayer targetHealth)
+        public bool TryGetHealthLayer(HealthType type, out HealthLayer targetHealth)
         {
             return layers.TryGetValue(type, out targetHealth);
         }
 
-        public HealthLayer GetOrAddHealth(HealthType type)
+        public HealthLayer GetOrAddHealthLayer(HealthType type)
         {
             if (!layers.TryGetValue(type, out HealthLayer existing))
             {
@@ -122,12 +122,12 @@ namespace Zeke.DamageSystem
             return existing;
         }
 
-        public HealthLayer GetOrAddHealthWithValues(HealthType type, HealthLayer extraHealth)
+        public HealthLayer GetOrAddHealthLayerWithValues(HealthType type, HealthLayer extraHealth)
         {
-            return GetOrAddHealthWithValues(type, extraHealth, false);
+            return GetOrAddHealthLayerWithValues(type, extraHealth, false);
         }
 
-        public HealthLayer GetOrAddHealthWithValues(HealthType type, HealthLayer extraHealth, bool combineValues)
+        public HealthLayer GetOrAddHealthLayerWithValues(HealthType type, HealthLayer extraHealth, bool combineValues)
         {
             if (!layers.TryGetValue(type, out HealthLayer existing))
             {
@@ -290,7 +290,7 @@ namespace Zeke.DamageSystem
 
         internal void ReceiveHealing(float healing, List<HealthHealedInfo> output, HealthType healthType)
         {
-            if (healing <= 0f || !TryGetHealth(healthType, out HealthLayer targetHealth)) return;
+            if (healing <= 0f || !TryGetHealthLayer(healthType, out HealthLayer targetHealth)) return;
 
             if (ApplyHealingToLayer(targetHealth, healing, output) > 0f)
             {

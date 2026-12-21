@@ -35,12 +35,12 @@ public class EntityAwareness : MonoBehaviour
 
     private void Awake()
     {
-        damageable.onTakenDamage.Subscribe(OnDamageTaken);
+        damageable.onPostTakeDamage.Subscribe(OnDamageTaken);
     }
 
     private void OnDestroy()
     {
-        damageable.onTakenDamage.Unsubscribe(OnDamageTaken);
+        damageable.onPostTakeDamage.Unsubscribe(OnDamageTaken);
     }
 
     private void Update()

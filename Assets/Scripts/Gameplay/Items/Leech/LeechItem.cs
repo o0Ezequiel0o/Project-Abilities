@@ -25,7 +25,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
-                eventListener.OnDealtDamage.Subscribe(OnDealtDamage, data.ProcPriority);
+                eventListener.OnPostDealDamage.Subscribe(OnPostDealDamage, data.ProcPriority);
             }
 
             hasRequiredComponents = source.TryGetComponent(out damageable);
@@ -35,11 +35,11 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
-                eventListener.OnDealtDamage.Unsubscribe(OnDealtDamage);
+                eventListener.OnPostDealDamage.Unsubscribe(OnPostDealDamage);
             }
         }
 
-        private void OnDealtDamage(IDealtDamageEvent damageEvent)
+        private void OnPostDealDamage(IDealtDamageEvent damageEvent)
         {
             if (!hasRequiredComponents) return;
 

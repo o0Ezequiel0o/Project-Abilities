@@ -25,7 +25,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out eventListener))
             {
-                eventListener.OnDealDamage.Subscribe(OnDealDamage, data.ProcPriority);
+                eventListener.OnPreDealDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
             }
 
             if (source.TryGetComponent(out AbilityController abilityController))
@@ -39,7 +39,7 @@ namespace Zeke.Items
         {
             if (eventListener != null)
             {
-                eventListener.OnDealDamage.Unsubscribe(OnDealDamage);
+                eventListener.OnPreDealDamage.Unsubscribe(OnPreDealDamage);
             }
 
             chargeSpeedModifier?.Remove();
@@ -53,7 +53,7 @@ namespace Zeke.Items
             chargeSpeedModifier?.UpdateValue(data.ExtraChargeSpeed.GetValue(stacks));
         }
 
-        private void OnDealDamage(IDealDamageEvent damageEvent)
+        private void OnPreDealDamage(IDealDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
             damageEvent.Multiplier.ApplyFlatModifier(data.FlatMultDamage.GetValue(stacks));

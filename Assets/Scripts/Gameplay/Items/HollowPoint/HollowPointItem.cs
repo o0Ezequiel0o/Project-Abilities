@@ -20,7 +20,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
-                eventListener.OnDealDamage.Subscribe(OnDealDamage, data.ProcPriority);
+                eventListener.OnPreDealDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
                 eventListener.OnHit.Subscribe(OnHit, data.ProcPriority);
             }
         }
@@ -29,12 +29,12 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
-                eventListener.OnDealDamage.Unsubscribe(OnDealDamage);
+                eventListener.OnPreDealDamage.Unsubscribe(OnPreDealDamage);
                 eventListener.OnHit.Unsubscribe(OnHit);
             }
         }
 
-        public void OnDealDamage(IDealDamageEvent damageEvent)
+        public void OnPreDealDamage(IDealDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
             damageEvent.Multiplier.ApplyFlatModifier(data.FlatMultDamage.GetValue(stacks));

@@ -23,7 +23,7 @@ public class OrbExtraDamageSkill : PassiveBase
     {
         if (source.TryGetComponent(out DamageableEventListener eventListener))
         {
-            eventListener.OnDealtDamage.Subscribe(OnDealtDamage);
+            eventListener.OnPostDealDamage.Subscribe(OnPostDealDamage);
         }
     }
 
@@ -31,7 +31,7 @@ public class OrbExtraDamageSkill : PassiveBase
     {
         if (source.TryGetComponent(out DamageableEventListener eventListener))
         {
-            eventListener.OnDealtDamage.Unsubscribe(OnDealtDamage);
+            eventListener.OnPostDealDamage.Unsubscribe(OnPostDealDamage);
         }
     }
 
@@ -40,7 +40,7 @@ public class OrbExtraDamageSkill : PassiveBase
         extraDamage.Upgrade(levels);
     }
 
-    private void OnDealtDamage(IDealtDamageEvent damageEvent)
+    private void OnPostDealDamage(IDealtDamageEvent damageEvent)
     {
         if (damageEvent.SourceObject == null) return;
 

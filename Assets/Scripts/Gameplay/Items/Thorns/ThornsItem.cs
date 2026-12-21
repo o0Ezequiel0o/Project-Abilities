@@ -27,7 +27,7 @@ namespace Zeke.Items
 
             if (!source.TryGetComponent(out damageable)) return;
 
-            damageable.onTakenDamage.Subscribe(OnTakenDamage, data.ProcPriority);
+            damageable.onPostTakeDamage.Subscribe(OnTakenDamage, data.ProcPriority);
             regenModifier = new StatFlatModifier().Apply(damageable.Health.Regen);
         }
 
@@ -35,7 +35,7 @@ namespace Zeke.Items
         {
             if (damageable == null) return;
 
-            damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
+            damageable.onPostTakeDamage.Unsubscribe(OnTakenDamage);
             regenModifier?.Remove();
         }
 

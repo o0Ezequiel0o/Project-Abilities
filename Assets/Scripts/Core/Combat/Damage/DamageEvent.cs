@@ -190,21 +190,21 @@ namespace Zeke.DamageSystem
 
             if (isDamageEventListener)
             {
-                damageEventListener.CallDealDamageEvent(this);
+                damageEventListener.CallPreDealDamageEvent(this);
             }
 
             if (Damage <= 0f) return;
 
-            Receiver.onTakeDamage?.Invoke(this);
+            Receiver.onPreTakeDamage?.Invoke(this);
         }
 
         private void HandlePostDamageEvents()
         {
-            Receiver.onTakenDamage?.Invoke(this);
+            Receiver.onPostTakeDamage?.Invoke(this);
 
             if (isDamageEventListener)
             {
-                damageEventListener.CallDealtDamageEvent(this);
+                damageEventListener.CallPostDealDamageEvent(this);
             }
         }
 

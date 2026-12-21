@@ -34,7 +34,7 @@ namespace Zeke.Items
 
             if (hasComponents)
             {
-                damageable.onTakenDamage.Subscribe(OnTakenDamage, data.ProcPriority);
+                damageable.onPostTakeDamage.Subscribe(OnTakenDamage, data.ProcPriority);
                 visualInstance = Object.Instantiate(data.ActiveVisual, source.transform);
                 visualInstance.SetActive(false);
 
@@ -46,7 +46,7 @@ namespace Zeke.Items
         {
             if (hasComponents)
             {
-                damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
+                damageable.onPostTakeDamage.Unsubscribe(OnTakenDamage);
                 Object.Destroy(visualInstance);
 
                 armorModifier?.Remove();

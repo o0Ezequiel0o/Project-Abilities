@@ -40,7 +40,7 @@ public class DamageableFlash : MonoBehaviour
                 break;
 
             case TriggerEvent.Damage:
-                damageable.onTakenDamage.Subscribe(StartFlash);
+                damageable.onPostTakeDamage.Subscribe(StartFlash);
                 break;
         }
     }
@@ -50,7 +50,7 @@ public class DamageableFlash : MonoBehaviour
         if (!TryGetComponent(out Damageable damageable)) return;
 
         damageable.onHitTaken.Unsubscribe(StartFlash);
-        damageable.onTakenDamage.Unsubscribe(StartFlash);
+        damageable.onPostTakeDamage.Unsubscribe(StartFlash);
     }
 
     private void StartFlash(IDealtDamageEvent _) => StartFlash();

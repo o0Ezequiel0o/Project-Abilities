@@ -25,7 +25,7 @@ public class ThornsSkill : PassiveBase
     {
         if (source.TryGetComponent(out Damageable damageable))
         {
-            damageable.onTakenDamage.Subscribe(OnTakenDamage);
+            damageable.onPostTakeDamage.Subscribe(OnTakenDamage);
         }
     }
 
@@ -33,7 +33,7 @@ public class ThornsSkill : PassiveBase
     {
         if (source.TryGetComponent(out Damageable damageable))
         {
-            damageable.onTakenDamage.Unsubscribe(OnTakenDamage);
+            damageable.onPostTakeDamage.Unsubscribe(OnTakenDamage);
         }
     }
 
