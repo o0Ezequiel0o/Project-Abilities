@@ -25,7 +25,7 @@ namespace Zeke.Items
 
             if (source.TryGetComponent(out Damageable damageable))
             {
-                HealthLayer shield = damageable.GetOrAddHealthLayer(data.ShieldType);
+                HealthLayer shield = damageable.GetOrAddLayer(data.ShieldType);
                 shieldRegenModifier = new StatFlatModifier().Apply(shield.Regen);
             }
         }

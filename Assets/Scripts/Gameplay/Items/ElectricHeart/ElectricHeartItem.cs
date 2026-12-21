@@ -33,7 +33,7 @@ namespace Zeke.Items
 
             if (hasComponents)
             {
-                shield = damageable.GetOrAddHealthLayer(data.ShieldType);
+                shield = damageable.GetOrAddLayer(data.ShieldType);
                 healthRegenModifier = new StatFlatModifier(StatLayer.Derived).Apply(damageable.Health.Regen);
             }
         }

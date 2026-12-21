@@ -30,7 +30,7 @@ namespace Zeke.Items
 
             if (source.TryGetComponent(out damageable))
             {
-                shield = damageable.GetOrAddHealthLayer(data.ShieldType);
+                shield = damageable.GetOrAddLayer(data.ShieldType);
                 shieldModifier = new StatFlatModifier().Apply(shield.Max);
                 armorModifier = new StatFlatModifier();
             }

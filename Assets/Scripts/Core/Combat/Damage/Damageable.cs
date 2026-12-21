@@ -107,12 +107,12 @@ namespace Zeke.DamageSystem
 
         public class ImmunitySourceID { }
 
-        public bool TryGetHealthLayer(HealthType type, out HealthLayer targetHealth)
+        public bool TryGetLayer(HealthType type, out HealthLayer targetHealth)
         {
             return layers.TryGetValue(type, out targetHealth);
         }
 
-        public HealthLayer GetOrAddHealthLayer(HealthType type)
+        public HealthLayer GetOrAddLayer(HealthType type)
         {
             if (!layers.TryGetValue(type, out HealthLayer existing))
             {
@@ -122,12 +122,12 @@ namespace Zeke.DamageSystem
             return existing;
         }
 
-        public HealthLayer GetOrAddHealthLayerWithValues(HealthType type, HealthLayer extraHealth)
+        public HealthLayer GetOrAddLayerWithValues(HealthType type, HealthLayer extraHealth)
         {
-            return GetOrAddHealthLayerWithValues(type, extraHealth, false);
+            return GetOrAddLayerWithValues(type, extraHealth, false);
         }
 
-        public HealthLayer GetOrAddHealthLayerWithValues(HealthType type, HealthLayer extraHealth, bool combineValues)
+        public HealthLayer GetOrAddLayerWithValues(HealthType type, HealthLayer extraHealth, bool combineValues)
         {
             if (!layers.TryGetValue(type, out HealthLayer existing))
             {
@@ -290,7 +290,7 @@ namespace Zeke.DamageSystem
 
         internal void ReceiveHealing(float healing, List<HealthHealedInfo> output, HealthType healthType)
         {
-            if (healing <= 0f || !TryGetHealthLayer(healthType, out HealthLayer targetHealth)) return;
+            if (healing <= 0f || !TryGetLayer(healthType, out HealthLayer targetHealth)) return;
 
             if (ApplyHealingToLayer(targetHealth, healing, output) > 0f)
             {

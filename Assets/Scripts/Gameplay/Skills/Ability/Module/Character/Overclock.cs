@@ -53,7 +53,7 @@ namespace Zeke.Abilities.Modules.Characters
 
         public override bool CanActivate()
         {
-            return hasRequiredComponents && damageable.TryGetHealthLayer(data.ShieldType, out HealthLayer _);
+            return hasRequiredComponents && damageable.TryGetLayer(data.ShieldType, out HealthLayer _);
         }
 
         public override void Activate(bool holding)
@@ -69,7 +69,7 @@ namespace Zeke.Abilities.Modules.Characters
         {
             if (!hasRequiredComponents) return;
 
-            if (disableNextTick || !damageable.TryGetHealthLayer(data.ShieldType, out HealthLayer shield))
+            if (disableNextTick || !damageable.TryGetLayer(data.ShieldType, out HealthLayer shield))
             {
                 ability.TryDeactivate();
                 return;

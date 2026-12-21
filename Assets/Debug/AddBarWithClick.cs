@@ -14,7 +14,7 @@ public class AddBarWithClick : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.K))
         {
-            damageable.GetOrAddHealthLayerWithValues(healthType, template);
+            damageable.GetOrAddLayerWithValues(healthType, template);
         }
     }
 }
