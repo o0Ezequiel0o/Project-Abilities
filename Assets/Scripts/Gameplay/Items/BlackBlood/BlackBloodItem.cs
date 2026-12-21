@@ -11,7 +11,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly BlackBloodItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatusEffectHandler statusEffectHandler;
@@ -19,11 +18,10 @@ namespace Zeke.Items
         private float timer = 0f;
         private bool active = false;
 
-        public BlackBloodItem(BlackBloodItemData data, ItemHandler itemHandler, GameObject source)
+        public BlackBloodItem(BlackBloodItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

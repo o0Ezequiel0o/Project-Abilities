@@ -23,7 +23,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new DrillItem(this, itemHandler, source);
+            return new DrillItem(this, source);
         }        
         
         protected override string GenerateDetailedStatDescription(int stacks)

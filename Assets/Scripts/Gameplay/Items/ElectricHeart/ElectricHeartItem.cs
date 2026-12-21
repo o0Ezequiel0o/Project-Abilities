@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 namespace Zeke.Items
 {
@@ -8,61 +9,65 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly ElectricHeartItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
-        private float regenFlatModifier = 0f;
 
+        private StatFlatModifier healthRegenModifier;
+        private HealthLayer shield;
+
+        private bool hasComponents = false;
         private float timer = 0f;
 
-        private bool hasRequiredComponents = false;
-
-        public ElectricHeartItem(ElectricHeartItemData data, ItemHandler itemHandler, GameObject source)
+        public ElectricHeartItem(ElectricHeartItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
         {
-            hasRequiredComponents = source.TryGetComponent(out damageable);
+            base.Initialize();
+
+            hasComponents = source.TryGetComponent(out damageable);
+
+            if (hasComponents)
+            {
+                shield = damageable.GetOrAddHealth(data.ShieldType);
+                healthRegenModifier = new StatFlatModifier(StatLayer.Derived).Apply(damageable.Health.Regen);
+            }
         }
 
         public override void OnRemoved()
         {
-            if (!hasRequiredComponents) return;
-            damageable.Health.Regen.ApplyFlatModifier(-regenFlatModifier);
+            healthRegenModifier?.Remove();
         }
 
         public override void OnUpdate()
         {
-            if (!hasRequiredComponents) return;
-
-            UpdateShieldRegen();
-            UpdateRegenValue();
-        }
-
-        private void UpdateRegenValue()
-        {
-            HealthLayer shield = damageable.GetOrAddHealth(data.ShieldType);
-
-            float healthShieldRatio = shield.Max.Value / damageable.Health.Max.Value;
-            float healthRegen = data.HealthRegen.GetValue(stacks) * healthShieldRatio;
-
-            if (shield.Current < shield.Max.Value)
+            if (hasComponents)
             {
-                healthRegen = 0f;
+                UpdateShieldRegen();
+                UpdateUnconditionalShieldRegen();
             }
-
-            float oldFlatModifier = regenFlatModifier;
-            regenFlatModifier = healthRegen;
-
-            damageable.Health.Regen.ApplyFlatModifier(-oldFlatModifier, regenFlatModifier);
         }
 
         private void UpdateShieldRegen()
+        {
+            float maxShield = shield.Max.ValueWithoutDerived;
+            float maxHealth = damageable.Health.Max.ValueWithoutDerived;
+            float healthRegen = 0f;
+
+            if (maxShield > 0f && maxHealth > 0f && shield.Current >= maxShield)
+            {
+                float healthShieldRatio = maxShield / maxHealth;
+                healthRegen = data.HealthRegen.GetValue(stacks) * healthShieldRatio;
+            }
+
+            healthRegenModifier?.UpdateValue(healthRegen);
+        }
+
+        private void UpdateUnconditionalShieldRegen()
         {
             timer += Time.deltaTime;
 

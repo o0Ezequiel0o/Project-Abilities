@@ -9,16 +9,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly HaloItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private readonly StatMultiplier healthReceivedMultiplier = new StatMultiplier(1f);
 
-        public HaloItem(HaloItemData data, ItemHandler itemHandler, GameObject source)
+        public HaloItem(HaloItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

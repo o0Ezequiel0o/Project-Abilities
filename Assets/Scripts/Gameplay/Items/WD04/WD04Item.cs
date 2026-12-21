@@ -9,17 +9,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly WD04ItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float rotationSpeedFlatModifier = 0;
         private float moveSpeedFlatModifier = 0;
 
-        public WD04Item(WD04ItemData data, ItemHandler itemHandler, GameObject source)
+        public WD04Item(WD04ItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void OnStacksAdded(int amount)

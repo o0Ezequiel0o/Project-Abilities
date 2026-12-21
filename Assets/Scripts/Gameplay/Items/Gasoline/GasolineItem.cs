@@ -12,7 +12,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly GasolineItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float Radius => data.Radius.GetValue(stacks);
@@ -21,11 +20,10 @@ namespace Zeke.Items
         
         private TeamManager teamManager;
 
-        public GasolineItem(GasolineItemData data, ItemHandler itemHandler, GameObject source)
+        public GasolineItem(GasolineItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]

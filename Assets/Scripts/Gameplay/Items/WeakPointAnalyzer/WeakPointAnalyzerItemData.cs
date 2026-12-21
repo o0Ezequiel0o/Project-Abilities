@@ -23,7 +23,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new WeakPointAnalyzerItem(this, itemHandler, source);
+            return new WeakPointAnalyzerItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

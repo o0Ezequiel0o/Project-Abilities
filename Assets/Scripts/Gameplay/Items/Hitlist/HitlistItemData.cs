@@ -37,7 +37,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new HitlistItem(this, itemHandler, source);
+            return new HitlistItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

@@ -8,14 +8,12 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly BloodthirstyDaggerItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public BloodthirstyDaggerItem(BloodthirstyDaggerItemData data, ItemHandler itemHandler, GameObject source)
+        public BloodthirstyDaggerItem(BloodthirstyDaggerItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
@@ -36,7 +34,7 @@ namespace Zeke.Items
 
         private void OnDealDamage(Damageable.IDealDamageEvent damageEvent)
         {
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
 
             float healthRatio = damageEvent.Receiver.CurrentHealth / damageEvent.Receiver.Health.Max.Value;
 

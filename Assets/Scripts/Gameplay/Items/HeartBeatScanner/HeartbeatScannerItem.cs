@@ -8,14 +8,12 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly HeartbeatScannerItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public HeartbeatScannerItem(HeartbeatScannerItemData data, ItemHandler itemHandler, GameObject source)
+        public HeartbeatScannerItem(HeartbeatScannerItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
@@ -36,7 +34,7 @@ namespace Zeke.Items
 
         private void OnHit(Damageable.IHitDamageEvent damageEvent)
         {
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
             float missingHealthRatio = 1f - (damageEvent.Receiver.CurrentHealth / damageEvent.Receiver.Health.Max.Value);
 
             int effectStacks = Mathf.FloorToInt(missingHealthRatio / data.MissingHealthRatioForStack);

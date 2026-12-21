@@ -14,7 +14,7 @@ namespace Zeke.Items
         private StatFlatModifier regenModifier;
         private StatFlatModifier healthModifier;
 
-        public LifeCrystalItem(LifeCrystalItemData data, ItemHandler _, GameObject source)
+        public LifeCrystalItem(LifeCrystalItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;

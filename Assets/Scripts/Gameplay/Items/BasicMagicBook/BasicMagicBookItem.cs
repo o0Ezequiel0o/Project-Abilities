@@ -11,16 +11,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly BasicMagicBookItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private readonly List<AbilityType> validUpgradeTypes = new List<AbilityType>();
 
-        public BasicMagicBookItem(BasicMagicBookItemData data, ItemHandler itemHandler, GameObject source)
+        public BasicMagicBookItem(BasicMagicBookItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

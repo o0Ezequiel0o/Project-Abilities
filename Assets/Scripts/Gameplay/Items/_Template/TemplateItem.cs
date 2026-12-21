@@ -8,14 +8,12 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly TemplateItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public TemplateItem(TemplateItemData data, ItemHandler itemHandler, GameObject source)
+        public TemplateItem(TemplateItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize() { }

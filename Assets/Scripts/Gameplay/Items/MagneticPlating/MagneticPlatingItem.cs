@@ -9,7 +9,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly MagneticPlatingItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
@@ -19,11 +18,10 @@ namespace Zeke.Items
 
         private HealthLayer shield;
 
-        public MagneticPlatingItem(MagneticPlatingItemData data, ItemHandler itemHandler, GameObject source)
+        public MagneticPlatingItem(MagneticPlatingItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

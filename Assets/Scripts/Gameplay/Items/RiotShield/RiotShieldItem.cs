@@ -9,17 +9,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly RiotShieldItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier shieldRegenModifier;
         private StatFlatModifier shieldModifier;
 
-        public RiotShieldItem(RiotShieldItemData data, ItemHandler itemHandler, GameObject source)
+        public RiotShieldItem(RiotShieldItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

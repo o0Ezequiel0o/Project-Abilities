@@ -22,7 +22,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new SniperScopeItem(this, itemHandler, source);
+            return new SniperScopeItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

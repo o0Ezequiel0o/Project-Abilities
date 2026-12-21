@@ -365,10 +365,10 @@ namespace Zeke.DamageSystem
             return newHealth;
         }
 
-        private void NotifyHealthUpdate(Stat.StatUpdate _) => OnAnyHealthUpdate?.Invoke();
+        private void NotifyHealthUpdate(StatUpdate _) => OnAnyHealthUpdate?.Invoke();
         private void NotifyHealthUpdate() => OnAnyHealthUpdate?.Invoke();
 
-        private void FlagMaxCombinedValueDirty(Stat.StatUpdate _) => FlagMaxCombinedValueDirty();
+        private void FlagMaxCombinedValueDirty(StatUpdate _) => FlagMaxCombinedValueDirty();
         private void FlagMaxCombinedValueDirty() => maxCombinedHealthDirty = true;
 
         private void HookHealthToEvents(HealthLayer targetHealth)

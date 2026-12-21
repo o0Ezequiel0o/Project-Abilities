@@ -8,7 +8,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly ProteinBarItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
@@ -18,11 +17,10 @@ namespace Zeke.Items
 
         private bool hasRequiredComponents = false;
 
-        public ProteinBarItem(ProteinBarItemData data, ItemHandler itemHandler, GameObject source)
+        public ProteinBarItem(ProteinBarItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

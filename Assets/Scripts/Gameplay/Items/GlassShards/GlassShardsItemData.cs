@@ -26,7 +26,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new GlassShardsItem(this, itemHandler, source);
+            return new GlassShardsItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

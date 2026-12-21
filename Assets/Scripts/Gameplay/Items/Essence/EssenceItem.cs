@@ -7,7 +7,7 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly EssenceItemData data;
 
-        public EssenceItem(EssenceItemData data, ItemHandler itemHandler, GameObject source)
+        public EssenceItem(EssenceItemData data, GameObject source)
         {
             this.data = data;
         }

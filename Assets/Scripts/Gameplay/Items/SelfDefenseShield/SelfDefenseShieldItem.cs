@@ -8,16 +8,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly SelfDefenseShieldItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float flatModifier = 0f;
 
-        public SelfDefenseShieldItem(SelfDefenseShieldItemData data, ItemHandler itemHandler, GameObject source)
+        public SelfDefenseShieldItem(SelfDefenseShieldItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void OnStacksAdded(int amount)

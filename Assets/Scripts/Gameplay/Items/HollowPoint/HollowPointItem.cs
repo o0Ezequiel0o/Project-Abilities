@@ -8,14 +8,12 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly HollowPointItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public HollowPointItem(HollowPointItemData data, ItemHandler itemHandler, GameObject source)
+        public HollowPointItem(HollowPointItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

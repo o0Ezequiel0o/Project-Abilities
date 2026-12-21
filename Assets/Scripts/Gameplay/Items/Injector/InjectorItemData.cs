@@ -27,7 +27,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new InjectorItem(this, itemHandler, source);
+            return new InjectorItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

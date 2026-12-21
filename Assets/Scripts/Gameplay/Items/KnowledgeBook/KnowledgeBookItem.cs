@@ -11,23 +11,25 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly KnowledgeBookItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private readonly StatMultiplier experienceMultiplier;
         private float extraTomeExperience;
 
-        public KnowledgeBookItem(KnowledgeBookItemData data, ItemHandler itemHandler, GameObject source)
+        private ItemHandler itemHandler;
+
+        public KnowledgeBookItem(KnowledgeBookItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
 
             experienceMultiplier = new StatMultiplier(1f);
         }
 
         public override void Initialize()
         {
+            itemHandler = source.GetComponent<ItemHandler>();
+
             if (source.TryGetComponent(out LevelHandler levelHandler))
             {
                 levelHandler.ExperienceMultiplier.AddMultiplier(experienceMultiplier);

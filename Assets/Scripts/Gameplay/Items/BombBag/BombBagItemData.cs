@@ -40,7 +40,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new BombBagItem(this, itemHandler, source);
+            return new BombBagItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

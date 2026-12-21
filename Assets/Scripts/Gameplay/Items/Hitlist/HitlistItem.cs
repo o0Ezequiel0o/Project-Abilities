@@ -12,7 +12,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly HitlistItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private GameObject visualInstance;
@@ -27,11 +26,10 @@ namespace Zeke.Items
         private IRunWorldCanvas worldCanvas;
         private TeamManager teamManager;
 
-        public HitlistItem(HitlistItemData data, ItemHandler itemHandler, GameObject source)
+        public HitlistItem(HitlistItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]

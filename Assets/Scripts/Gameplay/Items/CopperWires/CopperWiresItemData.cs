@@ -34,7 +34,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new CopperWiresItem(this, itemHandler, source);
+            return new CopperWiresItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

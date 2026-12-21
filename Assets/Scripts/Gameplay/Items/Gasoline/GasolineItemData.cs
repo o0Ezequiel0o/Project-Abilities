@@ -25,7 +25,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new GasolineItem(this, itemHandler, source);
+            return new GasolineItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

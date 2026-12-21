@@ -13,7 +13,7 @@ namespace Zeke.Items
 
         private StatFlatModifier xpMultiplierflatModifier;
 
-        public TomeItem(TomeItemData data, ItemHandler _, GameObject source)
+        public TomeItem(TomeItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;

@@ -12,7 +12,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly MagneticBootsItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Vector3 lastPosition;
@@ -24,11 +23,10 @@ namespace Zeke.Items
         private ProjectilePool projectilePool;
         private TeamManager teamManager;
 
-        public MagneticBootsItem(MagneticBootsItemData data, ItemHandler itemHandler, GameObject source)
+        public MagneticBootsItem(MagneticBootsItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]

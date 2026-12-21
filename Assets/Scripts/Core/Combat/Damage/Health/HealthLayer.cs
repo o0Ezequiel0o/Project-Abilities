@@ -75,7 +75,7 @@ namespace Zeke.DamageSystem
             Regen.Upgrade(levels);
         }
 
-        private void SyncStat(Stat.StatUpdate statUpdate)
+        private void SyncStat(StatUpdate statUpdate)
         {
             float change = Max.Value - statUpdate.oldValue;
 

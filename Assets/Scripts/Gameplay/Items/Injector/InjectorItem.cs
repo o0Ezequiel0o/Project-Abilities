@@ -9,16 +9,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly InjectorItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier chargeSpeedModifier;
 
-        public InjectorItem(InjectorItemData data, ItemHandler itemHandler, GameObject source)
+        public InjectorItem(InjectorItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

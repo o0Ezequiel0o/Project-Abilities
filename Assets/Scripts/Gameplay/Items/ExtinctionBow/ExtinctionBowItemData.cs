@@ -26,7 +26,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new ExtinctionBowItem(this, itemHandler, source);
+            return new ExtinctionBowItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

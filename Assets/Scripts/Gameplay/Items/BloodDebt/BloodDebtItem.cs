@@ -11,16 +11,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly BloodDebtItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
 
-        public BloodDebtItem(BloodDebtItemData data, ItemHandler itemHandler, GameObject source)
+        public BloodDebtItem(BloodDebtItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

@@ -12,19 +12,18 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly FacilityMushroomItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private GameObjectPool<DamageAreaEffect> pool;
 
         private IObjectResolver resolver;
         private TeamManager teamManager;
+        private ItemHandler itemHandler;
 
-        public FacilityMushroomItem(FacilityMushroomItemData data, ItemHandler itemHandler, GameObject source)
+        public FacilityMushroomItem(FacilityMushroomItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]
@@ -36,6 +35,8 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
+            itemHandler = source.GetComponent<ItemHandler>();
+
             if (source.TryGetComponent(out AbilityController abilityController))
             {
                 abilityController.onAbilityUsed.Subscribe(OnAbilityUsed, data.ProcPriority);

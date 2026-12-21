@@ -8,16 +8,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly GreenLiquidItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float flatModifier = 0f;
 
-        public GreenLiquidItem(GreenLiquidItemData data, ItemHandler itemHandler, GameObject source)
+        public GreenLiquidItem(GreenLiquidItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void OnStacksAdded(int amount)

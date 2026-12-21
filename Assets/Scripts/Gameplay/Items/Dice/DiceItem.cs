@@ -8,21 +8,21 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly DiceItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier luckModifier;
+        private ItemHandler itemHandler;
 
-        public DiceItem(DiceItemData data, ItemHandler itemHandler, GameObject source)
+        public DiceItem(DiceItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
         {
             base.Initialize();
+            itemHandler = source.GetComponent<ItemHandler>();
             luckModifier = new StatFlatModifier().Apply(itemHandler.Luck);
         }
 

@@ -11,17 +11,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly CursedSkullItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private IObjectResolver resolver;
         private TeamManager teamManager;
 
-        public CursedSkullItem(CursedSkullItemData data, ItemHandler itemHandler, GameObject source)
+        public CursedSkullItem(CursedSkullItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]

@@ -28,7 +28,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new ProteinBarItem(this, itemHandler, source);
+            return new ProteinBarItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

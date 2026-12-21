@@ -27,7 +27,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new PaycheckItem(this, itemHandler, source);
+            return new PaycheckItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

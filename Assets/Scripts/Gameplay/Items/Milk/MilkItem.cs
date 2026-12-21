@@ -8,17 +8,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly MilkItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
         private bool HasRequiredComponents = false;
 
-        public MilkItem(MilkItemData data, ItemHandler itemHandler, GameObject source)
+        public MilkItem(MilkItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

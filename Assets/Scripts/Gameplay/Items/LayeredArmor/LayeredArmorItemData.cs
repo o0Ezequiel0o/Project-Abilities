@@ -21,7 +21,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new LayeredArmorItem(this, itemHandler, source);
+            return new LayeredArmorItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

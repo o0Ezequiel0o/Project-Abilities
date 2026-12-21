@@ -29,7 +29,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new BloodTankItem(this, itemHandler, source);
+            return new BloodTankItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

@@ -9,7 +9,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly MonsterFangsItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private DamageableEventListener eventListener;
@@ -17,11 +16,10 @@ namespace Zeke.Items
         private StatFlatModifier healthModifier;
         private int effectStacks = 0;
 
-        public MonsterFangsItem(MonsterFangsItemData data, ItemHandler itemHandler, GameObject source)
+        public MonsterFangsItem(MonsterFangsItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

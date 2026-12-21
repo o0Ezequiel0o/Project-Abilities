@@ -11,18 +11,16 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly DeadMansSwitchItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
         
         private TeamManager teamManager;
 
-        public DeadMansSwitchItem(DeadMansSwitchItemData data, ItemHandler itemHandler, GameObject source)
+        public DeadMansSwitchItem(DeadMansSwitchItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]
@@ -49,7 +47,7 @@ namespace Zeke.Items
 
         private void OnKill(Damageable.IKillEvent damageEvent)
         {
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             hits.Clear();

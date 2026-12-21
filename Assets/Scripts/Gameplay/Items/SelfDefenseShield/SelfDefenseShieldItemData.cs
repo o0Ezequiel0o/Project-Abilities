@@ -23,7 +23,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new SelfDefenseShieldItem(this, itemHandler, source);
+            return new SelfDefenseShieldItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

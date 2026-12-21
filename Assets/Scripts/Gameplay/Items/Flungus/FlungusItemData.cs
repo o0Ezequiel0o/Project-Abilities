@@ -32,7 +32,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new FlungusItem(this, itemHandler, source);
+            return new FlungusItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

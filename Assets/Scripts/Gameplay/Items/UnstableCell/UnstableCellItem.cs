@@ -12,7 +12,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly UnstableCellItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float flatModifier = 0f;
@@ -22,11 +21,10 @@ namespace Zeke.Items
         
         private TeamManager teamManager;
 
-        public UnstableCellItem(UnstableCellItemData data, ItemHandler itemHandler, GameObject source)
+        public UnstableCellItem(UnstableCellItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]

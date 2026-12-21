@@ -27,7 +27,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new RiotShieldItem(this, itemHandler, source);
+            return new RiotShieldItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

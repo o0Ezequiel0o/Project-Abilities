@@ -9,18 +9,16 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly LeechItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
 
         private bool hasRequiredComponents = false;
 
-        public LeechItem(LeechItemData data, ItemHandler itemHandler, GameObject source)
+        public LeechItem(LeechItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
@@ -45,7 +43,7 @@ namespace Zeke.Items
         {
             if (!hasRequiredComponents) return;
 
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };

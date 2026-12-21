@@ -11,7 +11,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly FlungusItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Vector3 lastPosition;
@@ -26,11 +25,10 @@ namespace Zeke.Items
         
         private TeamManager teamManager;
 
-        public FlungusItem(FlungusItemData data, ItemHandler itemHandler, GameObject source)
+        public FlungusItem(FlungusItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         } 
 
         [Inject]

@@ -9,16 +9,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly DrillItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private readonly Dictionary<Damageable, float> increasedDamage = new Dictionary<Damageable, float>();
 
-        public DrillItem(DrillItemData data, ItemHandler itemHandler, GameObject source)
+        public DrillItem(DrillItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

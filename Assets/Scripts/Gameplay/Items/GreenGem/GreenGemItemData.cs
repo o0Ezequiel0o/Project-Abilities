@@ -25,7 +25,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new GreenGemItem(this, itemHandler, source);
+            return new GreenGemItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

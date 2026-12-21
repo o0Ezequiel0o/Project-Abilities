@@ -9,7 +9,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly WreckingBallItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Physics physics;
@@ -17,11 +16,10 @@ namespace Zeke.Items
 
         private StatFlatModifier armorModifier;
 
-        public WreckingBallItem(WreckingBallItemData data, ItemHandler itemHandler, GameObject source)
+        public WreckingBallItem(WreckingBallItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
@@ -30,7 +28,7 @@ namespace Zeke.Items
 
             if (source.TryGetComponent(out physics) && source.TryGetComponent(out damageable))
             {
-                armorModifier = new StatFlatModifier(derived : true).Apply(damageable.Armor);
+                armorModifier = new StatFlatModifier(StatLayer.Derived).Apply(damageable.Armor);
             }
         }
 

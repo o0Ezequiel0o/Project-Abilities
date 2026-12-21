@@ -11,7 +11,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly BloodVialItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private Damageable damageable;
@@ -22,11 +21,10 @@ namespace Zeke.Items
 
         private bool hasRequiredComponents = false;
 
-        public BloodVialItem(BloodVialItemData data, ItemHandler itemHandler, GameObject source)
+        public BloodVialItem(BloodVialItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

@@ -9,17 +9,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly GreenGemItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier regenModifier;
         private StatFlatModifier healthModifier;
 
-        public GreenGemItem(GreenGemItemData data, ItemHandler itemHandler, GameObject source)
+        public GreenGemItem(GreenGemItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

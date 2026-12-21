@@ -42,7 +42,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new MagneticBootsItem(this, itemHandler, source);
+            return new MagneticBootsItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

@@ -12,7 +12,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly CopperWiresItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private readonly List<Collider2D> hits = new List<Collider2D>();
@@ -21,12 +20,12 @@ namespace Zeke.Items
         private Predicate<GameObject> targetFilter = null;
         
         private TeamManager teamManager;
+        private ItemHandler itemHandler;
 
-        public CopperWiresItem(CopperWiresItemData data, ItemHandler itemHandler, GameObject source)
+        public CopperWiresItem(CopperWiresItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]
@@ -38,6 +37,8 @@ namespace Zeke.Items
         public override void Initialize()
         {
             targetFilter = CanTarget;
+
+            itemHandler = source.GetComponent<ItemHandler>();
 
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
@@ -56,7 +57,7 @@ namespace Zeke.Items
         private void OnHit(Damageable.IHitDamageEvent damageEvent)
         {
             if (!RollProc(data.ProcChance, damageEvent.ProcCoefficient, itemHandler.Luck.ValueInt)) return;
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             hits.Clear();

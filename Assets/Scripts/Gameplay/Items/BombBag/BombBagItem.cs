@@ -12,7 +12,6 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly BombBagItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float timer = 0f;
@@ -22,11 +21,10 @@ namespace Zeke.Items
         private IObjectResolver resolver;
         private TeamManager teamManager;
 
-        public BombBagItem(BombBagItemData data, ItemHandler itemHandler, GameObject source)
+        public BombBagItem(BombBagItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]

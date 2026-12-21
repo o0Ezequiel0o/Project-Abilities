@@ -20,7 +20,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new TemplateItem(this, itemHandler, source);
+            return new TemplateItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

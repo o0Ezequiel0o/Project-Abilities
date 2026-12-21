@@ -9,16 +9,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly ShieldGeneratorItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier shieldRegenModifier;
 
-        public ShieldGeneratorItem(ShieldGeneratorItemData data, ItemHandler itemHandler, GameObject source)
+        public ShieldGeneratorItem(ShieldGeneratorItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

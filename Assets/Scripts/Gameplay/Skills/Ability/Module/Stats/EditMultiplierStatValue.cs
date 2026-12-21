@@ -52,7 +52,7 @@ namespace Zeke.Abilities.Modules.Stats
             amount.Upgrade(levels);
         }
 
-        private void UpdateMultiplier(Stat.StatUpdate _)
+        private void UpdateMultiplier(StatUpdate _)
         {
             multiplier.UpdateMultiplier(amount.Value);
         }

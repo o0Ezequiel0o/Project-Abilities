@@ -37,7 +37,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new WarpClockItem(this, itemHandler, source);
+            return new WarpClockItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

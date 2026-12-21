@@ -8,14 +8,12 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly CrowbarItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public CrowbarItem(CrowbarItemData data, ItemHandler itemHandler, GameObject source)
+        public CrowbarItem(CrowbarItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
@@ -36,7 +34,7 @@ namespace Zeke.Items
 
         private void OnDealDamage(Damageable.IDealDamageEvent damageEvent)
         {
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
 
             if (damageEvent.Receiver.TryGetComponent(out Damageable damageable))
             {

@@ -6,17 +6,17 @@
         public bool IsApplied => applied;
 
         private Stat linkedStat;
-        private readonly bool derived;
+        private readonly StatLayer layer;
 
         private float value;
         private bool applied;
 
-        public StatFlatModifier(bool derived = false) : this(0f, derived) { }
+        public StatFlatModifier(StatLayer layer = StatLayer.Standard) : this(0f, layer) { }
 
-        public StatFlatModifier(float value, bool derived = false)
+        public StatFlatModifier(float value, StatLayer layer = StatLayer.Standard)
         {
             this.value = value;
-            this.derived = derived;
+            this.layer = layer;
         }
 
         public StatFlatModifier Apply(Stat stat)
@@ -50,16 +50,14 @@
             float delta = newValue - value;
             value = newValue;
 
-            if (applied && linkedStat != null)
-            {
-                ApplyDelta(delta);
-            }
+            if (!applied || linkedStat == null) return;
+
+            ApplyDelta(delta);
         }
 
         private void ApplyDelta(float delta)
         {
-            if (derived) linkedStat.ApplyDerivedFlatModifier(delta);
-            else linkedStat.ApplyFlatModifier(delta);
+            linkedStat.ApplyFlatModifier(delta, layer);
         }
 
         private void OnStatCleared()

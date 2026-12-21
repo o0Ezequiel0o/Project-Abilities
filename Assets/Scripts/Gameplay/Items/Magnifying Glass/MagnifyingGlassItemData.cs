@@ -24,7 +24,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new MagnifyingGlassItem(this, itemHandler, source);
+            return new MagnifyingGlassItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

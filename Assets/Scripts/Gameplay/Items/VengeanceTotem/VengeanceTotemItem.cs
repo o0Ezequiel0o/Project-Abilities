@@ -9,14 +9,12 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly VengeanceTotemItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public VengeanceTotemItem(VengeanceTotemItemData data, ItemHandler itemHandler, GameObject source)
+        public VengeanceTotemItem(VengeanceTotemItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

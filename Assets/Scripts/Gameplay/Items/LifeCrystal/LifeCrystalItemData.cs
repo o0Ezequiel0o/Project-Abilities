@@ -25,7 +25,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new LifeCrystalItem(this, itemHandler, source);
+            return new LifeCrystalItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

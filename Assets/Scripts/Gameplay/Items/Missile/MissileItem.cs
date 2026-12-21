@@ -13,16 +13,15 @@ namespace Zeke.Items
         private readonly MissileItemData data;
 
         private readonly GameObject source;
-        private readonly ItemHandler itemHandler;
 
         private ProjectilePool projectilePool;
         private TeamManager teamManager;
+        private ItemHandler itemHandler;
 
-        public MissileItem(MissileItemData data, ItemHandler itemHandler, GameObject source)
+        public MissileItem(MissileItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         [Inject]
@@ -34,6 +33,8 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
+            itemHandler = source.GetComponent<ItemHandler>();
+
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
                 eventListener.OnHit.Subscribe(OnHit, data.ProcPriority);
@@ -51,7 +52,7 @@ namespace Zeke.Items
         private void OnHit(Damageable.IHitDamageEvent damageEvent)
         {
             if (!RollProc(data.ProcChance, damageEvent.ProcCoefficient, itemHandler.Luck.ValueInt)) return;
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;
 
             float damage = damageEvent.BaseDamage * data.DamageMult.GetValue(stacks);

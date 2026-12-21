@@ -35,7 +35,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new UnstableCellItem(this, itemHandler, source);
+            return new UnstableCellItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

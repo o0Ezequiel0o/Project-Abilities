@@ -9,18 +9,20 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly GlassShardsItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
-        public GlassShardsItem(GlassShardsItemData data, ItemHandler itemHandler, GameObject source)
+        private ItemHandler itemHandler;
+
+        public GlassShardsItem(GlassShardsItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()
         {
+            itemHandler = source.GetComponent<ItemHandler>();
+
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
                 eventListener.OnHit.Subscribe(OnHit, data.ProcPriority);
@@ -38,7 +40,7 @@ namespace Zeke.Items
         private void OnHit(Damageable.IHitDamageEvent damageEvent)
         {
             if (!RollProc(data.ProcChance.GetValue(stacks), damageEvent.ProcCoefficient, itemHandler.Luck.ValueInt)) return;
-            if (damageEvent.Receiver != null && damageEvent.Receiver.gameObject == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
 
             if (damageEvent.Receiver.TryGetComponent(out StatusEffectHandler statusEffectHandler))
             {

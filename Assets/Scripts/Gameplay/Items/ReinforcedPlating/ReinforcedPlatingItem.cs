@@ -8,16 +8,14 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly ReinforcedPlatingItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private float flatModifier = 0f;
 
-        public ReinforcedPlatingItem(ReinforcedPlatingItemData data, ItemHandler itemHandler, GameObject source)
+        public ReinforcedPlatingItem(ReinforcedPlatingItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void OnStacksAdded(int amount)

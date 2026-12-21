@@ -10,17 +10,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly MilitaryManualItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier chargeSpeedModifier;
         private DamageableEventListener eventListener;
 
-        public MilitaryManualItem(MilitaryManualItemData data, ItemHandler itemHandler, GameObject source)
+        public MilitaryManualItem(MilitaryManualItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

@@ -10,17 +10,15 @@ namespace Zeke.Items
         public override ItemData Data => data;
         private readonly ThornsItemData data;
 
-        private readonly ItemHandler itemHandler;
         private readonly GameObject source;
 
         private StatFlatModifier regenModifier;
         private Damageable damageable;
 
-        public ThornsItem(ThornsItemData data, ItemHandler itemHandler, GameObject source)
+        public ThornsItem(ThornsItemData data, GameObject source)
         {
             this.data = data;
             this.source = source;
-            this.itemHandler = itemHandler;
         }
 
         public override void Initialize()

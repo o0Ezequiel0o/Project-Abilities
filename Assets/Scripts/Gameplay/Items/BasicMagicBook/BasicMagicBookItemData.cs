@@ -21,7 +21,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new BasicMagicBookItem(this, itemHandler, source);
+            return new BasicMagicBookItem(this, source);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)
