@@ -216,24 +216,13 @@ namespace Zeke.DamageSystem
             immunitySources.Remove(id);
         }
 
-        public void Upgrade(int levels)
-        {
-            Armor.Upgrade(levels);
-            DamageReceivedMultiplier.Upgrade(levels);
-
-            for (int i = 0; i < healthLayers.Count; i++)
-            {
-                healthLayers[i].Upgrade(levels);
-            }
-        }
-
-        public float CalculateDamage(DamageEvent damageEvent)
+        internal float CalculateDamage(DamageEvent damageEvent)
         {
             float damage = Mathf.Max(0f, (damageEvent.Damage + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
             return CalculateDamage(damage, damageEvent.ArmorPenetration);
         }
 
-        public float CalculateHealing(HealEvent healingEvent)
+        internal float CalculateHealing(HealEvent healingEvent)
         {
             float healing = Mathf.Max(0f, (healingEvent.Healing + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
             return CalculateHealing(healing);
@@ -412,6 +401,17 @@ namespace Zeke.DamageSystem
                 }
 
                 regenTimer = 0f;
+            }
+        }
+
+        void IUpgradable.Upgrade(int levels)
+        {
+            Armor.Upgrade(levels);
+            DamageReceivedMultiplier.Upgrade(levels);
+
+            for (int i = 0; i < healthLayers.Count; i++)
+            {
+                healthLayers[i].Upgrade(levels);
             }
         }
     }
