@@ -5,8 +5,7 @@ using VContainer;
 namespace Zeke.Entities
 {
     [DisallowMultipleComponent]
-    [RequireComponent(typeof(Physics))]
-    [RequireComponent(typeof(EntityMove))]
+    [RequireComponent(typeof(Physics), typeof(EntityMove))]
     public class EntitySeparation : MonoBehaviour
     {
         [SerializeField] private EntityPhysics physics;
@@ -19,17 +18,19 @@ namespace Zeke.Entities
 
         [Space]
 
-        [SerializeField] private LayerMask entityLayer;
         [SerializeField] private LayerMask objectLayer;
 
-        private LayerMask Layers => entityLayer | objectLayer;
-
-        private readonly List<Collider2D> hits = new List<Collider2D>(4);
-
-        private int bucketIndex = 0;
+        private readonly List<Collider2D> hits = new List<Collider2D>(16);
+        private ContactFilter2D obstacleFilter;
 
         private EntitySeparationController controller;
         private Transform cachedTransform;
+        private int bucketIndex = -1;
+        private bool isRegistered;
+
+        public float SeparationDistance => separationDistance;
+        public Transform CachedTransform => cachedTransform;
+        public bool ShouldSeparate => physics.MoveForces != Vector2.zero && entityMove.MoveDirection != Vector2.zero;
 
         [Inject]
         public void Construct(EntitySeparationController controller)
@@ -37,81 +38,68 @@ namespace Zeke.Entities
             this.controller = controller;
         }
 
-        public void UpdateSeparation(float multiplier)
+        public void ApplySeparation(Vector2 separationVector, float maxWeight)
         {
-            if (physics.MoveForces == Vector2.zero) return;
-            if (entityMove.MoveDirection == Vector2.zero) return;
+            if (!ShouldSeparate) return;
 
             Vector2 position = cachedTransform.position;
-
-            ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = Layers, useLayerMask = true };
-            int count = Physics2D.OverlapCircle(position, separationDistance, contactFilter, hits);
-
-            Vector2 separationVector = Vector2.zero;
-            float maxWeight = 0f;
             bool hitObstacle = false;
 
-            for (int i = 0; count > i; i++)
+            int count = Physics2D.OverlapCircle(position, separationDistance, obstacleFilter, hits);
+
+            for (int i = 0; i < count; i++)
             {
-                Vector2 neighborPosition;
-
-                bool isEntity = controller.CachedTransforms.TryGetValue(hits[i], out Transform neighbourTransform);
-
-                if (isEntity)
-                {
-                    neighborPosition = neighbourTransform.position;
-                }
-                else
-                {
-                    neighborPosition = hits[i].ClosestPoint(position);
-                    hitObstacle = true;
-                }
-
-                Vector2 difference = position - neighborPosition;
+                Vector2 closestPoint = hits[i].ClosestPoint(position);
+                Vector2 difference = position - closestPoint;
                 float distance = difference.magnitude;
 
-                if (distance > 0.0001f && separationDistance > distance)
+                if (distance > 0.0001f && distance < separationDistance)
                 {
                     float weight = 1f - (distance / separationDistance);
 
                     if (weight > maxWeight) maxWeight = weight;
                     separationVector += (difference / distance) * weight;
+                    hitObstacle = true;
                 }
             }
 
-            if (maxWeight > 0f)
+            if (maxWeight <= 0f) return;
+
+            float pushStrength = Mathf.Min(maxWeight, 1f);
+
+            Vector2 pushDir = separationVector.sqrMagnitude > 0.0001f
+                ? separationVector.normalized
+                : new Vector2(-entityMove.MoveDirection.y, entityMove.MoveDirection.x).normalized;
+
+            if (hitObstacle)
             {
-                float pushStrength = Mathf.Min(maxWeight, 1f);
+                Vector2 moveDir = entityMove.MoveDirection.normalized;
+                float alignment = Vector2.Dot(pushDir, moveDir);
 
-                Vector2 pushDir = separationVector.sqrMagnitude > 0.0001f
-                    ? separationVector.normalized
-                    : new Vector2(-entityMove.MoveDirection.y, entityMove.MoveDirection.x).normalized;
-
-                if (hitObstacle)
+                if (alignment < 0f)
                 {
-                    Vector2 moveDir = entityMove.MoveDirection.normalized;
-                    float alignment = Vector2.Dot(pushDir, moveDir);
+                    Vector2 tangent = new Vector2(-pushDir.y, pushDir.x);
 
-                    if (0f > alignment)
+                    if (Vector2.Dot(tangent, physics.MoveForces) < 0f)
                     {
-                        Vector2 tangent = new Vector2(-pushDir.y, pushDir.x);
-
-                        if (0f > Vector2.Dot(tangent, physics.MoveForces))
-                        {
-                            tangent = -tangent;
-                        }
-
-                        pushDir = (pushDir + tangent * (-alignment * 0.75f)).normalized;
+                        tangent = -tangent;
                     }
-                }
 
-                physics.AddForce(pushDir * (separationForce * pushStrength));
+                    pushDir = (pushDir + tangent * (-alignment * 0.75f)).normalized;
+                }
             }
+
+            physics.AddForce(pushDir * (separationForce * pushStrength));
         }
 
         private void Awake()
         {
             cachedTransform = transform;
+            obstacleFilter = new ContactFilter2D
+            {
+                layerMask = objectLayer,
+                useLayerMask = true
+            };
         }
 
         private void Start()
@@ -129,13 +117,19 @@ namespace Zeke.Entities
 
         private void OnDisable()
         {
-            if (controller == null) return;
+            if (!isRegistered || controller == null) return;
+
             controller.Unregister(this, bucketIndex);
+            isRegistered = false;
+            bucketIndex = -1;
         }
 
         private void TryRegister()
         {
+            if (isRegistered || controller == null) return;
+
             bucketIndex = controller.Register(this);
+            isRegistered = true;
         }
     }
 }
