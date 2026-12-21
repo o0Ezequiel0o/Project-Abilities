@@ -8,7 +8,7 @@ using Zeke.UpgradeSystem;
 
 namespace Zeke.DamageSystem
 {
-    public partial class Damageable : MonoBehaviour, IUpgradable
+    public class Damageable : MonoBehaviour, IUpgradable
     {
         [field: Header("Global Settings")]
         [field: SerializeField] public DamageableSettings Settings { get; private set; }
@@ -71,8 +71,8 @@ namespace Zeke.DamageSystem
             }
         }
 
-        public bool IsAlive { get; private set; }
-        public bool MarkedForDeath { get; private set; }
+        public bool IsAlive { get; internal set; }
+        public bool MarkedForDeath { get; internal set; }
 
         /// <summary> Called when hit, before any condition. </summary>
         public readonly OrderedAction<DamageEvent> onDamageEvent = new OrderedAction<DamageEvent>();
@@ -227,19 +227,20 @@ namespace Zeke.DamageSystem
             }
         }
 
-        private float CalculateDamage(DamageEvent damageEvent)
+        public float CalculateDamage(DamageEvent damageEvent)
         {
             float damage = Mathf.Max(0f, (damageEvent.Damage + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
             return CalculateDamage(damage, damageEvent.ArmorPenetration);
         }
 
-        private float CalculateHealing(HealEvent healingEvent)
+        public float CalculateHealing(HealEvent healingEvent)
         {
             float healing = Mathf.Max(0f, (healingEvent.Healing + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
             return CalculateHealing(healing);
         }
 
-        private void TakeDamage(float damage, bool lethal, List<DamageTakenInfo> output)
+        /// <summary>Called by DamageEvent.</summary>
+        internal void TakeDamage(float damage, bool lethal, List<DamageTakenInfo> output)
         {
             //TODO: HealthType Target or true damage bool
 
@@ -271,7 +272,8 @@ namespace Zeke.DamageSystem
             NotifyHealthUpdate();
         }
 
-        private void ReceiveHealing(float healing, List<HealthHealedInfo> output)
+        /// <summary>Called by HealEvent.</summary>
+        internal void ReceiveHealing(float healing, List<HealthHealedInfo> output)
         {
             if (healing <= 0f) return;
 
@@ -286,7 +288,7 @@ namespace Zeke.DamageSystem
             NotifyHealthUpdate();
         }
 
-        private void ReceiveHealing(float healing, List<HealthHealedInfo> output, HealthType healthType)
+        internal void ReceiveHealing(float healing, List<HealthHealedInfo> output, HealthType healthType)
         {
             if (healing <= 0f || !TryGetHealth(healthType, out HealthLayer targetHealth)) return;
 

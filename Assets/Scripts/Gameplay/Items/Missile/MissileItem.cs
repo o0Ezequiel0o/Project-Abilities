@@ -49,7 +49,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnHit(Damageable.IHitDamageEvent damageEvent)
+        private void OnHit(IHitDamageEvent damageEvent)
         {
             if (!RollProc(data.ProcChance, damageEvent.ProcCoefficient, itemHandler.Luck.ValueInt)) return;
             if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;

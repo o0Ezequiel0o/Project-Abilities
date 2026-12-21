@@ -37,7 +37,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnHit(Damageable.IHitDamageEvent damageEvent)
+        private void OnHit(IHitDamageEvent damageEvent)
         {
             if (!HasRequiredComponents) return;
             if (damageEvent.Receiver.gameObject == source) return;

@@ -33,7 +33,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakenDamage(Damageable.IDealtDamageEvent damageEvent)
+        private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
             if (damageEvent.SourceUser == null || damageEvent.SourceUser == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;

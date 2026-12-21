@@ -53,7 +53,7 @@ namespace Zeke.Abilities.Modules
             }
         }
 
-        private void OnKill(Damageable.IKillEvent _)
+        private void OnKill(IKillEvent _)
         {
             UpdateCooldown(amount.Value, data.ValueType);
         }

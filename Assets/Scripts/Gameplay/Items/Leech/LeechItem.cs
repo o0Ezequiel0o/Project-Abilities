@@ -39,7 +39,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnDealtDamage(Damageable.IDealtDamageEvent damageEvent)
+        private void OnDealtDamage(IDealtDamageEvent damageEvent)
         {
             if (!hasRequiredComponents) return;
 

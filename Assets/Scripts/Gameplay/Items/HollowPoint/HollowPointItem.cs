@@ -34,13 +34,13 @@ namespace Zeke.Items
             }
         }
 
-        public void OnDealDamage(Damageable.IDealDamageEvent damageEvent)
+        public void OnDealDamage(IDealDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
             damageEvent.Multiplier.ApplyFlatModifier(data.FlatMultDamage.GetValue(stacks));
         }
 
-        private void OnHit(Damageable.IHitDamageEvent damageEvent)
+        private void OnHit(IHitDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
             damageEvent.FlatAccumulator += data.FlatDamage.GetValue(stacks);

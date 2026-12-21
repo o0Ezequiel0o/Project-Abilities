@@ -50,7 +50,7 @@ public class HealOnKillSkill : PassiveBase
         hasRequiredComponents = source.TryGetComponent(out damageable);
     }
 
-    private void OnKill(Damageable.IKillEvent damageEvent)
+    private void OnKill(IKillEvent damageEvent)
     {
         if (!hasRequiredComponents) return;
         if (source == damageEvent.Receiver) return;

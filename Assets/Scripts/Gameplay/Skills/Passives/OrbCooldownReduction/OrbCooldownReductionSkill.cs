@@ -68,7 +68,7 @@ public class OrbCooldownReductionSkill : PassiveBase
         }
     }
 
-    private void OnDealtDamage(Damageable.IDealtDamageEvent damageEvent)
+    private void OnDealtDamage(IDealtDamageEvent damageEvent)
     {
         if (damageEvent.SourceObject == null) return;
 

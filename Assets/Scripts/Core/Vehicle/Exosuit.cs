@@ -55,7 +55,7 @@ public class Exosuit : Vehicle
         }
     }
 
-    private void RedirectDamage(Damageable.DamageEvent damageEvent)
+    private void RedirectDamage(DamageEvent damageEvent)
     {
         if (damageable == null) return;
 

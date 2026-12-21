@@ -5,37 +5,37 @@ namespace Zeke.DamageSystem
 {
     public class DamageableEventListener : MonoBehaviour
     {
-        public IOrderedActionSubscription<Damageable.IDealDamageEvent> OnDealDamage => onDealDamage;
-        public IOrderedActionSubscription<Damageable.IDealtDamageEvent> OnDealtDamage => onDealtDamage;
+        public IOrderedActionSubscription<IDealDamageEvent> OnDealDamage => onDealDamage;
+        public IOrderedActionSubscription<IDealtDamageEvent> OnDealtDamage => onDealtDamage;
 
-        public IOrderedActionSubscription<Damageable.IKillEvent> OnKill => onKill;
-        public IOrderedActionSubscription<Damageable.IHitDamageEvent> OnHit => onHit;
+        public IOrderedActionSubscription<IKillEvent> OnKill => onKill;
+        public IOrderedActionSubscription<IHitDamageEvent> OnHit => onHit;
 
-        public IOrderedActionSubscription<Damageable.IHealHealthEvent> OnHealHealth => onHealHealth;
-        public IOrderedActionSubscription<Damageable.IHealedHealthEvent> OnHealedHealth => onHealedHealth;
+        public IOrderedActionSubscription<IHealHealthEvent> OnHealHealth => onHealHealth;
+        public IOrderedActionSubscription<IHealedHealthEvent> OnHealedHealth => onHealedHealth;
 
-        public IOrderedActionSubscription<Damageable.IHitHealEvent> OnHealHit => onHealHit;
+        public IOrderedActionSubscription<IHitHealEvent> OnHealHit => onHealHit;
 
-        private readonly OrderedAction<Damageable.IDealDamageEvent> onDealDamage = new OrderedAction<Damageable.IDealDamageEvent>();
-        private readonly OrderedAction<Damageable.IDealtDamageEvent> onDealtDamage = new OrderedAction<Damageable.IDealtDamageEvent>();
+        private readonly OrderedAction<IDealDamageEvent> onDealDamage = new OrderedAction<IDealDamageEvent>();
+        private readonly OrderedAction<IDealtDamageEvent> onDealtDamage = new OrderedAction<IDealtDamageEvent>();
 
-        private readonly OrderedAction<Damageable.IKillEvent> onKill = new OrderedAction<Damageable.IKillEvent>();
-        private readonly OrderedAction<Damageable.IHitDamageEvent> onHit = new OrderedAction<Damageable.IHitDamageEvent>();
+        private readonly OrderedAction<IKillEvent> onKill = new OrderedAction<IKillEvent>();
+        private readonly OrderedAction<IHitDamageEvent> onHit = new OrderedAction<IHitDamageEvent>();
 
-        private readonly OrderedAction<Damageable.IHealHealthEvent> onHealHealth = new OrderedAction<Damageable.IHealHealthEvent>();
-        private readonly OrderedAction<Damageable.IHealedHealthEvent> onHealedHealth = new OrderedAction<Damageable.IHealedHealthEvent>();
+        private readonly OrderedAction<IHealHealthEvent> onHealHealth = new OrderedAction<IHealHealthEvent>();
+        private readonly OrderedAction<IHealedHealthEvent> onHealedHealth = new OrderedAction<IHealedHealthEvent>();
 
-        private readonly OrderedAction<Damageable.IHitHealEvent> onHealHit = new OrderedAction<Damageable.IHitHealEvent>();
+        private readonly OrderedAction<IHitHealEvent> onHealHit = new OrderedAction<IHitHealEvent>();
 
-        public void CallDealDamageEvent(Damageable.IDealDamageEvent onDealDamageEvent) => onDealDamage.Invoke(onDealDamageEvent);
-        public void CallDealtDamageEvent(Damageable.IDealtDamageEvent onDealtDamageEvent) => onDealtDamage.Invoke(onDealtDamageEvent);
+        internal void CallDealDamageEvent(IDealDamageEvent onDealDamageEvent) => onDealDamage.Invoke(onDealDamageEvent);
+        internal void CallDealtDamageEvent(IDealtDamageEvent onDealtDamageEvent) => onDealtDamage.Invoke(onDealtDamageEvent);
 
-        public void CallKillEvent(Damageable.IKillEvent onKillEvent) => onKill.Invoke(onKillEvent);
-        public void CallHitEvent(Damageable.IHitDamageEvent onHitEvent) => onHit.Invoke(onHitEvent);
+        internal void CallKillEvent(IKillEvent onKillEvent) => onKill.Invoke(onKillEvent);
+        internal void CallHitEvent(IHitDamageEvent onHitEvent) => onHit.Invoke(onHitEvent);
 
-        public void CallHealHealthEvent(Damageable.IHealHealthEvent onHealHealthEvent) => onHealHealth.Invoke(onHealHealthEvent);
-        public void CallHealedHealthEvent(Damageable.IHealedHealthEvent onHealedHealthEvent) => onHealedHealth.Invoke(onHealedHealthEvent);
+        internal void CallHealHealthEvent(IHealHealthEvent onHealHealthEvent) => onHealHealth.Invoke(onHealHealthEvent);
+        internal void CallHealedHealthEvent(IHealedHealthEvent onHealedHealthEvent) => onHealedHealth.Invoke(onHealedHealthEvent);
 
-        public void CallHealHitEvent(Damageable.IHitHealEvent onHealHitEvent) => onHealHit.Invoke(onHealHitEvent);
+        internal void CallHealHitEvent(IHitHealEvent onHealHitEvent) => onHealHit.Invoke(onHealHitEvent);
     }
 }

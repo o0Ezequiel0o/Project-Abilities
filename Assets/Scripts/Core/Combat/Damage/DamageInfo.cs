@@ -13,7 +13,7 @@ namespace Zeke.DamageSystem
 
         public Vector3 direction;
 
-        public DamageInfo(Damageable.DamageEvent damageEvent)
+        public DamageInfo(DamageEvent damageEvent)
         {
             baseDamage = damageEvent.BaseDamage;
             procCoefficient = damageEvent.ProcCoefficient;

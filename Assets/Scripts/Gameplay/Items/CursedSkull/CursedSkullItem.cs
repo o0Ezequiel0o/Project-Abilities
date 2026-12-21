@@ -45,7 +45,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnKill(Damageable.IKillEvent damageEvent)
+        private void OnKill(IKillEvent damageEvent)
         {
             throw new System.NotImplementedException();
         }

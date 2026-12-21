@@ -46,7 +46,7 @@ namespace Zeke.Items
         public override void OnStacksAdded(int amount) => UpdateModifier();
         public override void OnStacksRemoved(int amount) => UpdateModifier();
 
-        private void OnKill(Damageable.IKillEvent damageEvent)
+        private void OnKill(IKillEvent damageEvent)
         {
             if (damageEvent.Receiver != null && damageEvent.Receiver == source) return;
             if (effectStacks >= data.MaxStacks.GetValue(stacks)) return;            

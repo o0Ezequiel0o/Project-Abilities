@@ -45,7 +45,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnKill(Damageable.IKillEvent damageEvent)
+        private void OnKill(IKillEvent damageEvent)
         {
             if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;

@@ -13,7 +13,7 @@ public class DeathRewards : MonoBehaviour
         }
     }
 
-    private void OnDeath(Damageable.IKillEvent damageEvent)
+    private void OnDeath(IKillEvent damageEvent)
     {
         for (int i = 0; i < deathRewardsData.Rewards.Count; i++)
         {

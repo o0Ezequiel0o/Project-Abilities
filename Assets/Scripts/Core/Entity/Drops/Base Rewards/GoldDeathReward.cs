@@ -8,7 +8,7 @@ public class GoldDeathReward : DeathReward
 {
     [SerializeField] private int gold;
 
-    public override void DropRewards(GameObject source, Damageable.IKillEvent deathEvent)
+    public override void DropRewards(GameObject source, IKillEvent deathEvent)
     {
         if (deathEvent.SourceUser == null) return;
 

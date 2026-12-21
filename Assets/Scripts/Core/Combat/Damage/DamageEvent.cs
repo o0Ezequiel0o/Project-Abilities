@@ -4,298 +4,227 @@ using Zeke.Stats;
 
 namespace Zeke.DamageSystem
 {
-    public partial class Damageable
+    public class DamageEvent : IDamageEventResult, IDealtDamageEvent, IDealDamageEvent, IKillEvent, IHitDamageEvent
     {
-        public class DamageEvent : IDamageEventResult, IDealtDamageEvent, IDealDamageEvent, IKillEvent, IHitDamageEvent
+        // Context
+        public Damageable Receiver { get; private set; }
+        public GameObject SourceUser { get; private set; }
+        public GameObject SourceObject { get; private set; }
+        public Vector2 Direction { get; private set; }
+        public float ProcCoefficient { get; private set; }
+
+        // Flags
+        public bool IsHit { get; private set; }
+        public bool IsLethal { get; private set; }
+        public bool IsRejected { get; set; }
+
+        // Data
+        public IReadOnlyList<IProcSource> ProcChainBranch => procChainBranch;
+
+        // Damage
+        public float BaseDamage { get; private set; }
+        public float Damage { get; private set; }
+
+        //Modifiers
+        public float FlatAccumulator { get; set; }
+        public Stat Multiplier { get; private set; } = new Stat(1f, 0f, 0f, float.PositiveInfinity);
+
+        public float ArmorPenetration
         {
-            // Context
-            public Damageable Receiver { get; private set; }
-            public GameObject SourceUser { get; private set; }
-            public GameObject SourceObject { get; private set; }
-            public Vector2 Direction { get; private set; }
-            public float ProcCoefficient { get; private set; }
+            get => Mathf.Clamp(armorPenetration, -1f, 1f);
+            set => armorPenetration = value;
+        }
 
-            // Flags
-            public bool IsHit { get; private set; }
-            public bool IsLethal { get; private set; }
-            public bool IsRejected { get; set; }
+        // Results & State
+        public float TotalDamageDealt { get; private set; }
 
-            // Data
-            public IReadOnlyList<IProcSource> ProcChainBranch => procChainBranch;
+        // Output
+        public bool DeathBlow { get; private set; }
 
-            // Damage
-            public float BaseDamage { get; private set; }
-            public float Damage { get; private set; }
+        private float armorPenetration = 0f;
 
-            //Modifiers
-            public float FlatAccumulator { get; set; }
-            public Stat Multiplier { get; private set; } = new Stat(1f, 0f, 0f, float.PositiveInfinity);
+        private DamageableEventListener damageEventListener;
+        private bool isDamageEventListener = false;
 
-            public float ArmorPenetration
+        private readonly DamageableEventPool pool;
+
+        private readonly List<DamageTakenInfo> damageTaken = new List<DamageTakenInfo>();
+        private readonly List<IProcSource> procChainBranch = new List<IProcSource>();
+
+        public DamageEvent(DamageableEventPool pool)
+        {
+            this.pool = pool;
+        }
+
+        public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
+        {
+            IsHit = damageInfo.hit;
+            IsLethal = damageInfo.lethal;
+
+            damageTaken.Clear();
+            procChainBranch.Clear();
+
+            if (procChain != null)
             {
-                get => Mathf.Clamp(armorPenetration, -1f, 1f);
-                set => armorPenetration = value;
+                procChainBranch.AddRange(procChain);
             }
 
-            // Results & State
-            public float TotalDamageDealt { get; private set; }
+            Damage = damageInfo.baseDamage;
+            BaseDamage = damageInfo.baseDamage;
+            ProcCoefficient = damageInfo.procCoefficient;
+            ArmorPenetration = damageInfo.armorPenetration;
 
-            // Output
-            public bool DeathBlow { get; private set; }
+            Direction = damageInfo.direction;
 
-            private float armorPenetration = 0f;
+            Receiver = receiver;
+            SourceUser = userSource;
+            SourceObject = sourceObject;
 
-            private DamageableEventListener damageEventListener;
-            private bool isDamageEventListener = false;
+            TotalDamageDealt = 0f;
 
-            private readonly DamageableEventPool pool;
+            IsRejected = false;
+            DeathBlow = false;
 
-            private readonly List<DamageTakenInfo> damageTaken = new List<DamageTakenInfo>();
-            private readonly List<IProcSource> procChainBranch = new List<IProcSource>();
+            FlatAccumulator = 0f;
 
-            public DamageEvent(DamageableEventPool pool)
+            damageEventListener = null;
+            isDamageEventListener = false;
+
+            Multiplier.Clear();
+
+            return this;
+        }
+
+        public void Execute()
+        {
+            try
             {
-                this.pool = pool;
-            }
+                if (Receiver == null || !Receiver.IsAlive || Receiver.MarkedForDeath) return;
 
-            public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
-            {
-                IsHit = damageInfo.hit;
-                IsLethal = damageInfo.lethal;
+                isDamageEventListener = SourceUser != null && SourceUser.TryGetComponent(out damageEventListener);
 
-                damageTaken.Clear();
-                procChainBranch.Clear();
+                Receiver.onDamageEvent?.Invoke(this);
 
-                if (procChain != null)
+                if (Receiver.Immune) HandleImmunityState();
+
+                if (IsRejected) return;
+
+                if (IsHit) HandleOnHitEvents();
+
+                if (IsRejected) return;
+
+                HandlePreDamageEvents();
+
+                if (IsRejected || Damage <= 0f) return;
+
+                HandleDamage();
+
+                if (TotalDamageDealt <= 0f) return;
+
+                if (!Receiver.MarkedForDeath && Receiver.CurrentHealth <= 0f)
                 {
-                    procChainBranch.AddRange(procChain);
+                    DeathBlow = true;
+                    Receiver.MarkedForDeath = true;
                 }
 
-                Damage = damageInfo.baseDamage;
-                BaseDamage = damageInfo.baseDamage;
-                ProcCoefficient = damageInfo.procCoefficient;
-                ArmorPenetration = damageInfo.armorPenetration;
+                HandlePostDamageEvents();
 
-                Direction = damageInfo.direction;
+                if (!Receiver.MarkedForDeath || !Receiver.IsAlive) return;
 
-                Receiver = receiver;
-                SourceUser = userSource;
-                SourceObject = sourceObject;
-
-                TotalDamageDealt = 0f;
-
-                IsRejected = false;
-                DeathBlow = false;
-
-                FlatAccumulator = 0f;
-
-                damageEventListener = null;
-                isDamageEventListener = false;
-
-                Multiplier.Clear();
-
-                return this;
+                Receiver.IsAlive = false;
+                HandleDeathEvents();
             }
-
-            public void Execute()
+            finally
             {
-                try
+                if (pool != null)
                 {
-                    if (Receiver == null || !Receiver.IsAlive || Receiver.MarkedForDeath) return;
-
-                    isDamageEventListener = SourceUser != null && SourceUser.TryGetComponent(out damageEventListener);
-
-                    Receiver.onDamageEvent?.Invoke(this);
-
-                    if (Receiver.Immune) HandleImmunityState();
-
-                    if (IsRejected) return;
-
-                    if (IsHit) HandleOnHitEvents();
-
-                    if (IsRejected) return;
-
-                    HandlePreDamageEvents();
-
-                    if (IsRejected || Damage <= 0f) return;
-
-                    HandleDamage();
-
-                    if (TotalDamageDealt <= 0f) return;
-
-                    if (!Receiver.MarkedForDeath && Receiver.CurrentHealth <= 0f)
-                    {
-                        DeathBlow = true;
-                        Receiver.MarkedForDeath = true;
-                    }
-
-                    HandlePostDamageEvents();
-
-                    if (!Receiver.MarkedForDeath || !Receiver.IsAlive) return;
-
-                    Receiver.IsAlive = false;
-                    HandleDeathEvents();
-                }
-                finally
-                {
-                    if (pool != null)
-                    {
-                        pool.ReturnDamage(this);
-                    }
-                }
-            }
-
-            public float GetDamageDealt(HealthType type)
-            {
-                for (int i = 0; i < damageTaken.Count; i++)
-                {
-                    if (damageTaken[i].health.Type == type)
-                    {
-                        return damageTaken[i].damage;
-                    }
-                }
-
-                return 0f;
-            }
-
-            public IReadOnlyList<DamageTakenInfo> GetDamageDealt() => damageTaken;
-
-            public DamageEventSnapshot GetSnapshot()
-            {
-                return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
-                    new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration, 
-                    new List<DamageTakenInfo>(damageTaken), DeathBlow);
-            }
-
-            private void HandleImmunityState()
-            {
-                IsRejected = true;
-                TotalDamageDealt = 0f;
-            }
-
-            private float HandleDamage()
-            {
-                Damage = Receiver.CalculateDamage(this);
-                Receiver.TakeDamage(Damage, IsLethal, damageTaken);
-
-                for (int i = 0; i < damageTaken.Count; i++)
-                {
-                    TotalDamageDealt += damageTaken[i].damage;
-                }
-
-                return TotalDamageDealt;
-            }
-
-            private void HandlePreDamageEvents()
-            {
-                if (Damage <= 0f) return;
-
-                if (isDamageEventListener)
-                {
-                    damageEventListener.CallDealDamageEvent(this);
-                }
-
-                if (Damage <= 0f) return;
-
-                Receiver.onTakeDamage?.Invoke(this);
-            }
-
-            private void HandlePostDamageEvents()
-            {
-                Receiver.onTakenDamage?.Invoke(this);
-
-                if (isDamageEventListener)
-                {
-                    damageEventListener.CallDealtDamageEvent(this);
-                }
-            }
-
-            private void HandleOnHitEvents()
-            {
-                Receiver.onHitTaken?.Invoke(this);
-
-                if (isDamageEventListener)
-                {
-                    damageEventListener.CallHitEvent(this);
-                }
-            }
-
-            private void HandleDeathEvents()
-            {
-                Receiver.onDeath?.Invoke(this);
-
-                if (isDamageEventListener)
-                {
-                    damageEventListener.CallKillEvent(this);
+                    pool.ReturnDamage(this);
                 }
             }
         }
 
-        public readonly struct DamageEventSnapshot
+        public float GetDamageDealt(HealthType type)
         {
-            // Context
-            public readonly Damageable receiver;
-            public readonly GameObject sourceUser;
-            public readonly GameObject sourceObject;
-            public readonly Vector2 direction;
-            public readonly float procCoefficient;
-
-            // Flags
-            public readonly bool isHit;
-            public readonly bool isLethal;
-            public readonly bool isRejected;
-
-            // Data
-            public readonly IReadOnlyList<IProcSource> procChainBranch;
-
-            // Damage
-            public readonly float baseDamage;
-            public readonly float damage;
-
-            // Modifiers
-            public readonly float flatAccumulator;
-            public readonly float multiplier;
-            public readonly float armorPenetration;
-
-            // Results & State
-            public readonly List<DamageTakenInfo> damageTaken;
-            public readonly float overflowDamage;
-            public readonly float totalDamageDealt;
-            public readonly float uncappedDamageDealt;
-
-            // Output
-            public readonly bool deathBlow;
-
-            public DamageEventSnapshot(Damageable receiver, GameObject sourceUser, GameObject sourceObject, Vector2 direction, float procCoefficient, bool isHit,
-                bool isLethal, bool isRejected, List<IProcSource> procChainBranch, float baseDamage, float damage, float flatAccumulator, float multiplier, 
-                float armorPenetration, List<DamageTakenInfo> damageTaken, bool deathBlow)
+            for (int i = 0; i < damageTaken.Count; i++)
             {
-                this.receiver = receiver;
-                this.sourceUser = sourceUser;
-                this.sourceObject = sourceObject;
-                this.direction = direction;
-                this.procCoefficient = procCoefficient;
-                this.isHit = isHit;
-                this.isLethal = isLethal;
-                this.isRejected = isRejected;
-                this.procChainBranch = procChainBranch;
-                this.baseDamage = baseDamage;
-                this.damage = damage;
-                this.flatAccumulator = flatAccumulator;
-                this.multiplier = multiplier;
-                this.armorPenetration = armorPenetration;
-                this.damageTaken = damageTaken;
-                this.deathBlow = deathBlow;
-
-                totalDamageDealt = 0f;
-
-                for (int i = 0; i < damageTaken.Count; i++)
+                if (damageTaken[i].health.Type == type)
                 {
-                    totalDamageDealt += damageTaken[i].damage;
+                    return damageTaken[i].damage;
                 }
+            }
 
-                overflowDamage = Mathf.Max(0f, damage - totalDamageDealt);
-                uncappedDamageDealt = totalDamageDealt + overflowDamage;
+            return 0f;
+        }
+
+        public IReadOnlyList<DamageTakenInfo> GetDamageDealt() => damageTaken;
+
+        public DamageEventSnapshot GetSnapshot()
+        {
+            return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
+                new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration,
+                new List<DamageTakenInfo>(damageTaken), DeathBlow);
+        }
+
+        private void HandleImmunityState()
+        {
+            IsRejected = true;
+            TotalDamageDealt = 0f;
+        }
+
+        private float HandleDamage()
+        {
+            Damage = Receiver.CalculateDamage(this);
+            Receiver.TakeDamage(Damage, IsLethal, damageTaken);
+
+            for (int i = 0; i < damageTaken.Count; i++)
+            {
+                TotalDamageDealt += damageTaken[i].damage;
+            }
+
+            return TotalDamageDealt;
+        }
+
+        private void HandlePreDamageEvents()
+        {
+            if (Damage <= 0f) return;
+
+            if (isDamageEventListener)
+            {
+                damageEventListener.CallDealDamageEvent(this);
+            }
+
+            if (Damage <= 0f) return;
+
+            Receiver.onTakeDamage?.Invoke(this);
+        }
+
+        private void HandlePostDamageEvents()
+        {
+            Receiver.onTakenDamage?.Invoke(this);
+
+            if (isDamageEventListener)
+            {
+                damageEventListener.CallDealtDamageEvent(this);
+            }
+        }
+
+        private void HandleOnHitEvents()
+        {
+            Receiver.onHitTaken?.Invoke(this);
+
+            if (isDamageEventListener)
+            {
+                damageEventListener.CallHitEvent(this);
+            }
+        }
+
+        private void HandleDeathEvents()
+        {
+            Receiver.onDeath?.Invoke(this);
+
+            if (isDamageEventListener)
+            {
+                damageEventListener.CallKillEvent(this);
             }
         }
     }

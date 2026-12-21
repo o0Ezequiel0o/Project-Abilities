@@ -14,7 +14,7 @@ namespace Zeke.Entities
             }
         }
 
-        private void Destroy(Damageable.IKillEvent _)
+        private void Destroy(IKillEvent _)
         {
             Destroy(gameObject);
         }

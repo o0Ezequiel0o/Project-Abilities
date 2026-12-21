@@ -48,7 +48,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnKill(Damageable.IKillEvent damageEvent)
+        private void OnKill(IKillEvent damageEvent)
         {
             hits.Clear();
 

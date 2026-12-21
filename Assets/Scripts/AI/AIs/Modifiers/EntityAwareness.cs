@@ -64,7 +64,7 @@ public class EntityAwareness : MonoBehaviour
         }
     }
 
-    private void OnDamageTaken(Damageable.IDealtDamageEvent damageEvent)
+    private void OnDamageTaken(IDealtDamageEvent damageEvent)
     {
         if (damageEvent.SourceUser != null && teamManager.IsEnemy(damageEvent.SourceUser, gameObject))
         {
