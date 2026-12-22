@@ -44,8 +44,8 @@ MonoBehaviour:
   <MaxShieldDamageRatio>k__BackingField: 0.01
   <MinDamage>k__BackingField: 1
   radius:
-    baseValue: 2
-    increase: 0.2
+    baseValue: 4
+    increase: 0.4
     valueLimits:
       min: -Infinity
       max: Infinity

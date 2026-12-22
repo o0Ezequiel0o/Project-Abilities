@@ -65,13 +65,13 @@ MonoBehaviour:
         <TickDuration>k__BackingField: 1
         <ShieldType>k__BackingField: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
         baseRechargeRatioBoost:
-          baseValue: 0.09
+          baseValue: 0.14
           increase: 0.01
           valueLimits:
             min: 0
             max: Infinity
         rechargeRatioPerShield:
-          baseValue: 0.001
+          baseValue: 0.002
           increase: 0
           valueLimits:
             min: 0.0001

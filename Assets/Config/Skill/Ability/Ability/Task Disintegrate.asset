@@ -94,11 +94,18 @@ MonoBehaviour:
             min: -Infinity
             max: Infinity
         maxRange:
-          baseValue: 4
+          baseValue: 3.5
           increase: 0
           valueLimits:
             min: -Infinity
             max: Infinity
+        tipDamageMultiplier:
+          baseValue: 2
+          increase: 0
+          valueLimits:
+            min: -Infinity
+            max: Infinity
+        <TipSizeRatio>k__BackingField: 1.5
         <Radius>k__BackingField: 0.22
         <Pierce>k__BackingField: 9999
         damageCooldown:

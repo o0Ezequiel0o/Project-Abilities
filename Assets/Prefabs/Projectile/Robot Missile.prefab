@@ -192,7 +192,7 @@ MonoBehaviour:
       m_Calls: []
   allyCollision: 0
   allyDamage: 0
-  turnSpeed: 90
+  turnSpeed: 150
   seekTargetLayer:
     serializedVersion: 2
     m_Bits: 256

@@ -106,7 +106,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: health.<Max>k__BackingField.increase
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: <HealthRegen>k__BackingField.increase
@@ -118,7 +118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: health.<Max>k__BackingField.baseValue
-      value: 25
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: <HealthRegen>k__BackingField.baseValue
@@ -142,11 +142,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: layers.Array.data[0].value.<Max>k__BackingField.increase
-      value: 15
+      value: 22
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: layers.Array.data[0].value.<Max>k__BackingField.baseValue
-      value: 125
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 3571629176375247297, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: layers.Array.data[0].value.<Regen>k__BackingField.increase

@@ -12,6 +12,7 @@ namespace Zeke.Abilities.Modules
         private readonly Stat damage;
         private readonly Stat maxRange;
         private readonly Stat damageCooldown;
+        private readonly Stat tipDamageMultiplier;
 
         private Transform spawn;
         private GameObject source;
@@ -20,12 +21,13 @@ namespace Zeke.Abilities.Modules
 
         private IObjectResolver resolver;
 
-        public FireBasicLaser(FireBasicLaserData data, Stat damage, Stat maxRange, Stat damageCooldown)
+        public FireBasicLaser(FireBasicLaserData data, Stat damage, Stat maxRange, Stat damageCooldown, Stat tipDamageMultiplier)
         {
             this.data = data;
             this.damage = damage;
             this.maxRange = maxRange;
             this.damageCooldown = damageCooldown;
+            this.tipDamageMultiplier = tipDamageMultiplier;
         }
 
         [Inject]
@@ -45,7 +47,7 @@ namespace Zeke.Abilities.Modules
 
             if (laserGOInstance.TryGetComponent(out laserInstance))
             {
-                laserInstance.SetLaserValues(source, damage.Value, data.Pierce, damageCooldown.Value, data.ArmorPenetration, data.ProcCoefficient);
+                laserInstance.SetLaserValues(source, damage.Value, data.Pierce, damageCooldown.Value, data.ArmorPenetration, data.ProcCoefficient, tipDamageMultiplier.Value);
             }
 
             laserGOInstance.SetActive(false);
@@ -60,7 +62,7 @@ namespace Zeke.Abilities.Modules
 
             if (!laserInstance.gameObject.activeSelf)
             {
-                laserInstance.UpdateRenderingOnly(spawn.position, spawn.up, data.Radius, maxRange.Value);
+                laserInstance.UpdateRenderingOnly(spawn.position, spawn.up, data.Radius, maxRange.Value, data.TipSizeRatio);
                 laserInstance.gameObject.SetActive(true);
             }
         }
@@ -79,7 +81,7 @@ namespace Zeke.Abilities.Modules
         {
             if (laserInstance == null) return;
 
-            laserInstance.UpdateLaser(spawn.position, spawn.up, data.Radius, maxRange.Value);
+            laserInstance.UpdateLaser(spawn.position, spawn.up, data.Radius, maxRange.Value, data.TipSizeRatio);
         }
 
         public override void Upgrade(int levels)
@@ -90,7 +92,7 @@ namespace Zeke.Abilities.Modules
 
             if (laserInstance != null)
             {
-                laserInstance.SetLaserValues(source, damage.Value, data.Pierce, damageCooldown.Value, data.ArmorPenetration, data.ProcCoefficient);
+                laserInstance.SetLaserValues(source, damage.Value, data.Pierce, damageCooldown.Value, data.ArmorPenetration, data.ProcCoefficient, tipDamageMultiplier.Value);
             }
         }
 

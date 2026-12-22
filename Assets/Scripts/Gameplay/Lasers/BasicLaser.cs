@@ -13,13 +13,15 @@ public class FireBasicLaser : Laser
         this.teamManager = teamManager;
     }
 
-    protected override bool OnCollision(GameObject hit)
+    protected override bool OnCollision(GameObject hit, bool tipHit)
     {
         if (teamManager.IsAlly(source, hit)) return false;
 
         if (hit.TryGetComponent(out Damageable damageable))
         {
-            DamageInfo damageInfo = new DamageInfo(damage, armorPenetration, procCoefficient)
+            float calculatedDamage = !tipHit ? damage : damage * tipDamageMultiplier;
+
+            DamageInfo damageInfo = new DamageInfo(calculatedDamage, armorPenetration, procCoefficient)
             {
                 direction = (hit.transform.position - source.transform.position).normalized
             };

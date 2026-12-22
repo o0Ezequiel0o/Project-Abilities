@@ -7,10 +7,11 @@ namespace Zeke.VFX
         private static readonly int StartPosId = Shader.PropertyToID("startPos");
         private static readonly int EndPosId = Shader.PropertyToID("endPos");
         private static readonly int WidthId = Shader.PropertyToID("width");
+        private static readonly int EndRadiusRatioId = Shader.PropertyToID("endRadiusRatio");
 
-        public void Play(Vector3 startPos, Vector3 endPos, float width)
+        public void Play(Vector3 startPos, Vector3 endPos, float width, float endSizeRatio)
         {
-            UpdateValues(startPos, endPos, width);
+            UpdateValues(startPos, endPos, width, endSizeRatio);
             visualEffect.Play();
         }
 
@@ -20,10 +21,11 @@ namespace Zeke.VFX
             visualEffect.SetVector3(EndPosId, endPos);
         }
 
-        public void UpdateValues(Vector3 startPos, Vector3 endPos, float width)
+        public void UpdateValues(Vector3 startPos, Vector3 endPos, float width, float endSizeRatio)
         {
             UpdatePosition(startPos, endPos);
             visualEffect.SetFloat(WidthId, width);
+            visualEffect.SetFloat(EndRadiusRatioId, endSizeRatio);
         }
     }
 }
