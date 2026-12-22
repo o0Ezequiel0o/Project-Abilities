@@ -39,8 +39,7 @@ namespace Zeke.DamageSystem
         private readonly List<HealthHealedInfo> healthHealed = new List<HealthHealedInfo>();
         private readonly List<IProcSource> procChainBranch = new List<IProcSource>();
 
-        private bool hasTargetHealth = false;
-        private HealthType targetHealth = null;
+        private HealthType targetHealth;
 
         public HealEvent(DamageableEventPool pool)
         {
@@ -77,8 +76,9 @@ namespace Zeke.DamageSystem
             healEventListener = null;
             isHealEventListener = false;
 
-            hasTargetHealth = healInfo.hasTargetHealth;
-            targetHealth = healInfo.targetHealth;
+            targetHealth = healInfo.hasTargetHealth
+                ? healInfo.targetHealth
+                : receiver.Health.Type;
 
             Multiplier.Clear();
 
@@ -124,7 +124,7 @@ namespace Zeke.DamageSystem
         {
             for (int i = 0; i < healthHealed.Count; i++)
             {
-                if (healthHealed[i].health.Type == type)
+                if (healthHealed[i].layer.Type == type)
                 {
                     return healthHealed[i].healed;
                 }
@@ -145,9 +145,7 @@ namespace Zeke.DamageSystem
         private float HandleHealing()
         {
             Healing = Receiver.CalculateHealing(this);
-
-            if (hasTargetHealth) Receiver.ReceiveHealing(Healing, healthHealed, targetHealth);
-            else Receiver.ReceiveHealing(Healing, healthHealed);
+            Receiver.ReceiveHealing(Healing, healthHealed, targetHealth);
 
             for (int i = 0; i < healthHealed.Count; i++)
             {

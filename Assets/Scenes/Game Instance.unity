@@ -181,6 +181,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntitySeparationController
   groups: 5
+  initialCapacity: 512
 --- !u!4 &153487548
 Transform:
   m_ObjectHideFlags: 0

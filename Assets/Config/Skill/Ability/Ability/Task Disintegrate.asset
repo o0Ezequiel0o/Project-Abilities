@@ -40,7 +40,7 @@ MonoBehaviour:
       min: 0
       max: Infinity
   duration:
-    baseValue: 10
+    baseValue: 60
     increase: 0
     valueLimits:
       min: 0
@@ -94,7 +94,7 @@ MonoBehaviour:
             min: -Infinity
             max: Infinity
         maxRange:
-          baseValue: 10
+          baseValue: 4
           increase: 0
           valueLimits:
             min: -Infinity

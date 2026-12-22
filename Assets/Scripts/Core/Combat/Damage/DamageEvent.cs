@@ -147,7 +147,7 @@ namespace Zeke.DamageSystem
         {
             for (int i = 0; i < damageTaken.Count; i++)
             {
-                if (damageTaken[i].health.Type == type)
+                if (damageTaken[i].layer.Type == type)
                 {
                     return damageTaken[i].damage;
                 }

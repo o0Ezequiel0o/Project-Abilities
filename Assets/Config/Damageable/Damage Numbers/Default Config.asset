@@ -13,7 +13,10 @@ MonoBehaviour:
   m_Name: Default Config
   m_EditorClassIdentifier: 
   <DefaultDamageColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <DefaultHealColor>k__BackingField: {r: 0, g: 1, b: 0.3098545, a: 1}
+  defaultHealColor: {r: 0, g: 1, b: 0.30980393, a: 1}
+  healColors:
+  - key: {fileID: 0}
+    value: {r: 0, g: 0, b: 0, a: 0}
   <AlphaStartTime>k__BackingField: 0.6
   <StartAlpha>k__BackingField: 1
   <FloatSpeed>k__BackingField: 2.5

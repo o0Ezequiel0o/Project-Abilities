@@ -82,7 +82,7 @@ namespace Zeke.Items
         {
             for (int i = 0; i < damageTaken.Count; i++)
             {
-                if (damageTaken[i].health.Type == data.ShieldType && damageTaken[i].emptied)
+                if (damageTaken[i].layer.Type == data.ShieldType && damageTaken[i].emptied)
                 {
                     return true;
                 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Zeke.DamageSystem.VFX
@@ -7,7 +8,9 @@ namespace Zeke.DamageSystem.VFX
     {
         [field: Header("Settings")]
         [field: SerializeField] public Color DefaultDamageColor { get; private set; } = Color.red;
-        [field: SerializeField] public Color DefaultHealColor { get; private set; } = Color.red;
+        [SerializeField] private Color defaultHealColor;
+
+        [SerializeField] private Dictionary<HealthType, Color> healColors = new Dictionary<HealthType, Color>();
 
         [field: Header("Despawning")]
         [field: SerializeField, Range(0f, 1f)] public float AlphaStartTime { get; private set; } = 0.7f;
@@ -15,5 +18,20 @@ namespace Zeke.DamageSystem.VFX
 
         [field: Header("Animation")]
         [field: SerializeField] public float FloatSpeed { get; private set; } = 5f;
+
+        public Color GetHealColor(HealthType healthType)
+        {
+            if (healColors.TryGetValue(healthType, out Color color))
+            {
+                return color;
+            }
+
+            return defaultHealColor;
+        }
+
+        public bool AddLayerHealColor(HealthType healthType, Color color)
+        {
+            return healColors.TryAdd(healthType, color);
+        }
     }
 }

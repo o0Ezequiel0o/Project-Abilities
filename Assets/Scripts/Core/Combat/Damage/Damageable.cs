@@ -262,21 +262,6 @@ namespace Zeke.DamageSystem
         }
 
         /// <summary>Called by HealEvent.</summary>
-        internal void ReceiveHealing(float healing, List<HealthHealedInfo> output)
-        {
-            if (healing <= 0f) return;
-
-            float remainingBaseHealing = healing;
-
-            for (int i = 0; i < healthLayers.Count; i++)
-            {
-                if (remainingBaseHealing <= 0f) break;
-                remainingBaseHealing -= ApplyHealingToLayer(healthLayers[i], remainingBaseHealing, output);
-            }
-
-            NotifyHealthUpdate();
-        }
-
         internal void ReceiveHealing(float healing, List<HealthHealedInfo> output, HealthType healthType)
         {
             if (healing <= 0f || !TryGetLayer(healthType, out HealthLayer targetHealth)) return;

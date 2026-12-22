@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 
@@ -68,9 +69,13 @@ namespace Zeke.DamageSystem.VFX
 
         private void DisplayHealNumber(IHealedHealthEvent healEvent)
         {
+            IReadOnlyList<HealthHealedInfo> healedInfo = healEvent.GetHealthHealed();
+
+            if (healedInfo.Count == 0) return;
+
             Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
 
-            numbersPool.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset);
+            numbersPool.DisplayHealNumber(transform.position, gameObject, healEvent.UncappedHealing, displaySize, spawnOffset, healedInfo[0].layer);
             UpdateCurrentOffset(currentYoffset - yLower);
             enabled = true;
         }

@@ -32,9 +32,9 @@ namespace Zeke.DamageSystem.VFX
             DisplayDamageNumber(position, receiver, value, size, Vector2.zero);
         }
 
-        public void DisplayHealNumber(Vector3 position, GameObject receiver, float value, float size)
+        public void DisplayHealNumber(Vector3 position, GameObject receiver, float value, float size, HealthLayer layer)
         {
-            DisplayHealNumber(position, receiver, value, size, Vector2.zero);
+            DisplayHealNumber(position, receiver, value, size, Vector2.zero, layer);
         }
 
         public void DisplayDamageNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset)
@@ -42,9 +42,9 @@ namespace Zeke.DamageSystem.VFX
             DisplayNumber(position, receiver, value, size, offset, config.DefaultDamageColor);
         }
 
-        public void DisplayHealNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset)
+        public void DisplayHealNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset, HealthLayer layer)
         {
-            DisplayNumber(position, receiver, value, size, offset, config.DefaultHealColor);
+            DisplayNumber(position, receiver, value, size, offset, config.GetHealColor(layer.Type));
         }
 
         private void DisplayNumber(Vector3 position, GameObject receiver, float value, float size, Vector2 offset, Color color)
