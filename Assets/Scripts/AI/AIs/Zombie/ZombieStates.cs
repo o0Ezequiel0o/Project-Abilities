@@ -37,10 +37,18 @@ public class ZombieIdleState : State
 public class ZombieFollowState : State
 {
     private readonly ZombieAI ai;
+    private readonly float attackRangeSqr;
+    private readonly float minStartAttackAngle;
+    private readonly AbilityType attackType;
 
     public ZombieFollowState(ZombieAI ai)
     {
         this.ai = ai;
+
+        float attackRange = ai.Settings.AttackRange;
+        attackRangeSqr = attackRange * attackRange;
+        minStartAttackAngle = ai.Settings.MinStartAttackAngle;
+        attackType = ai.Settings.AttackType;
     }
 
     public override void Enter() { }
@@ -53,16 +61,19 @@ public class ZombieFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
+        if (!ai.TryGetTargetDirection(out Vector2 targetDirection, out float distSqr))
+        {
+            ai.EntityMove.StopMoving();
+            return;
+        }
+
         ai.EntityAim.AimTowards(targetDirection);
 
-        if (ai.TargetInRange(ai.Settings.AttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
+        if (ai.TargetInRangeSqr(distSqr, attackRangeSqr) && ai.InStartAttackAngle(targetDirection, minStartAttackAngle) 
+            && !ai.AbilityController.IsLocked(attackType) && ai.AbilityController.CanUseAbility(attackType))
         {
-            if (ai.AbilityController.CanUseAbility(ai.Settings.AttackType))
-            {
-                ai.StateMachine.ChangeState(ai.AttackState);
-                return;
-            }
+            ai.StateMachine.ChangeState(ai.AttackState);
+            return;
         }
 
         ai.EntityMove.MoveTowards(targetDirection);
@@ -109,9 +120,11 @@ public class ZombieAttackState : State
             case AttackPhase.WindUp:
                 UpdateWindUp();
                 break;
+
             case AttackPhase.Attack:
                 UpdateAttackPhase();
                 break;
+
             case AttackPhase.Recover:
                 UpdateRecover();
                 break;

@@ -38,10 +38,25 @@ public class RobotBossIdleState : State
 public class RobotBossFollowState : State
 {
     private readonly RobotBossAI ai;
+    private readonly float secondaryAttackRangeSqr;
+    private readonly float primaryStartRangeSqr;
+    private readonly float minStartAttackAngle;
+    private readonly AbilityType secondaryAttackType;
+    private readonly AbilityType primaryAttackType;
 
     public RobotBossFollowState(RobotBossAI ai)
     {
         this.ai = ai;
+
+        float secondaryRange = ai.Settings.SecondaryAttackRange;
+        secondaryAttackRangeSqr = secondaryRange * secondaryRange;
+
+        float primaryRange = ai.Settings.PrimaryStartRange;
+        primaryStartRangeSqr = primaryRange * primaryRange;
+
+        minStartAttackAngle = ai.Settings.MinStartAttackAngle;
+        secondaryAttackType = ai.Settings.SecondaryAttackType;
+        primaryAttackType = ai.Settings.PrimaryAttackType;
     }
 
     public override void Update()
@@ -52,24 +67,26 @@ public class RobotBossFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
+        if (!ai.TryGetTargetDirection(out Vector2 targetDirection, out float distSqr))
+        {
+            ai.EntityMove.StopMoving();
+            return;
+        }
+
         ai.EntityAim.AimTowards(targetDirection);
 
-        if (ai.TargetInRange(ai.Settings.SecondaryAttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle))
+        if (ai.TargetInRangeSqr(distSqr, secondaryAttackRangeSqr) && ai.InStartAttackAngle(targetDirection, minStartAttackAngle))
         {
-            if (ai.AbilityController.CanUseAbility(ai.Settings.SecondaryAttackType))
+            if (ai.AbilityController.CanUseAbility(secondaryAttackType))
             {
                 ai.StateMachine.ChangeState(ai.SecondaryAttackState);
                 return;
             }
 
-            if (ai.TargetInRange(ai.Settings.PrimaryStartRange))
+            if (ai.TargetInRangeSqr(distSqr, primaryStartRangeSqr) && ai.AbilityController.CanUseAbility(primaryAttackType))
             {
-                if (ai.AbilityController.CanUseAbility(ai.Settings.PrimaryAttackType))
-                {
-                    ai.StateMachine.ChangeState(ai.PrimaryAttackState);
-                    return;
-                }
+                ai.StateMachine.ChangeState(ai.PrimaryAttackState);
+                return;
             }
         }
 
@@ -228,6 +245,7 @@ public class RobotBossSecondaryAttackState : State
     private readonly RobotBossAI ai;
     private readonly AbilityIndicator abilityIndicator;
     private readonly Predicate<GameObject> targetFilter;
+    private readonly float secondaryAttackRange;
 
     private AbilityType selectedAbility;
     private AttackPhase attackPhase = AttackPhase.WindUp;
@@ -238,6 +256,7 @@ public class RobotBossSecondaryAttackState : State
         this.ai = ai;
         this.abilityIndicator = abilityIndicator;
         targetFilter = TargetFilter;
+        secondaryAttackRange = ai.Settings.SecondaryAttackRange;
     }
 
     public override void Enter()
@@ -323,16 +342,15 @@ public class RobotBossSecondaryAttackState : State
             ai.SetTarget(TargetAwareness.GetClosestTargetToDirection(
                 ai.CachedTransform.position,
                 ai.EntityAim.AimDirection,
-                ai.Settings.SecondaryAttackRange,
+                secondaryAttackRange,
                 ai.Settings.TargetLayers,
                 ai.Settings.BlockLayers,
                 targetFilter
             ));
         }
 
-        if (ai.HasTarget)
+        if (ai.HasTarget && ai.TryGetTargetDirection(out Vector2 targetDirection, out _))
         {
-            Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
             ai.EntityAim.AimTowards(targetDirection);
         }
 

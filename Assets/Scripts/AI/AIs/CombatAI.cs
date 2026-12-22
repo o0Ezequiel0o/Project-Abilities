@@ -15,6 +15,8 @@ public abstract class CombatAI : BaseAI
     private bool hasTarget;
     private bool hasTrackedTarget;
 
+    private const float minDistSqr = 1e-10f;
+
     public readonly struct TargetInfo
     {
         public readonly Transform transform;
@@ -76,6 +78,21 @@ public abstract class CombatAI : BaseAI
         hasTrackedTarget = false;
     }
 
+    public bool TryGetTargetDirection(out Vector2 direction, out float distSqr)
+    {
+        Vector2 toTarget = Target.transform.position - CachedTransform.position;
+        distSqr = toTarget.sqrMagnitude;
+
+        if (distSqr <= minDistSqr)
+        {
+            direction = Vector2.zero;
+            return false;
+        }
+
+        direction = toTarget / Mathf.Sqrt(distSqr);
+        return true;
+    }
+
     public bool TryGetRandomTarget(out Transform foundTarget)
     {
         GameObject enemy = TeamManager.GetRandomEnemy(gameObject);
@@ -86,6 +103,16 @@ public abstract class CombatAI : BaseAI
     public bool TargetInRange(float attackRange)
     {
         return (Target.transform.position - CachedTransform.position).sqrMagnitude <= attackRange * attackRange;
+    }
+
+    public bool TargetInRangeSqr(float distSqr, float attackRangeSqr)
+    {
+        return distSqr <= attackRangeSqr;
+    }
+
+    public bool InStartAttackAngle(Vector2 targetDirection, float minAngle)
+    {
+        return Vector2.Angle(CachedTransform.up, targetDirection) < minAngle;
     }
 
     public bool InStartAttackAngle(float minAngle)

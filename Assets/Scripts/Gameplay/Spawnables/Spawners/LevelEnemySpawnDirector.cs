@@ -12,6 +12,8 @@ public class LevelEnemySpawnDirector : MonoBehaviour
 
     [SerializeField] private List<Character> whitelist = new List<Character>();
 
+    public int CurrentSpawned => aliveCharacters.Count;
+
     private readonly List<Character> characters = new List<Character>();
     private readonly HashSet<Character> cachedCharactersRef = new HashSet<Character>();
 

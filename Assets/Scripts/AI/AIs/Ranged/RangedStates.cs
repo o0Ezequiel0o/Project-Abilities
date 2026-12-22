@@ -52,19 +52,28 @@ public class RangedFollowState : State
             return;
         }
 
-        Vector2 targetDirection = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
-        ai.EntityAim.AimTowards(targetDirection);
-
-        if (ai.TargetInRange(ai.Settings.AttackRange) && ai.InStartAttackAngle(ai.Settings.MinStartAttackAngle) && !ai.AbilityController.IsLocked(ai.Settings.AttackType))
+        if (!ai.TryGetTargetDirection(out Vector2 targetDirection, out float distSqr))
         {
-            if (ai.AbilityController.CanUseAbility(ai.Settings.AttackType))
-            {
-                ai.StateMachine.ChangeState(ai.AttackState);
-                return;
-            }
+            ai.EntityMove.StopMoving();
+            return;
         }
 
-        if ((ai.Target.transform.position - ai.CachedTransform.position).sqrMagnitude > ai.Settings.MinChaseRange * ai.Settings.MinChaseRange)
+        ai.EntityAim.AimTowards(targetDirection);
+
+        float attackRange = ai.Settings.AttackRange;
+        AbilityType attackType = ai.Settings.AttackType;
+
+        if (ai.TargetInRangeSqr(distSqr, attackRange * attackRange)
+            && ai.InStartAttackAngle(targetDirection, ai.Settings.MinStartAttackAngle)
+            && !ai.AbilityController.IsLocked(attackType)
+            && ai.AbilityController.CanUseAbility(attackType))
+        {
+            ai.StateMachine.ChangeState(ai.AttackState);
+            return;
+        }
+
+        float minChaseRange = ai.Settings.MinChaseRange;
+        if (distSqr > minChaseRange * minChaseRange)
         {
             ai.EntityMove.MoveTowards(targetDirection);
         }
@@ -175,9 +184,8 @@ public class RangedAttackState : State
             attackTimer += Time.deltaTime;
             abilityIndicator.Update();
 
-            if (ai.HasTarget)
+            if (ai.HasTarget && ai.TryGetTargetDirection(out Vector2 direction, out _))
             {
-                Vector2 direction = (ai.Target.transform.position - ai.CachedTransform.position).normalized;
                 ai.EntityAim.AimTowards(direction);
             }
             else
