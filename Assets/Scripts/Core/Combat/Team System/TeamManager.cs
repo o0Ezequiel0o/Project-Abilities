@@ -15,8 +15,8 @@ namespace Zeke.TeamSystem
         [SerializeField] private Teams gizmoTeamToDraw;
 
         private readonly Dictionary<GameObject, TeamIdentifier> entitiesWithTeam = new Dictionary<GameObject, TeamIdentifier>();
-        private readonly Dictionary<Teams, List<TeamSpatialItem>> targeteables = new Dictionary<Teams, List<TeamSpatialItem>>();
-        private readonly Dictionary<Teams, SpatialGrid2D<TeamSpatialItem>> grids = new Dictionary<Teams, SpatialGrid2D<TeamSpatialItem>>();
+        private readonly Dictionary<Teams, List<TeamSpatialItem>> membersByTeam = new Dictionary<Teams, List<TeamSpatialItem>>();
+        private readonly Dictionary<Teams, SpatialGrid2D<TeamSpatialItem>> gridsByTeam = new Dictionary<Teams, SpatialGrid2D<TeamSpatialItem>>();
 
         private readonly Teams[] teams = (Teams[])Enum.GetValues(typeof(Teams));
         private int currentRebuildTeamIndex;
@@ -56,8 +56,8 @@ namespace Zeke.TeamSystem
             for (int i = 0; i < teams.Length; i++)
             {
                 Teams team = teams[i];
-                targeteables[team] = new List<TeamSpatialItem>(64);
-                grids[team] = new SpatialGrid2D<TeamSpatialItem>(gridCellSize);
+                membersByTeam[team] = new List<TeamSpatialItem>(64);
+                gridsByTeam[team] = new SpatialGrid2D<TeamSpatialItem>(gridCellSize);
             }
         }
 
@@ -68,20 +68,21 @@ namespace Zeke.TeamSystem
             Teams teamToRebuild = teams[currentRebuildTeamIndex];
             currentRebuildTeamIndex = (currentRebuildTeamIndex + 1) % teams.Length;
 
-            List<TeamSpatialItem> enemies = targeteables[teamToRebuild];
+            List<TeamSpatialItem> members = membersByTeam[teamToRebuild];
+            if (members.Count >= gridThreshold)
+            {
+                gridsByTeam[teamToRebuild].Rebuild(members);
+            }
+        }
 
-            //TODO: Uncomment
-            //if (enemies.Count >= gridThreshold)
-            //{
-            //    grids[teamToRebuild].Rebuild(enemies);
-            //}
-
-            grids[teamToRebuild].Rebuild(enemies); //delete this when i uncomment top
+        private static bool AreTeamsHostile(Teams sourceTeam, Teams candidateTeam)
+        {
+            return sourceTeam == Teams.IgnoreTeam || candidateTeam == Teams.IgnoreTeam || sourceTeam != candidateTeam;
         }
 
         public TeamIdentifier GetIdentifier(GameObject obj)
         {
-            if (entitiesWithTeam.TryGetValue(obj, out TeamIdentifier teamIdentifier))
+            if (obj != null && entitiesWithTeam.TryGetValue(obj, out TeamIdentifier teamIdentifier))
             {
                 return teamIdentifier;
             }
@@ -91,34 +92,19 @@ namespace Zeke.TeamSystem
 
         public void Add(GameObject obj, TeamIdentifier identifier)
         {
-            if (entitiesWithTeam.ContainsKey(obj)) return;
+            if (obj == null || identifier == null || entitiesWithTeam.ContainsKey(obj)) return;
 
             entitiesWithTeam.Add(obj, identifier);
-            TeamSpatialItem item = new TeamSpatialItem(obj, obj.transform);
-
-            for (int i = 0; i < teams.Length; i++)
-            {
-                Teams team = teams[i];
-
-                if (identifier.Team == Teams.IgnoreTeam || team == Teams.IgnoreTeam || team != identifier.Team)
-                {
-                    targeteables[team].Add(item);
-                }
-            }
+            membersByTeam[identifier.Team].Add(new TeamSpatialItem(obj, obj.transform));
         }
 
         public void Remove(GameObject obj, TeamIdentifier identifier)
         {
-            if (!entitiesWithTeam.Remove(obj)) return;
+            if (obj == null || !entitiesWithTeam.TryGetValue(obj, out TeamIdentifier stored)) return;
 
-            for (int i = 0; i < teams.Length; i++)
-            {
-                Teams team = teams[i];
-                if (identifier.Team == Teams.IgnoreTeam || team == Teams.IgnoreTeam || team != identifier.Team)
-                {
-                    RemoveFromListSwapBack(targeteables[team], obj);
-                }
-            }
+            entitiesWithTeam.Remove(obj);
+            Teams teamToRemoveFrom = identifier != null ? identifier.Team : stored.Team;
+            RemoveFromListSwapBack(membersByTeam[teamToRemoveFrom], obj);
         }
 
         private static void RemoveFromListSwapBack(List<TeamSpatialItem> list, GameObject obj)
@@ -142,26 +128,50 @@ namespace Zeke.TeamSystem
 
         public GameObject GetRandomEnemy(Teams team, GameObject ignoreObj = null)
         {
-            if (!targeteables.TryGetValue(team, out List<TeamSpatialItem> enemies) || enemies.Count == 0)
+            int totalCount = 0;
+
+            for (int i = 0; i < teams.Length; i++)
+            {
+                Teams candidateTeam = teams[i];
+                if (!AreTeamsHostile(team, candidateTeam)) continue;
+
+                totalCount += membersByTeam[candidateTeam].Count;
+            }
+
+            if (totalCount == 0)
             {
                 return null;
             }
 
-            int count = enemies.Count;
-            int startIndex = UnityEngine.Random.Range(0, count);
+            int startOffset = UnityEngine.Random.Range(0, totalCount);
 
-            for (int i = 0; i < count; i++)
+            for (int step = 0; step < totalCount; step++)
             {
-                TeamSpatialItem candidate = enemies[(startIndex + i) % count];
-                if (candidate.IsValid && candidate.gameObject != ignoreObj)
+                int targetIndex = (startOffset + step) % totalCount;
+
+                for (int i = 0; i < teams.Length; i++)
                 {
-                    return candidate.gameObject;
+                    Teams candidateTeam = teams[i];
+                    if (!AreTeamsHostile(team, candidateTeam)) continue;
+
+                    List<TeamSpatialItem> members = membersByTeam[candidateTeam];
+                    if (targetIndex < members.Count)
+                    {
+                        TeamSpatialItem candidate = members[targetIndex];
+                        if (candidate.IsValid && candidate.gameObject != ignoreObj)
+                        {
+                            return candidate.gameObject;
+                        }
+
+                        break;
+                    }
+
+                    targetIndex -= members.Count;
                 }
             }
 
             return null;
         }
-
         public GameObject GetClosestEnemy(GameObject obj, float maxRange)
         {
             return GetClosestEnemy(obj.transform.position, GetTeam(obj), maxRange, obj);
@@ -169,25 +179,49 @@ namespace Zeke.TeamSystem
 
         public GameObject GetClosestEnemy(Vector2 position, Teams team, float maxRange, GameObject ignoreObj = null)
         {
-            if (!targeteables.TryGetValue(team, out List<TeamSpatialItem> enemies) || enemies.Count == 0)
-            {
-                return null;
-            }
-
-            // Fast path: direct loop when there are very few targets (e.g., 1,000 enemies targeting 1 player) TODO: Uncomment
-            //if (enemies.Count < gridThreshold)
-            //{
-            //    return FindClosestLinear(enemies, position, maxRange * maxRange, ignoreObj);
-            //}
-
-            // Spatial grid path: when there are many targets (e.g., player/turrets targeting 1,000 enemies)
+            GameObject bestTarget = null;
+            float bestDist = maxRange;
+            float bestDistSqr = maxRange == float.MaxValue ? float.MaxValue : maxRange * maxRange;
             IgnoreSelfFilter filter = new IgnoreSelfFilter(ignoreObj);
-            if (grids[team].TryFindClosest(position, maxRange, filter, out TeamSpatialItem closest))
+
+            for (int i = 0; i < teams.Length; i++)
             {
-                return closest.gameObject;
+                Teams candidateTeam = teams[i];
+                if (!AreTeamsHostile(team, candidateTeam)) continue;
+
+                List<TeamSpatialItem> members = membersByTeam[candidateTeam];
+                if (members.Count == 0) continue;
+
+                if (members.Count < gridThreshold)
+                {
+                    GameObject candidate = FindClosestLinear(members, position, bestDistSqr, ignoreObj, out float foundDistSqr);
+                    if (candidate != null)
+                    {
+                        bestTarget = candidate;
+                        bestDistSqr = foundDistSqr;
+                        bestDist = Mathf.Sqrt(foundDistSqr);
+                    }
+
+                    continue;
+                }
+
+                bool found = bestDist == float.MaxValue
+                    ? gridsByTeam[candidateTeam].TryFindClosest(position, filter, out TeamSpatialItem closest)
+                    : gridsByTeam[candidateTeam].TryFindClosest(position, bestDist, filter, out closest);
+
+                if (found)
+                {
+                    float distSqr = ((Vector2)closest.transform.position - position).sqrMagnitude;
+                    if (distSqr <= bestDistSqr)
+                    {
+                        bestTarget = closest.gameObject;
+                        bestDistSqr = distSqr;
+                        bestDist = Mathf.Sqrt(distSqr);
+                    }
+                }
             }
 
-            return null;
+            return bestTarget;
         }
 
         public GameObject GetClosestEnemy(GameObject obj)
@@ -197,30 +231,18 @@ namespace Zeke.TeamSystem
 
         public GameObject GetClosestEnemy(Vector2 position, Teams team, GameObject ignoreObj = null)
         {
-            if (!targeteables.TryGetValue(team, out List<TeamSpatialItem> enemies) || enemies.Count == 0)
-            {
-                return null;
-            }
-
-            if (enemies.Count < gridThreshold)
-            {
-                return FindClosestLinear(enemies, position, float.MaxValue, ignoreObj);
-            }
-
-            IgnoreSelfFilter filter = new IgnoreSelfFilter(ignoreObj);
-
-            if (grids[team].TryFindClosest(position, filter, out TeamSpatialItem closest))
-            {
-                return closest.gameObject;
-            }
-
-            return null;
+            return GetClosestEnemy(position, team, float.MaxValue, ignoreObj);
         }
 
-        private static GameObject FindClosestLinear(List<TeamSpatialItem> candidates, Vector2 position, float maxDistSqr, GameObject ignoreObj)
+        private static GameObject FindClosestLinear(
+            List<TeamSpatialItem> candidates,
+            Vector2 position,
+            float maxDistSqr,
+            GameObject ignoreObj,
+            out float bestDistSqr)
         {
             GameObject bestTarget = null;
-            float bestDistSqr = maxDistSqr;
+            bestDistSqr = maxDistSqr;
 
             for (int i = 0; i < candidates.Count; i++)
             {
@@ -240,7 +262,7 @@ namespace Zeke.TeamSystem
 
         public Teams GetTeam(GameObject obj)
         {
-            if (entitiesWithTeam.TryGetValue(obj, out TeamIdentifier identifier))
+            if (obj != null && entitiesWithTeam.TryGetValue(obj, out TeamIdentifier identifier))
             {
                 return identifier.Team;
             }
@@ -310,14 +332,15 @@ namespace Zeke.TeamSystem
                 if (sourceTeam.Team == Teams.IgnoreTeam) return false;
                 return sourceTeam.Team == team;
             }
+
             return false;
         }
 
         private void OnDrawGizmos()
         {
-            if (!drawGridGizmos || grids == null) return;
+            if (!drawGridGizmos || gridsByTeam == null) return;
 
-            if (grids.TryGetValue(gizmoTeamToDraw, out SpatialGrid2D<TeamSpatialItem> grid))
+            if (gridsByTeam.TryGetValue(gizmoTeamToDraw, out SpatialGrid2D<TeamSpatialItem> grid))
             {
                 grid.DrawGizmos(new Color(0f, 1f, 0.5f, 0.35f));
             }
