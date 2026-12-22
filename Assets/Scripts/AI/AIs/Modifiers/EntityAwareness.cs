@@ -56,6 +56,8 @@ public class EntityAwareness : MonoBehaviour
 
     private void UpdateAwareness()
     {
+        if (!ai.HasTarget) return;
+
         GameObject candidate = teamManager.GetClosestEnemy(gameObject, awarenessRadius);
 
         if (candidate != null)
@@ -82,8 +84,9 @@ public class EntityAwareness : MonoBehaviour
 
     private bool CandidateIsCloser(Transform target, Transform candidate)
     {
-        float currentTargetSqrDistance = ((Vector2)(target.transform.position - transform.position)).sqrMagnitude;
-        float candidateTargetSqrDistance = ((Vector2)(candidate.transform.position - transform.position)).sqrMagnitude;
+        Vector3 selfPosition = ai.CachedTransform.position;
+        float currentTargetSqrDistance = ((Vector2)(target.position - selfPosition)).sqrMagnitude;
+        float candidateTargetSqrDistance = ((Vector2)(candidate.position - selfPosition)).sqrMagnitude;
 
         float threshold = switchDistanceRatio * switchDistanceRatio;
         return candidateTargetSqrDistance < currentTargetSqrDistance * threshold;

@@ -6,9 +6,14 @@ public abstract class CombatAI : BaseAI
 {
     public TargetInfo Target { get; private set; }
 
-    public virtual bool HasTarget => Target.gameObject != null && Target.gameObject.activeInHierarchy;
+    public virtual bool HasTarget => hasTrackedTarget
+        ? hasTarget
+        : (hasTarget && Target.gameObject != null && Target.gameObject.activeInHierarchy);
 
     public TeamManager TeamManager { get; private set; }
+
+    private bool hasTarget;
+    private bool hasTrackedTarget;
 
     public readonly struct TargetInfo
     {
@@ -32,7 +37,7 @@ public abstract class CombatAI : BaseAI
 
     public void SetTarget(Transform newTarget)
     {
-        if (Target.gameObject != null)
+        if (hasTarget)
         {
             ClearTarget();
         }
@@ -46,15 +51,29 @@ public abstract class CombatAI : BaseAI
         {
             teamIdentifier.OnTeamChanged += OnTargetTeamChanged;
             teamIdentifier.OnRemoved += OnTargetRemoved;
+            hasTrackedTarget = true;
+        }
+        else
+        {
+            hasTrackedTarget = false;
         }
 
         Target = new TargetInfo(newTarget, targetobj, teamIdentifier);
+        hasTarget = true;
     }
 
     public void ClearTarget()
     {
         TeamIdentifier teamIdentifier = Target.teamIdentifier;
-        if (teamIdentifier != null) ClearTarget(teamIdentifier);
+        if (teamIdentifier != null)
+        {
+            ClearTarget(teamIdentifier);
+            return;
+        }
+
+        Target = default;
+        hasTarget = false;
+        hasTrackedTarget = false;
     }
 
     public bool TryGetRandomTarget(out Transform foundTarget)
@@ -95,7 +114,7 @@ public abstract class CombatAI : BaseAI
 
     private void OnTeamChanged(TeamIdentifier identifier)
     {
-        if (Target.gameObject == null) return;
+        if (!HasTarget) return;
 
         if (!TeamManager.IsEnemy(gameObject, Target.gameObject))
         {
@@ -121,5 +140,7 @@ public abstract class CombatAI : BaseAI
         teamIdentifier.OnTeamChanged -= OnTargetTeamChanged;
 
         Target = default;
+        hasTarget = false;
+        hasTrackedTarget = false;
     }
 }
