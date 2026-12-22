@@ -15,8 +15,10 @@ MonoBehaviour:
   <DefaultDamageColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   defaultHealColor: {r: 0, g: 1, b: 0.30980393, a: 1}
   healColors:
-  - key: {fileID: 0}
-    value: {r: 0, g: 0, b: 0, a: 0}
+  - key: {fileID: 11400000, guid: 80a3048163c0b1848ad171bb7c9e6575, type: 2}
+    value: {r: 0, g: 1, b: 0.30980393, a: 1}
+  - key: {fileID: 11400000, guid: 7809073603bdbaa4cbfcf62eb01c1ba3, type: 2}
+    value: {r: 0, g: 0.56339645, b: 1, a: 1}
   <AlphaStartTime>k__BackingField: 0.6
   <StartAlpha>k__BackingField: 1
   <FloatSpeed>k__BackingField: 2.5
