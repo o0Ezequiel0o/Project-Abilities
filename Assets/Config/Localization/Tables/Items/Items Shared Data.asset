@@ -448,11 +448,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367104
-    m_Key: core.item.basicMagicBook.name
+    m_Key: core.item.magicBook.name
     m_Metadata:
       m_Items: []
   - m_Id: 41809930313729
-    m_Key: core.item.basicMagicBook.description
+    m_Key: core.item.magicBook.description
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372527

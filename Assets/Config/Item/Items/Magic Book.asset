@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ee42e5a34d21e949b57a4f1768e9078, type: 3}
-  m_Name: Basic Magic Book
+  m_Name: Magic Book
   m_EditorClassIdentifier: Assembly-CSharp::Zeke.Items.BasicMagicBookItemData
   settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
   worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
