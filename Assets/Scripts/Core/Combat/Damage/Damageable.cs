@@ -166,13 +166,13 @@ namespace Zeke.DamageSystem
         }
 
         public IDamageEventResult DealDamage(DamageInfo damageInfo)
-            => DealDamage(damageableEventPool.GetDamage(damageInfo, this, null, null, null));
+            => DealDamage(damageableEventPool.GetDamage(damageInfo, this, DamageableEventSource.None, null));
 
-        public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject)
-            => DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, null));
+        public IDamageEventResult DealDamage(DamageInfo damageInfo, DamageableEventSource source)
+            => DealDamage(damageableEventPool.GetDamage(damageInfo, this, source, null));
 
-        public IDamageEventResult DealDamage(DamageInfo damageInfo, GameObject sourceUser, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
-            => DealDamage(damageableEventPool.GetDamage(damageInfo, this, sourceUser, sourceObject, procChain));
+        public IDamageEventResult DealDamage(DamageInfo damageInfo, DamageableEventSource source, IReadOnlyList<IProcSource> procChain)
+            => DealDamage(damageableEventPool.GetDamage(damageInfo, this, source, procChain));
 
         public IDamageEventResult DealDamage(DamageEvent damageEvent)
         {
@@ -181,13 +181,13 @@ namespace Zeke.DamageSystem
         }
 
         public IHealEventResult GiveHealing(HealInfo healInfo) 
-            => GiveHealing(damageableEventPool.GetHeal(healInfo, this, null, null, null));
+            => GiveHealing(damageableEventPool.GetHeal(healInfo, this, DamageableEventSource.None, null));
 
-        public IHealEventResult GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject) 
-            => GiveHealing(damageableEventPool.GetHeal(healInfo, this, sourceUser, sourceObject, null));
+        public IHealEventResult GiveHealing(HealInfo healInfo, DamageableEventSource source) 
+            => GiveHealing(damageableEventPool.GetHeal(healInfo, this, source, null));
 
-        public IHealEventResult GiveHealing(HealInfo healInfo, GameObject sourceUser, GameObject sourceObject, List<IProcSource> procChain)
-            => GiveHealing(damageableEventPool.GetHeal(healInfo, this, sourceUser, sourceObject, procChain));
+        public IHealEventResult GiveHealing(HealInfo healInfo, DamageableEventSource source, List<IProcSource> procChain)
+            => GiveHealing(damageableEventPool.GetHeal(healInfo, this, source, procChain));
 
         public IHealEventResult GiveHealing(HealEvent HealEvent)
         {

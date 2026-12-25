@@ -7,8 +7,7 @@ namespace Zeke.DamageSystem
     public interface IDamageableEvent
     {
         public Damageable Receiver { get; }
-        public GameObject SourceUser { get; }
-        public GameObject SourceObject { get; }
+        public DamageableEventSource Source { get; }
         public Vector2 Direction { get; }
         public float ProcCoefficient { get; }
 

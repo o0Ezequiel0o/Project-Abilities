@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using Zeke.Tags;
 
 namespace Zeke.DamageSystem
 {
@@ -7,8 +8,7 @@ namespace Zeke.DamageSystem
     {
         // Context
         public readonly Damageable receiver;
-        public readonly GameObject sourceUser;
-        public readonly GameObject sourceObject;
+        public readonly DamageableEventSource source;
         public readonly Vector2 direction;
         public readonly float procCoefficient;
 
@@ -33,13 +33,12 @@ namespace Zeke.DamageSystem
         public readonly float overflowHealing;
         public readonly float uncappedHealing;
 
-        public HealEventSnapshot(Damageable receiver, GameObject sourceUser, GameObject sourceObject, Vector2 direction, float procCoefficient, bool isHit,
+        public HealEventSnapshot(Damageable receiver, DamageableEventSource source, Vector2 direction, float procCoefficient, bool isHit,
             bool isRejected, List<IProcSource> procChainBranch, float baseHealing, float healing, float flatAccumulator, float multiplier,
             float totalHealthHealed, List<HealthHealedInfo> healthHealed)
         {
             this.receiver = receiver;
-            this.sourceUser = sourceUser;
-            this.sourceObject = sourceObject;
+            this.source = new DamageableEventSource(source.dealer, source.cause, new List<Tag>(source.tags));
             this.direction = direction;
             this.procCoefficient = procCoefficient;
             this.isHit = isHit;

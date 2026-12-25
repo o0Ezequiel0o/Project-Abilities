@@ -8,8 +8,7 @@ namespace Zeke.DamageSystem
     {
         // Context
         public Damageable Receiver { get; private set; }
-        public GameObject SourceUser { get; private set; }
-        public GameObject SourceObject { get; private set; }
+        public DamageableEventSource Source { get; private set; }
         public Vector2 Direction { get; private set; }
         public float ProcCoefficient { get; private set; }
 
@@ -56,7 +55,7 @@ namespace Zeke.DamageSystem
             this.pool = pool;
         }
 
-        public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, IReadOnlyList<IProcSource> procChain)
+        public DamageEvent Initialize(DamageInfo damageInfo, Damageable receiver, DamageableEventSource source, IReadOnlyList<IProcSource> procChain)
         {
             IsHit = damageInfo.hit;
             IsLethal = damageInfo.lethal;
@@ -77,8 +76,7 @@ namespace Zeke.DamageSystem
             Direction = damageInfo.direction;
 
             Receiver = receiver;
-            SourceUser = userSource;
-            SourceObject = sourceObject;
+            Source = source;
 
             TotalDamageDealt = 0f;
 
@@ -101,7 +99,7 @@ namespace Zeke.DamageSystem
             {
                 if (Receiver == null || !Receiver.IsAlive || Receiver.MarkedForDeath) return;
 
-                isDamageEventListener = SourceUser != null && SourceUser.TryGetComponent(out damageEventListener);
+                isDamageEventListener = Source.dealer != null && Source.dealer.TryGetComponent(out damageEventListener);
 
                 Receiver.onDamageEvent?.Invoke(this);
 
@@ -160,7 +158,7 @@ namespace Zeke.DamageSystem
 
         public DamageEventSnapshot GetSnapshot()
         {
-            return new DamageEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
+            return new DamageEventSnapshot(Receiver, Source, Direction, ProcCoefficient, IsHit, IsLethal, IsRejected,
                 new List<IProcSource>(ProcChainBranch), BaseDamage, Damage, FlatAccumulator, Multiplier.Value, ArmorPenetration,
                 new List<DamageTakenInfo>(damageTaken), DeathBlow);
         }

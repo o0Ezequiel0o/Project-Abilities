@@ -8,8 +8,7 @@ namespace Zeke.DamageSystem
     {
         // Context
         public Damageable Receiver { get; private set; }
-        public GameObject SourceUser { get; private set; }
-        public GameObject SourceObject { get; private set; }
+        public DamageableEventSource Source { get; private set; }
         public Vector2 Direction { get; private set; }
         public float ProcCoefficient { get; private set; }
 
@@ -46,7 +45,7 @@ namespace Zeke.DamageSystem
             this.pool = pool;
         }
 
-        public HealEvent Initialize(HealInfo healInfo, Damageable receiver, GameObject userSource, GameObject sourceObject, List<IProcSource> procChain)
+        public HealEvent Initialize(HealInfo healInfo, Damageable receiver, DamageableEventSource source, List<IProcSource> procChain)
         {
             IsHit = healInfo.hit;
 
@@ -65,8 +64,7 @@ namespace Zeke.DamageSystem
             Direction = healInfo.direction;
 
             Receiver = receiver;
-            SourceUser = userSource;
-            SourceObject = sourceObject;
+            Source = source;
 
             TotalHealthHealed = 0f;
             IsRejected = false;
@@ -91,7 +89,7 @@ namespace Zeke.DamageSystem
             {
                 if (Receiver == null || !Receiver.IsAlive || Receiver.MarkedForDeath) return;
 
-                isHealEventListener = SourceUser != null && SourceUser.TryGetComponent(out healEventListener);
+                isHealEventListener = Source.dealer != null && Source.dealer.TryGetComponent(out healEventListener);
 
                 Receiver.onHealEvent?.Invoke(this);
 
@@ -137,7 +135,7 @@ namespace Zeke.DamageSystem
 
         public HealEventSnapshot GetSnapshot()
         {
-            return new HealEventSnapshot(Receiver, SourceUser, SourceObject, Direction, ProcCoefficient, IsHit, IsRejected,
+            return new HealEventSnapshot(Receiver, Source, Direction, ProcCoefficient, IsHit, IsRejected,
                 new List<IProcSource>(ProcChainBranch), BaseHealing, Healing, FlatAccumulator, Multiplier.Value, 
                 TotalHealthHealed, new List<HealthHealedInfo>(healthHealed));
         }
