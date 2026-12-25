@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Zeke.Projectiles
 {
-    public class Missile : BasicProjectile
+    public class Missile : BasicProjectileBase
     {
         [Header("Missile Settings")]
         [SerializeField] protected float turnSpeed;

@@ -28,7 +28,7 @@ namespace Zeke.Projectiles
             Team = Teams.IgnoreTeam;
         }
 
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
+        protected void LaunchDamage(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
         {
             Team = team;
             SourceUser = source;
@@ -38,14 +38,11 @@ namespace Zeke.Projectiles
 
             this.knockback = knockback;
 
-            Launch(position, speed, direction, maxRange);
+            LaunchProjectile(position, speed, direction, maxRange);
             OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
-        protected sealed override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
-        {
-            base.OnLaunch(startPosition, speed, direction, maxRange);
-        }
+        protected sealed override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange) { }
 
         protected virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team) { }
 

@@ -7,7 +7,7 @@ using Zeke.PoolableGameObjects;
 
 namespace Zeke.Projectiles
 {
-    public class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
+    public abstract class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
     {
         [Header("Dependency")]
         [SerializeField] private ProjectileGlobalSettings globalSettings;
@@ -97,7 +97,7 @@ namespace Zeke.Projectiles
             objectsNotExited.Clear();
         }
 
-        protected void Launch(Vector3 position, float speed, Vector2 direction, float maxRange)
+        protected void LaunchProjectile(Vector3 position, float speed, Vector2 direction, float maxRange)
         {
             Speed = speed;
             MaxRange = maxRange;

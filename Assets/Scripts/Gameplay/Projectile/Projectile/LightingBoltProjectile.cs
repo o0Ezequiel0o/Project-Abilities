@@ -35,7 +35,7 @@ namespace Zeke.Projectiles
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float spreadTargets, GameObject source, Teams team)
         {
             this.spreadTargets = spreadTargets;
-            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
         protected override bool OnCollision(RaycastHit2D hit)

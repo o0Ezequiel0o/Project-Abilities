@@ -58,7 +58,7 @@ namespace Zeke.Items
         {
             HomingOrbProjectile homingOrb = projectilePool.Get(data.Prefab);
             DamageData damageData = new DamageData(data.OrbDamage.GetValue(stacks), data.ArmorPenetration, data.ProcCoefficient);
-            homingOrb.Launch(source.transform.position, data.OrbSpeed, -source.transform.up, data.OrbRange, damageData, data.OrbPierce, source, teamManager.GetTeam(source));
+            homingOrb.Launch(source.transform.position, data.OrbSpeed, -source.transform.up, data.OrbRange, damageData, data.Knockback, data.OrbPierce, source, teamManager.GetTeam(source));
 
             ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = data.TargetLayers, useLayerMask = true };
             int hitsAmount = Physics2D.CircleCast(source.transform.position, data.FindTargetRange, Vector2.zero, contactFilter, rayHits, 0f);

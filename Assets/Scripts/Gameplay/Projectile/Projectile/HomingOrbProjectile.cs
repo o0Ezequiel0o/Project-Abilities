@@ -4,7 +4,7 @@ using Zeke.DamageSystem;
 
 namespace Zeke.Projectiles
 {
-    public class HomingOrbProjectile : BasicProjectile
+    public class HomingOrbProjectile : BasicProjectileBase
     {
         [Header("Track settings")]
         [SerializeField] private float speedIncreaseRate;
@@ -45,10 +45,15 @@ namespace Zeke.Projectiles
             }
         }
 
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
+        {
+            LaunchBasic(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+        }
+
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, Transform target, GameObject source, Teams team)
         {
             SetTarget(target);
-            Launch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+            LaunchBasic(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
         protected override void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)

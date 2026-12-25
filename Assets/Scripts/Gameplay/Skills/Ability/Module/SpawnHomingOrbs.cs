@@ -229,7 +229,7 @@ namespace Zeke.Abilities.Modules
             spinnerInstance.RemoveFromPivot(homingOrb.transform);
 
             DamageData damageData = new DamageData(damage.Value, data.ArmorPenetration, data.ProcCoefficient);
-            homingOrb.Launch(homingOrb.transform.position, 5f, direction, maxRange.Value, damageData, pierce.ValueInt, source, teamManager.GetTeam(source));
+            homingOrb.Launch(homingOrb.transform.position, 5f, direction, maxRange.Value, damageData, data.Knockback, pierce.ValueInt, source, teamManager.GetTeam(source));
 
             homingOrb.SetTarget(target);
             homingOrb.ColliderEnabled = true;

@@ -38,7 +38,7 @@ namespace Zeke.Projectiles
             this.fireballsAmount = fireballsAmount;
 
             anglePerFireball = 360 / Mathf.Max(1, fireballsAmount);
-            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
         protected override void OnDespawned() { }
@@ -113,7 +113,7 @@ namespace Zeke.Projectiles
                 Vector2 direction = new Vector2(Mathf.Cos(theta), Mathf.Sin(theta));
 
                 DamageData fireballProjectileDamageData = new DamageData(Damage * 5f, armorPenetration, procCoefficient);
-                fireball.Launch(TipPosition, Speed * .5f, direction, MaxRange * .5f, fireballProjectileDamageData, damageRadius * .5f, SourceUser, Team);
+                fireball.Launch(TipPosition, Speed * .5f, direction, MaxRange * .5f, fireballProjectileDamageData, 0f,  damageRadius * .5f, SourceUser, Team);
 
                 fireball.gameObject.SetActive(true);
             }

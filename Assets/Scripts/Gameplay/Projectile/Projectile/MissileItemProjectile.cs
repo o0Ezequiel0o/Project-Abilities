@@ -19,7 +19,7 @@ namespace Zeke.Projectiles
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team, List<IProcSource> procChain)
         {
             this.procChain.AddRange(procChain);
-            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
         protected override void Hit(GameObject receiver)

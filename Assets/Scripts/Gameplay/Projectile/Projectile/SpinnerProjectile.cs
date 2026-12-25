@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Zeke.Projectiles
 {
-    public class SpinnerProjectile : BasicProjectile
+    public class SpinnerProjectile : BasicProjectileBase
     {
         protected override void Hit(GameObject receiver)
         {

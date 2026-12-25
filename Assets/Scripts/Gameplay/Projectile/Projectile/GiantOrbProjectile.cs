@@ -47,7 +47,7 @@ namespace Zeke.Projectiles
             homingOrbRange = smallOrbRange;
             homingOrbPierce = smallOrbPierce;
 
-            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
         protected override bool OnCollision(RaycastHit2D hit)

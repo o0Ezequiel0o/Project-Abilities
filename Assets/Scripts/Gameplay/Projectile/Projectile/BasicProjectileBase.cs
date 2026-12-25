@@ -7,8 +7,8 @@ namespace Zeke.Projectiles
 {
     public class BasicProjectileBase : DamageProjectileBase
     {
-        [SerializeField] protected bool allyCollision;
-        [SerializeField] private bool allyDamage;
+        [SerializeField] protected bool allyCollision = false;
+        [SerializeField] private bool allyDamage = false;
 
         protected bool AllyDamage => allyDamage && allyCollision;
 
@@ -30,13 +30,16 @@ namespace Zeke.Projectiles
             pierce = 0;
         }
 
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
+        public void LaunchBasic(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
             this.pierce = pierce;
-            Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
+            OnLaunch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
-        public virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team) { }
+        protected override void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team) { }
+
+        protected virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team) { }
 
         protected override bool OnCollision(RaycastHit2D hit)
         {

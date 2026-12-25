@@ -23,6 +23,7 @@ namespace Zeke.Items
 
         [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
+        [field: SerializeField] public float Knockback { get; private set; } = 0f;
 
         [field: Space]
         [field: SerializeField] public LayerMask TargetLayers { get; private set; }
