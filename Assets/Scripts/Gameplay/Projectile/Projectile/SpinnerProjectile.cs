@@ -8,7 +8,7 @@ namespace Zeke.Projectiles
     {
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
-            Launch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
         protected override void Hit(GameObject receiver)
