@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireBoomerang(this, Damage.DeepCopy(), maxBoomerangs.DeepCopy());
+            return new FireBoomerang(this, Damage.DeepCopy(), Pierce.DeepCopy(), maxBoomerangs.DeepCopy());
         }
     }
 }

@@ -29,14 +29,6 @@ namespace Zeke.Projectiles
 
         private float returnTimer = 0f;
 
-        private TeamManager teamManager;
-
-        [Inject]
-        public void Construct(TeamManager teamManager)
-        {
-            this.teamManager = teamManager;
-        }
-
         public override void OnRetrievedFromPool()
         {
             base.OnRetrievedFromPool();
@@ -48,15 +40,14 @@ namespace Zeke.Projectiles
             returnTimer = 0f;
         }
 
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
-            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
-            OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
-        protected override sealed void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
+        protected override sealed void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
-            base.OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            base.OnLaunch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
             currentRotationSpeed = startRotationSpeed;
             if (SourceUser == null) lastSourcePosition = position;
         }

@@ -18,6 +18,7 @@ namespace Zeke.Items
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMult { get; private set; }
         [field: SerializeField] public float MaxRange { get; private set; }
         [field: SerializeField] public float Speed { get; private set; }
+        [field: SerializeField] public int Pierce { get; private set; } = 0;
 
         [field: Space]
 

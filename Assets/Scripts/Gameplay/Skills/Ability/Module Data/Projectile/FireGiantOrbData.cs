@@ -27,7 +27,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireGiantOrb(this, Damage.DeepCopy(), smallOrbDamage.DeepCopy(), smallOrbSpeed.DeepCopy(), smallOrbRange.DeepCopy(), smallOrbPierce.DeepCopy());
+            return new FireGiantOrb(this, Damage.DeepCopy(), Pierce.DeepCopy(), smallOrbDamage.DeepCopy(), smallOrbSpeed.DeepCopy(), smallOrbRange.DeepCopy(), smallOrbPierce.DeepCopy());
         }
     }
 }

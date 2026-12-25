@@ -14,7 +14,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         private int currentProjectiles = 0;
 
-        public FireBoomerang(FireBoomerangData data, Stat damage, Stat maxBoomerangs) : base(data, damage)
+        public FireBoomerang(FireBoomerangData data, Stat damage, Stat pierce, Stat maxBoomerangs) : base(data, damage, pierce)
         {
             this.data = data;
             this.maxBoomerangs = maxBoomerangs;
@@ -22,10 +22,10 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override bool CanLaunchProjectile() => currentProjectiles < maxBoomerangs.Value;
 
-        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, GameObject source, Teams team)
+        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, int pierce, GameObject source, Teams team)
         {
             BoomerangProjectile projectile = projectilePool.Get(data.Prefab);
-            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, source, team);
+            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
             projectile.gameObject.SetActive(true);
 
             projectile.OnDespawn.AddListener(OnProjectileDespawn);

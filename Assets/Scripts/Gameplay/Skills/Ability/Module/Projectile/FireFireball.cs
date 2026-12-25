@@ -12,7 +12,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         private readonly Stat damageRadius;
 
-        public FireFireball(FireFireballData data, Stat damage, Stat damageRadius) : base(data, damage)
+        public FireFireball(FireFireballData data, Stat damage, Stat pierce, Stat damageRadius) : base(data, damage, pierce)
         {
             this.data = data;
             this.damageRadius = damageRadius;
@@ -20,10 +20,10 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override bool CanLaunchProjectile() => true;
 
-        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, GameObject source, Teams team)
+        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, int pierce, GameObject source, Teams team)
         {
             FireBallProjectile projectile = projectilePool.Get(data.Prefab);
-            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, damageRadius.Value, source, team);
+            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, pierce, damageRadius.Value, source, team);
             projectile.gameObject.SetActive(true);
         }
 

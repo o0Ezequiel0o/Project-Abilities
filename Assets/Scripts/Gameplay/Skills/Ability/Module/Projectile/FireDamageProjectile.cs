@@ -10,16 +10,19 @@ namespace Zeke.Abilities.Modules.Projectiles
     public abstract class FireDamageProjectile<T> : FireProjectileType where T : DamageProjectileBase
     {
         private readonly FireDamageProjectileData<T> data;
+
         private readonly Stat damage;
+        private readonly Stat pierce;
 
         protected ProjectilePool projectilePool;
         
         private TeamManager teamManager;
 
-        public FireDamageProjectile(FireDamageProjectileData<T> data, Stat damage)
+        public FireDamageProjectile(FireDamageProjectileData<T> data, Stat damage, Stat pierce)
         {
             this.data = data;
             this.damage = damage;
+            this.pierce = pierce;
         }
 
         [Inject]
@@ -32,10 +35,10 @@ namespace Zeke.Abilities.Modules.Projectiles
         public override void LaunchProjectile(Vector3 position, Vector3 direction, float speed, float maxRange, GameObject source)
         {
             DamageData damageData = new DamageData(damage.Value, data.ArmorPenetration, data.ProcCoefficient);
-            LaunchProjectile(position, direction, damageData, data.Knockback, speed, maxRange, source, teamManager.GetTeam(source));
+            LaunchProjectile(position, direction, damageData, data.Knockback, speed, maxRange, pierce.ValueInt, source, teamManager.GetTeam(source));
         }
 
-        public abstract void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, GameObject source, Teams team);
+        public abstract void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, int pierce, GameObject source, Teams team);
 
         public override void Upgrade(int levels)
         {

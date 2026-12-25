@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using VContainer;
 using Zeke.DamageSystem;
 using Zeke.StatusEffects;
 using Zeke.TeamSystem;
@@ -9,48 +8,27 @@ namespace Zeke.Projectiles
 {
     public class FireBallProjectile : DamageProjectileBase
     {
-        [SerializeField] protected bool allyCollision;
-
         [Header("Fireball Settings")]
         public StatusEffectData statusEffectToApply;
 
         private float damageRadius;
         private readonly List<Collider2D> hits = new List<Collider2D>();
 
-        private TeamManager teamManager;
-
-        [Inject]
-        public void Construct(TeamManager teamManager)
-        {
-            this.teamManager = teamManager;
-        }
-
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float damageRadius, GameObject source, Teams team)
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, float damageRadius, GameObject source, Teams team)
         {
             this.damageRadius = damageRadius;
-            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
-        protected override bool OnCollision(RaycastHit2D hit)
+        protected override void UpdatePiercing(RaycastHit2D hit)
         {
-            GameObject receiver = hit.collider.gameObject;
+            currentHits += 1;
 
-            if (receiver == SourceUser) return false;
-
-            bool IsAlly() => teamManager.IsAlly(Team, receiver);
-
-            if (teamManager.IsEnemy(Team, receiver) || (allyCollision && IsAlly()))
-            {                
-                TeleportToHitPoint(hit.point);
-                StopLoopingHits();
-                Explode();
-                return true;
-            }
-            else
+            if (pierce >= 0 && currentHits > pierce)
             {
-                return false;
+                TeleportToHitPoint(hit.point);
+                Explode();
             }
-                
         }
 
         protected override void OnMaxDistanceReached()
@@ -67,13 +45,13 @@ namespace Zeke.Projectiles
 
             for (int i = 0; i < hits.Count; i++)
             {
-                Hit(hits[i].gameObject);
+                ApplyExplosionDamage(hits[i].gameObject);
             }
 
             Despawn();
         }
 
-        void Hit(GameObject receiver)
+        private void ApplyExplosionDamage(GameObject receiver)
         {
             if (teamManager.IsAlly(Team, receiver)) return;
 

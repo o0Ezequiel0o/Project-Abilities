@@ -15,7 +15,7 @@ namespace Zeke.Abilities.Modules.Projectiles
         private readonly Stat smallOrbRange;
         private readonly Stat smallOrbPierce;
 
-        public FireGiantOrb(FireGiantOrbData data, Stat damage, Stat smallOrbDamage, Stat smallOrbSpeed, Stat smallOrbRange, Stat smallOrbPierce) : base(data, damage)
+        public FireGiantOrb(FireGiantOrbData data, Stat damage, Stat pierce, Stat smallOrbDamage, Stat smallOrbSpeed, Stat smallOrbRange, Stat smallOrbPierce) : base(data, damage, pierce)
         {
             this.data = data;
             this.smallOrbDamage = smallOrbDamage;
@@ -26,10 +26,10 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override bool CanLaunchProjectile() => true;
 
-        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, GameObject source, Teams team)
+        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, int pierce, GameObject source, Teams team)
         {
             GiantOrbProjectile projectile = projectilePool.Get(data.Prefab);
-            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, smallOrbDamage.Value, smallOrbSpeed.Value, smallOrbRange.Value, smallOrbPierce.ValueInt, source, team);
+            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, pierce, smallOrbDamage.Value, smallOrbSpeed.Value, smallOrbRange.Value, smallOrbPierce.ValueInt, source, team);
             projectile.gameObject.SetActive(true);
         }
 

@@ -8,8 +8,6 @@ namespace Zeke.Projectiles
 {
     public class GiantOrbProjectile : DamageProjectileBase
     {
-        [SerializeField] protected bool allyCollision;
-
         [Header("Homing Projectiles")]
         [SerializeField] private HomingOrbProjectile homingOrbPrefab;
         [SerializeField] private float fireHomingOrbCooldown = 0.25f;
@@ -29,17 +27,15 @@ namespace Zeke.Projectiles
 
         private readonly List<RaycastHit2D> closeTargets = new List<RaycastHit2D>();
 
-        private TeamManager teamManager;
         private ProjectilePool projectilePool;
 
         [Inject]
-        public void Construct(TeamManager teamManager, ProjectilePool projectilePool)
+        public void Construct(ProjectilePool projectilePool)
         {
-            this.teamManager = teamManager;
             this.projectilePool = projectilePool;
         }
 
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, float smallOrbDamage,
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, float smallOrbDamage,
             float smallOrbSpeed, float smallOrbRange, int smallOrbPierce, GameObject source, Teams team)
         {
             homingOrbDamage = smallOrbDamage;
@@ -47,7 +43,7 @@ namespace Zeke.Projectiles
             homingOrbRange = smallOrbRange;
             homingOrbPierce = smallOrbPierce;
 
-            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, source, team);
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
         protected override bool OnCollision(RaycastHit2D hit)
@@ -72,17 +68,6 @@ namespace Zeke.Projectiles
                 FireHomingOrbs();
                 fireHomingOrbTimer = 0f;
             }
-        }
-
-        private void Hit(GameObject receiver)
-        {
-            if (teamManager.IsAlly(Team, receiver)) return;
-
-            bool damageRejected = DealDamage(receiver);
-
-            if (damageRejected) return;
-
-            ApplyKnockback(receiver, Direction);
         }
 
         private void FireHomingOrbs()

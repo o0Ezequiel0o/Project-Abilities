@@ -15,10 +15,9 @@ namespace Zeke.Abilities.Modules.Projectiles
         
         private TeamManager teamManager;
 
-        public FireHomingOrb(FireHomingOrbData data, Stat damage, Stat pierce) : base(data, damage)
+        public FireHomingOrb(FireHomingOrbData data, Stat damage, Stat pierce) : base(data, damage, pierce)
         {
             this.data = data;
-            this.pierce = pierce;
         }
 
         [Inject]
@@ -29,11 +28,11 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override bool CanLaunchProjectile() => true;
 
-        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, GameObject source, Teams team)
+        public override void LaunchProjectile(Vector3 position, Vector3 direction, DamageData damageData, float knockback, float speed, float maxRange, int pierce, GameObject source, Teams team)
         {
             Transform target = TargetAwareness.GetClosestTargetToDirection(position, direction, data.TargetRange, data.TargetLayer, data.BlockLayer, target => teamManager.IsEnemy(source, target));
             HomingOrbProjectile projectile = projectilePool.Get(data.Prefab);
-            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, pierce.ValueInt, target, source, team);
+            projectile.Launch(position, speed, direction, maxRange, damageData, knockback, pierce, target, source, team);
             projectile.gameObject.SetActive(true);
         }
 
