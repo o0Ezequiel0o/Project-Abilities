@@ -51,9 +51,9 @@ namespace Zeke.Projectiles
             Launch(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
-        protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
+        protected override void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
         {
-            base.OnLaunch(startPosition, speed, direction, maxRange);
+            base.OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
             currentRotationSpeed = startRotationSpeed;
         }
 

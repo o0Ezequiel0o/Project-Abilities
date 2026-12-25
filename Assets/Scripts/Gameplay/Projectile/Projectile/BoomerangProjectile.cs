@@ -1,5 +1,6 @@
 using UnityEngine;
 using VContainer;
+using Zeke.DamageSystem;
 using Zeke.TeamSystem;
 
 namespace Zeke.Projectiles
@@ -47,11 +48,11 @@ namespace Zeke.Projectiles
             returnTimer = 0f;
         }
 
-        protected override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
+        protected override void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
         {
-            base.OnLaunch(startPosition, speed, direction, maxRange);
+            base.OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
             currentRotationSpeed = startRotationSpeed;
-            if (SourceUser == null) lastSourcePosition = startPosition;
+            if (SourceUser == null) lastSourcePosition = position;
         }
 
         protected override void Update()
