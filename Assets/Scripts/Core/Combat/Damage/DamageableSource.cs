@@ -29,6 +29,11 @@ namespace Zeke.DamageSystem
 
         public bool HasTag(Tag tag)
         {
+            if (tag == null)
+            {
+                throw new Exception("Tag cannot be null");
+            }
+
             for (int i = 0; i < tags.Count; i++)
             {
                 if (tag == tags[i])
