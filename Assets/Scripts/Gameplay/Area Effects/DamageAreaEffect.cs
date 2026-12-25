@@ -50,7 +50,7 @@ public class DamageAreaEffect : AreaEffect
                     hit = false,
                 };
 
-                damageable.DealDamage(damageInfo, source, gameObject);
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject));
             }
         }
     }

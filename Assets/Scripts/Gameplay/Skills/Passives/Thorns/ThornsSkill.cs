@@ -44,20 +44,20 @@ public class ThornsSkill : PassiveBase
 
     private void OnTakenDamage(IDealtDamageEvent damageEvent)
     {
-        if (damageEvent.SourceUser == null || damageEvent.SourceUser == source) return;
+        if (damageEvent.Source.dealer == null || damageEvent.Source.dealer == source) return;
 
-        if ((damageEvent.SourceUser.transform.position - source.transform.position).sqrMagnitude > data.MaxRange * data.MaxRange) return;
+        if ((damageEvent.Source.dealer.transform.position - source.transform.position).sqrMagnitude > data.MaxRange * data.MaxRange) return;
 
         float damage = damageEvent.Receiver.Armor.Value * damagePerArmor.Value * CalculateDamageReduction(damageEvent.Receiver.Armor.Value);
 
-        if (damageEvent.SourceUser.TryGetComponent(out Damageable damageable))
+        if (damageEvent.Source.dealer.TryGetComponent(out Damageable damageable))
         {
             DamageInfo damageInfo = new DamageInfo(damage, data.ArmorPenetration, data.ProcCoefficient)
             {
-                direction = (damageEvent.SourceUser.transform.position - source.transform.position).normalized
+                direction = (damageEvent.Source.dealer.transform.position - source.transform.position).normalized
             };
 
-            damageable.DealDamage(damageInfo, source, source);
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
         }
     }
 }

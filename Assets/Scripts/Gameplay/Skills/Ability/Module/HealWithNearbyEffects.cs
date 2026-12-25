@@ -62,7 +62,7 @@ namespace Zeke.Abilities.Modules
             }
 
             HealInfo heal = new HealInfo(healingToReceive, data.ProcCoefficient, data.HealthType);
-            damageable.GiveHealing(heal, source, source);
+            damageable.GiveHealing(heal, new DamageableEventSource(source, source));
         }
 
         public override void Upgrade(int levels)

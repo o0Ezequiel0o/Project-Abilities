@@ -10,9 +10,9 @@ public class GoldDeathReward : DeathReward
 
     public override void DropRewards(GameObject source, IKillEvent deathEvent)
     {
-        if (deathEvent.SourceUser == null) return;
+        if (deathEvent.Source.dealer == null) return;
 
-        if (deathEvent.SourceUser.TryGetComponent(out MoneyHandler wallet))
+        if (deathEvent.Source.dealer.TryGetComponent(out MoneyHandler wallet))
         {
             wallet.GiveMoney(Mathf.FloorToInt(gold));
         }

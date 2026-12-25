@@ -42,16 +42,16 @@ public class OrbExtraDamageSkill : PassiveBase
 
     private void OnPostDealDamage(IDealtDamageEvent damageEvent)
     {
-        if (damageEvent.SourceObject == null) return;
+        if (damageEvent.Source.cause == null) return;
 
-        if (damageEvent.SourceObject.TryGetComponent(out OrbIdentifier _))
+        if (damageEvent.Source.cause.TryGetComponent(out OrbIdentifier _))
         {
             DamageInfo damageInfo = new DamageInfo(extraDamage.Value, data.ArmorPenetration, data.ProcCoefficient)
             {
                 hit = false
             };
 
-            damageEvent.Receiver.DealDamage(damageInfo, source, source);
+            damageEvent.Receiver.DealDamage(damageInfo, new DamageableEventSource(source, source));
         }
     }
 }

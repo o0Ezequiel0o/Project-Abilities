@@ -86,7 +86,7 @@ namespace Zeke.Abilities.Modules
                         direction = (damageable.transform.position - source.transform.position).normalized
                     };
 
-                    IDamageEventResult damageEvent = damageable.DealDamage(damageInfo, source, source);
+                    IDamageEventResult damageEvent = damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
 
                     if (damageEvent.TotalDamageDealt > 0f && !damageEvent.IsRejected)
                     {

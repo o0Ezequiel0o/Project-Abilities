@@ -112,7 +112,7 @@ namespace Zeke.StatusEffects
             {
                 float scaledDamage = damage * (1 + runDifficultyHandler.Difficulty);
                 DamageInfo damageInfo = new DamageInfo(scaledDamage, 0f, 0f) { hit = false };
-                damageable.DealDamage(damageInfo, source, null);
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source));
                 UpdateTicks();
             }
         }

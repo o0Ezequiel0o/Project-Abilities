@@ -103,7 +103,7 @@ namespace Zeke.Items
                         hit = true,
                         direction = direction
                     };
-                    damageable.DealDamage(damage, source, null, newProcChainBranch);
+                    damageable.DealDamage(damage, new DamageableEventSource(source), newProcChainBranch);
                 }
             }
         }

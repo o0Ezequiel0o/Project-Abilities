@@ -33,7 +33,7 @@ namespace Zeke.Projectiles
                     direction = GetHitDirection(receiver)
                 };
 
-                damageRejected = damageable.DealDamage(damageInfo, SourceUser, gameObject, ProcChainCopy).IsRejected;
+                damageRejected = damageable.DealDamage(damageInfo, new DamageableEventSource(SourceUser, gameObject), ProcChainCopy).IsRejected;
             }
 
             if (!damageRejected)

@@ -119,7 +119,7 @@ namespace Zeke.Items
             {
                 float healing = damageStored * data.DamageHealRatio.GetValue(stacks);
                 HealInfo heal = new HealInfo(healing, data.ProcCoefficient, data.HealthType);
-                damageable.GiveHealing(heal, source, source);
+                damageable.GiveHealing(heal, new DamageableEventSource(source, source));
 
                 tickTimer = 0f;
                 currentTick += 1;

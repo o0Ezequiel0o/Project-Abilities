@@ -156,7 +156,7 @@ public class DefenseSystemSkill : PassiveBase
                     hit = true,
                     direction = direction
                 };
-                damageable.DealDamage(damageInfo, source, source);
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
                 TryGetOrAssignVFX(target);
             }
         }

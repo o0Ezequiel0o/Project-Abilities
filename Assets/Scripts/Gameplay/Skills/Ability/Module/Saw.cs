@@ -144,10 +144,10 @@ namespace Zeke.Abilities.Modules
                     direction = (damageable.transform.position - source.transform.position).normalized
                 };
 
-                damageable.DealDamage(damageInfo, source, source);
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
             }
 
-            bool statusEffectRollSuccess = data.EffectProcChance > UnityEngine.Random.Range(0, 100);
+            bool statusEffectRollSuccess = data.EffectProcChance > Random.Range(0, 100);
 
             if (statusEffectRollSuccess && gameObject.TryGetComponent(out StatusEffectHandler statusEffectHandler))
             {

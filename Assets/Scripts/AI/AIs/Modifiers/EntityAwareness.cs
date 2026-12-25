@@ -68,9 +68,9 @@ public class EntityAwareness : MonoBehaviour
 
     private void OnDamageTaken(IDealtDamageEvent damageEvent)
     {
-        if (damageEvent.SourceUser != null && teamManager.IsEnemy(damageEvent.SourceUser, gameObject))
+        if (damageEvent.Source.dealer != null && teamManager.IsEnemy(damageEvent.Source.dealer, gameObject))
         {
-            ReevaluateTarget(damageEvent.SourceUser);
+            ReevaluateTarget(damageEvent.Source.dealer);
         }
     }
 

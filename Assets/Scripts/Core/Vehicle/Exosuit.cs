@@ -59,7 +59,7 @@ public class Exosuit : Vehicle
     {
         if (damageable == null) return;
 
-        damageable.DealDamage(new DamageInfo(damageEvent), damageEvent.SourceUser, damageEvent.SourceObject, damageEvent.ProcChainBranch);
+        damageable.DealDamage(new DamageInfo(damageEvent), damageEvent.Source, damageEvent.ProcChainBranch);
     }
 
     private void RedirectStatusEffect(StatusEffectHandler.EffectApplyInfo effectInfo)

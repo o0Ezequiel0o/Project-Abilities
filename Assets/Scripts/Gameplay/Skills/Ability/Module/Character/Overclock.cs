@@ -123,7 +123,7 @@ namespace Zeke.Abilities.Modules.Characters
             bool usedRemainingShield = Mathf.Approximately(shieldDamage, shield.Current);
 
             DamageInfo damageInfo = new DamageInfo(shieldDamage, data.Penetration, data.ProcCoefficient) { hit = false };
-            damageable.DealDamage(damageInfo, source, source);
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
 
             float shieldConsumedRatio = shieldDamage / targetShieldConsumption;
             float consumptionRechargeBoost = shieldDamage * shieldConsumedRatio * rechargeRatioPerShield.Value;

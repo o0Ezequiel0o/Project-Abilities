@@ -50,7 +50,7 @@ namespace Zeke.Items
             float healing = damageEvent.Damage * data.DamageHealRatio.GetValue(stacks);
 
             HealInfo heal = new HealInfo(healing, data.ProcCoefficient, data.HealthType);
-            damageable.GiveHealing(heal, source, source, newProcChainBranch);
+            damageable.GiveHealing(heal, new DamageableEventSource(source, source), newProcChainBranch);
         }
     }
 }

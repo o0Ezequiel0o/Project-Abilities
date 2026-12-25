@@ -41,7 +41,7 @@ namespace Zeke.Abilities.Modules
                 hit = false, 
                 lethal = data.Lethal,
             };
-            damageable.DealDamage(damageInfo, source, source);
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
         }
 
         public override void Upgrade(int levels)

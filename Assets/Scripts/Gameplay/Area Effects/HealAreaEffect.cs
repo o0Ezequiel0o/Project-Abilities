@@ -46,7 +46,7 @@ public class HealAreaEffect : AreaEffect
             if (receiver.TryGetComponent(out Damageable damageable))
             {
                 HealInfo heal = new HealInfo(healing, procCoefficient, healthType);
-                damageable.GiveHealing(heal, source, gameObject);
+                damageable.GiveHealing(heal, new DamageableEventSource(source, gameObject));
             }
         }
     }

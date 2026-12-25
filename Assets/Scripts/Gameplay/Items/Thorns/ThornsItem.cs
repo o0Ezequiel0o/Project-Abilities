@@ -44,9 +44,9 @@ namespace Zeke.Items
 
         private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
-            if (damageEvent.SourceUser == null || damageEvent.SourceUser == source) return;
+            if (damageEvent.Source.dealer == null || damageEvent.Source.dealer == source) return;
 
-            if (damageEvent.SourceUser.TryGetComponent(out StatusEffectHandler statusEffectHandler))
+            if (damageEvent.Source.dealer.TryGetComponent(out StatusEffectHandler statusEffectHandler))
             {
                 statusEffectHandler.ApplyEffect(data.Effect, source, Mathf.FloorToInt(data.Stacks.GetValue(stacks)));
             }

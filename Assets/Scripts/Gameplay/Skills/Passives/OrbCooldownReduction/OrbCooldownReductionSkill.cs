@@ -70,9 +70,9 @@ public class OrbCooldownReductionSkill : PassiveBase
 
     private void OnPostDealDamage(IDealtDamageEvent damageEvent)
     {
-        if (damageEvent.SourceObject == null) return;
+        if (damageEvent.Source.cause == null) return;
 
-        if (damageEvent.SourceObject.TryGetComponent(out OrbIdentifier _))
+        if (damageEvent.Source.cause.TryGetComponent(out OrbIdentifier _))
         {
             ReduceCooldowns();
         }

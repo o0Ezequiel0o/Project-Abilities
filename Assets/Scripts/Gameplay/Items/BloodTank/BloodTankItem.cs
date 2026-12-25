@@ -84,7 +84,7 @@ namespace Zeke.Items
 
         private void OnTakeDamage(IDealDamageEvent damageEvent)
         {
-            if (damageEvent.SourceUser != null && damageEvent.SourceUser == source) return;
+            if (damageEvent.Source.dealer != null && damageEvent.Source.dealer == source) return;
 
             float reducedDamage = Mathf.Min(damageEvent.Damage * data.DamageReductionRatio, reserveHealth);
             float reducedDamageRatio = reducedDamage / damageEvent.Damage;

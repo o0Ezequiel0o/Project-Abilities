@@ -1,11 +1,15 @@
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using System.Collections.Generic;
+using Zeke.Tags;
 
 namespace Zeke.Projectiles
 {
     public abstract class DamageProjectileBase : Projectile
     {
+        [SerializeField] private List<Tag> tags;
+
         public float Damage { get; protected set; }
 
         public GameObject SourceUser { get; protected set; }
@@ -20,7 +24,6 @@ namespace Zeke.Projectiles
         {
             base.OnRetrievedFromPool();
             Damage = 0f;
-
             SourceUser = null;
             Team = Teams.IgnoreTeam;
         }
@@ -53,7 +56,7 @@ namespace Zeke.Projectiles
                     direction = GetHitDirection(receiver),
                 };
 
-                IDamageEventResult damageEvent = damageable.DealDamage(damageInfo, SourceUser, gameObject);
+                IDamageEventResult damageEvent = damageable.DealDamage(damageInfo, new DamageableEventSource(SourceUser, gameObject, tags));
                 return damageEvent.IsRejected;
             }
 

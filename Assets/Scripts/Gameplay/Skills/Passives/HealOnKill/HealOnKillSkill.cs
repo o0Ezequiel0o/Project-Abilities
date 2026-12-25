@@ -56,6 +56,6 @@ public class HealOnKillSkill : PassiveBase
         if (source == damageEvent.Receiver) return;
 
         HealInfo heal = new HealInfo(healAmount.Value, data.ProcCoefficient, data.HealthType);
-        damageable.GiveHealing(heal, source, null);
+        damageable.GiveHealing(heal, new DamageableEventSource(source, null));
     }
 }

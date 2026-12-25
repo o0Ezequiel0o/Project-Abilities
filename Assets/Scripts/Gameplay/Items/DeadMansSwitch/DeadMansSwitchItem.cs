@@ -70,7 +70,7 @@ namespace Zeke.Items
                     {
                         direction = (hits[i].transform.position - damageEvent.Receiver.transform.position).normalized
                     };
-                    damageable.DealDamage(damageInfo, source, null, newProcChainBranch);
+                    damageable.DealDamage(damageInfo, new DamageableEventSource(source), newProcChainBranch);
                 }
             }
         }

@@ -35,20 +35,20 @@ namespace Zeke.Items
 
         private void OnTakenDamage(IDealtDamageEvent damageEvent)
         {
-            if (damageEvent.SourceUser == null || damageEvent.SourceUser == source) return;
+            if (damageEvent.Source.dealer == null || damageEvent.Source.dealer == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;
 
-            if (damageEvent.SourceUser.TryGetComponent(out Damageable damageable))
+            if (damageEvent.Source.dealer.TryGetComponent(out Damageable damageable))
             {
                 List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
 
                 DamageInfo damageInfo = new DamageInfo(data.Damage.GetValue(stacks), data.ProcCoefficient, data.ArmorPenetration)
                 {
-                    direction = (damageEvent.SourceUser.transform.position - source.transform.position).normalized,
+                    direction = (damageEvent.Source.dealer.transform.position - source.transform.position).normalized,
                     hit = false
                 };
 
-                damageable.DealDamage(damageInfo, source, source, newProcChainBranch);
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source), newProcChainBranch);
             }
         }
     }

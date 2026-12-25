@@ -74,7 +74,7 @@ namespace Zeke.Items
             if (timer >= data.ShieldRegenInterval)
             {
                 HealInfo healInfo = new HealInfo(data.ShieldRegen.GetValue(stacks), 0f, data.ShieldType);
-                damageable.GiveHealing(healInfo, source, source);
+                damageable.GiveHealing(healInfo, new DamageableEventSource(source, source));
                 timer = 0f;
             }
         }

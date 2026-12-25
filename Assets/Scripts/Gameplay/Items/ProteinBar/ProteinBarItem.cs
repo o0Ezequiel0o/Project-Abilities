@@ -39,7 +39,7 @@ namespace Zeke.Items
             if (accumulatedDistance > data.DistanceRequired)
             {
                 HealInfo heal = new HealInfo(data.Healing.GetValue(stacks), data.ProcCoefficient, data.HealthType);
-                damageable.GiveHealing(heal, source, source);
+                damageable.GiveHealing(heal, new DamageableEventSource(source, source));
                 accumulatedDistance = 0f;
             }
 

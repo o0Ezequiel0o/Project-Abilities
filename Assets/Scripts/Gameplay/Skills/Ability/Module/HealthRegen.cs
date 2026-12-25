@@ -51,7 +51,7 @@ namespace Zeke.Abilities.Modules
             if (damageable != null)
             {
                 HealInfo heal = new HealInfo(amount.Value, data.ProcCoefficient, data.HealthType);
-                damageable.GiveHealing(heal, source, source);
+                damageable.GiveHealing(heal, new DamageableEventSource(source, source));
             }
         }
 

@@ -29,7 +29,7 @@ public class BombItemBomb : Bomb
                 hit = true
             };
 
-            damageRejected = damageable.DealDamage(damageInfo, source, gameObject).IsRejected;
+            damageRejected = damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject)).IsRejected;
         }
 
         if (!damageRejected)

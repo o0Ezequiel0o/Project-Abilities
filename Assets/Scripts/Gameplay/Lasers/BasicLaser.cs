@@ -26,7 +26,7 @@ public class FireBasicLaser : Laser
                 direction = (hit.transform.position - source.transform.position).normalized
             };
 
-            damageable.DealDamage(damageInfo, source, gameObject);
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject));
             return true;
         }
 

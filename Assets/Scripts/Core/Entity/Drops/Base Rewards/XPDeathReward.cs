@@ -10,9 +10,9 @@ public class XPDeathReward : DeathReward
 
     public override void DropRewards(GameObject source, IKillEvent deathEvent)
     {
-        if (deathEvent.SourceUser == null) return;
+        if (deathEvent.Source.dealer == null) return;
 
-        if (deathEvent.SourceUser.TryGetComponent(out LevelHandler levelHandler))
+        if (deathEvent.Source.dealer.TryGetComponent(out LevelHandler levelHandler))
         {
             levelHandler.GiveExperience(experience);
         }
