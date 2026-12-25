@@ -44,7 +44,7 @@ public class OrbExtraDamageSkill : PassiveBase
     {
         if (damageEvent.Source.cause == null) return;
 
-        if (damageEvent.Source.cause.TryGetComponent(out OrbIdentifier _))
+        if (damageEvent.Source.HasTag(data.OrbTag))
         {
             DamageInfo damageInfo = new DamageInfo(extraDamage.Value, data.ArmorPenetration, data.ProcCoefficient)
             {

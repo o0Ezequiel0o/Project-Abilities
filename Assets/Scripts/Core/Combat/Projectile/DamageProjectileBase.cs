@@ -42,10 +42,12 @@ namespace Zeke.Projectiles
             OnLaunch(position, speed, direction, maxRange, damageData, knockback, source, team);
         }
 
-        public virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team)
+        protected sealed override void OnLaunch(Vector3 startPosition, float speed, Vector2 direction, float maxRange)
         {
-            base.OnLaunch(position, speed, direction, maxRange);
+            base.OnLaunch(startPosition, speed, direction, maxRange);
         }
+
+        protected virtual void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, GameObject source, Teams team) { }
 
         protected bool DealDamage(GameObject receiver)
         {

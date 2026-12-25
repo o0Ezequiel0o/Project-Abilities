@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 7762828720704906864}
   - component: {fileID: 4980892121109876414}
   - component: {fileID: 2102802999281974753}
-  - component: {fileID: 6816245001277014834}
   m_Layer: 0
   m_Name: Spinner Orb
   m_TagString: Untagged
@@ -144,7 +143,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  <OnLaunched>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <OnLifetimeEnded>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  tags:
+  - {fileID: 11400000, guid: 996659030f53a7a48bad558524354ca7, type: 2}
   allyCollision: 0
+  allyDamage: 0
 --- !u!114 &2102802999281974753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,15 +195,3 @@ MonoBehaviour:
   onReleased:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6816245001277014834
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5071053083290797565}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d72da4f93a17f448a177653c387d823, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrbIdentifier

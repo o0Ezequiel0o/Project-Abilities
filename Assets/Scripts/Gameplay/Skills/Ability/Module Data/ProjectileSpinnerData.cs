@@ -16,6 +16,7 @@ namespace Zeke.Abilities.Modules
 
         [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
+        [field: SerializeField] public float Knockback { get; private set; } = 0f;
 
         public override string Key => "projectileSpinner";
 

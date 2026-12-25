@@ -1,11 +1,13 @@
 using UnityEngine;
 using Zeke.Stats;
+using Zeke.Tags;
 
 [CreateAssetMenu(fileName = "Orb Cooldown Reduction", menuName = "ScriptableObjects/Passives/OrbCooldownReduction", order = 1)]
 public class OrbCooldownReductionSkillData : PassiveData
 {
-    [Space]
+    [field: Space]
 
+    [field: SerializeField] public Tag OrbTag { get; private set; }
     [SerializeField] private Stat flatCooldownReduction;
 
     private Stat FlatCooldownReduction => flatCooldownReduction.DeepCopy();

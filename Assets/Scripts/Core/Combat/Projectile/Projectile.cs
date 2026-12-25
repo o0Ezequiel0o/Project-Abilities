@@ -97,7 +97,7 @@ namespace Zeke.Projectiles
             objectsNotExited.Clear();
         }
 
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange)
+        protected void Launch(Vector3 position, float speed, Vector2 direction, float maxRange)
         {
             Speed = speed;
             MaxRange = maxRange;

@@ -26,5 +26,48 @@ namespace Zeke.DamageSystem
 
             this.tags = tags ?? EmptyTags;
         }
+
+        public bool HasTag(Tag tag)
+        {
+            for (int i = 0; i < tags.Count; i++)
+            {
+                if (tag == tags[i])
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public readonly bool HasTags(IReadOnlyList<Tag> tags)
+        {
+            if (tags.Count == 0) return false;
+
+            for (int i = 0; i < tags.Count; i++)
+            {
+                if (!HasTag(tags[i]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        public readonly bool HasAnyTag(IReadOnlyList<Tag> tags)
+        {
+            if (tags.Count == 0) return false;
+
+            for (int i = 0; i < tags.Count; i++)
+            {
+                if (HasTag(tags[i]))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 }

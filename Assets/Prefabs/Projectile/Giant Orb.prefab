@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 5016731470959257842}
   - component: {fileID: 1995363315318189085}
   - component: {fileID: 705904165531921412}
-  - component: {fileID: -6168006881204661724}
   m_Layer: 0
   m_Name: Giant Orb
   m_TagString: Untagged
@@ -144,6 +143,14 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  <OnLaunched>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  <OnLifetimeEnded>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []
+  tags:
+  - {fileID: 11400000, guid: 996659030f53a7a48bad558524354ca7, type: 2}
   allyCollision: 0
   homingOrbPrefab: {fileID: -1221922450799852821, guid: a67f971b497c47d47b6375ef17ade2b6, type: 3}
   fireHomingOrbCooldown: 0.15
@@ -196,15 +203,3 @@ MonoBehaviour:
   onReleased:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &-6168006881204661724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2300517053867051128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d72da4f93a17f448a177653c387d823, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OrbIdentifier
