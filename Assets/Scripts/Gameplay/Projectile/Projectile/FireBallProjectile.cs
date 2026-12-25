@@ -20,15 +20,10 @@ namespace Zeke.Projectiles
             LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
-        protected override void UpdatePiercing(RaycastHit2D hit)
+        protected override void OnPierceDepleted(RaycastHit2D hit)
         {
-            currentHits += 1;
-
-            if (pierce >= 0 && currentHits > pierce)
-            {
-                TeleportToHitPoint(hit.point);
-                Explode();
-            }
+            TeleportToHitPoint(hit.point);
+            Explode();
         }
 
         protected override void OnMaxDistanceReached()

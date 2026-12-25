@@ -75,23 +75,17 @@ namespace Zeke.Projectiles
 
         protected override bool OnCollision(RaycastHit2D hit)
         {
-            GameObject receiver = hit.collider.gameObject;
+            bool validCollision = base.OnCollision(hit);
 
-            if (receiver == SourceUser)
+            if (!validCollision && hit.collider.gameObject == SourceUser)
             {
                 if (state == BoomerangState.Returning)
                 {
                     Despawn();
                 }
-
-                return false;
             }
 
-            if (objectsNotExited.Contains(receiver)) return false;
-            if (!teamManager.IsEnemy(Team, receiver)) return false;
-
-            Hit(receiver);
-            return true;
+            return validCollision;
         }
 
         protected override void OnMaxDistanceReached()
@@ -100,18 +94,12 @@ namespace Zeke.Projectiles
             state = BoomerangState.Slowing;
         }
 
-        private void Hit(GameObject receiver)
+        protected override void OnPierceDepleted(RaycastHit2D hit)
         {
             if (state == BoomerangState.Normal)
             {
                 state = BoomerangState.Slowing;
             }
-
-            bool damageRejected = DealDamage(receiver);
-
-            if (damageRejected) return;
-
-            ApplyKnockback(receiver, Direction);
         }
 
         private void UpdateSlowDownState()

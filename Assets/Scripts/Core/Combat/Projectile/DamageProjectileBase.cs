@@ -83,15 +83,10 @@ namespace Zeke.Projectiles
             OnHit(receiver);
         }
 
-        protected virtual void UpdatePiercing(RaycastHit2D hit)
+        protected virtual void OnPierceDepleted(RaycastHit2D hit)
         {
-            currentHits += 1;
-
-            if (pierce >= 0 && currentHits > pierce)
-            {
-                TeleportToHitPoint(hit.point);
-                Despawn();
-            }
+            TeleportToHitPoint(hit.point);
+            Despawn();
         }
 
         protected override bool OnCollision(RaycastHit2D hit)
@@ -114,6 +109,16 @@ namespace Zeke.Projectiles
 
             UpdatePiercing(hit);
             return true;
+        }
+
+        protected void UpdatePiercing(RaycastHit2D hit)
+        {
+            currentHits += 1;
+
+            if (pierce >= 0 && currentHits > pierce)
+            {
+                OnPierceDepleted(hit);
+            }
         }
 
         protected bool DealDamage(GameObject receiver)
