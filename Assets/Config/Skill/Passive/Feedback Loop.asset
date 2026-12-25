@@ -31,6 +31,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  <OrbTag>k__BackingField: {fileID: 11400000, guid: 996659030f53a7a48bad558524354ca7, type: 2}
   flatCooldownReduction:
     baseValue: 0.25
     increase: 0
