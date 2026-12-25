@@ -1,0 +1,42 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Analysis" />
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <BuildType Name="StandaloneWindows64+Analysis" />
+    <BuildType Name="StandaloneWindows64+Checked" />
+    <BuildType Name="StandaloneWindows64+Debug" />
+    <BuildType Name="StandaloneWindows64+Instrumented" />
+    <BuildType Name="StandaloneWindows64+Release" />
+    <BuildType Name="StandaloneWindows64+Tests" />
+  </Configurations>
+  <Folder Name="/Packages/" />
+  <Project Path="Assets/Assembly-CSharp-Editor.gen.csproj" />
+  <Project Path="Assets/Assembly-CSharp.gen.csproj" />
+  <Project Path="Assets/Plugins/PrimeTween/internal/PrimeTween.Installer.gen.csproj" />
+  <Project Path="Assets/Scripts/AI/Zeke.AI.gen.csproj" />
+  <Project Path="Assets/Scripts/Composition/Zeke.Composition.gen.csproj" />
+  <Project Path="Assets/Scripts/Core/Zeke.Core.gen.csproj" />
+  <Project Path="Assets/Scripts/Gameplay/Zeke.Gameplay.gen.csproj" />
+  <Project Path="Assets/Scripts/Modding/Zeke.Modding.gen.csproj" />
+  <Project Path="Assets/Scripts/Testing/Testing.gen.csproj" />
+  <Project Path="Assets/Scripts/Visual/Zeke.Presentation.gen.csproj" />
+  <Project Path="Assets/Wwise/API/Editor/AK.Wwise.Unity.API.Editor.gen.csproj" />
+  <Project Path="Assets/Wwise/API/Runtime/AK.Wwise.Unity.API.gen.csproj" />
+  <Project Path="Assets/Wwise/API/Runtime/Handwritten/WAAPI/Ak.Wwise.Api.WAAPI.gen.csproj" />
+  <Project Path="Assets/Wwise/API/Runtime/WwiseTypes/AK.Wwise.Unity.API.WwiseTypes.gen.csproj" />
+  <Project Path="Assets/Wwise/Logging/Runtime/AK.Wwise.Unity.Logging.gen.csproj" />
+  <Project Path="Assets/Wwise/MonoBehaviour/Editor/AK.Wwise.Unity.MonoBehaviour.Editor.gen.csproj" />
+  <Project Path="Assets/Wwise/MonoBehaviour/Runtime/AK.Wwise.Unity.MonoBehaviour.gen.csproj" />
+  <Project Path="Assets/Wwise/OpenXR/Runtime/AK.Wwise.Unity.OpenXR.gen.csproj" />
+  <Project Path="Assets/Wwise/ProjectDatabase/Runtime/AK.Wwise.Unity.ProjectDatabase.gen.csproj" />
+  <Project Path="Assets/Wwise/Settings/Editor/AK.Wwise.Unity.Settings.Editor.gen.csproj" />
+  <Project Path="Assets/Wwise/Settings/Runtime/AK.Wwise.Unity.Settings.Runtime.gen.csproj" />
+  <Project Path="Assets/Wwise/Settings/Runtime/Windows/Options/AK.Wwise.Unity.Settings.Runtime.Windows.gen.csproj" />
+  <Project Path="Assets/Wwise/Timeline/Editor/AK.Wwise.Unity.Timeline.Editor.gen.csproj" />
+  <Project Path="Assets/Wwise/Timeline/Runtime/AK.Wwise.Unity.Timeline.gen.csproj" />
+  <Project Path="Assets/Wwise/Tools/AddressableInstaller/Editor/AK.Wwise.Unity.AddressableInstaller.gen.csproj" />
+  <Project Path="Assets/Wwise/Tools/AddressableUpdater/Editor/AK.Wwise.Unity.AddressableUpdater.gen.csproj" />
+  <Project Path="Assets/Wwise/Utilities/Runtime/AK.Wwise.Unity.Utilities.gen.csproj" />
+  <Project Path="Main.EntryPoint.csproj" />
+</Solution>

@@ -409,7 +409,6 @@ public class WwiseEventReference : WwiseObjectReference
 			{
 				return;
 			}
-			IsInUserDefinedSoundBank = !soundBankRef.IsValid;
 
 #if AK_WWISE_ADDRESSABLES && UNITY_ADDRESSABLES
 			if (IsInUserDefinedSoundBank && AutoBank != null)
