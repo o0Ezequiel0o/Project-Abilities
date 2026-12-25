@@ -3,7 +3,6 @@ using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
 using Zeke.TeamSystem;
-using static Zeke.DamageSystem.Damageable;
 
 namespace Zeke.Items
 {

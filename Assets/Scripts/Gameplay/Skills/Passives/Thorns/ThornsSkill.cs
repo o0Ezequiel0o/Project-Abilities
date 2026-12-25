@@ -2,8 +2,6 @@ using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 
-using static Zeke.DamageSystem.Damageable;
-
 public class ThornsSkill : PassiveBase
 {
     public override PassiveData Data => data;
@@ -48,7 +46,7 @@ public class ThornsSkill : PassiveBase
 
         if ((damageEvent.Source.dealer.transform.position - source.transform.position).sqrMagnitude > data.MaxRange * data.MaxRange) return;
 
-        float damage = damageEvent.Receiver.Armor.Value * damagePerArmor.Value * CalculateDamageReduction(damageEvent.Receiver.Armor.Value);
+        float damage = damageEvent.Receiver.Armor.Value * damagePerArmor.Value * Damageable.CalculateDamageReduction(damageEvent.Receiver.Armor.Value);
 
         if (damageEvent.Source.dealer.TryGetComponent(out Damageable damageable))
         {

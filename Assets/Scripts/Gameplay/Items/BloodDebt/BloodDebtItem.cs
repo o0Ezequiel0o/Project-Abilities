@@ -2,8 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.DamageSystem;
 
-using static Zeke.DamageSystem.Damageable;
-
 namespace Zeke.Items
 {
     public class BloodDebtItem : Item

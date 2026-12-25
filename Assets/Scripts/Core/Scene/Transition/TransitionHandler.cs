@@ -12,6 +12,14 @@ namespace Zeke.Scenes.Transitions
 
         private bool isDestroyed = false;
 
+#if UNITY_EDITOR
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void Initialize()
+        {
+            claimedSceneHandles.Clear();
+        }
+#endif
+
         public void ExecuteTransition(List<ISceneTransition> sceneTransitions)
         {
             Transition transition = new Transition(this, new Queue<ISceneTransition>(sceneTransitions));

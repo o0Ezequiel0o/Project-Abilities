@@ -2,8 +2,6 @@ using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 
-using static Zeke.DamageSystem.Damageable;
-
 namespace Zeke.Items
 {
     public class BloodVialItem : Item

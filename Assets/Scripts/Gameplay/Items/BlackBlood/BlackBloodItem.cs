@@ -2,8 +2,6 @@ using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.StatusEffects;
 
-using static Zeke.DamageSystem.Damageable;
-
 namespace Zeke.Items
 {
     public class BlackBloodItem : Item
