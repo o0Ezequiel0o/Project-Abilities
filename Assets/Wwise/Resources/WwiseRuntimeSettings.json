@@ -53,7 +53,7 @@
           "DisplayName": "Render Audio During Focus Loss",
           "Visibility": "Advanced",
           "Type": "Boolean",
-          "DefaultValue": false
+          "DefaultValue": true
         },
         {
           "Name": "SuspendAudioDuringFocusLoss",
