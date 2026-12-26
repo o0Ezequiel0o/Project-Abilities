@@ -15,8 +15,8 @@ namespace Zeke.PoolableGameObjects
 
         public bool Ready => ready;
 
-        private IPoolableGameObjectConfirmator[] confirmators;
-        private IPoolableGameObjectListener[] listeners;
+        private IPoolableConfirmator[] confirmators;
+        private IPoolableListener[] listeners;
 
         private bool[] confirmatorStates;
 
@@ -47,7 +47,7 @@ namespace Zeke.PoolableGameObjects
         {
             for (int i = 0; i < listeners.Length; i++)
             {
-                listeners[i].OnSentToPool();
+                listeners[i].OnReturnedToPool();
             }
 
             onReleased?.Invoke();
@@ -63,13 +63,13 @@ namespace Zeke.PoolableGameObjects
 
         private void Awake()
         {
-            confirmators = GetComponentsInChildren<IPoolableGameObjectConfirmator>(true);
-            listeners = GetComponentsInChildren<IPoolableGameObjectListener>(true);
+            confirmators = GetComponentsInChildren<IPoolableConfirmator>(true);
+            listeners = GetComponentsInChildren<IPoolableListener>(true);
             confirmatorStates = new bool[confirmators.Length];
 
             if (confirmators.Length == 0)
             {
-                Debug.LogWarning($"[{nameof(PoolableGameObject)}] '{name}' has no {nameof(IPoolableGameObjectConfirmator)} components in its hierarchy and will never auto-release to the pool.", this);
+                Debug.LogWarning($"[{nameof(PoolableGameObject)}] '{name}' has no {nameof(IPoolableConfirmator)} components in its hierarchy and will never auto-release to the pool.", this);
             }
 
             for (int i = 0; i < confirmators.Length; i++)
@@ -79,17 +79,17 @@ namespace Zeke.PoolableGameObjects
             }
         }
 
-        private void OnPoolableReady(IPoolableGameObjectConfirmator confirmator)
+        private void OnPoolableReady(IPoolableConfirmator confirmator)
         {
             UpdateConfirmatorState(confirmator, true);
         }
 
-        private void OnPoolableBusy(IPoolableGameObjectConfirmator confirmator)
+        private void OnPoolableBusy(IPoolableConfirmator confirmator)
         {
             UpdateConfirmatorState(confirmator, false);
         }
 
-        private void UpdateConfirmatorState(IPoolableGameObjectConfirmator confirmator, bool isReady)
+        private void UpdateConfirmatorState(IPoolableConfirmator confirmator, bool isReady)
         {
             int index = Array.IndexOf(confirmators, confirmator);
             if (index < 0 || confirmatorStates[index] == isReady) return;

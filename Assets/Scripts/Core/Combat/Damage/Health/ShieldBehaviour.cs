@@ -5,10 +5,9 @@ namespace Zeke.DamageSystem
     [Serializable]
     public class ShieldBehaviour : IHealthBehaviour
     {
-        private HealthLayer health;
-
         public HealthType Type { get; private set; }
 
+        private HealthLayer health;
         private Damageable damageable;
 
         public IHealthBehaviour Create() => new ShieldBehaviour();

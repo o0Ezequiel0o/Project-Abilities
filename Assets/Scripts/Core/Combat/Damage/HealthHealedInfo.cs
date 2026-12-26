@@ -5,9 +5,9 @@
         public readonly HealthLayer layer;
         public readonly float healed;
 
-        public HealthHealedInfo(HealthLayer health, float healed)
+        public HealthHealedInfo(HealthLayer layer, float healed)
         {
-            this.layer = health;
+            this.layer = layer;
             this.healed = healed;
         }
     }

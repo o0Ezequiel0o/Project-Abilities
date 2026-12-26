@@ -32,9 +32,9 @@ namespace Zeke.Projectiles
             }
         }
 
-        public override void OnRetrievedFromPool()
+        protected override void OnPoolableRetrieved()
         {
-            base.OnRetrievedFromPool();
+            base.OnPoolableRetrieved();
             target = null;
         }
 

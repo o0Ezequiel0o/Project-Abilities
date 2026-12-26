@@ -25,16 +25,6 @@ namespace Zeke.Projectiles
         private float currentRotationSpeed = 0f;
         private float targetAngle = 0f;
 
-        public override void OnRetrievedFromPool()
-        {
-            base.OnRetrievedFromPool();
-            ColliderEnabled = true;
-            target = null;
-
-            currentRotationSpeed = 0f;
-            targetAngle = 0f;
-        }
-
         public void SetTarget(Transform target)
         {
             this.target = target;
@@ -54,6 +44,16 @@ namespace Zeke.Projectiles
         {
             SetTarget(target);
             LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+        }
+        
+        protected override void OnPoolableRetrieved()
+        {
+            base.OnPoolableRetrieved();
+            ColliderEnabled = true;
+            target = null;
+
+            currentRotationSpeed = 0f;
+            targetAngle = 0f;
         }
 
         protected override void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)

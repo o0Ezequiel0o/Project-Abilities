@@ -1,8 +1,8 @@
 namespace Zeke.PoolableGameObjects
 {
-    public interface IPoolableGameObjectListener
+    public interface IPoolableListener
     {
-        public void OnSentToPool();
+        public void OnReturnedToPool();
 
         public void OnRetrievedFromPool();
     }

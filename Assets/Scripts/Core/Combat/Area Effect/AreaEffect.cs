@@ -4,15 +4,15 @@ using UnityEngine;
 using UnityEngine.Events;
 using Zeke.PoolableGameObjects;
 
-public abstract class AreaEffect : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
+public abstract class AreaEffect : MonoBehaviour, IPoolableConfirmator, IPoolableListener
 {
     [SerializeField] private LayerMask hitLayers;
 
     [field: Header("Events")]
     [field: SerializeField] public UnityEvent<AreaEffect> OnDespawn { get; private set; }
 
-    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+    public event Action<IPoolableConfirmator> PoolableReady;
+    public event Action<IPoolableConfirmator> PoolableBusy;
 
     protected float tickInterval = 0f;
     protected int currentTick = 0;
@@ -24,7 +24,7 @@ public abstract class AreaEffect : MonoBehaviour, IPoolableGameObjectConfirmator
 
     private readonly List<Collider2D> hits = new List<Collider2D>();
 
-    public virtual void OnSentToPool() { }
+    public virtual void OnReturnedToPool() { }
 
     public virtual void OnRetrievedFromPool()
     {

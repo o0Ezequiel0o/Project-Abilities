@@ -10,16 +10,16 @@ namespace Zeke.Projectiles
         private List<IProcSource> ProcChainCopy => new List<IProcSource>(procChain);
         private readonly List<IProcSource> procChain = new List<IProcSource>();
 
-        public override void OnRetrievedFromPool()
-        {
-            base.OnRetrievedFromPool();
-            procChain.Clear();
-        }
-
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team, List<IProcSource> procChain)
         {
             this.procChain.AddRange(procChain);
             LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+        }
+        
+        protected override void OnPoolableRetrieved()
+        {
+            base.OnPoolableRetrieved();
+            procChain.Clear();
         }
 
         protected override void Hit(GameObject receiver)

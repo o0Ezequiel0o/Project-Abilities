@@ -29,20 +29,20 @@ namespace Zeke.Projectiles
 
         private float returnTimer = 0f;
 
-        public override void OnRetrievedFromPool()
+        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
         {
-            base.OnRetrievedFromPool();
+            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+        }
+        
+        protected override void OnPoolableRetrieved()
+        {
+            base.OnPoolableRetrieved();
 
             state = BoomerangState.Normal;
 
             currentRotationSpeed = 0f;
             targetAngle = 0f;
             returnTimer = 0f;
-        }
-
-        public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)
-        {
-            LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
         }
 
         protected override sealed void OnLaunch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, GameObject source, Teams team)

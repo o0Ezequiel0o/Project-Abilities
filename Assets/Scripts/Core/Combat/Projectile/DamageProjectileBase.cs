@@ -39,9 +39,9 @@ namespace Zeke.Projectiles
             this.teamManager = teamManager;
         }
 
-        public override void OnRetrievedFromPool()
+        protected override void OnPoolableRetrieved()
         {
-            base.OnRetrievedFromPool();
+            base.OnPoolableRetrieved();
             Damage = 0f;
             SourceUser = null;
             Team = Teams.IgnoreTeam;

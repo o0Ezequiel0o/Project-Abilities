@@ -15,15 +15,14 @@ namespace Zeke.DamageSystem
 
         public virtual float Current
         {
-            get => current;
+            get;
             set
             {
-                current = Mathf.Clamp(value, 0f, Max.Value);
+                field = Mathf.Clamp(value, 0f, Max.Value);
             }
         }
 
         private IHealthBehaviour behaviour;
-        private float current = 0f;
 
         public static HealthLayer Default
         {
@@ -63,7 +62,7 @@ namespace Zeke.DamageSystem
             Type = type;
             behaviour = type.CreateBehaviour();
             Max.OnValueChanged += SyncStat;
-            current = Max.Value * Mathf.Clamp01(startRatio);
+            Current = Max.Value * Mathf.Clamp01(startRatio);
             behaviour.Initialize(type, this, damageable);
         }
 
@@ -89,9 +88,9 @@ namespace Zeke.DamageSystem
 
                 Current += change * healthRatio;
             }
-            else if (change < 0f && current > Max.Value)
+            else if (change < 0f && Current > Max.Value)
             {
-                current = Max.Value;
+                Current = Max.Value;
             }
         }
     }

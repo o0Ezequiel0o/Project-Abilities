@@ -15,16 +15,16 @@ namespace Zeke.Projectiles
         private readonly List<Collider2D> hits = new List<Collider2D>();
         private readonly HashSet<GameObject> ignoreTargets = new HashSet<GameObject>();
 
-        public override void OnRetrievedFromPool()
-        {
-            base.OnRetrievedFromPool();
-            ignoreTargets.Clear();
-        }
-
         public void Launch(Vector3 position, float speed, Vector2 direction, float maxRange, DamageData damageData, float knockback, int pierce, float spreadTargets, GameObject source, Teams team)
         {
             this.spreadTargets = spreadTargets;
             LaunchDamage(position, speed, direction, maxRange, damageData, knockback, pierce, source, team);
+        }
+        
+        protected override void OnPoolableRetrieved()
+        {
+            base.OnPoolableRetrieved();
+            ignoreTargets.Clear();
         }
 
         protected override void OnHit(GameObject receiver)

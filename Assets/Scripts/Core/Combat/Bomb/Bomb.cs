@@ -6,15 +6,15 @@ using Zeke.PoolableGameObjects;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 
-public abstract class Bomb : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
+public abstract class Bomb : MonoBehaviour, IPoolableConfirmator, IPoolableListener
 {
     [SerializeField] private LayerMask hitLayers;
 
     [field: Header("Events")]
     [field: SerializeField] public UnityEvent<Bomb> OnDespawn { get; private set; }
 
-    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+    public event Action<IPoolableConfirmator> PoolableReady;
+    public event Action<IPoolableConfirmator> PoolableBusy;
 
     protected float knockback = 0f;
     protected float armorPenetration = 0f;
@@ -30,7 +30,7 @@ public abstract class Bomb : MonoBehaviour, IPoolableGameObjectConfirmator, IPoo
     private bool fuseStarted = false;
     private float fuseTimer = 0f;
 
-    public virtual void OnSentToPool()
+    public virtual void OnReturnedToPool()
     {
         fuseStarted = false;
         fuseTimer = 0f;

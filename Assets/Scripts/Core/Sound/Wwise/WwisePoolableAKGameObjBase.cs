@@ -6,10 +6,10 @@ using Zeke.PoolableGameObjects;
 namespace Zeke.SoundSystem
 {
     [RequireComponent(typeof(AkGameObj))]
-    public abstract class WwisePoolableAKGameObjBase : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
+    public abstract class WwisePoolableAKGameObjBase : MonoBehaviour, IPoolableConfirmator, IPoolableListener
     {
-        public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-        public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+        public event Action<IPoolableConfirmator> PoolableReady;
+        public event Action<IPoolableConfirmator> PoolableBusy;
 
         protected void InvokePoolableBusy() => PoolableBusy?.Invoke(this);
 
@@ -19,7 +19,7 @@ namespace Zeke.SoundSystem
 
         protected bool poolingReady = false;
 
-        public virtual void OnSentToPool() { }
+        public virtual void OnReturnedToPool() { }
 
         public virtual void OnRetrievedFromPool()
         {

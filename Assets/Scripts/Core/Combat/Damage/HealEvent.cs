@@ -135,9 +135,8 @@ namespace Zeke.DamageSystem
 
         public HealEventSnapshot GetSnapshot()
         {
-            return new HealEventSnapshot(Receiver, Source, Direction, ProcCoefficient, IsHit, IsRejected,
-                new List<IProcSource>(ProcChainBranch), BaseHealing, Healing, FlatAccumulator, Multiplier.Value, 
-                TotalHealthHealed, new List<HealthHealedInfo>(healthHealed));
+            return new HealEventSnapshot(Receiver, Source, Direction, ProcCoefficient, IsHit, IsRejected, new List<IProcSource>(ProcChainBranch), BaseHealing, Healing, FlatAccumulator, 
+                Multiplier.Value, TotalHealthHealed, new List<HealthHealedInfo>(healthHealed));
         }
 
         private float HandleHealing()

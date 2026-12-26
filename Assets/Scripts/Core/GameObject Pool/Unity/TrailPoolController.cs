@@ -4,12 +4,12 @@ using UnityEngine;
 namespace Zeke.PoolableGameObjects
 {
     [RequireComponent(typeof(PoolableGameObject))]
-    public class TrailPoolController : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
+    public class TrailPoolController : MonoBehaviour, IPoolableConfirmator, IPoolableListener
     {
         [SerializeField] private TrailRenderer trailRenderer;
 
-        public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-        public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+        public event Action<IPoolableConfirmator> PoolableReady;
+        public event Action<IPoolableConfirmator> PoolableBusy;
 
         private bool poolableReady = false;
         private bool movedLastFrame = false;
@@ -19,7 +19,7 @@ namespace Zeke.PoolableGameObjects
 
         private float finishTime = 0f;
 
-        public void OnSentToPool() { }
+        public void OnReturnedToPool() { }
 
         public void OnRetrievedFromPool()
         {

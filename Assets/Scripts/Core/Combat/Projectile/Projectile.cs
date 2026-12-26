@@ -7,7 +7,7 @@ using Zeke.PoolableGameObjects;
 
 namespace Zeke.Projectiles
 {
-    public abstract class Projectile : MonoBehaviour, IPoolableGameObjectConfirmator, IPoolableGameObjectListener
+    public abstract class Projectile : MonoBehaviour, IPoolableConfirmator, IPoolableListener
     {
         [Header("Dependency")]
         [SerializeField] private ProjectileGlobalSettings globalSettings;
@@ -43,8 +43,8 @@ namespace Zeke.Projectiles
         public virtual Vector3 Direction { get; protected set; }
         public Vector3 TipPosition => transform.position + TipDistance;
 
-        public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-        public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+        public event Action<IPoolableConfirmator> PoolableReady;
+        public event Action<IPoolableConfirmator> PoolableBusy;
 
         protected readonly IndexedMap<GameObject, IProjectileTrigger> objectsNotExited = new IndexedMap<GameObject, IProjectileTrigger>();
 
@@ -80,33 +80,8 @@ namespace Zeke.Projectiles
 
         private enum DespawnState { Active, Pending, Despawning, Despawned }
 
-        protected void InvokePoolableReady() => PoolableReady?.Invoke(this);
-        protected void InvokePoolableBusy() => PoolableBusy?.Invoke(this);
-
-        public virtual void OnSentToPool() { }
-
-        public virtual void OnRetrievedFromPool()
-        {
-            Speed = 0f;
-            MaxRange = 0f;
-            distanceTravelled = 0f;
-
-            stopLoopingHits = false;
-            despawnState = DespawnState.Active;
-
-            objectsNotExited.Clear();
-        }
-
-        protected void LaunchProjectile(Vector3 position, float speed, Vector2 direction, float maxRange)
-        {
-            Speed = speed;
-            MaxRange = maxRange;
-            Direction = direction;
-
-            ResetPositionAndRotation(position, GetRotation(direction));
-            OnLaunch(position, speed, direction, maxRange);
-            OnLaunched?.Invoke(this);
-        }
+        void IPoolableListener.OnReturnedToPool() => OnPoolableReturned();
+        void IPoolableListener.OnRetrievedFromPool() => OnPoolableRetrieved();
 
         public void Despawn()
         {
@@ -131,6 +106,20 @@ namespace Zeke.Projectiles
             }
         }
 
+        protected virtual void OnPoolableRetrieved()
+        {
+            Speed = 0f;
+            MaxRange = 0f;
+            distanceTravelled = 0f;
+
+            stopLoopingHits = false;
+            despawnState = DespawnState.Active;
+
+            objectsNotExited.Clear();
+        }
+
+        protected virtual void OnPoolableReturned() { }
+
         protected virtual bool OnCollision(RaycastHit2D hit) => true;
 
         protected virtual void OnDespawned() => PoolableReady?.Invoke(this);
@@ -150,6 +139,20 @@ namespace Zeke.Projectiles
             TriggerAllProjectilesExit();
             OnDespawn?.Invoke(this);
             despawnState = DespawnState.Despawned;
+        }
+
+        protected void InvokePoolableReady() => PoolableReady?.Invoke(this);
+        protected void InvokePoolableBusy() => PoolableBusy?.Invoke(this);
+
+        protected void LaunchProjectile(Vector3 position, float speed, Vector2 direction, float maxRange)
+        {
+            Speed = speed;
+            MaxRange = maxRange;
+            Direction = direction;
+
+            ResetPositionAndRotation(position, GetRotation(direction));
+            OnLaunch(position, speed, direction, maxRange);
+            OnLaunched?.Invoke(this);
         }
 
         protected bool InLayerMask(GameObject hit, LayerMask layerMask) => (layerMask & 1 << hit.layer) != 0;

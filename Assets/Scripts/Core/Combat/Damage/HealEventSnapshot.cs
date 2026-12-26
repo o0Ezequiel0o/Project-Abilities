@@ -33,9 +33,8 @@ namespace Zeke.DamageSystem
         public readonly float overflowHealing;
         public readonly float uncappedHealing;
 
-        public HealEventSnapshot(Damageable receiver, DamageableEventSource source, Vector2 direction, float procCoefficient, bool isHit,
-            bool isRejected, List<IProcSource> procChainBranch, float baseHealing, float healing, float flatAccumulator, float multiplier,
-            float totalHealthHealed, List<HealthHealedInfo> healthHealed)
+        public HealEventSnapshot(Damageable receiver, DamageableEventSource source, Vector2 direction, float procCoefficient, bool isHit, bool isRejected,  List<IProcSource> procChainBranch, 
+            float baseHealing, float healing, float flatAccumulator, float multiplier, float totalHealthHealed, List<HealthHealedInfo> healthHealed)
         {
             this.receiver = receiver;
             this.source = new DamageableEventSource(source.dealer, source.cause, new List<Tag>(source.tags));

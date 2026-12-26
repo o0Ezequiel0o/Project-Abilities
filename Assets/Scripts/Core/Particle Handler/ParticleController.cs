@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using Zeke.PoolableGameObjects;
 
-public class ParticleController : MonoBehaviour, IPoolableGameObjectConfirmator
+public class ParticleController : MonoBehaviour, IPoolableConfirmator
 {
     [SerializeField] private ParticleSystem particlePrefab;
     [SerializeField] private Vector3 offset;
@@ -11,8 +11,8 @@ public class ParticleController : MonoBehaviour, IPoolableGameObjectConfirmator
 
     [SerializeField] private bool follow;
 
-    public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-    public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+    public event Action<IPoolableConfirmator> PoolableReady;
+    public event Action<IPoolableConfirmator> PoolableBusy;
 
     private ParticleSystem particleInstance;
     private bool isRunning = false;

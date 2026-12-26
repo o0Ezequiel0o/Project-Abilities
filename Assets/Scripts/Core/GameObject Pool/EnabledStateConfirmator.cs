@@ -4,10 +4,10 @@ using UnityEngine;
 namespace Zeke.PoolableGameObjects
 {
     [RequireComponent(typeof(PoolableGameObject))]
-    public class EnabledStateConfirmator : MonoBehaviour, IPoolableGameObjectConfirmator
+    public class EnabledStateConfirmator : MonoBehaviour, IPoolableConfirmator
     {
-        public event Action<IPoolableGameObjectConfirmator> PoolableReady;
-        public event Action<IPoolableGameObjectConfirmator> PoolableBusy;
+        public event Action<IPoolableConfirmator> PoolableReady;
+        public event Action<IPoolableConfirmator> PoolableBusy;
 
         public void OnEnable()
         {

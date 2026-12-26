@@ -3,7 +3,7 @@ using VContainer;
 using Zeke.PoolableGameObjects;
 using Zeke.UpgradeSystem;
 
-public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListener
+public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableListener
 {
     [Header("Dependency")]
     [SerializeField] private LevelHandler levelHandler;
@@ -22,7 +22,7 @@ public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableGameObjectListen
         ScaleLevel();
     }
 
-    public void OnSentToPool() { }
+    public void OnReturnedToPool() { }
 
     private void Reset()
     {
