@@ -30,8 +30,8 @@ namespace Zeke.DamageSystem
 
         public float ArmorPenetration
         {
-            get => Mathf.Clamp(armorPenetration, -1f, 1f);
-            set => armorPenetration = value;
+            get => Mathf.Clamp(field, -1f, 1f);
+            set;
         }
 
         // Results & State
@@ -39,8 +39,6 @@ namespace Zeke.DamageSystem
 
         // Output
         public bool DeathBlow { get; private set; }
-
-        private float armorPenetration = 0f;
 
         private DamageableEventListener damageEventListener;
         private bool isDamageEventListener = false;
