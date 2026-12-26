@@ -1,8 +1,0 @@
-<Project>
-  <ItemGroup>
-    <AdditionalFiles Update="@(AdditionalFiles)" Visible="false" />
-    <None Update="@(None)" Condition="$([System.String]::Copy('%(Filename)').Contains('ProjectAuditorRules'))" Visible="false" />
-    <Content Update="@(Content)" Condition="$([System.String]::Copy('%(Filename)').Contains('ProjectAuditorRules'))" Visible="false" />
-    <None Update="**/*.rsp" Visible="false" />
-  </ItemGroup>
-</Project>

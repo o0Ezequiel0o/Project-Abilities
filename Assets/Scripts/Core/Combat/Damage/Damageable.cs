@@ -57,17 +57,17 @@ namespace Zeke.DamageSystem
             {
                 if (maxCombinedHealthDirty)
                 {
-                    maxCombinedHealth = 0f;
+                    field = 0f;
 
                     for (int i = 0; i < healthLayers.Count; i++)
                     {
-                        maxCombinedHealth += healthLayers[i].Max.Value;
+                        field += healthLayers[i].Max.Value;
                     }
 
                     maxCombinedHealthDirty = false;
                 }
 
-                return maxCombinedHealth;
+                return field;
             }
         }
 
@@ -103,7 +103,6 @@ namespace Zeke.DamageSystem
         private DamageableEventPool damageableEventPool;
 
         private bool maxCombinedHealthDirty = true;
-        private float maxCombinedHealth = 0f;
 
         public class ImmunitySourceID { }
 

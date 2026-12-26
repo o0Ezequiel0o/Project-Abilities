@@ -62,7 +62,7 @@ MonoBehaviour:
   m_CheckForContentUpdateRestrictionsOption: 0
   m_MonoScriptBundleCustomNaming: 
   m_RemoteCatalogBuildPath:
-    m_Id: 
+    m_Id: b58a64bb3d0872d4fa80d12e92b439ee
   m_RemoteCatalogLoadPath:
     m_Id: 
   m_ContentStateBuildPathProfileVariableName: 
@@ -92,7 +92,7 @@ MonoBehaviour:
       - m_Id: b58a64bb3d0872d4fa80d12e92b439ee
         m_Value: 'ServerData/[BuildTarget]'
       - m_Id: bbdf1834f3b6b244086559902ca0ac04
-        m_Value: <undefined>
+        m_Value: 'http://[PrivateIpAddress]:[HostingServicePort]'
       - m_Id: fd1b3a6c0cdfd8a488af6d2fd3f37513
         m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
     m_ProfileEntryNames:
