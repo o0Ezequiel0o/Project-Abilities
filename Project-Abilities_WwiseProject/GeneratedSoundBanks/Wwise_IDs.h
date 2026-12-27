@@ -16,8 +16,11 @@ namespace AK
         static const AkUniqueID PLAY_FIREMISSILE = 1592955154U;
         static const AkUniqueID PLAY_LASERBEAM = 3487680950U;
         static const AkUniqueID PLAY_LASERIMPACT = 605671285U;
+        static const AkUniqueID PLAY_LOOTBUILDUP = 2890993951U;
+        static const AkUniqueID PLAY_LOOTREWARD = 754979309U;
         static const AkUniqueID PLAY_MUSIC = 2932040671U;
         static const AkUniqueID STOP_LASERBEAM = 2716857772U;
+        static const AkUniqueID STOP_LOOTBUILDUP = 2657999053U;
         static const AkUniqueID STOP_MUSIC = 2837384057U;
     } // namespace EVENTS
 

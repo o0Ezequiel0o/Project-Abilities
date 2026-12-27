@@ -106,9 +106,23 @@
 										<MediaID ID="14741748"/>
 									</MediaIDList>
 								</AudioFileSource>
+								<AudioFileSource Name="Loot-Buildup" ID="{1929B47B-FE61-4E82-A74C-D6E5EF42A420}">
+									<Language>SFX</Language>
+									<AudioFile>Loot-Buildup.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="216548949"/>
+									</MediaIDList>
+								</AudioFileSource>
+								<AudioFileSource Name="Loot-Reward" ID="{EE9ED316-C04E-400D-A4D4-9945C65D212D}">
+									<Language>SFX</Language>
+									<AudioFile>Loot-Reward.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="346129706"/>
+									</MediaIDList>
+								</AudioFileSource>
 							</ChildrenList>
 							<ActiveSourceList>
-								<ActiveSource Name="Laser Impact 2" ID="{EE80241F-F8D9-4DD8-9813-3DE1D14A7499}" Platform="Linked"/>
+								<ActiveSource Name="Loot-Reward" ID="{EE9ED316-C04E-400D-A4D4-9945C65D212D}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 						<Folder Name="Unused" ID="{4DF6A557-DB09-4E91-9075-06B8414314EB}" ShortID="844734146">
@@ -175,6 +189,62 @@
 							</ChildrenList>
 							<ActiveSourceList>
 								<ActiveSource Name="Fire Missile" ID="{EE5ADC51-72FB-4C1D-9385-46FD063872B7}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Loot-Buildup" ID="{2FE6C50E-B229-4C2B-9F9A-6CEAB740E844}" ShortID="526455875">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ValueList>
+										<Value>1410</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Loot-Buildup" ID="{A658C1F4-BAB1-42EB-9464-A0974BD3DCE5}">
+									<Language>SFX</Language>
+									<AudioFile>Loot-Buildup.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="216548949"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Loot-Buildup" ID="{A658C1F4-BAB1-42EB-9464-A0974BD3DCE5}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+						<Sound Name="Loot-Reward" ID="{C2D3D02F-4E3E-455C-B0A9-B3F210BD4856}" ShortID="73688311">
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Loot-Reward" ID="{771B2395-13F8-4821-B911-689B73F82E33}">
+									<PropertyList>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.03314"/>
+										<Property Name="TrimEnd" Type="Real64" Value="0.41986"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>Loot-Reward.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="886819523"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Loot-Reward" ID="{771B2395-13F8-4821-B911-689B73F82E33}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
 					</ChildrenList>

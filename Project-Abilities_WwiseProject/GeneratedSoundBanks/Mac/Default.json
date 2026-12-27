@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{70A18E93-E8D9-8816-7847-7D7A61E9AC48}",
+    "Hash": "{BA50C5FD-6B62-3D21-4B5B-B5557C157350}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
@@ -24,14 +24,6 @@
       "CachePath": "A4/{A404AAAE-CF64-6F9B-9B56-839D6850F8FC}.wem"
      },
      {
-      "Id": "14741748",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Laser Impact 2.wav",
-      "CachePath": "48/{4810700B-5D17-73BE-A202-6FA1EE869428}.wem"
-     },
-     {
       "Id": "44632807",
       "Language": "SFX",
       "Streaming": "false",
@@ -40,12 +32,36 @@
       "CachePath": "E0/{E009AB94-A072-B2CC-4035-D7587E367C53}.wem"
      },
      {
+      "Id": "216548949",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Loot-Buildup.wav",
+      "CachePath": "24/{2424915B-FEE1-4D6E-3EC9-F5D89FA1E465}.wem"
+     },
+     {
+      "Id": "346129706",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Loot-Reward.wav",
+      "CachePath": "15/{15657A3D-AD92-4508-3000-F0C651F799CD}.wem"
+     },
+     {
       "Id": "554078192",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "even-now-Øraeth-Royalty-Free-Music-No-Copyright-Background-Music-For-Videos-Ambient-Chill.wav",
       "CachePath": "08/{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem"
+     },
+     {
+      "Id": "886819523",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Loot-Reward.wav",
+      "CachePath": "CE/{CE2D4BD8-0194-1A66-B7AA-56DA2896B6DC}.wem"
      }
     ],
     "Plugins": {
@@ -100,11 +116,39 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_LaserImpact",
       "GUID": "{9F20EDCF-839A-4165-A9BA-FE632933A674}",
       "DurationType": "OneShot",
-      "DurationMin": "0.6020879",
-      "DurationMax": "0.67582095",
+      "DurationMin": "2.909444",
+      "DurationMax": "3.265741",
       "MediaRefs": [
        {
-        "Id": "14741748"
+        "Id": "346129706"
+       }
+      ]
+     },
+     {
+      "Id": "2890993951",
+      "Name": "Play_LootBuildup",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LootBuildup",
+      "GUID": "{E6C6F552-5191-4595-92A4-776F6126C512}",
+      "DurationType": "OneShot",
+      "DurationMin": "5.333405",
+      "DurationMax": "5.333405",
+      "MediaRefs": [
+       {
+        "Id": "216548949"
+       }
+      ]
+     },
+     {
+      "Id": "754979309",
+      "Name": "Play_LootReward",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LootReward",
+      "GUID": "{682127DB-8E7B-4DD5-9699-83F5F89B9F0C}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.38672",
+      "DurationMax": "0.38672",
+      "MediaRefs": [
+       {
+        "Id": "886819523"
        }
       ]
      },
@@ -141,6 +185,21 @@
         }
        ]
       }
+     },
+     {
+      "Id": "2657999053",
+      "Name": "Stop_LootBuildup",
+      "ObjectPath": "\\Events\\Default Work Unit\\Stop_LootBuildup",
+      "GUID": "{297B0C0D-2BB9-4003-BFE8-7ACDEA1DE9CA}",
+      "MaxAttenuation": "0",
+      "DurationType": "OneShot",
+      "DurationMin": "0",
+      "DurationMax": "0",
+      "MediaRefs": [
+       {
+        "Id": "216548949"
+       }
+      ]
      },
      {
       "Id": "2837384057",
@@ -197,6 +256,6 @@
     ]
    }
   ],
-  "FileHash": "{D5585598-5C9A-5FC7-96A2-17438DA50718}"
+  "FileHash": "{753507E4-773A-A969-58D4-00EF53C51FC0}"
  }
 }

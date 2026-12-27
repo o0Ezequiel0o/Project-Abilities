@@ -53,3 +53,23 @@ MonoBehaviour:
         idInternal: 0
         valueGuidInternal: 
         WwiseObjectReference: {fileID: 0}
+  - key: {fileID: 11400000, guid: 151e34ec6527ae246a06e27d92505d61, type: 2}
+    value:
+      playEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 11400000, guid: 971255c7b0fece44fbac7d5395740a14, type: 2}
+      stopEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 11400000, guid: 162336f0308d08144b34ce1d3309c6ed, type: 2}
+  - key: {fileID: 11400000, guid: df18ef1e0b833ac4d888c5963ea13440, type: 2}
+    value:
+      playEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 11400000, guid: 9812a55e39d68174dbdca1e45a694b32, type: 2}
+      stopEvent:
+        idInternal: 0
+        valueGuidInternal: 
+        WwiseObjectReference: {fileID: 0}

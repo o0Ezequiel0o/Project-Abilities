@@ -31,6 +31,7 @@ namespace Zeke.SoundSystem
             {
                 this.cue = cue;
                 this.removeTime = removeTime;
+
             }
         }
 
@@ -74,7 +75,7 @@ namespace Zeke.SoundSystem
             akGameObj.gameObject.SetActive(true);
 
             akGameObj.Play(@event.audioCue, binding.PlayEvent);
-            oneShotsOnCooldown.Add(new CueCooldown(@event.audioCue, Time.time + duplicateOneShotCooldown));
+            oneShotsOnCooldown.Add(new CueCooldown(@event.audioCue, Time.unscaledTime + duplicateOneShotCooldown));
         }
 
         private void OnCueStartEvent(CueStartEvent @event)
@@ -173,7 +174,7 @@ namespace Zeke.SoundSystem
             {
                 AudioCue foundCue = oneShotsOnCooldown[i].cue;
 
-                if (Time.time >= oneShotsOnCooldown[i].removeTime)
+                if (Time.unscaledTime >= oneShotsOnCooldown[i].removeTime)
                 {
                     oneShotsOnCooldown.RemoveAt(i);
 

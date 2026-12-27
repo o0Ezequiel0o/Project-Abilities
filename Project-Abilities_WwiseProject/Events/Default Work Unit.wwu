@@ -119,6 +119,56 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_LootBuildup" ID="{E6C6F552-5191-4595-92A4-776F6126C512}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{856A2E5E-CDD9-4AEB-8431-341F2EB74FA0}" ShortID="429140539">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Loot-Buildup" ID="{2FE6C50E-B229-4C2B-9F9A-6CEAB740E844}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Stop_LootBuildup" ID="{297B0C0D-2BB9-4003-BFE8-7ACDEA1DE9CA}">
+					<ChildrenList>
+						<Action Name="" ID="{7EA05DEE-EDA0-45ED-A510-F6304EC0F7F4}" ShortID="76297878">
+							<PropertyList>
+								<Property Name="ActionType" Type="int16" Value="2"/>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Loot-Buildup" ID="{2FE6C50E-B229-4C2B-9F9A-6CEAB740E844}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_LootReward" ID="{682127DB-8E7B-4DD5-9699-83F5F89B9F0C}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{1C403E8E-EAC2-4266-8200-DA15AA711CC3}" ShortID="953561009">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Loot-Reward" ID="{C2D3D02F-4E3E-455C-B0A9-B3F210BD4856}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

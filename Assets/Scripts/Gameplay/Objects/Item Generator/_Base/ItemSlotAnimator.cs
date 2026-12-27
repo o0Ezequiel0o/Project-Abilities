@@ -15,6 +15,9 @@ namespace Zeke.Items.Animations
     {
         [SerializeField] private ItemSlotAnimationSettings settings;
 
+        public event Action<ItemRarity> OnRevealStart;
+        public event Action<ItemRarity> OnRevealEnd;
+
         private readonly List<Sequence> activeSequences = new List<Sequence>();
         private readonly List<Tween> activeTweens = new List<Tween>();
 
@@ -109,6 +112,7 @@ namespace Zeke.Items.Animations
 
             return spawned;
         }
+
         public Sequence PlayReveal(UIWindow optionWindow, ItemRarity rarity, ItemRevealProfile profile, ItemSettings itemSettings, float delay, Action callback)
         {
             CanvasGroup rootGroup = optionWindow.GetComponent<CanvasGroup>();
@@ -147,6 +151,8 @@ namespace Zeke.Items.Animations
             {
                 seq.ChainDelay(delay);
             }
+
+            seq.ChainCallback(this, target => target.OnRevealStart?.Invoke(rarity));
 
             seq.Chain(Tween.Alpha(rootGroup, startValue: 0f, endValue: 1f, duration: 0.12f, ease: Ease.OutSine))
                .Group(Tween.Scale(cardVisual, startValue: Vector3.one * 0.65f, endValue: Vector3.one * 0.96f, duration: 0.16f, ease: Ease.OutCubic));
@@ -210,6 +216,8 @@ namespace Zeke.Items.Animations
                 cardFront.SetActive(true);
                 borderImage.color = rarityColor;
                 target.localEulerAngles = new Vector3(0f, postSwapY, postSwapZ);
+
+                OnRevealEnd?.Invoke(rarity);
 
                 activeTweens.Add(Tween.Alpha(nameGroup, startValue: 0f, endValue: 1f, duration: 0.14f, ease: Ease.OutSine, startDelay: 0.06f, useUnscaledTime: true));
                 activeTweens.Add(Tween.Alpha(descGroup, startValue: 0f, endValue: 1f, duration: 0.16f, ease: Ease.OutSine, startDelay: 0.12f, useUnscaledTime: true));

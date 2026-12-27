@@ -37,8 +37,9 @@ namespace Zeke.Items
         [Header("Selection")]
         [SerializeField] protected int options = 3;
 
-        public string Name => objectName.GetLocalizedString();
+        public ItemSlotAnimator SlotAnimator => slotAnimator;
 
+        public string Name => objectName.GetLocalizedString();
         public string Cost => $"{cost} gold";
 
         protected int cost = 0;
