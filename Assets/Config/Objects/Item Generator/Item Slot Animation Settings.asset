@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36479e42030c93b4d929998f0eb21ffb, type: 3}
   m_Name: Item Slot Animation Settings
   m_EditorClassIdentifier: Zeke.Gameplay::Zeke.Items.Animations.ItemSlotAnimationSettings
-  <OptionAppearDuration>k__BackingField: 0.2
+  <OptionAppearDuration>k__BackingField: 0.05
   <NeutralBackColor>k__BackingField: {r: 0.16, g: 0.16, b: 0.21, a: 1}
   <HiddenBorderColor>k__BackingField: {r: 0.18, g: 0.18, b: 0.22, a: 1}
   <FlashWhiteBlend>k__BackingField: 0.45

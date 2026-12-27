@@ -14,7 +14,7 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
 
     private ICuePlayer cuePlayer;
 
-    private int activeBuildups;
+    private int activeReveals;
 
     [Inject]
     public void Construct(ICuePlayer cuePlayer)
@@ -29,42 +29,36 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
 
     private void Awake()
     {
-        itemGenerator.SlotAnimator.OnRevealStart += PlayRevealSound;
-        itemGenerator.SlotAnimator.OnRevealEnd += StopRevealSound;
-        itemGenerator.SlotAnimator.OnRevealEnd += PlayRewardSound;
+        itemGenerator.SlotAnimator.OnRevealStart += OnRevealStart;
+        itemGenerator.SlotAnimator.OnRevealEnd += OnRevealEnd;
     }
 
     private void OnDestroy()
     {
         if (cuePlayer == null) return;
 
-        itemGenerator.SlotAnimator.OnRevealStart -= PlayRevealSound;
-        itemGenerator.SlotAnimator.OnRevealEnd -= StopRevealSound;
-        itemGenerator.SlotAnimator.OnRevealEnd -= PlayRewardSound;
+        itemGenerator.SlotAnimator.OnRevealStart -= OnRevealStart;
+        itemGenerator.SlotAnimator.OnRevealEnd -= OnRevealEnd;
     }
 
-    private void PlayRevealSound(ItemRarity rarity)
+    private void OnRevealStart(ItemRarity rarity)
     {
-        if (activeBuildups == 0)
+        if (activeReveals == 0)
         {
             cuePlayer.Play(new CueStartEvent(buildupCue, gameObject));
         }
 
-        activeBuildups += 1;
+        activeReveals += 1;
     }
 
-    private void StopRevealSound(ItemRarity rarity)
+    private void OnRevealEnd(ItemRarity rarity)
     {
-        activeBuildups = Mathf.Max(0, activeBuildups - 1);
+        activeReveals = Mathf.Max(0, activeReveals - 1);
 
-        if (activeBuildups == 0)
+        if (activeReveals == 0)
         {
             cuePlayer.Stop(new CueStopEvent(buildupCue, gameObject));
+            cuePlayer.PlayOneShot(new CueTriggerEvent(rewardCue, transform.position));
         }
-    }
-
-    private void PlayRewardSound(ItemRarity rarity)
-    {
-        cuePlayer.PlayOneShot(new CueTriggerEvent(rewardCue, transform.position));
     }
 }

@@ -262,6 +262,48 @@
 								<ActiveSource Name="Loot-Reward" ID="{771B2395-13F8-4821-B911-689B73F82E33}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Sound Name="Loot-Reward_Epic" ID="{39B8CA44-8703-4533-949A-C97F87AF91C4}" ShortID="780196347">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{402BA56E-074B-4A37-98BF-8C3E9C206033}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="35"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Main Audio Bus" ID="{1514A4D8-1DA6-412A-A17E-75CA0C2149F3}" WorkUnitID="{989E00E9-CC07-43F8-A004-5741520273A1}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="Loot-Reward" ID="{DDF11AB6-DC47-44D5-843F-42954227728D}">
+									<PropertyList>
+										<Property Name="FadeOutDuration" Type="Real64" Value="0.1142"/>
+										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
+										<Property Name="TrimBegin" Type="Real64" Value="0.41616"/>
+										<Property Name="TrimEnd" Type="Real64" Value="1.23361"/>
+									</PropertyList>
+									<Language>SFX</Language>
+									<AudioFile>Loot-Reward.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="362202156"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<ActiveSourceList>
+								<ActiveSource Name="Loot-Reward" ID="{DDF11AB6-DC47-44D5-843F-42954227728D}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</Folder>
 				<Folder Name="Music" ID="{16B945EB-87E3-4E42-AF45-047B16FA61EC}" ShortID="701917555">
