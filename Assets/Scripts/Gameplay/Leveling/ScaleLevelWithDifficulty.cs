@@ -22,7 +22,7 @@ public class ScaleLevelWithDifficulty : MonoBehaviour, IPoolableListener
         ScaleLevel();
     }
 
-    public void OnReturnedToPool() { }
+    public void OnReleasedFromPool() { }
 
     private void Reset()
     {

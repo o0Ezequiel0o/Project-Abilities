@@ -24,7 +24,7 @@ public abstract class AreaEffect : MonoBehaviour, IPoolableConfirmator, IPoolabl
 
     private readonly List<Collider2D> hits = new List<Collider2D>();
 
-    public virtual void OnReturnedToPool() { }
+    public virtual void OnReleasedFromPool() { }
 
     public virtual void OnRetrievedFromPool()
     {

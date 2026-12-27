@@ -76,7 +76,7 @@ namespace Zeke.Items
             bomb.transform.SetPositionAndRotation(source.transform.position, Quaternion.identity);
 
             DamageData damageData = new DamageData(damage, data.ArmorPenetration, data.ProcCoefficient);
-            bomb.StartFuse(data.Fuse, data.Radius, damageData, data.Knockback, source, teamManager.GetTeam(source));
+            bomb.StartFuseBase(data.Fuse, data.Radius, damageData, data.Knockback, source, teamManager.GetTeam(source));
 
             bomb.gameObject.SetActive(true);
         }

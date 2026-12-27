@@ -30,15 +30,10 @@ public abstract class Bomb : MonoBehaviour, IPoolableConfirmator, IPoolableListe
     private bool fuseStarted = false;
     private float fuseTimer = 0f;
 
-    public virtual void OnReturnedToPool()
-    {
-        fuseStarted = false;
-        fuseTimer = 0f;
-    }
+    void IPoolableListener.OnReleasedFromPool() => OnPoolableReleased();
+    void IPoolableListener.OnRetrievedFromPool() => OnPoolableReleased();
 
-    public virtual void OnRetrievedFromPool() { }
-
-    public void StartFuse(float duration, float radius, DamageData damageData, float knockback, GameObject source, Teams team)
+    protected void StartFuseBase(float duration, float radius, DamageData damageData, float knockback, GameObject source, Teams team)
     {
         if (fuseStarted) return;
 
@@ -57,6 +52,14 @@ public abstract class Bomb : MonoBehaviour, IPoolableConfirmator, IPoolableListe
         fuseStarted = true;
         fuseTimer = 0f;
     }
+
+    protected virtual void OnPoolableRetrieved()
+    {
+        fuseStarted = false;
+        fuseTimer = 0f;
+    }
+
+    protected virtual void OnPoolableReleased() { }
 
     private void Update()
     {

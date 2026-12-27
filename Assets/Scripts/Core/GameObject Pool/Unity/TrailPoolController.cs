@@ -19,7 +19,7 @@ namespace Zeke.PoolableGameObjects
 
         private float finishTime = 0f;
 
-        public void OnReturnedToPool() { }
+        public void OnReleasedFromPool() { }
 
         public void OnRetrievedFromPool()
         {

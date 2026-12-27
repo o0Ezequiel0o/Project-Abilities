@@ -80,7 +80,7 @@ namespace Zeke.Projectiles
 
         private enum DespawnState { Active, Pending, Despawning, Despawned }
 
-        void IPoolableListener.OnReturnedToPool() => OnPoolableReturned();
+        void IPoolableListener.OnReleasedFromPool() => OnPoolableReleased();
         void IPoolableListener.OnRetrievedFromPool() => OnPoolableRetrieved();
 
         public void Despawn()
@@ -118,7 +118,7 @@ namespace Zeke.Projectiles
             objectsNotExited.Clear();
         }
 
-        protected virtual void OnPoolableReturned() { }
+        protected virtual void OnPoolableReleased() { }
 
         protected virtual bool OnCollision(RaycastHit2D hit) => true;
 

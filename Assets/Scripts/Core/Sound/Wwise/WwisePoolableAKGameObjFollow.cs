@@ -6,9 +6,9 @@ namespace Zeke.SoundSystem
     {
         public GameObject Source { get; set; }
 
-        public override void OnReturnedToPool()
+        public override void OnReleasedFromPool()
         {
-            base.OnReturnedToPool();
+            base.OnReleasedFromPool();
         }
 
         public override void OnRetrievedFromPool()
