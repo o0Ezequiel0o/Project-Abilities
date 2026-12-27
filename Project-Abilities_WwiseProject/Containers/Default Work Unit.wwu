@@ -221,6 +221,20 @@
 							</ActiveSourceList>
 						</Sound>
 						<Sound Name="Loot-Reward" ID="{C2D3D02F-4E3E-455C-B0A9-B3F210BD4856}" ShortID="73688311">
+							<PropertyList>
+								<Property Name="Pitch" Type="int32">
+									<ModifierList>
+										<ModifierInfo>
+											<Modifier Name="" ID="{CB679032-6CDA-4B8A-A555-110BFE3A670D}">
+												<PropertyList>
+													<Property Name="Enabled" Type="bool" Value="True"/>
+													<Property Name="Max" Type="Real64" Value="35"/>
+												</PropertyList>
+											</Modifier>
+										</ModifierInfo>
+									</ModifierList>
+								</Property>
+							</PropertyList>
 							<ReferenceList>
 								<Reference Name="Conversion">
 									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{40B701EB-AABA-4190-AF9F-354879A368A2}"/>
@@ -232,6 +246,7 @@
 							<ChildrenList>
 								<AudioFileSource Name="Loot-Reward" ID="{771B2395-13F8-4821-B911-689B73F82E33}">
 									<PropertyList>
+										<Property Name="FadeOutDuration" Type="Real64" Value="0.1142"/>
 										<Property Name="OverrideWavLoop" Type="bool" Value="True"/>
 										<Property Name="TrimBegin" Type="Real64" Value="0.03314"/>
 										<Property Name="TrimEnd" Type="Real64" Value="0.41986"/>

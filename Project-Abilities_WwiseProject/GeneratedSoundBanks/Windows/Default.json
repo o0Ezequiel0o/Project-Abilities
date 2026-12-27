@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{BA50C5FD-6B62-3D21-4B5B-B5557C157350}",
+    "Hash": "{087CBEB7-70C0-4C94-C17A-5D976A2059C1}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
@@ -61,7 +61,7 @@
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Loot-Reward.wav",
-      "CachePath": "CE/{CE2D4BD8-0194-1A66-B7AA-56DA2896B6DC}.wem"
+      "CachePath": "A5/{A54E74AA-980B-2455-BF10-6377B0CC4A48}.wem"
      }
     ],
     "Plugins": {
@@ -144,7 +144,7 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_LootReward",
       "GUID": "{682127DB-8E7B-4DD5-9699-83F5F89B9F0C}",
       "DurationType": "OneShot",
-      "DurationMin": "0.38672",
+      "DurationMin": "0.37898025",
       "DurationMax": "0.38672",
       "MediaRefs": [
        {
@@ -256,6 +256,6 @@
     ]
    }
   ],
-  "FileHash": "{C4060C13-BEE3-7EA1-72A6-610E135325DC}"
+  "FileHash": "{1A8A8FB0-ED08-D5D4-2C5E-E979FEFA632E}"
  }
 }
