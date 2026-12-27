@@ -24,24 +24,28 @@ public abstract class AreaEffect : MonoBehaviour, IPoolableConfirmator, IPoolabl
 
     private readonly List<Collider2D> hits = new List<Collider2D>();
 
-    public virtual void OnReleasedFromPool() { }
+    void IPoolableListener.OnReleasedFromPool() => OnPoolableReleased();
+    void IPoolableListener.OnRetrievedFromPool() => OnPoolableRetrieved();
 
-    public virtual void OnRetrievedFromPool()
+    protected void CreateAreaEffectBase(int ticks, float tickInterval, float radius)
+    {
+        this.ticks = ticks;
+        this.tickInterval = tickInterval;
+
+        this.radius = radius;
+        transform.localScale = 2f * radius * Vector3.one;
+    }
+
+    protected abstract void OnTick(List<Collider2D> hits, int count);
+
+    protected virtual void OnPoolableRetrieved()
     {
         hits.Clear();
         timer = 0f;
         currentTick = 0;
     }
 
-    public void CreateAreaEffect(int ticks, float tickInterval, float radius)
-    {
-        this.ticks = ticks;
-        this.tickInterval = tickInterval;
-
-        this.radius = radius;
-    }
-
-    protected abstract void OnTick(List<Collider2D> hits, int count);
+    protected virtual void OnPoolableReleased() { }
 
     private void Update()
     {
@@ -65,12 +69,7 @@ public abstract class AreaEffect : MonoBehaviour, IPoolableConfirmator, IPoolabl
     {
         currentTick += 1;
 
-        ContactFilter2D contactFilter = new ContactFilter2D()
-        {
-            layerMask = hitLayers,
-            useLayerMask = true
-        };
-
+        ContactFilter2D contactFilter = new ContactFilter2D() { layerMask = hitLayers, useLayerMask = true };
         OnTick(hits, Physics2D.OverlapCircle(transform.position, radius, contactFilter, hits));
 
         if (currentTick > ticks)

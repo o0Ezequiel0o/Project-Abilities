@@ -30,8 +30,7 @@ public class DamageAreaEffect : AreaEffect
         this.source = source;
         this.team = team;
 
-        CreateAreaEffect(ticks, tickInterval, radius);
-        transform.localScale = 2f * radius * Vector3.one;
+        CreateAreaEffectBase(ticks, tickInterval, radius);
     }
 
     protected override void OnTick(List<Collider2D> hits, int count)
