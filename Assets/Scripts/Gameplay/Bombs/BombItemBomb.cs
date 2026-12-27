@@ -15,7 +15,7 @@ public class BombItemBomb : Bomb
 
     public void StartFuse(float duration, float radius, DamageData damageData, float knockback, GameObject source, Teams team)
     {
-
+        StartFuseBase(duration, radius, damageData, knockback, source, team);
     }
 
     protected override void Hit(Collider2D hit)
