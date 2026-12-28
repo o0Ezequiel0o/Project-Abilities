@@ -32,7 +32,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnPreDealDamage(IDealDamageEvent damageEvent)
+        private void OnPreDealDamage(IPreDealDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
 

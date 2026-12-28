@@ -40,7 +40,7 @@ public class ThornsSkill : PassiveBase
         damagePerArmor.Upgrade(levels);
     }
 
-    private void OnTakenDamage(IDealtDamageEvent damageEvent)
+    private void OnTakenDamage(IPostDealDamageEvent damageEvent)
     {
         if (damageEvent.Source.dealer == null || damageEvent.Source.dealer == source) return;
 

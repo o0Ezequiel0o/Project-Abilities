@@ -82,7 +82,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakeDamage(IDealDamageEvent damageEvent)
+        private void OnTakeDamage(IPreDealDamageEvent damageEvent)
         {
             if (damageEvent.Source.dealer != null && damageEvent.Source.dealer == source) return;
 

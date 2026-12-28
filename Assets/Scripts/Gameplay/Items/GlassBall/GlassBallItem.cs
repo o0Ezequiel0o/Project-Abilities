@@ -71,7 +71,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnPreDealDamage(IDealDamageEvent damageEvent)
+        private void OnPreDealDamage(IPreDealDamageEvent damageEvent)
         {
             if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
 
@@ -97,7 +97,7 @@ namespace Zeke.Items
             armorModifier?.UpdateValue(data.Armor.GetValue(stacks));
         }
 
-        private void OnTakenDamage(IDealtDamageEvent _)
+        private void OnTakenDamage(IPostDealDamageEvent _)
         {
             if (!active) return;
             Deactivate();

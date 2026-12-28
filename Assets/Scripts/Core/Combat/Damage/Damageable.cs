@@ -79,10 +79,10 @@ namespace Zeke.DamageSystem
         /// <summary> Called when healed, before any condition. </summary>
         public readonly OrderedAction<HealEvent> onHealEvent = new OrderedAction<HealEvent>();
 
-        public readonly OrderedAction<IDealDamageEvent> onPreTakeDamage = new OrderedAction<IDealDamageEvent>();
-        public readonly OrderedAction<IDealtDamageEvent> onPostTakeDamage = new OrderedAction<IDealtDamageEvent>();
-        public readonly OrderedAction<IHealHealthEvent> onPreReceiveHealth = new OrderedAction<IHealHealthEvent>();
-        public readonly OrderedAction<IHealedHealthEvent> onPostReceiveHealth = new OrderedAction<IHealedHealthEvent>();
+        public readonly OrderedAction<IPreDealDamageEvent> onPreTakeDamage = new OrderedAction<IPreDealDamageEvent>();
+        public readonly OrderedAction<IPostDealDamageEvent> onPostTakeDamage = new OrderedAction<IPostDealDamageEvent>();
+        public readonly OrderedAction<IPreHealHealthEvent> onPreReceiveHealth = new OrderedAction<IPreHealHealthEvent>();
+        public readonly OrderedAction<IPostHealHealthEvent> onPostReceiveHealth = new OrderedAction<IPostHealHealthEvent>();
 
         public readonly OrderedAction<IHitDamageEvent> onHitTaken = new OrderedAction<IHitDamageEvent>();
         public readonly OrderedAction<IHitHealEvent> onHealHitTaken = new OrderedAction<IHitHealEvent>();

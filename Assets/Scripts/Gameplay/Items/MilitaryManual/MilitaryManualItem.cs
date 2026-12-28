@@ -53,7 +53,7 @@ namespace Zeke.Items
             chargeSpeedModifier?.UpdateValue(data.ExtraChargeSpeed.GetValue(stacks));
         }
 
-        private void OnPreDealDamage(IDealDamageEvent damageEvent)
+        private void OnPreDealDamage(IPreDealDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
             damageEvent.Multiplier.ApplyFlatModifier(data.FlatMultDamage.GetValue(stacks));

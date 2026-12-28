@@ -4,7 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.DamageSystem
 {
-    public class DamageEvent : IDamageEventResult, IDealtDamageEvent, IDealDamageEvent, IKillEvent, IHitDamageEvent
+    public class DamageEvent : IDamageEventResult, IPostDealDamageEvent, IPreDealDamageEvent, IKillEvent, IHitDamageEvent
     {
         // Context
         public Damageable Receiver { get; private set; }
