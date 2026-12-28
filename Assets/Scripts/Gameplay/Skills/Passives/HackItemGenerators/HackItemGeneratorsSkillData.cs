@@ -12,12 +12,10 @@ public class HackItemGeneratorsSkillData : PassiveData
 
     [Space]
 
-    [SerializeField] private Stat chargeSpeed;
+    [SerializeField] private StatConfig chargeSpeed;
 
     [field: Header("Visual")]
     [field: SerializeField] public StatusBar ProgressBarPrefab { get; private set; }
-
-    private Stat ChargeSpeed => chargeSpeed.DeepCopy();
 
     public override string Description
     {
@@ -27,13 +25,13 @@ public class HackItemGeneratorsSkillData : PassiveData
             {
                 radius = Radius,
                 timeRequired = TimeRequired,
-                chargeSpeed = ChargeSpeed
+                chargeSpeed
             });
         }
     }
 
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
-        return new HackItemGeneratorsSkill(source, passiveController, this, ChargeSpeed);
+        return new HackItemGeneratorsSkill(source, passiveController, this, chargeSpeed.Create());
     }
 }

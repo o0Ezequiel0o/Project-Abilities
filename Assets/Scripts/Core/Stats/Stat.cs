@@ -64,7 +64,7 @@ namespace Zeke.Stats
             isDirty = true;
         }
 
-        public Stat DeepCopy() => new(baseValue, increase, valueLimits.Min, valueLimits.Max);
+        public Stat Copy() => new(baseValue, increase, valueLimits.Min, valueLimits.Max);
 
         public void OnBeforeSerialize() { }
         public void OnAfterDeserialize() => isDirty = true;

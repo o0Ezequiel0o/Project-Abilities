@@ -13,7 +13,7 @@ namespace Zeke.Abilities.Modules.Summoning
         [SerializeReferenceDropdown, SerializeReference] private List<SummonModuleData> modules = new List<SummonModuleData>() { new JoinSourceTeamData() };
 
         [Header("Spawning")]
-        [SerializeField] private Stat maxSummons;
+        [SerializeField] private StatConfig maxSummons;
 
         [field: Space]
 
@@ -39,7 +39,7 @@ namespace Zeke.Abilities.Modules.Summoning
                 instanceModules.Add(modules[i].CreateSummonModule());
             }
 
-            return new Summon(this, instanceModules, maxSummons.DeepCopy());
+            return new Summon(this, instanceModules, maxSummons.Create());
         }
     }
 }

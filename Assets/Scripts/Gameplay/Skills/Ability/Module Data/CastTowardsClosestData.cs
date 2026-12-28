@@ -15,7 +15,7 @@ namespace Zeke.Abilities.Modules
         [field: Space]
 
         [field: SerializeField] public LayerMask TargetLayer { get; private set; }
-        [SerializeField] private Stat targetRadius;
+        [SerializeField] private StatConfig targetRadius;
 
         public override string Key => "castTowardsClosest";
 
@@ -33,7 +33,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new CastTowardClosest(this, module.CreateModule(), targetRadius.DeepCopy());
+            return new CastTowardClosest(this, module.CreateModule(), targetRadius.Create());
         }
     }
 }

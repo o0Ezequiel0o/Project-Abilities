@@ -10,7 +10,7 @@ namespace Zeke.Abilities.Modules
     public class HealData : AbilityModuleData
     {
         [field: SerializeField] public HealthType HealthType { get; private set; }
-        [SerializeField] protected Stat amount;
+        [SerializeField] protected StatConfig amount;
         [field: SerializeField] public float ProcCoefficient { get; private set; }
 
         public override string Key => "heal";
@@ -24,7 +24,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new Heal(this, amount.DeepCopy());
+            return new Heal(this, amount.Create());
         }
     }
 }

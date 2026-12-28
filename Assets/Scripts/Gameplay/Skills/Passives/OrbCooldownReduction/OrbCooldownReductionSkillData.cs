@@ -8,9 +8,9 @@ public class OrbCooldownReductionSkillData : PassiveData
     [field: Space]
 
     [field: SerializeField] public Tag OrbTag { get; private set; }
-    [SerializeField] private Stat flatCooldownReduction;
+    [SerializeField] private StatConfig flatCooldownReduction;
 
-    private Stat FlatCooldownReduction => flatCooldownReduction.DeepCopy();
+    private Stat FlatCooldownReduction => flatCooldownReduction.Create();
 
     public override string Description
     {

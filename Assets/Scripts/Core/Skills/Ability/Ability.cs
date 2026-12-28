@@ -86,9 +86,9 @@ namespace Zeke.Abilities
             this.controller = controller;
             this.modules = modules;
 
-            this.cooldownTime = cooldownTime.DeepCopy();
-            this.durationTime = durationTime.DeepCopy();
-            this.maxCharges = maxCharges.DeepCopy();
+            this.cooldownTime = cooldownTime;
+            this.durationTime = durationTime;
+            this.maxCharges = maxCharges;
 
             slotCooldownMultiplier = controller.AbilityTypeSlots[type].CooldownMultiplier;
         }

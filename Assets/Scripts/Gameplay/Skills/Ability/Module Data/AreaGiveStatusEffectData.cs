@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class AreaGiveStatusEffectData : GiveStatusEffectData
     {
-        [SerializeField] private Stat radius;
+        [SerializeField] private StatConfig radius;
         [field: SerializeField] public LayerMask HitLayers { get; private set; }
         [field: SerializeField] public AreaGiveStatusEffect.TargetingType Targeting { get; private set; }
 
@@ -22,7 +22,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new AreaGiveStatusEffect(this, stacks.DeepCopy(), radius.DeepCopy());
+            return new AreaGiveStatusEffect(this, stacks.Create(), radius.Create());
         }
     }
 }

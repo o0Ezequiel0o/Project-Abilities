@@ -12,9 +12,9 @@ namespace Zeke.Abilities.Modules
 
         [Space]
 
-        [SerializeField] protected Stat distance;
-        [SerializeField] protected Stat amount;
-        [SerializeField] protected Stat speed;
+        [SerializeField] protected StatConfig distance;
+        [SerializeField] protected StatConfig amount;
+        [SerializeField] protected StatConfig speed;
 
         public override string Key => "genericSpinner";
 
@@ -28,7 +28,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new GenericSpinner<T>(this, distance.DeepCopy(), amount.DeepCopy(), speed.DeepCopy());
+            return new GenericSpinner<T>(this, distance.Create(), amount.Create(), speed.Create());
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class PullToCenterData : AbilityModuleData
     {
-        [SerializeField] private Stat Radius;
+        [SerializeField] private StatConfig Radius;
 
         [field: SerializeField] public float Force { get; private set; }
         [field: SerializeField] public LayerMask HitLayers { get; private set; }
@@ -28,7 +28,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new PullToCenter(this, Radius.DeepCopy());
+            return new PullToCenter(this, Radius.Create());
         }
     }
 }

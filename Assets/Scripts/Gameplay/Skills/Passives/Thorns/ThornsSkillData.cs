@@ -4,7 +4,7 @@ using Zeke.Stats;
 [CreateAssetMenu(fileName = "Thorns", menuName = "ScriptableObjects/Passives/Thorns", order = 1)]
 public class ThornsSkillData : PassiveData
 {
-    [SerializeField] private Stat damagePerArmor;
+    [SerializeField] private StatConfig damagePerArmor;
     [field: SerializeField] public float MaxRange { get; private set; } = 2f;
 
     [field: Space]
@@ -28,6 +28,6 @@ public class ThornsSkillData : PassiveData
 
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
-        return new ThornsSkill(source, passiveController, this, damagePerArmor.DeepCopy());
+        return new ThornsSkill(source, passiveController, this, damagePerArmor.Create());
     }
 }

@@ -15,11 +15,11 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public float SpinSpeed { get; private set; }
 
         [field: Header("Homing Orbs")]
-        [SerializeField] protected Stat amount;
-        [SerializeField] protected Stat maxRange;
-        [SerializeField] protected Stat pierce;
-        [SerializeField] protected Stat damage;
-        [SerializeField] protected Stat fireCooldown;
+        [SerializeField] protected StatConfig amount;
+        [SerializeField] protected StatConfig maxRange;
+        [SerializeField] protected StatConfig pierce;
+        [SerializeField] protected StatConfig damage;
+        [SerializeField] protected StatConfig fireCooldown;
 
         [field: Space]
 
@@ -55,7 +55,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new SpawnHomingOrbs(this, amount.DeepCopy(), maxRange.DeepCopy(), pierce.DeepCopy(), damage.DeepCopy(), fireCooldown.DeepCopy());
+            return new SpawnHomingOrbs(this, amount.Create(), maxRange.Create(), pierce.Create(), damage.Create(), fireCooldown.Create());
         }
     }
 }

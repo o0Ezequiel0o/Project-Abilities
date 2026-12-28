@@ -6,10 +6,10 @@ using Zeke.Stats;
 public class HealOnKillSkillData : PassiveData
 {
     [field: SerializeField] public HealthType HealthType { get; private set; }
-    [SerializeField] private Stat healAmount;
+    [SerializeField] private StatConfig healAmount;
     [field: SerializeField] public float ProcCoefficient { get; private set; }  = 1f;
 
-    private Stat HealAmount => healAmount.DeepCopy();
+    private Stat HealAmount => healAmount.Create();
 
     public override string Description
     {

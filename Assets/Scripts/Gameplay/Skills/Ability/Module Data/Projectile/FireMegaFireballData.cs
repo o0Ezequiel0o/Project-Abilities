@@ -9,7 +9,7 @@ namespace Zeke.Abilities.Modules.Projectiles
     [Serializable]
     public class FireMegaFireballData : FireDamageProjectileData<MegaFireballProjectile>
     {
-        [SerializeField] private Stat fireballsAmount;
+        [SerializeField] private StatConfig fireballsAmount;
         [field: SerializeField] public float ExplosionRadius { get; private set; }
 
         public override string Key => "megaFireball";
@@ -23,7 +23,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireMegaFireball(this, Damage.DeepCopy(), Pierce.DeepCopy(), fireballsAmount.DeepCopy());
+            return new FireMegaFireball(this, Damage.Create(), Pierce.Create(), fireballsAmount.Create());
         }
     }
 }

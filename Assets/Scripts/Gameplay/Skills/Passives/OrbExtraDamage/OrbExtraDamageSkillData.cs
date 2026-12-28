@@ -8,11 +8,11 @@ public class OrbExtraDamageSkillData : PassiveData
     [field: Space]
 
     [field: SerializeField] public Tag OrbTag { get; private set; }
-    [SerializeField] private Stat extraDamage;
+    [SerializeField] private StatConfig extraDamage;
     [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
     [field: SerializeField] public float ProcCoefficient { get; private set; } = 0f;
 
-    private Stat ExtraDamage => extraDamage.DeepCopy();
+    private Stat ExtraDamage => extraDamage.Create();
 
     public override string Description
     {

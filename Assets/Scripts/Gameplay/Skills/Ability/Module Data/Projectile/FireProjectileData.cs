@@ -14,8 +14,8 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         [field: Space]
 
-        [SerializeField] private Stat speed;
-        [SerializeField] private Stat maxRange;
+        [SerializeField] private StatConfig speed;
+        [SerializeField] private StatConfig maxRange;
 
         [SerializeReferenceDropdown, SerializeReference] private FireProjectileTypeData projectile;
 
@@ -37,7 +37,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override AbilityModule CreateModule()
         {
-            return new FireProjectile(this, projectile.CreateProjectileTypeModule(), speed.DeepCopy(), maxRange.DeepCopy());
+            return new FireProjectile(this, projectile.CreateProjectileTypeModule(), speed.Create(), maxRange.Create());
         }
     }
 }

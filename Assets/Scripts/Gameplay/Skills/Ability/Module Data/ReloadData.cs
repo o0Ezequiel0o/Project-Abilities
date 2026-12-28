@@ -25,7 +25,7 @@ namespace Zeke.Abilities.Modules
         public abstract class ReloadStrategyData
         {
             [field: SerializeField] public AbilityType AbilityType { get; private set; }
-            [SerializeField] protected Stat chargesAmount;
+            [SerializeField] protected StatConfig chargesAmount;
 
             public virtual void PopulateTokens(Dictionary<string, object> tokens)
             {
@@ -51,7 +51,7 @@ namespace Zeke.Abilities.Modules
 
             public override ReloadStrategy CreateStrategy()
             {
-                return new OnCast(this, chargesAmount.DeepCopy());
+                return new OnCast(this, chargesAmount.Create());
             }
         }
 
@@ -65,7 +65,7 @@ namespace Zeke.Abilities.Modules
 
             public override ReloadStrategy CreateStrategy()
             {
-                return new OnDurationEnd(this, chargesAmount.DeepCopy());
+                return new OnDurationEnd(this, chargesAmount.Create());
             }
         }
 
@@ -79,7 +79,7 @@ namespace Zeke.Abilities.Modules
 
             public override ReloadStrategy CreateStrategy()
             {
-                return new WhileActive(this, chargesAmount.DeepCopy());
+                return new WhileActive(this, chargesAmount.Create());
             }
         }
     }

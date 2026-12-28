@@ -25,8 +25,8 @@ namespace Zeke.Abilities.Modules
 
         [Space]
 
-        [SerializeField] private Stat damage;
-        [SerializeField] private Stat damageCooldown;
+        [SerializeField] private StatConfig damage;
+        [SerializeField] private StatConfig damageCooldown;
 
         [field: Space]
 
@@ -48,7 +48,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new Saw(this, damage.DeepCopy(), damageCooldown.DeepCopy());
+            return new Saw(this, damage.Create(), damageCooldown.Create());
         }
     }
 }

@@ -13,8 +13,8 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         [field: Space]
 
-        [field: SerializeField] protected Stat Damage { get; private set; }
-        [field: SerializeField] protected Stat Pierce { get; private set; } = new Stat(0f, 0f, -1, float.PositiveInfinity);
+        [field: SerializeField] protected StatConfig Damage { get; private set; }
+        [field: SerializeField] protected StatConfig Pierce { get; private set; } = new StatConfig(0f, 0f, -1, float.PositiveInfinity);
         [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
         [field: SerializeField] public float Knockback { get; private set; } = 1f;

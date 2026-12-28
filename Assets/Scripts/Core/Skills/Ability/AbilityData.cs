@@ -21,9 +21,9 @@ namespace Zeke.Abilities
         [field: SerializeField] public bool CanHold { get; private set; }
 
         [Header("Casting")]
-        [SerializeField] private Stat cooldownTime = new Stat(5f, 0f, 0f, float.PositiveInfinity);
-        [SerializeField] private Stat duration = new Stat(0f, 0f, 0f, float.PositiveInfinity);
-        [SerializeField] private Stat charges = new Stat(1f, 0f, 1f, float.PositiveInfinity);
+        [SerializeField] private StatConfig cooldownTime = new StatConfig(5f, 0f, 0f, float.PositiveInfinity);
+        [SerializeField] private StatConfig duration = new StatConfig(0f, 0f, 0f, float.PositiveInfinity);
+        [SerializeField] private StatConfig charges = new StatConfig(1f, 0f, 1f, float.PositiveInfinity);
 
         [Header("Modules")]
         [SerializeReferenceDropdown, SerializeReference]
@@ -87,7 +87,7 @@ namespace Zeke.Abilities
                 abilityModules.Add(modules[i].CreateModule());
             }
 
-            return new Ability(source, this, controller, spawn, type, cooldownTime, duration, charges, abilityModules);
+            return new Ability(source, this, controller, spawn, type, cooldownTime.Create(), duration.Create(), charges.Create(), abilityModules);
         }
     }
 }

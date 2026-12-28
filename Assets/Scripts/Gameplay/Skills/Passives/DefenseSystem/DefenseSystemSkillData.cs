@@ -24,14 +24,12 @@ public class DefenseSystemSkillData : PassiveData
 
     [field: SerializeField] public float MaxShieldDamageRatio { get; private set; }
     [field: SerializeField] public float MinDamage { get; private set; } = 1f;
-    [SerializeField] private Stat radius;
+    [SerializeField] private StatConfig radius;
 
     [field: Space]
 
     [field: SerializeField] public float ArmorPenetration { get; private set; } = 0f;
     [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
-
-    private Stat Radius => radius.DeepCopy();
 
     public override string Description
     {
@@ -42,7 +40,7 @@ public class DefenseSystemSkillData : PassiveData
                 damageInterval = DamageInterval,
                 maxShieldDamageRatio = MaxShieldDamageRatio,
                 minDamage = MinDamage,
-                radius = Radius,
+                radius,
                 armorPenetration = ArmorPenetration,
                 procCoefficient = ProcCoefficient
             });
@@ -51,6 +49,6 @@ public class DefenseSystemSkillData : PassiveData
 
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
-        return new DefenseSystemSkill(source, passiveController, this, Radius);
+        return new DefenseSystemSkill(source, passiveController, this, radius.Create());
     }
 }

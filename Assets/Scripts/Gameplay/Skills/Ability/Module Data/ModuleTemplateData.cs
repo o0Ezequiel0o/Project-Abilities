@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class ModuleTemplateData : AbilityModuleData
     {
-        [SerializeField] private Stat value;
+        [SerializeField] private StatConfig value;
 
         public override string Key => "moduleTemplate";
 
@@ -20,7 +20,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new ModuleTemplate(this, value.DeepCopy());
+            return new ModuleTemplate(this, value.Create());
         }
     }
 }

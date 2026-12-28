@@ -10,7 +10,7 @@ namespace Zeke.Abilities.Modules
     public class GiveStatusEffectData : AbilityModuleData
     {
         [field: SerializeField] public StatusEffectData StatusEffect { get; private set; }
-        [SerializeField] protected Stat stacks;
+        [SerializeField] protected StatConfig stacks;
 
         public override string Key => "giveStatusEffect";
 
@@ -23,7 +23,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new GiveStatusEffect(this, stacks.DeepCopy());
+            return new GiveStatusEffect(this, stacks.Create());
         }
     }
 }

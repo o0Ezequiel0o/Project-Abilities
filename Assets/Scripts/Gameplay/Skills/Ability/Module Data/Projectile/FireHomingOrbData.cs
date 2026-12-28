@@ -9,7 +9,7 @@ namespace Zeke.Abilities.Modules.Projectiles
     [Serializable]
     public class FireHomingOrbData : FireDamageProjectileData<HomingOrbProjectile>
     {
-        [SerializeField] private Stat pierce;
+        [SerializeField] private StatConfig pierce;
 
         [field: Header("Find Target")]
         [field: SerializeField] public float TargetRange;
@@ -27,7 +27,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireHomingOrb(this, Damage.DeepCopy(), pierce.DeepCopy());
+            return new FireHomingOrb(this, Damage.Create(), pierce.Create());
         }
     }
 }

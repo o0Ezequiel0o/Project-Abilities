@@ -9,7 +9,7 @@ namespace Zeke.Abilities.Modules.Projectiles
     [Serializable]
     public class FireBoomerangData : FireDamageProjectileData<BoomerangProjectile>
     {
-        [SerializeField] private Stat maxBoomerangs;
+        [SerializeField] private StatConfig maxBoomerangs;
 
         public override string Key => "boomerang";
 
@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireBoomerang(this, Damage.DeepCopy(), Pierce.DeepCopy(), maxBoomerangs.DeepCopy());
+            return new FireBoomerang(this, Damage.Create(), Pierce.Create(), maxBoomerangs.Create());
         }
     }
 }

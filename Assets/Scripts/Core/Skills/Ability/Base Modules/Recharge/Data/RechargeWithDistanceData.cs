@@ -9,8 +9,8 @@ namespace Zeke.Abilities.Modules
     public class RechargeWithDistanceData : RechargeTypeData
     {
         [field: SerializeField] public ValueType ValueType { get; private set; }
-        [SerializeField] private Stat amount;
-        [SerializeField] private Stat distanceForAmount;
+        [SerializeField] private StatConfig amount;
+        [SerializeField] private StatConfig distanceForAmount;
 
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules
 
         public override RechargeType CreateRechargeTypeModule()
         {
-            return new RechargeWithDistance(this, amount.DeepCopy(), distanceForAmount.DeepCopy());
+            return new RechargeWithDistance(this, amount.Create(), distanceForAmount.Create());
         }
     }
 }

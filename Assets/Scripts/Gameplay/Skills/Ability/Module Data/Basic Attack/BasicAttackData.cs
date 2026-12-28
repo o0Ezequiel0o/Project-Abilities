@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class BasicAttackData : AbilityModuleData
     {
-        [SerializeField] private Stat damage;
+        [SerializeField] private StatConfig damage;
         [field: SerializeField] public float ArmorPenetration { get; private set; }
         [field: SerializeField] public float ProcCoefficient { get; private set; }
         [field: SerializeField] public float Knockback { get; private set; }
@@ -35,7 +35,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new BasicAttack(this, damage.DeepCopy(), shape.DeepCopy());
+            return new BasicAttack(this, damage.Create(), shape.DeepCopy());
         }
     }
 }

@@ -9,7 +9,7 @@ namespace Zeke.Abilities.Modules
     public class RechargeWithKillsData : RechargeTypeData
     {
         [field: SerializeField] public ValueType ValueType { get; private set; }
-        [SerializeField] private Stat amount;
+        [SerializeField] private StatConfig amount;
 
         public override void PopulateTokens(Dictionary<string, object> tokens)
         {
@@ -19,7 +19,7 @@ namespace Zeke.Abilities.Modules
 
         public override RechargeType CreateRechargeTypeModule()
         {
-            return new RechargeWithKills(this, amount.DeepCopy());
+            return new RechargeWithKills(this, amount.Create());
         }
     }
 }

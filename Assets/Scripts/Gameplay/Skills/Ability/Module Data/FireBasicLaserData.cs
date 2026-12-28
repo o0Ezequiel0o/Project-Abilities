@@ -12,16 +12,16 @@ namespace Zeke.Abilities.Modules
 
         [Space]
 
-        [SerializeField] private Stat damage;
-        [SerializeField] private Stat maxRange;
-        [SerializeField] private Stat tipDamageMultiplier;
+        [SerializeField] private StatConfig damage;
+        [SerializeField] private StatConfig maxRange;
+        [SerializeField] private StatConfig tipDamageMultiplier;
 
         [field: Space]
 
         [field: SerializeField, Min(1f)] public float TipSizeRatio { get; private set; } = 1.5f;
         [field: SerializeField] public float Radius { get; private set; }
         [field: SerializeField] public int Pierce { get; private set; }
-        [SerializeField] private Stat damageCooldown;
+        [SerializeField] private StatConfig damageCooldown;
 
         [field: Space]
 
@@ -44,7 +44,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new FireBasicLaser(this, damage.DeepCopy(), maxRange.DeepCopy(), damageCooldown.DeepCopy(), tipDamageMultiplier.DeepCopy());
+            return new FireBasicLaser(this, damage.Create(), maxRange.Create(), damageCooldown.Create(), tipDamageMultiplier.Create());
         }
     }
 }

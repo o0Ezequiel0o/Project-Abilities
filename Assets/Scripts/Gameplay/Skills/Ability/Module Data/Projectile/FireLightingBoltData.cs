@@ -9,7 +9,7 @@ namespace Zeke.Abilities.Modules.Projectiles
     [Serializable]
     public class FireLightingBoltData : FireDamageProjectileData<LightingBoltProjectile>
     {
-        [SerializeField] private Stat spreadTargets;
+        [SerializeField] private StatConfig spreadTargets;
 
         public override string Key => "lightingBolt";
 
@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireLightingBolt(this, Damage.DeepCopy(), Pierce.DeepCopy(), spreadTargets.DeepCopy());
+            return new FireLightingBolt(this, Damage.Create(), Pierce.Create(), spreadTargets.Create());
         }
     }
 }

@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class AreaHealData : HealData
     {
-        [SerializeField] private Stat radius;
+        [SerializeField] private StatConfig radius;
         [field: SerializeField] public LayerMask HitLayers { get; private set; }
 
         public override string Key => "areaHeal";
@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new AreaHeal(this, amount.DeepCopy(), radius.DeepCopy());
+            return new AreaHeal(this, amount.Create(), radius.Create());
         }
     }
 }

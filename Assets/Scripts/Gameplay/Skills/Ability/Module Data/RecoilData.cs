@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class RecoilData : AbilityModuleData
     {
-        [SerializeField] private Stat force;
+        [SerializeField] private StatConfig force;
         [field: SerializeField] public Vector2 Direction { get; private set; }
 
         public override string Key => "recoil";
@@ -21,7 +21,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new Recoil(this, force.DeepCopy());
+            return new Recoil(this, force.Create());
         }
     }
 }

@@ -17,7 +17,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireMissile(this, Damage.DeepCopy(), Pierce.DeepCopy());
+            return new FireMissile(this, Damage.Create(), Pierce.Create());
         }
     }
 }

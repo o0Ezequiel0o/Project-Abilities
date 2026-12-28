@@ -8,7 +8,7 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class TakeDamageData : AbilityModuleData
     {
-        [SerializeField] private Stat damage;
+        [SerializeField] private StatConfig damage;
         [field: SerializeField] public ValueType ValueType { get; private set; }
         [field: SerializeField] public float ArmorPenetration { get; private set; }
 
@@ -25,7 +25,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new TakeDamage(this, damage.DeepCopy());
+            return new TakeDamage(this, damage.Create());
         }
     }
 }

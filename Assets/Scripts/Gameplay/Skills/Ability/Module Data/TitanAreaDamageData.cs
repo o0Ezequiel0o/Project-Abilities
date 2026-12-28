@@ -8,8 +8,8 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class TitanAreaDamageData : AbilityModuleData
     {
-        [SerializeField] private Stat radius;
-        [SerializeField] private Stat damage;
+        [SerializeField] private StatConfig radius;
+        [SerializeField] private StatConfig damage;
 
         [field: Space]
 
@@ -17,7 +17,7 @@ namespace Zeke.Abilities.Modules
         [field: SerializeField] public float ProcCoefficient { get; private set; } = 1f;
 
         [Header("Health based damage boost")]
-        [SerializeField] private Stat healthPercentageDamageBoost;
+        [SerializeField] private StatConfig healthPercentageDamageBoost;
 
         [field: Space]
 
@@ -39,7 +39,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new TitanAreaDamage(this, radius.DeepCopy(), damage.DeepCopy(), healthPercentageDamageBoost.DeepCopy());
+            return new TitanAreaDamage(this, radius.Create(), damage.Create(), healthPercentageDamageBoost.Create());
         }
     }
 }

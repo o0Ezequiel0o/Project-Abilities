@@ -17,9 +17,9 @@ namespace Zeke.Abilities.Modules
         [field: Space]
 
         [field: SerializeField] public HealthType HealthType { get; private set; }
-        [SerializeField] private Stat healingPerStack;
+        [SerializeField] private StatConfig healingPerStack;
         [field: SerializeField] public float ProcCoefficient { get; private set; }
-        [SerializeField] private Stat radius;
+        [SerializeField] private StatConfig radius;
 
         public override string Key => "healWithNearbyEffects";
 
@@ -33,7 +33,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new HealWithNearbyEffects(this, healingPerStack.DeepCopy(), radius.DeepCopy());
+            return new HealWithNearbyEffects(this, healingPerStack.Create(), radius.Create());
         }
     }
 }

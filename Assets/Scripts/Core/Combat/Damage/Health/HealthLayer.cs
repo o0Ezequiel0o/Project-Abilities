@@ -45,9 +45,9 @@ namespace Zeke.DamageSystem
 
         public HealthLayer(HealthLayer original)
         {
-            Max = original.Max.DeepCopy();
-            Regen = original.Regen.DeepCopy();
-            HealingMultiplier = original.HealingMultiplier.DeepCopy();
+            Max = original.Max.Copy();
+            Regen = original.Regen.Copy();
+            HealingMultiplier = original.HealingMultiplier.Copy();
         }
 
         public void Add(HealthLayer other)

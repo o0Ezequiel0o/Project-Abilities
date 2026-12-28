@@ -9,10 +9,10 @@ namespace Zeke.Abilities.Modules.Projectiles
     [Serializable]
     public class FireGiantOrbData : FireDamageProjectileData<GiantOrbProjectile>
     {
-        [SerializeField] private Stat smallOrbDamage;
-        [SerializeField] private Stat smallOrbSpeed;
-        [SerializeField] private Stat smallOrbRange;
-        [SerializeField] private Stat smallOrbPierce;
+        [SerializeField] private StatConfig smallOrbDamage;
+        [SerializeField] private StatConfig smallOrbSpeed;
+        [SerializeField] private StatConfig smallOrbRange;
+        [SerializeField] private StatConfig smallOrbPierce;
 
         public override string Key => "giantOrb";
 
@@ -27,7 +27,7 @@ namespace Zeke.Abilities.Modules.Projectiles
 
         public override FireProjectileType CreateProjectileTypeModule()
         {
-            return new FireGiantOrb(this, Damage.DeepCopy(), Pierce.DeepCopy(), smallOrbDamage.DeepCopy(), smallOrbSpeed.DeepCopy(), smallOrbRange.DeepCopy(), smallOrbPierce.DeepCopy());
+            return new FireGiantOrb(this, Damage.Create(), Pierce.Create(), smallOrbDamage.Create(), smallOrbSpeed.Create(), smallOrbRange.Create(), smallOrbPierce.Create());
         }
     }
 }

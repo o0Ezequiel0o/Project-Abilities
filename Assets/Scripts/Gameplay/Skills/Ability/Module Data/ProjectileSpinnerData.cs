@@ -9,8 +9,8 @@ namespace Zeke.Abilities.Modules
     [Serializable]
     public class ProjectileSpinnerData : GenericSpinnerData<SpinnerProjectile>
     {
-        [SerializeField] private Stat damage;
-        [SerializeField] private Stat pierce;
+        [SerializeField] private StatConfig damage;
+        [SerializeField] private StatConfig pierce;
 
         [field: Space]
 
@@ -29,7 +29,7 @@ namespace Zeke.Abilities.Modules
 
         public override AbilityModule CreateModule()
         {
-            return new ProjectileSpinner(this, distance.DeepCopy(), amount.DeepCopy(), speed.DeepCopy(), damage.DeepCopy(), pierce.DeepCopy());
+            return new ProjectileSpinner(this, distance.Create(), amount.Create(), speed.Create(), damage.Create(), pierce.Create());
         }
     }
 }

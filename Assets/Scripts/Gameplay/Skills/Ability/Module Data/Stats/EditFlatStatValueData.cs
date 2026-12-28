@@ -9,7 +9,7 @@ namespace Zeke.Abilities.Modules.Stats
     public class EditFlatStatValueData : AbilityModuleData
     {
         [field: SerializeField] public bool Permanent { get; private set; }  = false;
-        [SerializeField] private Stat amount;
+        [SerializeField] private StatConfig amount;
         [SerializeReferenceDropdown, SerializeReference] private GetStatStrategyData stat;
 
         public override string Key => "editFlatStatValue";
@@ -24,7 +24,7 @@ namespace Zeke.Abilities.Modules.Stats
 
         public override AbilityModule CreateModule()
         {
-            return new EditFlatStatValue(this, stat.CreateStatStrategy(), amount.DeepCopy());
+            return new EditFlatStatValue(this, stat.CreateStatStrategy(), amount.Create());
         }
     }
 }

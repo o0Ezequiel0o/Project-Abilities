@@ -17,13 +17,13 @@ namespace Zeke.Abilities.Modules.Characters
 
         [field: Header("Recharge Boost")]
         [Tooltip("The base ratio bonus for recharge speed")]
-        [SerializeField] private Stat baseRechargeRatioBoost = new Stat(0.09f, 0.01f, 0f, float.PositiveInfinity);
+        [SerializeField] private StatConfig baseRechargeRatioBoost = new StatConfig(0.09f, 0.01f, 0f, float.PositiveInfinity);
         [Tooltip("Recharge speed ratio gained per every shield usage ratio consumed")]
-        [SerializeField] private Stat rechargeRatioPerShield = new Stat(0.1f, 0f, float.Epsilon, float.PositiveInfinity);
+        [SerializeField] private StatConfig rechargeRatioPerShield = new StatConfig(0.1f, 0f, float.Epsilon, float.PositiveInfinity);
 
         [field: Header("Consumption")]
         [Tooltip("Shield consumption ratio per tick")]
-        [SerializeField] private Stat shieldUsageRatio = new Stat(0.1f, 0f, 0f, float.PositiveInfinity);
+        [SerializeField] private StatConfig shieldUsageRatio = new StatConfig(0.1f, 0f, 0f, float.PositiveInfinity);
 
         [field: Header("Shield Consumption Ramp up")]
         [field: SerializeField] public int RampUpStartTick { get; private set; } = 8;
@@ -51,7 +51,7 @@ namespace Zeke.Abilities.Modules.Characters
 
         public override AbilityModule CreateModule()
         {
-            return new Overclock(this, shieldUsageRatio.DeepCopy(), baseRechargeRatioBoost.DeepCopy(), rechargeRatioPerShield.DeepCopy());
+            return new Overclock(this, shieldUsageRatio.Create(), baseRechargeRatioBoost.Create(), rechargeRatioPerShield.Create());
         }
     }
 }
