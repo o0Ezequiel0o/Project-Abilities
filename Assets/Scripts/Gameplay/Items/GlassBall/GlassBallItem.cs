@@ -12,6 +12,8 @@ namespace Zeke.Items
         private readonly GameObject source;
 
         private Damageable damageable;
+        private DamageableEventListener damageableEventListener;
+
         private GameObject visualInstance;
 
         private StatFlatModifier armorModifier;
@@ -29,7 +31,7 @@ namespace Zeke.Items
 
         public override void Initialize()
         {
-            hasComponents = source.TryGetComponent(out damageable);
+            hasComponents = source.TryGetComponent(out damageable) && source.TryGetComponent(out damageableEventListener);
 
             if (hasComponents)
             {
@@ -38,6 +40,7 @@ namespace Zeke.Items
                 visualInstance.SetActive(false);
 
                 armorModifier = new StatFlatModifier();
+                damageableEventListener.OnPreDealDamage.Subscribe(OnPreDealDamage);
             }
         }
 
@@ -66,6 +69,13 @@ namespace Zeke.Items
                 Activate();
                 timer = 0f;
             }
+        }
+
+        private void OnPreDealDamage(IDealDamageEvent damageEvent)
+        {
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
+
+            damageEvent.Multiplier.Multiply(data.DamageRatioBonus.GetValue(stacks));
         }
 
         private void Activate()

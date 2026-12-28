@@ -14,6 +14,7 @@ namespace Zeke.Items
 
         [field: SerializeField] public float Cooldown { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat Armor { get; private set; }
+        [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageRatioBonus { get; private set; }
 
         public override string Description
         {
@@ -23,6 +24,7 @@ namespace Zeke.Items
                 {
                     cooldown = Cooldown,
                     armor = Armor,
+                    damageRatioBonus = DamageRatioBonus
                 });
             }
         }

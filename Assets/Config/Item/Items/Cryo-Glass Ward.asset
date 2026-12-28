@@ -40,6 +40,8 @@ MonoBehaviour:
   <Cooldown>k__BackingField: 10
   <Armor>k__BackingField:
     rid: 2308103184254763087
+  <DamageRatioBonus>k__BackingField:
+    rid: 5010030934923935840
   references:
     version: 2
     RefIds:
@@ -48,4 +50,10 @@ MonoBehaviour:
       data:
         startValue: 0
         increase: 60
+        coefficient: 1
+    - rid: 5010030934923935840
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 1.15
+        increase: 0
         coefficient: 1
