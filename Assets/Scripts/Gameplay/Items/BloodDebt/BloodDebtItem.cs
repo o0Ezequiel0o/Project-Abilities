@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Tags;
 
 namespace Zeke.Items
 {
@@ -42,7 +43,7 @@ namespace Zeke.Items
 
             List<IProcSource> newProcChainBranch = new List<IProcSource>(damageEvent.ProcChainBranch) { Data };
             HealInfo heal = new HealInfo(data.Healing.GetValue(stacks), data.ProcCoefficient, data.HealthType);
-            damageable.GiveHealing(heal, new DamageableEventSource(source, source), newProcChainBranch);
+            damageable.GiveHealing(heal, new DamageableEventSource(source, source, Tag.None), newProcChainBranch);
         }
     }
 }

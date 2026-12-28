@@ -3,6 +3,7 @@ using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
@@ -43,7 +44,7 @@ namespace Zeke.Abilities.Modules
                 if (hits[i].TryGetComponent(out Damageable damageable))
                 {
                     HealInfo heal = new HealInfo(amount.Value, data.ProcCoefficient, data.HealthType);
-                    damageable.GiveHealing(heal, new DamageableEventSource(source, source));
+                    damageable.GiveHealing(heal, new DamageableEventSource(source, source, Tag.None));
                 }
             }
         }

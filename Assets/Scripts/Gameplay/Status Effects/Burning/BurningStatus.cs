@@ -2,6 +2,7 @@ using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 namespace Zeke.StatusEffects
 {
@@ -112,7 +113,7 @@ namespace Zeke.StatusEffects
             {
                 float scaledDamage = damage * (1 + runDifficultyHandler.Difficulty);
                 DamageInfo damageInfo = new DamageInfo(scaledDamage, 0f, 0f) { hit = false };
-                damageable.DealDamage(damageInfo, new DamageableEventSource(source));
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, Tag.None));
                 UpdateTicks();
             }
         }

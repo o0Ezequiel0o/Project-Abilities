@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 namespace Zeke.Abilities.Modules.Characters
 {
@@ -123,7 +124,7 @@ namespace Zeke.Abilities.Modules.Characters
             bool usedRemainingShield = Mathf.Approximately(shieldDamage, shield.Current);
 
             DamageInfo damageInfo = new DamageInfo(shieldDamage, data.Penetration, data.ProcCoefficient) { hit = false };
-            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
 
             float shieldConsumedRatio = shieldDamage / targetShieldConsumption;
             float consumptionRechargeBoost = shieldDamage * shieldConsumedRatio * rechargeRatioPerShield.Value;

@@ -4,6 +4,7 @@ using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 using VContainer;
+using Zeke.Tags;
 
 namespace Zeke.Abilities.Modules
 {
@@ -86,7 +87,7 @@ namespace Zeke.Abilities.Modules
                         direction = (damageable.transform.position - source.transform.position).normalized
                     };
 
-                    IDamageEventResult damageEvent = damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
+                    IDamageEventResult damageEvent = damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
 
                     if (damageEvent.TotalDamageDealt > 0f && !damageEvent.IsRejected)
                     {

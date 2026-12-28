@@ -2,6 +2,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using VContainer;
+using Zeke.Tags;
 
 public class BombItemBomb : Bomb
 {
@@ -34,7 +35,7 @@ public class BombItemBomb : Bomb
                 hit = true
             };
 
-            damageRejected = damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject)).IsRejected;
+            damageRejected = damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject, Tag.None)).IsRejected;
         }
 
         if (!damageRejected)

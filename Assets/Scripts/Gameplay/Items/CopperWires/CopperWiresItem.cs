@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
+using Zeke.Tags;
 using Zeke.TeamSystem;
 
 namespace Zeke.Items
@@ -103,7 +104,7 @@ namespace Zeke.Items
                         hit = true,
                         direction = direction
                     };
-                    damageable.DealDamage(damage, new DamageableEventSource(source), newProcChainBranch);
+                    damageable.DealDamage(damage, new DamageableEventSource(source, Tag.None), newProcChainBranch);
                 }
             }
         }

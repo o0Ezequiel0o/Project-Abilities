@@ -3,6 +3,7 @@ using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 using Zeke.TeamSystem;
 using Zeke.VFX;
 
@@ -156,7 +157,7 @@ public class DefenseSystemSkill : PassiveBase
                     hit = true,
                     direction = direction
                 };
-                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
                 TryGetOrAssignVFX(target);
             }
         }

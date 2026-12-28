@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
 using Zeke.StatusEffects;
+using Zeke.Tags;
 
 namespace Zeke.Abilities.Modules
 {
@@ -62,7 +63,7 @@ namespace Zeke.Abilities.Modules
             }
 
             HealInfo heal = new HealInfo(healingToReceive, data.ProcCoefficient, data.HealthType);
-            damageable.GiveHealing(heal, new DamageableEventSource(source, source));
+            damageable.GiveHealing(heal, new DamageableEventSource(source, source, Tag.None));
         }
 
         public override void Upgrade(int levels)

@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Localization;
 
 namespace Zeke.Tags
@@ -7,6 +9,8 @@ namespace Zeke.Tags
     public class Tag : ScriptableObject
     {
         [SerializeField] private LocalizedString displayName;
+
+        public static IReadOnlyList<Tag> None = Array.Empty<Tag>();
 
         public string DisplayName => displayName.GetLocalizedString();
     }

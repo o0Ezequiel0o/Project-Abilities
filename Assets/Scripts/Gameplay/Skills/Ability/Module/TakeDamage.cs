@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 namespace Zeke.Abilities.Modules
 {
@@ -41,7 +42,7 @@ namespace Zeke.Abilities.Modules
                 hit = false, 
                 lethal = data.Lethal,
             };
-            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
         }
 
         public override void Upgrade(int levels)

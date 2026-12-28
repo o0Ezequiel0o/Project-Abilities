@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Tags;
 
 namespace Zeke.Items
 {
@@ -48,7 +49,7 @@ namespace Zeke.Items
                     hit = false
                 };
 
-                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source), newProcChainBranch);
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None), newProcChainBranch);
             }
         }
     }

@@ -6,6 +6,7 @@ using Zeke.Stats;
 using Zeke.StatusEffects;
 using VContainer;
 using VContainer.Unity;
+using Zeke.Tags;
 
 namespace Zeke.Abilities.Modules
 {
@@ -144,7 +145,7 @@ namespace Zeke.Abilities.Modules
                     direction = (damageable.transform.position - source.transform.position).normalized
                 };
 
-                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
             }
 
             bool statusEffectRollSuccess = data.EffectProcChance > Random.Range(0, 100);

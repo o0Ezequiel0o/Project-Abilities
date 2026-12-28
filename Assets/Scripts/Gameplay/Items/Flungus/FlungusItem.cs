@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
+using Zeke.Tags;
 using Zeke.TeamSystem;
 
 namespace Zeke.Items
@@ -108,7 +109,7 @@ namespace Zeke.Items
                     if (hits[i].TryGetComponent(out Damageable damageable))
                     {
                         HealInfo heal = new HealInfo(healing, data.ProcCoefficient, data.HealthType);
-                        damageable.GiveHealing(heal, new DamageableEventSource(source, source));
+                        damageable.GiveHealing(heal, new DamageableEventSource(source, source, Tag.None));
                     }
                 }
 

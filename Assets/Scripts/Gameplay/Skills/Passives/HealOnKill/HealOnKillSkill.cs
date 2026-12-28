@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 public class HealOnKillSkill : PassiveBase
 {
@@ -56,6 +57,6 @@ public class HealOnKillSkill : PassiveBase
         if (source == damageEvent.Receiver) return;
 
         HealInfo heal = new HealInfo(healAmount.Value, data.ProcCoefficient, data.HealthType);
-        damageable.GiveHealing(heal, new DamageableEventSource(source, null));
+        damageable.GiveHealing(heal, new DamageableEventSource(source, Tag.None));
     }
 }

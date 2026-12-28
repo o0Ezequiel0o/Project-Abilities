@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using VContainer;
+using Zeke.Tags;
 
 public class DamageAreaEffect : AreaEffect
 {
@@ -49,7 +50,7 @@ public class DamageAreaEffect : AreaEffect
                     hit = false,
                 };
 
-                damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject));
+                damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject, Tag.None));
             }
         }
     }

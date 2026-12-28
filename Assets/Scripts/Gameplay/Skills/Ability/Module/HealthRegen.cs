@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 namespace Zeke.Abilities.Modules
 {
@@ -51,7 +52,7 @@ namespace Zeke.Abilities.Modules
             if (damageable != null)
             {
                 HealInfo heal = new HealInfo(amount.Value, data.ProcCoefficient, data.HealthType);
-                damageable.GiveHealing(heal, new DamageableEventSource(source, source));
+                damageable.GiveHealing(heal, new DamageableEventSource(source, source, Tag.None));
             }
         }
 

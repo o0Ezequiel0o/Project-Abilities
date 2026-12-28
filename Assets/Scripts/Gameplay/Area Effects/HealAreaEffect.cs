@@ -3,6 +3,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using VContainer;
+using Zeke.Tags;
 
 public class HealAreaEffect : AreaEffect
 {
@@ -45,7 +46,7 @@ public class HealAreaEffect : AreaEffect
             if (receiver.TryGetComponent(out Damageable damageable))
             {
                 HealInfo heal = new HealInfo(healing, procCoefficient, healthType);
-                damageable.GiveHealing(heal, new DamageableEventSource(source, gameObject));
+                damageable.GiveHealing(heal, new DamageableEventSource(source, gameObject, Tag.None));
             }
         }
     }

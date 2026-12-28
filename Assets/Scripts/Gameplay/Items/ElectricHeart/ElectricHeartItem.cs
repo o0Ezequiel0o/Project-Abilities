@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 namespace Zeke.Items
 {
@@ -74,7 +75,7 @@ namespace Zeke.Items
             if (timer >= data.ShieldRegenInterval)
             {
                 HealInfo healInfo = new HealInfo(data.ShieldRegen.GetValue(stacks), 0f, data.ShieldType);
-                damageable.GiveHealing(healInfo, new DamageableEventSource(source, source));
+                damageable.GiveHealing(healInfo, new DamageableEventSource(source, source, Tag.None));
                 timer = 0f;
             }
         }

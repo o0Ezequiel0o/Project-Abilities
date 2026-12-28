@@ -7,24 +7,20 @@ namespace Zeke.DamageSystem
 {
     public readonly struct DamageableEventSource
     {
-        public static DamageableEventSource None => new DamageableEventSource(null, null, EmptyTags);
+        public static DamageableEventSource None => new DamageableEventSource(null, null, Tag.None);
 
         public readonly GameObject dealer;
         public readonly GameObject cause;
         public readonly IReadOnlyList<Tag> tags;
 
-        private static readonly IReadOnlyList<Tag> EmptyTags = Array.Empty<Tag>();
-
-        public DamageableEventSource(GameObject dealer) : this(dealer, null, EmptyTags) { }
-
-        public DamageableEventSource(GameObject dealer, GameObject cause) : this(dealer, cause, EmptyTags) { }
+        public DamageableEventSource(GameObject dealer, IReadOnlyList<Tag> tags) : this(dealer, null, tags) { }
 
         public DamageableEventSource(GameObject dealer, GameObject cause, IReadOnlyList<Tag> tags)
         {
             this.dealer = dealer;
             this.cause = cause;
 
-            this.tags = tags ?? EmptyTags;
+            this.tags = tags ?? Tag.None;
         }
 
         public bool HasTag(Tag tag)

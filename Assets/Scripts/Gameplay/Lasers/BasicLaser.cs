@@ -2,6 +2,7 @@ using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
 using VContainer;
+using Zeke.Tags;
 
 public class FireBasicLaser : Laser
 {
@@ -26,7 +27,7 @@ public class FireBasicLaser : Laser
                 direction = (hit.transform.position - source.transform.position).normalized
             };
 
-            damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject));
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, gameObject, Tag.None));
             return true;
         }
 

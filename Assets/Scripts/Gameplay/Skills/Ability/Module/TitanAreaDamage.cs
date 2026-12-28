@@ -3,6 +3,7 @@ using UnityEngine;
 using VContainer;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 using Zeke.TeamSystem;
 
 namespace Zeke.Abilities.Modules
@@ -69,7 +70,8 @@ namespace Zeke.Abilities.Modules
                         totalDamage += sourceDamageable.Health.Max.Value * healthPercentageDamageBoost.Value;
                     }
 
-                    damageRejected = damageable.DealDamage(new DamageInfo(totalDamage, data.ArmorPenetration, data.ProcCoefficient), new DamageableEventSource(source, source)).IsRejected;
+                    DamageInfo info = new DamageInfo(totalDamage, data.ArmorPenetration, data.ProcCoefficient);
+                    damageRejected = damageable.DealDamage(info, new DamageableEventSource(source, source, Tag.None)).IsRejected;
                 }
 
                 if (damageRejected) continue;

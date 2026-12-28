@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 public class OrbExtraDamageSkill : PassiveBase
 {
@@ -51,7 +52,7 @@ public class OrbExtraDamageSkill : PassiveBase
                 hit = false
             };
 
-            damageEvent.Receiver.DealDamage(damageInfo, new DamageableEventSource(source, source));
+            damageEvent.Receiver.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
         }
     }
 }

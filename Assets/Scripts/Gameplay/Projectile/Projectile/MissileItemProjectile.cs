@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zeke.TeamSystem;
 using Zeke.DamageSystem;
+using Zeke.Tags;
 
 namespace Zeke.Projectiles
 {
@@ -33,7 +34,7 @@ namespace Zeke.Projectiles
                     direction = GetHitDirection(receiver)
                 };
 
-                damageRejected = damageable.DealDamage(damageInfo, new DamageableEventSource(SourceUser, gameObject), ProcChainCopy).IsRejected;
+                damageRejected = damageable.DealDamage(damageInfo, new DamageableEventSource(SourceUser, gameObject, Tag.None), ProcChainCopy).IsRejected;
             }
 
             if (!damageRejected)

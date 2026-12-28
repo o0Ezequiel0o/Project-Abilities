@@ -1,6 +1,7 @@
 using UnityEngine;
 using Zeke.DamageSystem;
 using Zeke.Stats;
+using Zeke.Tags;
 
 public class ThornsSkill : PassiveBase
 {
@@ -55,7 +56,7 @@ public class ThornsSkill : PassiveBase
                 direction = (damageEvent.Source.dealer.transform.position - source.transform.position).normalized
             };
 
-            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source));
+            damageable.DealDamage(damageInfo, new DamageableEventSource(source, source, Tag.None));
         }
     }
 }
