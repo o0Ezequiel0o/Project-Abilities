@@ -119,7 +119,7 @@ public class DefenseSystemSkill : PassiveBase
         ReturnActiveVFX();
     }
 
-    protected override void UpgradeInternal(int levels)
+    protected override void OnUpgrade(int levels)
     {
         radius.Upgrade(levels);
         AdjustVisualSize();

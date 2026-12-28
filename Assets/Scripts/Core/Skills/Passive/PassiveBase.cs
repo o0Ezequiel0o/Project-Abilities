@@ -1,4 +1,5 @@
 using VContainer;
+using Zeke.UpgradeSystem;
 
 public abstract class PassiveBase : IPassive
 {
@@ -31,11 +32,11 @@ public abstract class PassiveBase : IPassive
 
     public virtual void LateUpdate() { }
 
-    public void Upgrade(int levels)
+    void IUpgradable.Upgrade(int levels)
     {
         Level += levels;
-        UpgradeInternal(levels);
+        OnUpgrade(levels);
     }
 
-    protected virtual void UpgradeInternal(int levels) { }
+    protected virtual void OnUpgrade(int levels) { }
 }

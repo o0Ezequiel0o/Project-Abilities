@@ -41,7 +41,7 @@ public class HealOnKillSkill : PassiveBase
         }
     }
 
-    protected override void UpgradeInternal(int levels)
+    protected override void OnUpgrade(int levels)
     {
         healAmount.Upgrade(levels);
     }

@@ -144,7 +144,7 @@ public class HackItemGeneratorsSkill : PassiveBase
         }
     }
 
-    protected override void UpgradeInternal(int levels)
+    protected override void OnUpgrade(int levels)
     {
         chargeSpeed.Upgrade(levels);
     }

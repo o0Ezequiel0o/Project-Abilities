@@ -42,7 +42,7 @@ public class HealthSteal : PassiveBase
         }
     }
 
-    protected override void UpgradeInternal(int levels)
+    protected override void OnUpgrade(int levels)
     {
         stealRatio.Upgrade(levels);
     }

@@ -1,6 +1,7 @@
 using VContainer;
+using Zeke.UpgradeSystem;
 
-public interface IPassive
+public interface IPassive : IUpgradable
 {
     public PassiveData Data { get; }
 
@@ -15,6 +16,4 @@ public interface IPassive
     public void LateUpdate();
 
     public void OnRemove();
-
-    public void Upgrade(int levels);
 }

@@ -27,7 +27,7 @@ public class PassiveTemplate : PassiveBase
 
     public override void OnRemove() { }
 
-    protected override void UpgradeInternal(int levels) { }
+    protected override void OnUpgrade(int levels) { }
 
     void LookForComponents()
     {

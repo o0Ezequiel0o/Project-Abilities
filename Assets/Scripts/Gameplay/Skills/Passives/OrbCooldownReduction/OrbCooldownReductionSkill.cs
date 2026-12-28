@@ -42,7 +42,7 @@ public class OrbCooldownReductionSkill : PassiveBase
         }
     }
 
-    protected override void UpgradeInternal(int levels)
+    protected override void OnUpgrade(int levels)
     {
         flatCooldownDecrease.Upgrade(levels);
     }
