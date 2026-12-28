@@ -2,13 +2,13 @@ using UnityEngine;
 using System;
 
 [Serializable]
-public class Limits
+public struct Limits
 {
     [SerializeField] private float min = float.NegativeInfinity;
     [SerializeField] private float max = float.PositiveInfinity;
 
-    public float Min => min;
-    public float Max => max;
+    public readonly float Min => min;
+    public readonly float Max => max;
 
     public static Limits Zero => new Limits(0f, 0f);
 
@@ -25,7 +25,7 @@ public class Limits
         return Mathf.Clamp(value, limits.Min, limits.Max);
     }
 
-    public float Clamp(float value)
+    public readonly float Clamp(float value)
     {
         return Mathf.Clamp(value, Min, Max);
     }
