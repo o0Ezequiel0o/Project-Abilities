@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zeke.DamageSystem;
+using Zeke.Stats;
 
 public class HealthSteal : PassiveBase
 {
@@ -13,10 +14,14 @@ public class HealthSteal : PassiveBase
 
     private bool hasComponents = false;
 
-    public HealthSteal(GameObject source, PassiveController passiveController, HealthStealData data) : base(passiveController)
+    private readonly Stat stealRatio;
+
+    public HealthSteal(GameObject source, PassiveController passiveController, HealthStealData data, Stat stealRatio) : base(passiveController)
     {
         this.source = source;
         this.data = data;
+
+        this.stealRatio = stealRatio;
     }
 
     public override void Awake()
@@ -37,7 +42,10 @@ public class HealthSteal : PassiveBase
         }
     }
 
-    protected override void UpgradeInternal(int levels) { }
+    protected override void UpgradeInternal(int levels)
+    {
+        stealRatio.Upgrade(levels);
+    }
 
     private void OnPostDealDamage(IPostDealDamageEvent damageEvent)
     {
@@ -47,7 +55,7 @@ public class HealthSteal : PassiveBase
 
         if (layerDamage > 0f)
         {
-            float healing = layerDamage * data.StealRatio.GetValue(Level);
+            float healing = layerDamage * stealRatio.Value;
             HealInfo info = new HealInfo(healing, data.ProcCoefficient, data.TargetLayer);
             damageable.GiveHealing(info, new DamageableEventSource(source, data.Tags));
         }

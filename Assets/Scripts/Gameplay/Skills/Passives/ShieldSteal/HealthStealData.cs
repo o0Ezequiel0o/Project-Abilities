@@ -8,7 +8,7 @@ using Zeke.Tags;
 public class HealthStealData : PassiveData
 {
     [field: SerializeField] public HealthType TargetLayer { get; private set; }
-    [field: SerializeField] public IStackStat StealRatio { get; private set; }
+    [SerializeField] private Stat stealRatio;
 
     [field: Space]
 
@@ -21,6 +21,6 @@ public class HealthStealData : PassiveData
 
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {
-        return new HealthSteal(source, passiveController, this);
+        return new HealthSteal(source, passiveController, this, stealRatio.DeepCopy());
     }
 }
