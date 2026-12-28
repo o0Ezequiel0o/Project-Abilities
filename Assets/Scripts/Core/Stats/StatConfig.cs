@@ -11,6 +11,7 @@ namespace Zeke.Stats
         [SerializeField] private Limits valueLimits;
 
         public readonly float Value => baseValue;
+        public readonly float Increase => increase;
 
         public StatConfig() { }
 
