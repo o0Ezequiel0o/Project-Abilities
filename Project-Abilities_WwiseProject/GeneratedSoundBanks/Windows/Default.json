@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{087CBEB7-70C0-4C94-C17A-5D976A2059C1}",
+    "Hash": "{F68D62B4-D93F-8A78-1692-2D0CB8F1F21C}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
@@ -48,6 +48,14 @@
       "CachePath": "15/{15657A3D-AD92-4508-3000-F0C651F799CD}.wem"
      },
      {
+      "Id": "362202156",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Loot-Reward.wav",
+      "CachePath": "60/{60E115A6-6776-8775-DE1F-5D889ED39FFE}.wem"
+     },
+     {
       "Id": "554078192",
       "Language": "SFX",
       "Streaming": "false",
@@ -62,6 +70,14 @@
       "Location": "Memory",
       "ShortName": "Loot-Reward.wav",
       "CachePath": "A5/{A54E74AA-980B-2455-BF10-6377B0CC4A48}.wem"
+     },
+     {
+      "Id": "902249810",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Loot-Reward.wav",
+      "CachePath": "E5/{E5D4ADE9-DC25-4434-4B95-6663DBCB8761}.wem"
      }
     ],
     "Plugins": {
@@ -149,6 +165,34 @@
       "MediaRefs": [
        {
         "Id": "886819523"
+       }
+      ]
+     },
+     {
+      "Id": "3290183717",
+      "Name": "Play_LootReward2",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LootReward2",
+      "GUID": "{C6A0163B-9640-4759-968C-254AD51759F9}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.6712415",
+      "DurationMax": "0.68495",
+      "MediaRefs": [
+       {
+        "Id": "362202156"
+       }
+      ]
+     },
+     {
+      "Id": "3290183716",
+      "Name": "Play_LootReward3",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LootReward3",
+      "GUID": "{16C651C5-BE5A-492B-94B5-ACAA4988D9CB}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.79391617",
+      "DurationMax": "0.81013",
+      "MediaRefs": [
+       {
+        "Id": "902249810"
        }
       ]
      },
@@ -256,6 +300,6 @@
     ]
    }
   ],
-  "FileHash": "{1A8A8FB0-ED08-D5D4-2C5E-E979FEFA632E}"
+  "FileHash": "{3DE63DF2-31BE-FAA4-DD9F-43209C9D33C3}"
  }
 }

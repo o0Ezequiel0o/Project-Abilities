@@ -169,6 +169,42 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_LootReward2" ID="{C6A0163B-9640-4759-968C-254AD51759F9}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{0E2287B4-5C87-4DCE-BAE5-3C7CCFE24211}" ShortID="334618350">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Loot-Reward2" ID="{39B8CA44-8703-4533-949A-C97F87AF91C4}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_LootReward3" ID="{16C651C5-BE5A-492B-94B5-ACAA4988D9CB}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{38220C0C-CB12-450E-9595-E91FE9469BB7}" ShortID="932963094">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Loot-Reward3" ID="{0E6DB291-3941-444A-B378-F323D1CB5504}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>
