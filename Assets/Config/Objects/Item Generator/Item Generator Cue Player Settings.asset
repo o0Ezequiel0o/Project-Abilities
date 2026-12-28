@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd5de7e30506daa46902d0d0c4b77731, type: 3}
+  m_Name: Item Generator Cue Player Settings
+  m_EditorClassIdentifier: Zeke.Gameplay::ItemGeneratorCuePlayerSettings
+  buildupCue: {fileID: 11400000, guid: 151e34ec6527ae246a06e27d92505d61, type: 2}
+  rewardCue:
+  - key: 0
+    value: {fileID: 11400000, guid: d1fcd139b63afde46abeb67f8f3f0aa7, type: 2}
+  - key: 1
+    value: {fileID: 11400000, guid: d1fcd139b63afde46abeb67f8f3f0aa7, type: 2}
+  - key: 2
+    value: {fileID: 11400000, guid: 805c72edcbc852942b19d76c220b163a, type: 2}
+  - key: 3
+    value: {fileID: 11400000, guid: fbcb3f97f473672449c7d75bd72c8cd4, type: 2}

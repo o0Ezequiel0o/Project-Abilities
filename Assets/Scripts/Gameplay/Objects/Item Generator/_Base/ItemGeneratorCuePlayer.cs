@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.Items;
@@ -8,14 +7,12 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
 {
     [Header("Dependency")]
     [SerializeField] private ItemGenerator itemGenerator;
-
-    [Header("Sounds")]
-    [SerializeField] private AudioCue buildupCue;
-    [SerializeField] private Dictionary<ItemRarity, AudioCue> rewardCue;
+    [SerializeField] private ItemGeneratorCuePlayerSettings cueSettings;
 
     private ICuePlayer cuePlayer;
 
-    private int activeReveals;
+    private int activeReveals = 0;
+    private ItemRarity highestRarity;
 
     [Inject]
     public void Construct(ICuePlayer cuePlayer)
@@ -46,7 +43,12 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
     {
         if (activeReveals == 0)
         {
-            cuePlayer.Play(new CueStartEvent(buildupCue, gameObject));
+            cuePlayer.Play(new CueStartEvent(cueSettings.BuildupCue, gameObject));
+        }
+
+        if (rarity > highestRarity)
+        {
+            highestRarity = rarity;
         }
 
         activeReveals += 1;
@@ -58,13 +60,13 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
 
         if (activeReveals == 0)
         {
-            OnStopReveal(rarity);
+            OnStopReveal();
         }
     }
 
-    private void OnStopReveal(ItemRarity rarity)
+    private void OnStopReveal()
     {
-        cuePlayer.Stop(new CueStopEvent(buildupCue, gameObject));
-        cuePlayer.PlayOneShot(new CueTriggerEvent(rewardCue[rarity], transform.position));
+        cuePlayer.Stop(new CueStopEvent(cueSettings.BuildupCue, gameObject));
+        cuePlayer.PlayOneShot(new CueTriggerEvent(cueSettings.RewardCue[highestRarity], transform.position));
     }
 }

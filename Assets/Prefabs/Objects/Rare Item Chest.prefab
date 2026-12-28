@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 507090151261281749}
   - component: {fileID: 1392316326529472503}
   - component: {fileID: 3627848488999911121}
+  - component: {fileID: -3614531471107050251}
   m_Layer: 11
   m_Name: Rare Item Chest
   m_TagString: Untagged
@@ -175,3 +176,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &-3614531471107050251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7905305877887029434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d993f3797d11d741856e4af73a2ae2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Gameplay::ItemGeneratorCuePlayer
+  itemGenerator: {fileID: 1392316326529472503}
+  cueSettings: {fileID: 11400000, guid: f27d8e11d89d83a459e1d2f0a868f928, type: 2}

@@ -143,16 +143,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Zeke.Gameplay::ItemGeneratorCuePlayer
   itemGenerator: {fileID: 1392316326529472503}
-  buildupCue: {fileID: 11400000, guid: 151e34ec6527ae246a06e27d92505d61, type: 2}
-  rewardCue:
-  - key: 0
-    value: {fileID: 0}
-  - key: 1
-    value: {fileID: 0}
-  - key: 2
-    value: {fileID: 0}
-  - key: 3
-    value: {fileID: 0}
+  cueSettings: {fileID: 11400000, guid: f27d8e11d89d83a459e1d2f0a868f928, type: 2}
 --- !u!61 &3627848488999911121
 BoxCollider2D:
   m_ObjectHideFlags: 0
