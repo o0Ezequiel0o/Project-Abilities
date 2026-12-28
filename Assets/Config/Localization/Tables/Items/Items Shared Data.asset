@@ -480,11 +480,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367105
-    m_Key: core.item.adredaline.name
+    m_Key: core.item.adrenaline.name
     m_Metadata:
       m_Items: []
   - m_Id: 41809930313728
-    m_Key: core.item.adredaline.description
+    m_Key: core.item.adrenaline.description
     m_Metadata:
       m_Items: []
   - m_Id: 1091364486602752

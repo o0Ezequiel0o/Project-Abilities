@@ -43,7 +43,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367105
-    m_Localized: Adredaline
+    m_Localized: Adrenaline
     m_Metadata:
       m_Items: []
   - m_Id: 47791192367106
@@ -204,7 +204,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 334714276372504
-    m_Localized: Every {cooldown} {cooldown:plural:second|seconds} gain {armor.Value} <style="Level Modifier">({armor.Increase:+0.##;-0.##;0} per stack)</style> <style="Armor">armor</style> until taking <style="Damage">damage</style>.
+    m_Localized: Every {cooldown} {cooldown:plural:second|seconds} gain {armor.Value} <style="Level Modifier">({armor.Increase:+0.##;-0.##;0} per stack)</style> <style="Armor">armor</style> until taking <style="Damage">damage</style>. While the ward is active you deal {damageRatioBonus.Value:0.##%} <style="Damage">damage</style>.
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
