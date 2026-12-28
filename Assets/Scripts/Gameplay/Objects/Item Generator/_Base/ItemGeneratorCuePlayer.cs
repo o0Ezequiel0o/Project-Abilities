@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using VContainer;
 using Zeke.Items;
@@ -10,7 +11,7 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
 
     [Header("Sounds")]
     [SerializeField] private AudioCue buildupCue;
-    [SerializeField] private AudioCue rewardCue;
+    [SerializeField] private Dictionary<ItemRarity, AudioCue> rewardCue;
 
     private ICuePlayer cuePlayer;
 
@@ -57,8 +58,13 @@ public class ItemGeneratorCuePlayer : MonoBehaviour
 
         if (activeReveals == 0)
         {
-            cuePlayer.Stop(new CueStopEvent(buildupCue, gameObject));
-            cuePlayer.PlayOneShot(new CueTriggerEvent(rewardCue, transform.position));
+            OnStopReveal(rarity);
         }
+    }
+
+    private void OnStopReveal(ItemRarity rarity)
+    {
+        cuePlayer.Stop(new CueStopEvent(buildupCue, gameObject));
+        cuePlayer.PlayOneShot(new CueTriggerEvent(rewardCue[rarity], transform.position));
     }
 }
