@@ -20,6 +20,7 @@ namespace AK
         static const AkUniqueID PLAY_LOOTREWARD = 754979309U;
         static const AkUniqueID PLAY_LOOTREWARD2 = 3290183717U;
         static const AkUniqueID PLAY_LOOTREWARD3 = 3290183716U;
+        static const AkUniqueID PLAY_LOOTREWARD4 = 3290183715U;
         static const AkUniqueID PLAY_MUSIC = 2932040671U;
         static const AkUniqueID STOP_LASERBEAM = 2716857772U;
         static const AkUniqueID STOP_LOOTBUILDUP = 2657999053U;

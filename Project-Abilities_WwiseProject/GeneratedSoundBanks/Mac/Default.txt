@@ -7,6 +7,7 @@ Event	ID	Name			Wwise Object Path	Notes
 	2837384057	Stop_Music			\Default Work Unit\Stop_Music	
 	2890993951	Play_LootBuildup			\Default Work Unit\Play_LootBuildup	
 	2932040671	Play_Music			\Default Work Unit\Play_Music	
+	3290183715	Play_LootReward4			\Default Work Unit\Play_LootReward4	
 	3290183716	Play_LootReward3			\Default Work Unit\Play_LootReward3	
 	3290183717	Play_LootReward2			\Default Work Unit\Play_LootReward2	
 	3487680950	Play_LaserBeam			\Default Work Unit\Play_LaserBeam	
@@ -24,10 +25,11 @@ Effect plug-ins	ID	Name	Type				Notes
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
 	9582522	Fire Missile	.cache\A4\{A404AAAE-CF64-6F9B-9B56-839D6850F8FC}.wem		\Containers\Default Work Unit\Sounds\Fire Missile		110332
+	14741748	Laser Impact 2	.cache\48\{4810700B-5D17-73BE-A202-6FA1EE869428}.wem		\Containers\Default Work Unit\Sounds\Laser Impact 2		61332
 	44632807	Laser Beam	.cache\E0\{E009AB94-A072-B2CC-4035-D7587E367C53}.wem		\Containers\Default Work Unit\Sounds\Laser Beam		519152
 	216548949	Loot-Buildup	.cache\24\{2424915B-FEE1-4D6E-3EC9-F5D89FA1E465}.wem		\Containers\Default Work Unit\Sounds\Loot-Buildup		2124384
-	346129706	Laser Impact 2	.cache\15\{15657A3D-AD92-4508-3000-F0C651F799CD}.wem		\Containers\Default Work Unit\Sounds\Laser Impact 2		543840
 	362202156	Loot-Reward2	.cache\60\{60E115A6-6776-8775-DE1F-5D889ED39FFE}.wem		\Containers\Default Work Unit\Sounds\Loot-Reward2		120920
+	420148136	Loot-Reward4	.cache\B7\{B76B6C9A-7DE4-A27C-A816-028A6BC35408}.wem		\Containers\Default Work Unit\Sounds\Loot-Reward4		27532
 	554078192	Test Music	.cache\08\{08A01183-8F1D-E52A-779A-826538BF4AFD}.wem		\Containers\Default Work Unit\Music\Test Music		42605184
 	886819523	Loot-Reward	.cache\A5\{A54E74AA-980B-2455-BF10-6377B0CC4A48}.wem		\Containers\Default Work Unit\Sounds\Loot-Reward		68316
 	902249810	Loot-Reward3	.cache\E5\{E5D4ADE9-DC25-4434-4B95-6663DBCB8761}.wem		\Containers\Default Work Unit\Sounds\Loot-Reward3		143004

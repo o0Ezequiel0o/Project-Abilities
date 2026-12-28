@@ -205,6 +205,24 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_LootReward4" ID="{3A5093F8-28C6-48D8-ACA0-EA4B78B750B5}">
+					<PropertyList>
+						<Property Name="LimitScope" Type="int16">
+							<ValueList>
+								<Value>1</Value>
+							</ValueList>
+						</Property>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{FCFC469A-798E-4FE5-9557-F9C01B825D83}" ShortID="298645146">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Loot-Reward4" ID="{019972C5-6826-4235-9185-541719F58BAE}" WorkUnitID="{322A7426-3D3D-4460-844A-510984C7AD3A}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

@@ -10,7 +10,7 @@
     "Type": "User",
     "GUID": "{45F87ACA-144F-416A-A774-8F45073E5AD8}",
     "Language": "SFX",
-    "Hash": "{F68D62B4-D93F-8A78-1692-2D0CB8F1F21C}",
+    "Hash": "{93E029B9-3562-2F5C-6A97-A147905E899A}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\Default",
     "ShortName": "Default",
     "Path": "Default.bnk",
@@ -22,6 +22,14 @@
       "Location": "Memory",
       "ShortName": "Fire Missile.wav",
       "CachePath": "A4/{A404AAAE-CF64-6F9B-9B56-839D6850F8FC}.wem"
+     },
+     {
+      "Id": "14741748",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Laser Impact 2.wav",
+      "CachePath": "48/{4810700B-5D17-73BE-A202-6FA1EE869428}.wem"
      },
      {
       "Id": "44632807",
@@ -40,20 +48,20 @@
       "CachePath": "24/{2424915B-FEE1-4D6E-3EC9-F5D89FA1E465}.wem"
      },
      {
-      "Id": "346129706",
-      "Language": "SFX",
-      "Streaming": "false",
-      "Location": "Memory",
-      "ShortName": "Loot-Reward.wav",
-      "CachePath": "15/{15657A3D-AD92-4508-3000-F0C651F799CD}.wem"
-     },
-     {
       "Id": "362202156",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
       "ShortName": "Loot-Reward.wav",
       "CachePath": "60/{60E115A6-6776-8775-DE1F-5D889ED39FFE}.wem"
+     },
+     {
+      "Id": "420148136",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "dragon-studio-pop-402322.wav",
+      "CachePath": "B7/{B76B6C9A-7DE4-A27C-A816-028A6BC35408}.wem"
      },
      {
       "Id": "554078192",
@@ -132,11 +140,11 @@
       "ObjectPath": "\\Events\\Default Work Unit\\Play_LaserImpact",
       "GUID": "{9F20EDCF-839A-4165-A9BA-FE632933A674}",
       "DurationType": "OneShot",
-      "DurationMin": "2.909444",
-      "DurationMax": "3.265741",
+      "DurationMin": "0.6020879",
+      "DurationMax": "0.67582095",
       "MediaRefs": [
        {
-        "Id": "346129706"
+        "Id": "14741748"
        }
       ]
      },
@@ -193,6 +201,20 @@
       "MediaRefs": [
        {
         "Id": "902249810"
+       }
+      ]
+     },
+     {
+      "Id": "3290183715",
+      "Name": "Play_LootReward4",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_LootReward4",
+      "GUID": "{3A5093F8-28C6-48D8-ACA0-EA4B78B750B5}",
+      "DurationType": "OneShot",
+      "DurationMin": "0.1429",
+      "DurationMax": "0.1429",
+      "MediaRefs": [
+       {
+        "Id": "420148136"
        }
       ]
      },
@@ -300,6 +322,6 @@
     ]
    }
   ],
-  "FileHash": "{01AC48BC-BC20-F360-8368-E6D2E6862298}"
+  "FileHash": "{D12CC47F-3EE6-DC75-972B-0DBB223AA966}"
  }
 }
