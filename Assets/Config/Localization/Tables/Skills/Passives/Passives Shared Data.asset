@@ -83,6 +83,14 @@ MonoBehaviour:
     m_Key: core.passive.word
     m_Metadata:
       m_Items: []
+  - m_Id: 7060067053707264
+    m_Key: core.passive.auxiliaryDraw.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7060067322142720
+    m_Key: core.passive.auxiliaryDraw.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

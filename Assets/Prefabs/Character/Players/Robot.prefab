@@ -183,7 +183,7 @@ PrefabInstance:
     - target: {fileID: 3787346725820631185, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: 'setPassives.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 4ac602d559a74914585b48f26e7041c7, type: 2}
+      objectReference: {fileID: 11400000, guid: 8122babdfd938b2448b145a37065b2a6, type: 2}
     - target: {fileID: 3787346725820631185, guid: e74d625c79252ae49ae83c51e3805e32, type: 3}
       propertyPath: 'setPassives.Array.data[2]'
       value: 

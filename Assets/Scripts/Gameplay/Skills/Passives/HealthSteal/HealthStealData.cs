@@ -17,7 +17,17 @@ public class HealthStealData : PassiveData
 
     public IReadOnlyList<Tag> Tags => tags;
 
-    public override string Description => description.GetLocalizedString();
+    public override string Description
+    {
+        get
+        {
+            return description.GetLocalizedString(new
+            {
+                targetLayer = TargetLayer,
+                stealRatio
+            });
+        }
+    }
 
     public override IPassive CreatePassive(GameObject source, PassiveController passiveController)
     {

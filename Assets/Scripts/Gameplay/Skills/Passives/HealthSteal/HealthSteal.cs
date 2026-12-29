@@ -55,7 +55,7 @@ public class HealthSteal : PassiveBase
 
         if (layerDamage > 0f)
         {
-            float healing = layerDamage * stealRatio.Value;
+            float healing = Mathf.Min(damageEvent.BaseDamage, layerDamage * stealRatio.Value);
             HealInfo info = new HealInfo(healing, data.ProcCoefficient, data.TargetLayer);
             damageable.GiveHealing(info, new DamageableEventSource(source, data.Tags));
         }

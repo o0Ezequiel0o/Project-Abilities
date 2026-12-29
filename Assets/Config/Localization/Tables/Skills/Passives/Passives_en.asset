@@ -95,6 +95,15 @@ MonoBehaviour:
     m_Localized: Passive
     m_Metadata:
       m_Items: []
+  - m_Id: 7060067053707264
+    m_Localized: Auxiliary Draw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7060067322142720
+    m_Localized: Dealing <style="Damage">damage</style> steals {stealRatio.Value:0.##%} of <style="Shield">shield</style> from enemies (capped at base damage).
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529072
   references:
     version: 2
     RefIds:
@@ -111,3 +120,4 @@ MonoBehaviour:
         - id: 13939027697671
         - id: 13939027697673
         - id: 13939027697675
+        - id: 7060067322142720

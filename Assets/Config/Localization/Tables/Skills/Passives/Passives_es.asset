@@ -91,6 +91,15 @@ MonoBehaviour:
     m_Localized: Pasiva
     m_Metadata:
       m_Items: []
+  - m_Id: 7060067053707264
+    m_Localized: "Extracci\xF3n auxiliar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7060067322142720
+    m_Localized: "Infligir <style=\"Damage\">da\xF1o</style> roba {stealRatio.Value:0.##%} de <style=\"Shield\">escudo</style> de los enemigos (limitado al da\xF1o base)."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030503615529073
   references:
     version: 2
     RefIds:
@@ -107,3 +116,4 @@ MonoBehaviour:
         - id: 13939027697671
         - id: 13939027697673
         - id: 13939027697675
+        - id: 7060067322142720

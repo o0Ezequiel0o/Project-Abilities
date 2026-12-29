@@ -16,3 +16,5 @@ Key,Id,English(en),Spanish(es)
 "core.passive.thorns.name",13939027697674,"Thorns",
 "core.passive.thorns.description",13939027697675,"",""
 "core.passive.word",39428362559488,"Passive","Pasiva"
+"core.passive.auxiliaryDraw.name",7060067053707264,"Auxiliary Draw","Extracción auxiliar"
+"core.passive.auxiliaryDraw.description",7060067322142720,"Dealing <style=""Damage"">damage</style> steals {stealRatio.Value:0.##%} of <style=""Shield"">shield</style> from enemies (capped at base damage).","Infligir <style=""Damage"">daño</style> roba {stealRatio.Value:0.##%} de <style=""Shield"">escudo</style> de los enemigos (limitado al daño base)."
