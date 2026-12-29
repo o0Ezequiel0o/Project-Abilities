@@ -4,7 +4,7 @@ using Zeke.DamageSystem;
 using Zeke.Stats;
 using Zeke.Tags;
 
-[CreateAssetMenu(fileName = "Shield Steal", menuName = "ScriptableObjects/Passives/Shield Steal", order = 1)]
+[CreateAssetMenu(fileName = "Health Steal", menuName = "ScriptableObjects/Passives/Health Steal", order = 1)]
 public class HealthStealData : PassiveData
 {
     [field: SerializeField] public HealthType TargetLayer { get; private set; }
