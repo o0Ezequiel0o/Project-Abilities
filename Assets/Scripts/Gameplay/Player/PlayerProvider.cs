@@ -8,6 +8,11 @@ public class PlayerProvider : MonoBehaviour, IPlayerProvider, IPlayerRegister
 
     public void Register(LocalPlayer player)
     {
+        if (LocalPlayer != null)
+        {
+            throw new Exception($"There can only be one {nameof(LocalPlayer)} at a time. Cannot register '{player.name}' (current: {LocalPlayer.name}).");
+        }
+
         LocalPlayer = player;
         OnLocalPlayerSpawned?.Invoke(player);
     }
