@@ -55,6 +55,6 @@ MonoBehaviour:
     - rid: 5010030961718198370
       type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
       data:
-        startValue: 30
-        increase: 5
+        startValue: 20
+        increase: 3
         coefficient: 1
