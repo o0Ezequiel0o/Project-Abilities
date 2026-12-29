@@ -570,6 +570,15 @@ MonoBehaviour:
     m_Localized: Unique
     m_Metadata:
       m_Items: []
+  - m_Id: 8385752404488192
+    m_Localized: Lapse Anchor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8385752589037568
+    m_Localized: <style="Hit">Hits</style> pull enemies in a {radius.Value} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} per stack)</style> towards the center with {pullForce.Value} <style="Level Modifier">({pullForce.Increase:+0.##;-0.##;0} per stack)</style> (scales with distance).
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
   references:
     version: 2
     RefIds:
@@ -637,3 +646,4 @@ MonoBehaviour:
         - id: 438172295847937
         - id: 358436332855300
         - id: 482614981648385
+        - id: 8385752589037568

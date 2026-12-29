@@ -570,6 +570,15 @@ MonoBehaviour:
     m_Localized: Unico
     m_Metadata:
       m_Items: []
+  - m_Id: 8385752404488192
+    m_Localized: Ancla de Lapso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8385752589037568
+    m_Localized: Los <style="Hit">impactos</style> atraen enemigos en un radio de {radius.Value} <style="Level Modifier">({radius.Increase:+0.##;-0.##;0} por stack)</style> hacia el centro con {pullForce.Value} <style="Level Modifier">({pullForce.Increase:+0.##;-0.##;0} por stack)</style> de fuerza (escala con la distancia).
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
   references:
     version: 2
     RefIds:
@@ -637,3 +646,4 @@ MonoBehaviour:
         - id: 438172295847937
         - id: 358436332855300
         - id: 482614981648385
+        - id: 8385752589037568

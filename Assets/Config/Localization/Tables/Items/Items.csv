@@ -122,3 +122,5 @@ core.item.rarity.rare,1091364528545792,Rare,Raro
 core.item.rarity.epic,1091364528545793,Epic,Epico
 core.item.rarity.legendary,1091364528545794,Legendary,Legendario
 core.item.rarity.unique,1091364528545795,Unique,Unico
+core.item.lapseAnchor.name,8385752404488192,Lapse Anchor,Ancla de Lapso
+core.item.lapseAnchor.description,8385752589037568,"<style=""Hit"">Hits</style> pull enemies in a {radius.Value} <style=""Level Modifier"">({radius.Increase:+0.##;-0.##;0} per stack)</style> towards the center with {pullForce.Value} <style=""Level Modifier"">({pullForce.Increase:+0.##;-0.##;0} per stack)</style> (scales with distance).","Los <style=""Hit"">impactos</style> atraen enemigos en un radio de {radius.Value} <style=""Level Modifier"">({radius.Increase:+0.##;-0.##;0} por stack)</style> hacia el centro con {pullForce.Value} <style=""Level Modifier"">({pullForce.Increase:+0.##;-0.##;0} por stack)</style> de fuerza (escala con la distancia)."

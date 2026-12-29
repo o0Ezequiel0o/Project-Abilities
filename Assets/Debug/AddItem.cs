@@ -6,6 +6,7 @@ using Zeke.Items;
 public class AddItem : MonoBehaviour
 {
     [SerializeField] private int stacks = 1;
+    [SerializeField] private ItemData item;
 
     private RunItemRegistry runItemRegistry;
 
@@ -17,13 +18,9 @@ public class AddItem : MonoBehaviour
 
     private void Start()
     {
-        TryGetComponent(out ItemHandler handler);
-
-        for (int i = 0; i < stacks; i++)
+        if (TryGetComponent(out ItemHandler handler))
         {
-            ItemRarity rarity = (ItemRarity)Enum.ToObject(typeof(ItemRarity), UnityEngine.Random.Range(0, 5));
-            if (rarity == ItemRarity.Unique) rarity = ItemRarity.Common;
-            handler.AddItem(runItemRegistry.GetRandomItem(rarity));
+            handler.AddItem(item, stacks);
         }
     }
 }

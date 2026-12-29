@@ -507,6 +507,14 @@ MonoBehaviour:
     m_Key: core.item.rarity.unique
     m_Metadata:
       m_Items: []
+  - m_Id: 8385752404488192
+    m_Key: core.item.lapseAnchor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8385752589037568
+    m_Key: core.item.lapseAnchor.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
