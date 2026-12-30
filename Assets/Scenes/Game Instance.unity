@@ -701,7 +701,7 @@ GameObject:
   - component: {fileID: 499610509}
   - component: {fileID: 499610510}
   m_Layer: 0
-  m_Name: RunStatTracker
+  m_Name: Run Stat Tracker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
