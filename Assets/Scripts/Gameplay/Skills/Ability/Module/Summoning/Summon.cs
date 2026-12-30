@@ -108,12 +108,21 @@ namespace Zeke.Abilities.Modules.Summoning
 
         private void SetSummonInstanceOwnership(GameObject summonInstance)
         {
-            if (!summonInstance.TryGetComponent(out EntityOwnership ownership))
+            if (!summonInstance.TryGetComponent(out EntityOwnership summonOwnership))
             {
-                ownership = summonInstance.AddComponent<EntityOwnership>();
+                summonOwnership = summonInstance.AddComponent<EntityOwnership>();
+
+                Debug.LogWarning($"{summonInstance.name} does not implement EntityOwnership, adding automatically. " +
+                    $"Adding components during runtime is discouraged, make sure to implement it in every entity.");
             }
 
-            ownership.SetOwner(source);
+            if (!source.TryGetComponent(out EntityOwnership sourceOwnership))
+            {
+                sourceOwnership.SetOwner(summonOwnership);
+
+                Debug.LogWarning($"{source.name} does not implement EntityOwnership, adding automatically. " +
+                    $"Adding components during runtime is discouraged, make sure to implement it in every entity.");
+            }
         }
 
         protected bool IsBlocked(Vector3 position, float radius, LayerMask layers)
