@@ -222,7 +222,7 @@ MonoBehaviour:
       valueLimits:
         min: -Infinity
         max: Infinity
-  healthTypes: []
+  layers: []
   <Armor>k__BackingField:
     baseValue: 50
     increase: 0

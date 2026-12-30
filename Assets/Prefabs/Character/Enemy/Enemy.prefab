@@ -158,6 +158,7 @@ GameObject:
   - component: {fileID: 842629725209027823}
   - component: {fileID: 3531111079805404579}
   - component: {fileID: 1935616340564640357}
+  - component: {fileID: -2387855054425646825}
   m_Layer: 8
   m_Name: Enemy
   m_TagString: Untagged
@@ -463,7 +464,7 @@ MonoBehaviour:
       valueLimits:
         min: -Infinity
         max: Infinity
-  healthTypes: []
+  layers: []
   <Armor>k__BackingField:
     baseValue: 0
     increase: 0
@@ -636,9 +637,6 @@ MonoBehaviour:
   entityMove: {fileID: 560146304392565846}
   separationDistance: 0.75
   separationForce: 10
-  entityLayer:
-    serializedVersion: 2
-    m_Bits: 256
   objectLayer:
     serializedVersion: 2
     m_Bits: 2048
@@ -700,3 +698,16 @@ MonoBehaviour:
       max: Infinity
   armorPenetration: 0
   procCoefficient: 0
+  tags: []
+--- !u!114 &-2387855054425646825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3581127942586707295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f22dec1ca293b849991d8130fc9a5be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Zeke.Core::Zeke.Entities.EntityOwnership
