@@ -579,6 +579,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
+  - m_Id: 8759738523467776
+    m_Localized: Carga de Brecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8759738838040576
+    m_Localized: "Los <style=\"Hit\">impactos</style> que inflijan m\xE1s del {ratioRequired:0.##%} de la <style=\"Max Total Health\">salud total m\xE1xima</style> del objetivo (antes de la reducci\xF3n de da\xF1o) infligen un {damageMultiplier.Value:0.##%} de <style=\"Damage\">da\xF1o</style> <style=\"Level Modifier\">({damageMultiplier.Increase:+0.##%;-0.##%;0%} por stack)</style>."
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
   references:
     version: 2
     RefIds:
@@ -647,3 +656,4 @@ MonoBehaviour:
         - id: 358436332855300
         - id: 482614981648385
         - id: 8385752589037568
+        - id: 8759738838040576

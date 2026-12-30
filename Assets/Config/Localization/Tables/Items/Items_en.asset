@@ -579,6 +579,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5010030437604786435
+  - m_Id: 8759738523467776
+    m_Localized: Breaching Charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8759738838040576
+    m_Localized: <style="Hit">Hits</style> that deal more than {ratioRequired:0.##%} of the target's <style="Max Total Health">max total health</style> (before damage reduction) deal {damageMultiplier.Value:0.##%} <style="Level Modifier">({damageMultiplier.Increase:+0.##%;-0.##%;0%} per stack)</style> <style="Damage">damage</style>.
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
   references:
     version: 2
     RefIds:
@@ -647,3 +656,4 @@ MonoBehaviour:
         - id: 358436332855300
         - id: 482614981648385
         - id: 8385752589037568
+        - id: 8759738838040576

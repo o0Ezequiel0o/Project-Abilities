@@ -515,6 +515,14 @@ MonoBehaviour:
     m_Key: core.item.lapseAnchor.description
     m_Metadata:
       m_Items: []
+  - m_Id: 8759738523467776
+    m_Key: core.item.breachingCharge.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8759738838040576
+    m_Key: core.item.breachingCharge.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

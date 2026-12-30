@@ -50,7 +50,7 @@ namespace Zeke.Items
 
         private void OnHit(IHitDamageEvent damageEvent)
         {
-            if (damageEvent.Receiver == null || damageEvent.Receiver == source) return;
+            if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
 
             Vector3 center = damageEvent.Receiver.transform.position;
 

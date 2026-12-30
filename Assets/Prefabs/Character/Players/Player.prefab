@@ -163,6 +163,7 @@ GameObject:
   - component: {fileID: -549456992416598927}
   - component: {fileID: 5562861826131366279}
   - component: {fileID: -6088164526912751337}
+  - component: {fileID: -7791280763514651083}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -790,3 +791,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f22dec1ca293b849991d8130fc9a5be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Zeke.Core::Zeke.Entities.EntityOwnership
+--- !u!114 &-7791280763514651083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5218312312708394220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd1edea9b523d04dbc6923470852b44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AddItem
+  stacks: 1
+  item: {fileID: 11400000, guid: 01cb16ceda1cae64eb9428fde1bb0a8f, type: 2}
