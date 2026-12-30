@@ -36,7 +36,7 @@ namespace Zeke.Items
 
             if (source.TryGetComponent(out damageEventListener))
             {
-                damageEventListener.OnHit.Subscribe(OnHit);
+                damageEventListener.OnHit.Subscribe(OnHit, data.ProcPriority);
             }
         }
 
