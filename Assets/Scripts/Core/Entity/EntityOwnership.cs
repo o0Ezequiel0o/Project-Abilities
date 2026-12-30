@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -22,15 +23,45 @@ namespace Zeke.Entities
             }
         }
 
+        public event Action<EntityOwnership> OwnedChanged;
+
         private EntityOwnership owner;
         private List<EntityOwnership> owned;
 
-        public void SetOwner(EntityOwnership owner)
+        public void SetOwner(EntityOwnership newOwner)
         {
-            if (owner == null || owner == this || this.owner == owner) return;
+            if (newOwner == null || newOwner == this || owner == newOwner) return;
 
-            this.owner = owner;
-            owner.AddOwned(this);
+            if (owner != null)
+            {
+                EntityOwnership previousOwner = owner;
+                owner = null;
+                previousOwner.RemoveOwned(this);
+            }
+
+            owner = newOwner;
+            newOwner.AddOwned(this);
+        }
+
+        public bool HasOwner(EntityOwnership target)
+        {
+            if (target == null) return false;
+
+            EntityOwnership currentOwner = owner;
+
+            while (currentOwner != null)
+            {
+                if (currentOwner == target)
+                {
+                    return true;
+                }
+                else
+                {
+                    currentOwner = currentOwner.owner;
+                }
+            }
+
+            return false;
         }
 
         private void AddOwned(EntityOwnership entity)
@@ -39,13 +70,25 @@ namespace Zeke.Entities
             if (!owned.Contains(entity))
             {
                 owned.Add(entity);
+                OwnedChanged?.Invoke(entity);
+            }
+        }
+
+        private void RemoveOwned(EntityOwnership entity)
+        {
+            if (owned != null && owned.Remove(entity))
+            {
+                OwnedChanged?.Invoke(entity);
             }
         }
 
         private void OnDestroy()
         {
             if (owner == null) return;
-            owner.owned?.Remove(this);
+
+            EntityOwnership previousOwner = owner;
+            owner = null;
+            previousOwner.RemoveOwned(this);
         }
 
         private void EnsureListInitialized()
