@@ -127,6 +127,10 @@ MonoBehaviour:
     m_Key: tooltip.item
     m_Metadata:
       m_Items: []
+  - m_Id: 8266376905244672
+    m_Key: tooltip.maxTotalHealth
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

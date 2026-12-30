@@ -36,11 +36,15 @@ MonoBehaviour:
     m_LocalVariables: []
   <Rarity>k__BackingField: 2
   <ProcPriority>k__BackingField: -1000
-  <RatioRequired>k__BackingField: 0
+  <RatioRequired>k__BackingField: 0.25
   <DamageMultiplier>k__BackingField:
-    rid: -2
+    rid: 5010030983149781090
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    - rid: 5010030983149781090
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 1
+        increase: 0.3
+        coefficient: 1

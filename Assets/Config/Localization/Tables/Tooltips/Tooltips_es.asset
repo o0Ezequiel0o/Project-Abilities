@@ -130,6 +130,10 @@ MonoBehaviour:
     m_Localized: "Mejoras pasivas que aumentan permanentemente tus estad\xEDsticas o activan efectos especiales durante el combate. Obtener copias duplicadas acumula su poder."
     m_Metadata:
       m_Items: []
+  - m_Id: 8266376905244672
+    m_Localized: La vida total combinada de todas las capas.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

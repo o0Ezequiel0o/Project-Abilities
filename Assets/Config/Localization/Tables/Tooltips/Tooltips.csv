@@ -27,3 +27,4 @@ Key,Id,English(en),Spanish(es)
 "tooltip.shieldRegen",183856112820245,"Regenerates this amount of shield every second while at full health.","Regenera esta cantidad de escudo cada segundo mientras tengas la salud al máximo."
 "tooltip.pierce",188543293677568,"The number of additional targets a projectile can pass through before disappearing.","La cantidad de objetivos adicionales que puede perforar un proyectil antes de desaparecer."
 "tooltip.item",302892972728320,"Passive upgrades that permanently boost your stats or trigger special effects during combat. Collecting duplicates stacks their power.","Mejoras pasivas que aumentan permanentemente tus estadísticas o activan efectos especiales durante el combate. Obtener copias duplicadas acumula su poder."
+"tooltip.maxTotalHealth",8266376905244672,"The max combined health of every layer.","La vida total combinada de todas las capas."

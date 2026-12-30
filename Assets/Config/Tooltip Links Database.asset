@@ -149,6 +149,10 @@ MonoBehaviour:
     value:
       provider:
         rid: 5010030489938166066
+  - key: Max Total Health
+    value:
+      provider:
+        rid: 5010030983149781091
   references:
     version: 2
     RefIds:
@@ -512,3 +516,15 @@ MonoBehaviour:
       type: {class: PassiveDataTooltip, ns: , asm: Zeke.Core}
       data:
         passiveData: {fileID: 11400000, guid: abf678b73e6688a45a1f226022f45888, type: 2}
+    - rid: 5010030983149781091
+      type: {class: LocalizedStringTooltip, ns: UnityEngine.Localization.Tooltips, asm: Zeke.Core}
+      data:
+        localizedString:
+          m_TableReference:
+            m_TableCollectionName: GUID:504d6370b062bba47ad234887841b494
+          m_TableEntryReference:
+            m_KeyId: 8266376905244672
+            m_Key: 
+          m_FallbackState: 0
+          m_WaitForCompletion: 0
+          m_LocalVariables: []

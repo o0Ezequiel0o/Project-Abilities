@@ -130,6 +130,10 @@ MonoBehaviour:
     m_Localized: Passive upgrades that permanently boost your stats or trigger special effects during combat. Collecting duplicates stacks their power.
     m_Metadata:
       m_Items: []
+  - m_Id: 8266376905244672
+    m_Localized: The max combined health of every layer.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
