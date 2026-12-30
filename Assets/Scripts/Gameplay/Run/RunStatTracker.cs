@@ -6,6 +6,8 @@ using Zeke.Entities;
 
 public class RunStatTracker : MonoBehaviour
 {
+    public float RunTimer { get; private set; }
+
     private float damageDealt;
     private float damageTaken;
 
@@ -31,6 +33,11 @@ public class RunStatTracker : MonoBehaviour
         }
 
         playerProvider.OnLocalPlayerSpawned += OnLocalPlayerSpawned;
+    }
+
+    private void Update()
+    {
+        RunTimer += Time.deltaTime;
     }
 
     private void OnDestroy()

@@ -21,7 +21,6 @@ public class GameInstanceLifetimeScope : LifetimeScope
     [SerializeField] private RunLevelHandler runLevelHandler;
     [SerializeField] private RunDifficultyHandler runDifficultyHandler;
     [SerializeField] private RunStatTracker runStatTracker;
-    [SerializeField] private Run run;
     [SerializeField] private TeamManager teamManager;
     [SerializeField] private PlayerProvider playerProvider;
     [SerializeField] private PlayerCameraController playerCameraController;
@@ -49,7 +48,6 @@ public class GameInstanceLifetimeScope : LifetimeScope
         builder.RegisterComponent(runLevelHandler);
         builder.RegisterComponent(runDifficultyHandler);
         builder.RegisterComponent(runStatTracker);
-        builder.RegisterComponent(run);
         builder.RegisterComponent(teamManager);
         builder.RegisterComponent(playerProvider).AsImplementedInterfaces();
         builder.RegisterComponent(playerCameraController).As<IPlayerCamera>();
