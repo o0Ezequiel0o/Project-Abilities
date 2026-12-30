@@ -241,8 +241,14 @@ public class RunLevelHandler : MonoBehaviour
         entitiesOwnedLeft.Clear();
         entitiesOwnedLeft.AddRange(FindObjectsByType<EntityOwnership>(FindObjectsInactive.Exclude));
 
-        GameObject playerObject = playerProvider.LocalPlayer == null
-            ? null : playerProvider.LocalPlayer.gameObject;
+        LocalPlayer localPlayer = playerProvider.LocalPlayer;
+        GameObject playerObject = localPlayer == null ? null : localPlayer.gameObject;
+        EntityOwnership playerOwnership = null;
+
+        if (playerObject != null)
+        {
+            playerObject.TryGetComponent(out playerOwnership);
+        }
 
         for (int i = entitiesOwnedLeft.Count - 1; i >= 0; i--)
         {
@@ -256,7 +262,15 @@ public class RunLevelHandler : MonoBehaviour
 
             GameObject ownedEntity = ownership.gameObject;
 
-            if (playerObject == null || ownership.Owner != playerObject || !ownedEntity.TryGetComponent(out EntityTypeIdentifier entityType) || entityType.Type != EntityType.Minion)
+            if (playerObject != null && ownedEntity == playerObject)
+            {
+                entitiesOwnedLeft.RemoveAt(i);
+                continue;
+            }
+
+            bool isPlayerMinion = playerOwnership != null && ownership.HasOwner(playerOwnership);
+
+            if (!isPlayerMinion || !ownedEntity.TryGetComponent(out EntityTypeIdentifier entityType) || entityType.Type != EntityType.Minion)
             {
                 Destroy(ownedEntity);
                 entitiesOwnedLeft.RemoveAt(i);
