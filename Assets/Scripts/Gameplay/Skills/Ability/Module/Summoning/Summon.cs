@@ -108,21 +108,20 @@ namespace Zeke.Abilities.Modules.Summoning
 
         private void SetSummonInstanceOwnership(GameObject summonInstance)
         {
-            if (!summonInstance.TryGetComponent(out EntityOwnership summonOwnership))
-            {
-                summonOwnership = summonInstance.AddComponent<EntityOwnership>();
+            EntityOwnership summonOwnership = GetOrAddOwnership(summonInstance);
+            EntityOwnership sourceOwnership = GetOrAddOwnership(source);
 
-                Debug.LogWarning($"{summonInstance.name} does not implement EntityOwnership, adding automatically. " +
-                    $"Adding components during runtime is discouraged, make sure to implement it in every entity.");
-            }
+            summonOwnership.SetOwner(sourceOwnership);
+        }
 
-            if (!source.TryGetComponent(out EntityOwnership sourceOwnership))
-            {
-                sourceOwnership.SetOwner(summonOwnership);
+        private static EntityOwnership GetOrAddOwnership(GameObject target)
+        {
+            if (target.TryGetComponent(out EntityOwnership ownership)) return ownership;
 
-                Debug.LogWarning($"{source.name} does not implement EntityOwnership, adding automatically. " +
-                    $"Adding components during runtime is discouraged, make sure to implement it in every entity.");
-            }
+            Debug.LogWarning($"{target.name} does not have {nameof(EntityOwnership)}, adding automatically. " +
+                $"Adding components during runtime is discouraged, make sure to add it to every entity prefab.", target);
+
+            return target.AddComponent<EntityOwnership>();
         }
 
         protected bool IsBlocked(Vector3 position, float radius, LayerMask layers)
