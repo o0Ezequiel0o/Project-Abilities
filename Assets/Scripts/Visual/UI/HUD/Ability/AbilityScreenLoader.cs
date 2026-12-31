@@ -61,8 +61,8 @@ namespace Zeke.Abilities.UI
         {
             foreach (AbilityTypeSlot abilityTypeSlot in abilityController.AbilityTypeSlots.Values)
             {
-                if (abilityTypeSlot.CurrentAbilitySlot == null) continue;
-                window.UpdateAbilitySlotRender(abilityTypeSlot.CurrentAbilitySlot);
+                if (abilityTypeSlot.CurrentAbility == null) continue;
+                window.UpdateAbilitySlotRender(abilityTypeSlot.CurrentAbility);
             }
         }
 

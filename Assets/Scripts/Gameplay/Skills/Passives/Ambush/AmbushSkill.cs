@@ -37,7 +37,7 @@ public class AmbushSkill : PassiveBase
 
         AbilityTypeSlot abilityTypeSlot = abilityController.AbilityTypeSlots[data.UpgradeType];
 
-        if (abilityTypeSlot.CurrentAbilitySlot != null && abilityTypeSlot.CurrentAbilitySlot != abilityInstance)
+        if (abilityTypeSlot.CurrentAbility != null && abilityTypeSlot.CurrentAbility != abilityInstance)
         {
             timer += Time.deltaTime;
 

@@ -6,7 +6,7 @@ namespace Zeke.Abilities
 {
     public class AbilityTypeSlot : IUpgradable
     {
-        public IAbility CurrentAbilitySlot => abilities.Count == 0 ? null : abilities[^1];
+        public IAbility CurrentAbility => abilities.Count == 0 ? null : abilities[^1];
         public IReadOnlyList<IAbility> Abilities => abilities;
         public IReadOnlyCollection<AbilityLock> AbilityLocks => abilityLocks;
 

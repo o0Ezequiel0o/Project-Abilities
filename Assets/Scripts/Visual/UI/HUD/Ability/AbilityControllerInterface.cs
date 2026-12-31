@@ -41,8 +41,8 @@ namespace Zeke.Abilities.UI
         {
             foreach (AbilityType abilityType in abilityTypeSlots.Keys)
             {
-                if (abilityTypeSlots[abilityType].CurrentAbilitySlot == null) continue;
-                AddAbilitySlot(abilityTypeSlots[abilityType].CurrentAbilitySlot);
+                if (abilityTypeSlots[abilityType].CurrentAbility == null) continue;
+                AddAbilitySlot(abilityTypeSlots[abilityType].CurrentAbility);
             }
         }
 

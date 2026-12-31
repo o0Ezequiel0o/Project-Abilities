@@ -78,7 +78,7 @@ namespace Zeke.Abilities
 
         public bool TryGetAbility(AbilityType abilityType, out IAbility ability)
         {
-            ability = abilityTypeSlots[abilityType].CurrentAbilitySlot;
+            ability = abilityTypeSlots[abilityType].CurrentAbility;
             return ability != null;
         }
 
@@ -133,9 +133,9 @@ namespace Zeke.Abilities
 
                 abilityTypeSlot.RemoveAt(index, out IAbility removed, out bool wasCurrent);
 
-                if (wasCurrent && abilityTypeSlot.CurrentAbilitySlot != null)
+                if (wasCurrent && abilityTypeSlot.CurrentAbility != null)
                 {
-                    OnAbilityOverriden?.Invoke(new AbilityOverrideInfo(abilityTypeSlot.CurrentAbilitySlot, removed, true));
+                    OnAbilityOverriden?.Invoke(new AbilityOverrideInfo(abilityTypeSlot.CurrentAbility, removed, true));
                 }
 
                 RefreshSelectedAbilities();
@@ -272,8 +272,8 @@ namespace Zeke.Abilities
 
             foreach (AbilityTypeSlot abilityTypeSlot in abilityTypeSlots.Values)
             {
-                if (abilityTypeSlot.CurrentAbilitySlot == null) continue;
-                selectedAbilities.Add(abilityTypeSlot.CurrentAbilitySlot);
+                if (abilityTypeSlot.CurrentAbility == null) continue;
+                selectedAbilities.Add(abilityTypeSlot.CurrentAbility);
             }
         }
 
