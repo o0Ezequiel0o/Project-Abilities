@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Stats;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 namespace Zeke.DamageSystem
 {
@@ -74,9 +75,7 @@ namespace Zeke.DamageSystem
             healEventListener = null;
             isHealEventListener = false;
 
-            targetHealth = healInfo.hasTargetHealth
-                ? healInfo.targetHealth
-                : receiver.Health.Type;
+            targetHealth = healInfo.targetHealth;
 
             Multiplier.Clear();
 
@@ -141,7 +140,9 @@ namespace Zeke.DamageSystem
 
         private float HandleHealing()
         {
-            Healing = Receiver.CalculateHealing(this);
+            Healing = Mathf.Max(0f, (Healing + FlatAccumulator) * Multiplier.Value);
+            Healing = Receiver.CalculateHealing(Healing);
+
             Receiver.ReceiveHealing(Healing, healthHealed, targetHealth);
 
             for (int i = 0; i < healthHealed.Count; i++)

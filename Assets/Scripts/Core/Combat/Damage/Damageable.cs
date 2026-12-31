@@ -40,14 +40,14 @@ namespace Zeke.DamageSystem
         {
             get
             {
-                float current = 0f;
+                field = 0f;
 
                 for (int i = 0; i < healthLayers.Count; i++)
                 {
-                    current += healthLayers[i].Current;
+                    field += healthLayers[i].Current;
                 }
 
-                return current;
+                return field;
             }
         }
 
@@ -197,7 +197,7 @@ namespace Zeke.DamageSystem
         public float CalculateDamage(float damage, float armorPenetration)
         {
             float damageReduction = CalculateDamageReduction(Armor.Value, armorPenetration);
-            return damage * (1 - damageReduction) * DamageReceivedMultiplier.Value;
+            return damage * (1f - damageReduction) * DamageReceivedMultiplier.Value;
         }
 
         public float CalculateHealing(float healing)
@@ -205,59 +205,51 @@ namespace Zeke.DamageSystem
             return healing * HealingReceivedMultiplier.Value;
         }
 
-        public void AddImmunitySource(ImmunitySourceID id)
-        {
-            immunitySources.Add(id);
-        }
+        public void AddImmunitySource(ImmunitySourceID id) => immunitySources.Add(id);
+        public void RemoveImmunitySource(ImmunitySourceID id) => immunitySources.Remove(id);
 
-        public void RemoveImmunitySource(ImmunitySourceID id)
+        void IUpgradable.Upgrade(int levels)
         {
-            immunitySources.Remove(id);
-        }
+            Armor.Upgrade(levels);
+            DamageReceivedMultiplier.Upgrade(levels);
+            HealingReceivedMultiplier.Upgrade(levels);
 
-        internal float CalculateDamage(DamageEvent damageEvent)
-        {
-            float damage = Mathf.Max(0f, (damageEvent.Damage + damageEvent.FlatAccumulator) * damageEvent.Multiplier.Value);
-            return CalculateDamage(damage, damageEvent.ArmorPenetration);
-        }
-
-        internal float CalculateHealing(HealEvent healingEvent)
-        {
-            float healing = Mathf.Max(0f, (healingEvent.Healing + healingEvent.FlatAccumulator) * healingEvent.Multiplier.Value);
-            return CalculateHealing(healing);
+            for (int i = 0; i < healthLayers.Count; i++)
+            {
+                IUpgradable upgradable = healthLayers[i];
+                upgradable.Upgrade(levels);
+            }
         }
 
         /// <summary>Called by DamageEvent.</summary>
         internal void TakeDamage(float damage, bool lethal, List<DamageTakenInfo> output)
         {
-            //TODO: HealthType Target or true damage bool
-
             if (damage <= 0f) return;
 
-            float remainingDamage = Mathf.Min(CombinedHealth, damage);
+            float remainingDamage = damage;
+            bool dealtAnyDamage = false;
 
             for (int i = 0; i < healthLayers.Count; i++)
             {
                 if (remainingDamage <= 0f) break;
 
                 HealthLayer layer = healthLayers[i];
-                float damageTaken = Mathf.Min(remainingDamage, layer.Current);
+                bool lethalForLayer = lethal || layer != health;
 
-                if (!lethal && layer == health && damageTaken >= layer.Current)
-                {
-                    damageTaken = Mathf.Max(0f, layer.Current - 0.01f);
-                }
+                float damageTaken = layer.TakeDamage(remainingDamage, lethalForLayer, out bool emptied);
 
                 if (damageTaken <= 0f) continue;
 
-                layer.Current -= damageTaken;
                 remainingDamage -= damageTaken;
+                dealtAnyDamage = true;
 
-                bool wasEmptied = layer.Current <= 0f;
-                output.Add(new DamageTakenInfo(layer, damageTaken, wasEmptied));
+                output.Add(new DamageTakenInfo(layer, damageTaken, emptied));
             }
 
-            NotifyHealthUpdate();
+            if (dealtAnyDamage)
+            {
+                NotifyHealthUpdate();
+            }
         }
 
         /// <summary>Called by HealEvent.</summary>
@@ -265,25 +257,13 @@ namespace Zeke.DamageSystem
         {
             if (healing <= 0f || !TryGetLayer(healthType, out HealthLayer targetHealth)) return;
 
-            if (ApplyHealingToLayer(targetHealth, healing, output) > 0f)
+            float healed = targetHealth.ReceiveHealing(healing);
+
+            if (healed > 0f)
             {
+                output.Add(new HealthHealedInfo(targetHealth, healed));
                 NotifyHealthUpdate();
             }
-        }
-
-        private float ApplyHealingToLayer(HealthLayer layer, float baseHealing, List<HealthHealedInfo> output)
-        {
-            float multiplier = layer.HealingMultiplier.Value;
-            if (multiplier <= 0f) return 0f;
-
-            float missingHealth = layer.Max.Value - layer.Current;
-            if (missingHealth <= 0f) return 0f;
-
-            float actualHealed = Mathf.Min(baseHealing * multiplier, missingHealth);
-            layer.Current += actualHealed;
-            output.Add(new HealthHealedInfo(layer, actualHealed));
-
-            return actualHealed / multiplier;
         }
 
         private void Awake()
@@ -340,7 +320,7 @@ namespace Zeke.DamageSystem
             return newHealth;
         }
 
-        private void NotifyHealthUpdate(StatUpdate _) => OnAnyHealthUpdate?.Invoke();
+        private void NotifyHealthUpdate(StatUpdate _) => NotifyHealthUpdate();
         private void NotifyHealthUpdate() => OnAnyHealthUpdate?.Invoke();
 
         private void FlagMaxCombinedValueDirty(StatUpdate _) => FlagMaxCombinedValueDirty();
@@ -385,17 +365,6 @@ namespace Zeke.DamageSystem
                 }
 
                 regenTimer = 0f;
-            }
-        }
-
-        void IUpgradable.Upgrade(int levels)
-        {
-            Armor.Upgrade(levels);
-            DamageReceivedMultiplier.Upgrade(levels);
-
-            for (int i = 0; i < healthLayers.Count; i++)
-            {
-                healthLayers[i].Upgrade(levels);
             }
         }
     }

@@ -1,11 +1,12 @@
 ﻿using System;
 using UnityEngine;
 using Zeke.Stats;
+using Zeke.UpgradeSystem;
 
 namespace Zeke.DamageSystem
 {
     [Serializable]
-    public class HealthLayer
+    public class HealthLayer : IUpgradable
     {
         [field: SerializeField] public Stat Max { get; private set; }
         [field: SerializeField] public Stat Regen { get; private set; }
@@ -68,10 +69,47 @@ namespace Zeke.DamageSystem
 
         public bool UpdateRegen(float delta) => behaviour.UpdateRegen(delta);
 
-        public void Upgrade(int levels)
+        internal float TakeDamage(float incomingDamage, bool lethal, out bool emptied)
+        {
+            emptied = false;
+
+            if (incomingDamage <= 0f || Current <= 0f) return 0f;
+
+            float minRemaining = lethal ? 0f : 0.01f;
+            float maxAbsorbable = Mathf.Max(0f, Current - minRemaining);
+            float damageTaken = Mathf.Min(incomingDamage, maxAbsorbable);
+
+            if (damageTaken <= 0f) return 0f;
+
+            Current -= damageTaken;
+            emptied = Current <= 0f;
+
+            return damageTaken;
+        }
+
+        internal float ReceiveHealing(float baseHealing)
+        {
+            if (baseHealing <= 0f) return 0f;
+
+            float multiplier = HealingMultiplier.Value;
+
+            if (multiplier <= 0f) return 0f;
+
+            float missingHealth = Max.Value - Current;
+
+            if (missingHealth <= 0f) return 0f;
+
+            float actualHealed = Mathf.Min(baseHealing * multiplier, missingHealth);
+            Current += actualHealed;
+
+            return actualHealed;
+        }
+
+        void IUpgradable.Upgrade(int levels)
         {
             Max.Upgrade(levels);
             Regen.Upgrade(levels);
+            HealingMultiplier.Upgrade(levels);
         }
 
         private void SyncStat(StatUpdate statUpdate)

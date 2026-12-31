@@ -12,7 +12,6 @@ namespace Zeke.DamageSystem
         public readonly Vector3 direction;
 
         public readonly HealthType targetHealth;
-        public readonly bool hasTargetHealth;
 
         public HealInfo(float baseHealing, float procCoefficient, HealthType targetHealth)
         {
@@ -23,7 +22,6 @@ namespace Zeke.DamageSystem
             direction = Vector3.zero;
 
             this.targetHealth = targetHealth;
-            hasTargetHealth = targetHealth != null;
         }
     }
 }

@@ -169,7 +169,9 @@ namespace Zeke.DamageSystem
 
         private float HandleDamage()
         {
-            Damage = Receiver.CalculateDamage(this);
+            Damage = Mathf.Max(0f, (Damage + FlatAccumulator) * Multiplier.Value);
+            Damage = Receiver.CalculateDamage(Damage, ArmorPenetration);
+
             Receiver.TakeDamage(Damage, IsLethal, damageTaken);
 
             for (int i = 0; i < damageTaken.Count; i++)
