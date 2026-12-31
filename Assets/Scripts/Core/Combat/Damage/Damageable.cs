@@ -282,7 +282,7 @@ namespace Zeke.DamageSystem
         {
             for (int i = 0; i < healthLayers.Count; i++)
             {
-                UnhookHealthToEvents(healthLayers[i]);
+                UnhookLayerFromEvents(healthLayers[i]);
             }
 
             OnDespawn?.Invoke(this);
@@ -297,7 +297,7 @@ namespace Zeke.DamageSystem
                 HealthLayer layer = kvp.Value;
                 healthLayers.Add(layer);
                 layer.Initialize(kvp.Key, this, 1f);
-                HookHealthToEvents(layer);
+                HookLayerToEvents(layer);
             }
 
             SortHealthsByPriority();
@@ -312,7 +312,7 @@ namespace Zeke.DamageSystem
             healthLayers.Add(newHealth);
             SortHealthsByPriority();
 
-            HookHealthToEvents(newHealth);
+            HookLayerToEvents(newHealth);
             FlagMaxCombinedValueDirty();
 
             OnHealthAdded?.Invoke(newHealth);
@@ -326,13 +326,13 @@ namespace Zeke.DamageSystem
         private void FlagMaxCombinedValueDirty(StatUpdate _) => FlagMaxCombinedValueDirty();
         private void FlagMaxCombinedValueDirty() => maxCombinedHealthDirty = true;
 
-        private void HookHealthToEvents(HealthLayer targetHealth)
+        private void HookLayerToEvents(HealthLayer targetHealth)
         {
             targetHealth.Max.OnValueChanged += NotifyHealthUpdate;
             targetHealth.Max.OnValueChanged += FlagMaxCombinedValueDirty;
         }
 
-        private void UnhookHealthToEvents(HealthLayer targetHealth)
+        private void UnhookLayerFromEvents(HealthLayer targetHealth)
         {
             targetHealth.Max.OnValueChanged -= NotifyHealthUpdate;
             targetHealth.Max.OnValueChanged -= FlagMaxCombinedValueDirty;
