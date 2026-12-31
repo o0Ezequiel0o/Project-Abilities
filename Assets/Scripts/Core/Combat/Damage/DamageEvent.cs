@@ -4,6 +4,11 @@ using Zeke.Stats;
 
 namespace Zeke.DamageSystem
 {
+    /// <summary>
+    /// Pooled damage event instance executed through <see cref="DamageableEventPool"/>.
+    /// Returned references stay valid through the frame they were created and the following frame until <c>LateUpdate</c>.<br/>
+    /// Call <see cref="GetSnapshot"/> to store data across multiple frames.
+    /// </summary>
     public class DamageEvent : IDamageEventResult, IPostDealDamageEvent, IPreDealDamageEvent, IKillEvent, IHitDamageEvent
     {
         // Context
@@ -134,7 +139,7 @@ namespace Zeke.DamageSystem
             {
                 if (pool != null)
                 {
-                    pool.ReturnDamage(this);
+                    pool.ReturnDamageNextFrame(this);
                 }
             }
         }

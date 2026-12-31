@@ -1,10 +1,14 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 using Zeke.Stats;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 namespace Zeke.DamageSystem
 {
+    /// <summary>
+    /// Pooled heal event instance executed through <see cref="DamageableEventPool"/>.
+    /// Returned references stay valid through the frame they were created and the following frame until <c>LateUpdate</c>.<br/>
+    /// Call <see cref="GetSnapshot"/> to store data across multiple frames.
+    /// </summary>
     public class HealEvent : IHealEventResult, IPostHealHealthEvent, IPreHealHealthEvent, IHitHealEvent
     {
         // Context
@@ -112,7 +116,7 @@ namespace Zeke.DamageSystem
             {
                 if (pool != null)
                 {
-                    pool.ReturnHeal(this);
+                    pool.ReturnHealNextFrame(this);
                 }
             }
         }
