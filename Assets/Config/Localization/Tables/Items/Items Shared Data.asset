@@ -531,6 +531,14 @@ MonoBehaviour:
     m_Key: core.item.biomassExtractor.description
     m_Metadata:
       m_Items: []
+  - m_Id: 9042819500670976
+    m_Key: core.item.rewindVinyl.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9042819798466560
+    m_Key: core.item.rewindVinyl.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

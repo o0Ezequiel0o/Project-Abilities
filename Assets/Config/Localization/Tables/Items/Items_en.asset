@@ -589,13 +589,23 @@ MonoBehaviour:
       m_Items:
       - rid: 5010030437604786435
   - m_Id: 8790323581173760
-    m_Localized: Killing an enemy has a {procChance:0.##%} chance to spawn an orb that <style="Healing">heals</style> {healing.Value:0.##} <style="Level Modifier">({healing.Increase:+0.##;-0.##;0} per stack)</style> <style="Health">health</style>. If your <style="Health">health</style> is full, gain {tempHealth.Value:0.##} <style="Level Modifier">({tempHealth.Increase:+0.##;-0.##;0} per stack)</style> temporary <style="Health">health</style> that decays by {tempHealthDecay:0.##} every {decayTickDuration:0.##} {decayTickDuration:plural:second|seconds}.
+    m_Localized: Killing an enemy has a {procChance}% chance to spawn an orb that <style="Healing">heals</style> {healing.Value:0.##} <style="Level Modifier">({healing.Increase:+0.##;-0.##;0} per stack)</style> <style="Health">health</style>. If your <style="Health">health</style> is full, gain {tempHealth.Value:0.##} <style="Level Modifier">({tempHealth.Increase:+0.##;-0.##;0} per stack)</style> temporary <style="Health">health</style> that decays by {tempHealthDecay:0.##} every {decayTickDuration:0.##} {decayTickDuration:plural:second|seconds}.
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786435
   - m_Id: 8790323438567424
     m_Localized: Biomass Extractor
     m_Metadata:
       m_Items: []
+  - m_Id: 9042819500670976
+    m_Localized: Rewind Vinyl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9042819798466560
+    m_Localized: <style="Hit">Hits</style> have a {chance.Value}% <style="Level Modifier">({chance.Increase:+0;-0;0}% per stack)</style> chance to reduce all ability cooldowns by {reduceAmount:0.##} {reduceAmount:plural:second|seconds} ({cooldown.Value:0.##} <style="Level Modifier">(x{cooldown.Increase:0.##%} ^ stack)</style> seconds cooldown).
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786435
   references:
     version: 2
     RefIds:
@@ -665,3 +675,5 @@ MonoBehaviour:
         - id: 482614981648385
         - id: 8385752589037568
         - id: 8759738838040576
+        - id: 9042819798466560
+        - id: 8790323581173760

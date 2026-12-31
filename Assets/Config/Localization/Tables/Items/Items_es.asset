@@ -589,13 +589,23 @@ MonoBehaviour:
       m_Items:
       - rid: 5010030437604786436
   - m_Id: 8790323581173760
-    m_Localized: "Matar a un enemigo tiene un {procChance:0.##%} de probabilidad de generar un orbe que <style=\"Healing\">cura</style> {healing.Value:0.##} <style=\"Level Modifier\">({healing.Increase:+0.##;-0.##;0} por stack)</style> de <style=\"Health\">vida</style>. Si tu <style=\"Health\">vida</style> est\xE1 al m\xE1ximo, obtienes {tempHealth.Value:0.##} <style=\"Level Modifier\">({tempHealth.Increase:+0.##;-0.##;0} por stack)</style> de <style=\"Health\">vida</style> temporal que decae en {tempHealthDecay:0.##} cada {decayTickDuration:0.##} {decayTickDuration:plural:segundo|segundos}."
+    m_Localized: "Matar a un enemigo tiene un {procChance}% de probabilidad de generar un orbe que <style=\"Healing\">cura</style> {healing.Value:0.##} <style=\"Level Modifier\">({healing.Increase:+0.##;-0.##;0} por stack)</style> de <style=\"Health\">vida</style>. Si tu <style=\"Health\">vida</style> est\xE1 al m\xE1ximo, obtienes {tempHealth.Value:0.##} <style=\"Level Modifier\">({tempHealth.Increase:+0.##;-0.##;0} por stack)</style> de <style=\"Health\">vida</style> temporal que decae en {tempHealthDecay:0.##} cada {decayTickDuration:0.##} {decayTickDuration:plural:segundo|segundos}."
     m_Metadata:
-      m_Items: []
+      m_Items:
+      - rid: 5010030437604786436
   - m_Id: 8790323438567424
     m_Localized: Extractor de Biomasa
     m_Metadata:
       m_Items: []
+  - m_Id: 9042819500670976
+    m_Localized: Vinilo de Rebobinado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9042819798466560
+    m_Localized: Los <style="Hit">golpes</style> tienen un {chance.Value}% <style="Level Modifier">({chance.Increase:+0;-0;0}% por stack)</style> de probabilidad de reducir el cooldown de todas las habilidades en {reduceAmount:0.##} ({cooldown.Value:0.##} <style="Level Modifier">(x{cooldown.Increase:0.##%} ^ stack)</style> segundos de cooldown).
+    m_Metadata:
+      m_Items:
+      - rid: 5010030437604786436
   references:
     version: 2
     RefIds:
@@ -665,3 +675,5 @@ MonoBehaviour:
         - id: 482614981648385
         - id: 8385752589037568
         - id: 8759738838040576
+        - id: 9042819798466560
+        - id: 8790323581173760

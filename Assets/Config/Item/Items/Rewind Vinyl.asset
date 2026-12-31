@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2255fc8b48342924f82e51f3c4e5aa75, type: 3}
+  m_Name: Rewind Vinyl
+  m_EditorClassIdentifier: Zeke.Gameplay::Zeke.Items.RewindVinylItemData
+  settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
+  worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
+  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  itemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 9042819500670976
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 9042819798466560
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <Rarity>k__BackingField: 0
+  <ProcPriority>k__BackingField: 0
+  <Chance>k__BackingField:
+    rid: 5010031000513675362
+  <Cooldown>k__BackingField:
+    rid: 5010031000513675363
+  <ReduceAmount>k__BackingField: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010031000513675362
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 0
+        increase: 10
+        coefficient: 1
+    - rid: 5010031000513675363
+      type: {class: ReciprocalStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: -1
+        increase: 0.96
+        coefficient: 2
