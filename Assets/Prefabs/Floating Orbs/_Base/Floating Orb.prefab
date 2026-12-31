@@ -110,6 +110,7 @@ MonoBehaviour:
   speed: 5
   acceleration: 1
   distanceTreshold: 0.1
+  despawn: 1
 --- !u!114 &2199630703533528120
 MonoBehaviour:
   m_ObjectHideFlags: 0
