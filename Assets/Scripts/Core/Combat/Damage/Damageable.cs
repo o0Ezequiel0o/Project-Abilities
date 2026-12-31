@@ -14,8 +14,7 @@ namespace Zeke.DamageSystem
         [field: SerializeField] public DamageableSettings Settings { get; private set; }
 
         [field: Header("Stats")]
-        [SerializeField]
-        private HealthLayer health = new HealthLayer(
+        [SerializeField] private HealthLayer health = new HealthLayer(
             new Stat(100f, 0f, 0f, float.PositiveInfinity),
             new Stat(0f, 0f, float.NegativeInfinity, float.PositiveInfinity),
             new Stat(1f, 0f, float.NegativeInfinity, float.PositiveInfinity));
