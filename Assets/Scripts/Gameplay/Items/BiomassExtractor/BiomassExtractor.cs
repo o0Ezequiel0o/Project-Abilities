@@ -61,6 +61,7 @@ namespace Zeke.Items
             }
 
             floatingOrbs?.Clear();
+            tempHealth.Remove();
         }
 
         public override void OnUpdate()
