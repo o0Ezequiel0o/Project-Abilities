@@ -34,7 +34,7 @@ namespace Zeke.Items
             }
         }
 
-        public void OnPreDealDamage(IPreDealDamageEvent damageEvent)
+        public void OnPreDealDamage(IPreDamageEvent damageEvent)
         {
             if (damageEvent.Receiver.gameObject == source) return;
             damageEvent.Multiplier.ApplyFlatModifier(data.FlatMultDamage.GetValue(stacks));

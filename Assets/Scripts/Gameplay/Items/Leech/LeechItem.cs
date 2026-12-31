@@ -40,7 +40,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnPostDealDamage(IPostDealDamageEvent damageEvent)
+        private void OnPostDealDamage(IPostDamageEvent damageEvent)
         {
             if (!hasRequiredComponents) return;
 

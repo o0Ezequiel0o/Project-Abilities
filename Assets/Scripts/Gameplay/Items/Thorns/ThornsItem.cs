@@ -42,7 +42,7 @@ namespace Zeke.Items
         public override void OnStacksAdded(int amount) => UpdateModifiers();
         public override void OnStacksRemoved(int amount) => UpdateModifiers();
 
-        private void OnTakenDamage(IPostDealDamageEvent damageEvent)
+        private void OnTakenDamage(IPostDamageEvent damageEvent)
         {
             if (damageEvent.Source.dealer == null || damageEvent.Source.dealer == source) return;
 

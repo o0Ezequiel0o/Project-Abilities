@@ -61,7 +61,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakenDamage(IPostDealDamageEvent damageEvent)
+        private void OnTakenDamage(IPostDamageEvent damageEvent)
         {
             float missingHealthRatio = 1f - (damageable.CurrentHealth / damageable.Health.Max.Value);
             int effectStacks = Mathf.FloorToInt(missingHealthRatio / data.MissingHealthRatioForStack);

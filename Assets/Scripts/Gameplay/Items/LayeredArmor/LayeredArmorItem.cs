@@ -32,7 +32,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakeDamage(IPreDealDamageEvent damageEvent)
+        private void OnTakeDamage(IPreDamageEvent damageEvent)
         {
             damageEvent.FlatAccumulator -= data.FlatDamageReduction.GetValue(stacks);
         }

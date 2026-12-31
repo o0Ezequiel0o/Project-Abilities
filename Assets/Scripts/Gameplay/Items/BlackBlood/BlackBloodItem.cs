@@ -54,7 +54,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakeDamage(IPreDealDamageEvent damageEvent)
+        private void OnTakeDamage(IPreDamageEvent damageEvent)
         {
             if (!active || damageEvent.IsRejected) return;
 

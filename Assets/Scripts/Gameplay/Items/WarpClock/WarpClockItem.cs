@@ -67,7 +67,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakenDamage(IPostDealDamageEvent damageEvent)
+        private void OnTakenDamage(IPostDamageEvent damageEvent)
         {
             if (active || !hasRequiredComponents) return;
 

@@ -119,7 +119,7 @@ public class HealthBarRenderer : MonoBehaviour
         damageable.OnHealthAdded -= OnHealthAdded;
     }
 
-    private void OnDamageTaken(IPostDealDamageEvent damageEvent)
+    private void OnDamageTaken(IPostDamageEvent damageEvent)
     {
         if (healthBar == null && !pendingHealthBar)
         {

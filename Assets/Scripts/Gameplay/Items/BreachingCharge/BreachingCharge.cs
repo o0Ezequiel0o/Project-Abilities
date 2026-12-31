@@ -36,7 +36,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnPreDealDamage(IPreDealDamageEvent damageEvent)
+        private void OnPreDealDamage(IPreDamageEvent damageEvent)
         {
             Damageable receiver = damageEvent.Receiver;
 

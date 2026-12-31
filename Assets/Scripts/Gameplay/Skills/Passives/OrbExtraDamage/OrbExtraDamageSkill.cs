@@ -41,7 +41,7 @@ public class OrbExtraDamageSkill : PassiveBase
         extraDamage.Upgrade(levels);
     }
 
-    private void OnPostDealDamage(IPostDealDamageEvent damageEvent)
+    private void OnPostDealDamage(IPostDamageEvent damageEvent)
     {
         if (damageEvent.Source.cause == null) return;
 

@@ -53,7 +53,7 @@ public class DamageableFlash : MonoBehaviour
         damageable.onPostTakeDamage.Unsubscribe(StartFlash);
     }
 
-    private void StartFlash(IPostDealDamageEvent _) => StartFlash();
+    private void StartFlash(IPostDamageEvent _) => StartFlash();
     private void StartFlash(IHitDamageEvent _) => StartFlash();
 
     private void StartFlash()

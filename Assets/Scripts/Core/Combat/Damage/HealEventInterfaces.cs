@@ -23,6 +23,6 @@ namespace Zeke.DamageSystem
     }
 
     public interface IHitHealEvent : IModifiableHealEvent { }
-    public interface IPreHealHealthEvent : IModifiableHealEvent { }
-    public interface IPostHealHealthEvent : IHealEventResult { }
+    public interface IPreHealEvent : IModifiableHealEvent { }
+    public interface IPostHealEvent : IHealEventResult { }
 }

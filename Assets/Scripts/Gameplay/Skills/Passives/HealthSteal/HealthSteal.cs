@@ -47,7 +47,7 @@ public class HealthSteal : PassiveBase
         stealRatio.Upgrade(levels);
     }
 
-    private void OnPostDealDamage(IPostDealDamageEvent damageEvent)
+    private void OnPostDealDamage(IPostDamageEvent damageEvent)
     {
         if (damageEvent.Receiver == null || damageEvent.Receiver.gameObject == source) return;
 

@@ -31,8 +31,7 @@ namespace Zeke.DamageSystem
     }
 
     public interface IHitDamageEvent : IModifiableDamageEvent { }
-    public interface IPreDealDamageEvent : IModifiableDamageEvent { }
-
-    public interface IPostDealDamageEvent : IDamageEventResult { }
+    public interface IPreDamageEvent : IModifiableDamageEvent { }
+    public interface IPostDamageEvent : IDamageEventResult { }
     public interface IKillEvent : IDamageEventResult { }
 }

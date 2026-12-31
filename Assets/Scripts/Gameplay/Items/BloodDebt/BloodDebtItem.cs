@@ -36,7 +36,7 @@ namespace Zeke.Items
             }
         }
 
-        private void OnTakenDamage(IPostDealDamageEvent damageEvent)
+        private void OnTakenDamage(IPostDamageEvent damageEvent)
         {
             if (damageEvent.Source.dealer != null && damageEvent.Source.dealer == source) return;
             if (InProcChain(damageEvent.ProcChainBranch)) return;

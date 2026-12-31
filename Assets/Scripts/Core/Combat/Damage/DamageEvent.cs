@@ -9,7 +9,7 @@ namespace Zeke.DamageSystem
     /// Returned references stay valid through the frame they were created and the following frame until <c>LateUpdate</c>.<br/>
     /// Call <see cref="GetSnapshot"/> to store data across multiple frames.
     /// </summary>
-    public class DamageEvent : IDamageEventResult, IPostDealDamageEvent, IPreDealDamageEvent, IKillEvent, IHitDamageEvent
+    public class DamageEvent : IDamageEventResult, IPostDamageEvent, IPreDamageEvent, IKillEvent, IHitDamageEvent
     {
         // Context
         public Damageable Receiver { get; private set; }

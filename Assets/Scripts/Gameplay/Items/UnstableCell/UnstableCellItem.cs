@@ -90,7 +90,7 @@ namespace Zeke.Items
             return false;
         }
 
-        private void OnTakenDamage(IPostDealDamageEvent damageEvent)
+        private void OnTakenDamage(IPostDamageEvent damageEvent)
         {
             if (timer < data.ExplosionCooldown.GetValue(stacks)) return;
             if (!HasDestroyedShield(damageEvent.GetDamageDealt())) return;

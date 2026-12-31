@@ -78,17 +78,17 @@ public class RunStatTracker : MonoBehaviour
         }
     }
 
-    private void OnPostTakeDamage(IPostDealDamageEvent damageEvent)
+    private void OnPostTakeDamage(IPostDamageEvent damageEvent)
     {
         damageTaken += damageEvent.UncappedDamageDealt;
     }
 
-    private void OnPostDealDamage(IPostDealDamageEvent damageEvent)
+    private void OnPostDealDamage(IPostDamageEvent damageEvent)
     {
         damageDealt += damageEvent.UncappedDamageDealt;
     }
 
-    private void OnPostDealDamageMinion(IPostDealDamageEvent damageEvent)
+    private void OnPostDealDamageMinion(IPostDamageEvent damageEvent)
     {
         minionDamageDealt += damageEvent.UncappedDamageDealt;
     }

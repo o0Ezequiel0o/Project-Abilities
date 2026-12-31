@@ -58,7 +58,7 @@ namespace Zeke.DamageSystem.VFX
             }
         }
 
-        private void DisplayDamageNumber(IPostDealDamageEvent damageEvent)
+        private void DisplayDamageNumber(IPostDamageEvent damageEvent)
         {
             Vector2 spawnOffset = new Vector2(Random.Range(-xRandom, xRandom), currentYoffset);
 
@@ -67,7 +67,7 @@ namespace Zeke.DamageSystem.VFX
             enabled = true;
         }
 
-        private void DisplayHealNumber(IPostHealHealthEvent healEvent)
+        private void DisplayHealNumber(IPostHealEvent healEvent)
         {
             IReadOnlyList<HealthHealedInfo> healedInfo = healEvent.GetHealthHealed();
 
