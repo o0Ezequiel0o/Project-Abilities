@@ -8,12 +8,12 @@ using Zeke.Tags;
 
 namespace Zeke.Items
 {
-    public class BiomassExtractor : Item
+    public class BiomassExtractorItem : Item
     {
         public override ItemData Data => data;
 
         private readonly GameObject source;
-        private readonly BiomassExtractorData data;
+        private readonly BiomassExtractorItemData data;
 
         private DamageableEventListener damageListener;
         private GameObjectPool<FloatingOrb> floatingOrbs;
@@ -24,7 +24,7 @@ namespace Zeke.Items
         private StatFlatModifier tempHealth;
         private float timer = 0f;
 
-        public BiomassExtractor(GameObject source, BiomassExtractorData data)
+        public BiomassExtractorItem(GameObject source, BiomassExtractorItemData data)
         {
             this.source = source;
             this.data = data;

@@ -3,16 +3,16 @@ using Zeke.DamageSystem;
 
 namespace Zeke.Items
 {
-    public class BreachingCharge : Item
+    public class BreachingChargeItem : Item
     {
         public override ItemData Data => data;
 
         public readonly GameObject source;
-        public readonly BreachingChargeData data;
+        public readonly BreachingChargeItemData data;
 
         private DamageableEventListener damageListener;
 
-        public BreachingCharge(GameObject source, BreachingChargeData data)
+        public BreachingChargeItem(GameObject source, BreachingChargeItemData data)
         {
             this.source = source;
             this.data = data;

@@ -4,7 +4,7 @@ using Zeke.Stats;
 namespace Zeke.Items
 {
     [CreateAssetMenu(fileName = "Breaching Charge", menuName = "Item/Items/BreachingCharge", order = 1)]
-    public class BreachingChargeData : ItemData
+    public class BreachingChargeItemData : ItemData
     {
         [field: SerializeField] public float RatioRequired { get; private set; }
         [field: SerializeReferenceDropdown, SerializeReference] public IStackStat DamageMultiplier { get; private set; }
@@ -23,7 +23,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new BreachingCharge(source, this);
+            return new BreachingChargeItem(source, this);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)

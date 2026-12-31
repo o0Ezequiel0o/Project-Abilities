@@ -6,7 +6,7 @@ using Zeke.Stats;
 namespace Zeke.Items
 {
     [CreateAssetMenu(fileName = "Biomass Extractor", menuName = "Item/Items/BiomassExtractor", order = 1)]
-    public class BiomassExtractorData : ItemData
+    public class BiomassExtractorItemData : ItemData
     {
         [field: Space]
 
@@ -42,7 +42,7 @@ namespace Zeke.Items
 
         public override Item CreateItem(GameObject source)
         {
-            return new BiomassExtractor(source, this);
+            return new BiomassExtractorItem(source, this);
         }
 
         protected override string GenerateDetailedStatDescription(int stacks)
