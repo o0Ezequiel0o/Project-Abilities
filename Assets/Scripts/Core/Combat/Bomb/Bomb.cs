@@ -30,7 +30,7 @@ public abstract class Bomb : MonoBehaviour, IPoolableConfirmator, IPoolableListe
     private bool fuseStarted = false;
     private float fuseTimer = 0f;
 
-    void IPoolableListener.OnReleasedFromPool() => OnPoolableReleased();
+    void IPoolableListener.OnReleasedToPool() => OnPoolableReleased();
     void IPoolableListener.OnRetrievedFromPool() => OnPoolableReleased();
 
     protected bool StartFuseBase(float duration, float radius, DamageData damageData, float knockback, GameObject source, Teams team)

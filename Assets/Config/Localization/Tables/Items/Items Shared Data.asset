@@ -523,6 +523,14 @@ MonoBehaviour:
     m_Key: core.item.breachingCharge.description
     m_Metadata:
       m_Items: []
+  - m_Id: 8790323438567424
+    m_Key: core.item.biomassExtractor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8790323581173760
+    m_Key: core.item.biomassExtractor.description
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

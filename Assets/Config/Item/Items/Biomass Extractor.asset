@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 620fe6fadde75c6448c526ef31abb591, type: 3}
+  m_Name: Biomass Extractor
+  m_EditorClassIdentifier: Zeke.Gameplay::Zeke.Items.BiomassExtractorData
+  settings: {fileID: 11400000, guid: 3a3b8f095357ef042ba887c77b7cf282, type: 2}
+  worldPrefab: {fileID: 3753182464441508134, guid: 8744b93346d0e894eae6b0e73da7314b, type: 3}
+  <Icon>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  <Outline>k__BackingField: {fileID: 7482667652216324306, guid: 48e93eef0688c4a259cb0eddcd8661f7, type: 3}
+  itemName:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 8790323438567424
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  description:
+    m_TableReference:
+      m_TableCollectionName: GUID:f785af07117dc4f4a9b5fa9274496d63
+    m_TableEntryReference:
+      m_KeyId: 8790323581173760
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <Rarity>k__BackingField: 1
+  <ProcPriority>k__BackingField: 0
+  <Prefab>k__BackingField: {fileID: 4518566529700960940, guid: cd4dd0f18b5c63343954b4611a07d751, type: 3}
+  <ProcChance>k__BackingField: 30
+  <Healing>k__BackingField:
+    rid: 5010030983149781093
+  <TempHealth>k__BackingField:
+    rid: 5010030983149781094
+  <TempHealthDecay>k__BackingField: 3
+  <DecayTickDuration>k__BackingField: 1
+  <ProcCoefficient>k__BackingField: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 5010030983149781093
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 0
+        increase: 10
+        coefficient: 1
+    - rid: 5010030983149781094
+      type: {class: LinearStat, ns: Zeke.Stats, asm: Zeke.Core}
+      data:
+        startValue: 0
+        increase: 5
+        coefficient: 1

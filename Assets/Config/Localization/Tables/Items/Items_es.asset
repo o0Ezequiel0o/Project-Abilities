@@ -588,6 +588,14 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5010030437604786436
+  - m_Id: 8790323581173760
+    m_Localized: "Matar a un enemigo tiene un {procChance:0.##%} de probabilidad de generar un orbe que <style=\"Healing\">cura</style> {healing.Value:0.##} <style=\"Level Modifier\">({healing.Increase:+0.##;-0.##;0} por stack)</style> de <style=\"Health\">vida</style>. Si tu <style=\"Health\">vida</style> est\xE1 al m\xE1ximo, obtienes {tempHealth.Value:0.##} <style=\"Level Modifier\">({tempHealth.Increase:+0.##;-0.##;0} por stack)</style> de <style=\"Health\">vida</style> temporal que decae en {tempHealthDecay:0.##} cada {decayTickDuration:0.##} {decayTickDuration:plural:segundo|segundos}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8790323438567424
+    m_Localized: Extractor de Biomasa
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

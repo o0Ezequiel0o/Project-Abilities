@@ -47,7 +47,7 @@ namespace Zeke.PoolableGameObjects
         {
             for (int i = 0; i < listeners.Length; i++)
             {
-                listeners[i].OnReleasedFromPool();
+                listeners[i].OnReleasedToPool();
             }
 
             onReleased?.Invoke();

@@ -80,7 +80,7 @@ namespace Zeke.Projectiles
 
         private enum DespawnState { Active, Pending, Despawning, Despawned }
 
-        void IPoolableListener.OnReleasedFromPool() => OnPoolableReleased();
+        void IPoolableListener.OnReleasedToPool() => OnPoolableReleased();
         void IPoolableListener.OnRetrievedFromPool() => OnPoolableRetrieved();
 
         public void Despawn()

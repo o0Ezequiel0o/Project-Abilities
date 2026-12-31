@@ -19,7 +19,7 @@ namespace Zeke.SoundSystem
 
         protected bool poolingReady = false;
 
-        public virtual void OnReleasedFromPool() { }
+        public virtual void OnReleasedToPool() { }
 
         public virtual void OnRetrievedFromPool()
         {

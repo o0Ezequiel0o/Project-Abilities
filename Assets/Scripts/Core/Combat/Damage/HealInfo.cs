@@ -14,18 +14,6 @@ namespace Zeke.DamageSystem
         public readonly HealthType targetHealth;
         public readonly bool hasTargetHealth;
 
-        public HealInfo(float baseHealing, float procCoefficient)
-        {
-            this.baseHealing = baseHealing;
-            this.procCoefficient = procCoefficient;
-
-            hit = true;
-            direction = Vector3.zero;
-
-            targetHealth = null;
-            hasTargetHealth = false;
-        }
-
         public HealInfo(float baseHealing, float procCoefficient, HealthType targetHealth)
         {
             this.baseHealing = baseHealing;

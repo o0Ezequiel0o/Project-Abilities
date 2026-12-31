@@ -24,7 +24,7 @@ public abstract class AreaEffect : MonoBehaviour, IPoolableConfirmator, IPoolabl
 
     private readonly List<Collider2D> hits = new List<Collider2D>();
 
-    void IPoolableListener.OnReleasedFromPool() => OnPoolableReleased();
+    void IPoolableListener.OnReleasedToPool() => OnPoolableReleased();
     void IPoolableListener.OnRetrievedFromPool() => OnPoolableRetrieved();
 
     protected void CreateAreaEffectBase(int ticks, float tickInterval, float radius)
