@@ -29,7 +29,7 @@ public class HealthSteal : PassiveBase
         if (!source.TryGetComponent(out damageableEventListener)) return;
         if (!source.TryGetComponent(out damageable)) return;
 
-        damageableEventListener.OnPostDealDamage.Subscribe(OnPostDealDamage);
+        damageableEventListener.OnPostDamage.Subscribe(OnPostDealDamage);
 
         hasComponents = true;
     }
@@ -38,7 +38,7 @@ public class HealthSteal : PassiveBase
     {
         if (hasComponents)
         {
-            damageableEventListener.OnPostDealDamage.Unsubscribe(OnPostDealDamage);
+            damageableEventListener.OnPostDamage.Unsubscribe(OnPostDealDamage);
         }
     }
 

@@ -43,7 +43,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
-                eventListener.OnPreDealDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
+                eventListener.OnPreDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
             }
 
             visualInstance = Object.Instantiate(data.TargetVisual, worldCanvas.Root);
@@ -54,7 +54,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out DamageableEventListener eventListener))
             {
-                eventListener.OnPreDealDamage.Unsubscribe(OnPreDealDamage);
+                eventListener.OnPreDamage.Unsubscribe(OnPreDealDamage);
             }
 
             Object.Destroy(visualInstance);

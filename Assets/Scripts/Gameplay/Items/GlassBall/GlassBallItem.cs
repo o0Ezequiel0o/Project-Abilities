@@ -40,7 +40,7 @@ namespace Zeke.Items
                 visualInstance.SetActive(false);
 
                 armorModifier = new StatFlatModifier();
-                damageableEventListener.OnPreDealDamage.Subscribe(OnPreDealDamage);
+                damageableEventListener.OnPreDamage.Subscribe(OnPreDealDamage);
             }
         }
 

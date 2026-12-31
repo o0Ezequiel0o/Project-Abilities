@@ -24,7 +24,7 @@ namespace Zeke.Items
 
             if (source.TryGetComponent(out damageListener))
             {
-                damageListener.OnPreDealDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
+                damageListener.OnPreDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
             }
         }
 
@@ -32,7 +32,7 @@ namespace Zeke.Items
         {
             if (damageListener != null)
             {
-                damageListener.OnPreDealDamage.Unsubscribe(OnPreDealDamage);
+                damageListener.OnPreDamage.Unsubscribe(OnPreDealDamage);
             }
         }
 

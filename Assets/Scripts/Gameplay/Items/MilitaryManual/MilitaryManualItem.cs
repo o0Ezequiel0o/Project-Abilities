@@ -25,7 +25,7 @@ namespace Zeke.Items
         {
             if (source.TryGetComponent(out eventListener))
             {
-                eventListener.OnPreDealDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
+                eventListener.OnPreDamage.Subscribe(OnPreDealDamage, data.ProcPriority);
             }
 
             if (source.TryGetComponent(out AbilityController abilityController))
@@ -39,7 +39,7 @@ namespace Zeke.Items
         {
             if (eventListener != null)
             {
-                eventListener.OnPreDealDamage.Unsubscribe(OnPreDealDamage);
+                eventListener.OnPreDamage.Unsubscribe(OnPreDealDamage);
             }
 
             chargeSpeedModifier?.Remove();

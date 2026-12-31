@@ -56,7 +56,7 @@ public class OrbCooldownReductionSkill : PassiveBase
     {
         if (source.TryGetComponent(out DamageableEventListener eventListener))
         {
-            eventListener.OnPostDealDamage.Subscribe(OnPostDealDamage);
+            eventListener.OnPostDamage.Subscribe(OnPostDealDamage);
         }
     }
 
@@ -64,7 +64,7 @@ public class OrbCooldownReductionSkill : PassiveBase
     {
         if (source.TryGetComponent(out DamageableEventListener eventListener))
         {
-            eventListener.OnPostDealDamage.Unsubscribe(OnPostDealDamage);
+            eventListener.OnPostDamage.Unsubscribe(OnPostDealDamage);
         }
     }
 

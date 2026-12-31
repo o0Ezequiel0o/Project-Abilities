@@ -65,7 +65,7 @@ public class RunStatTracker : MonoBehaviour
 
         if (player.TryGetComponent(out DamageableEventListener damageableEventListener))
         {
-            damageableEventListener.OnPostDealDamage.Subscribe(OnPostDealDamage);
+            damageableEventListener.OnPostDamage.Subscribe(OnPostDealDamage);
         }
 
         if (player.TryGetComponent(out playerOwnership))
@@ -101,7 +101,7 @@ public class RunStatTracker : MonoBehaviour
 
         if (node != playerOwnership && node.TryGetComponent(out DamageableEventListener damageableEventListener))
         {
-            damageableEventListener.OnPostDealDamage.Subscribe(OnPostDealDamageMinion);
+            damageableEventListener.OnPostDamage.Subscribe(OnPostDealDamageMinion);
         }
 
         IReadOnlyList<EntityOwnership> owned = node.Owned;
@@ -122,7 +122,7 @@ public class RunStatTracker : MonoBehaviour
         {
             if (root.TryGetComponent(out DamageableEventListener damageableEventListener))
             {
-                damageableEventListener.OnPostDealDamage.Unsubscribe(OnPostDealDamageMinion);
+                damageableEventListener.OnPostDamage.Unsubscribe(OnPostDealDamageMinion);
             }
         }
 

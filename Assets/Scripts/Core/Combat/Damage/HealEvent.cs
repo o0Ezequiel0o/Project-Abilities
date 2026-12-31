@@ -163,7 +163,7 @@ namespace Zeke.DamageSystem
 
             if (isHealEventListener)
             {
-                healEventListener.CallPreHealHealthEvent(this);
+                healEventListener.CallPreHealEvent(this);
             }
 
             if (Healing <= 0f) return;
@@ -177,7 +177,7 @@ namespace Zeke.DamageSystem
 
             if (isHealEventListener)
             {
-                healEventListener.CallPostHealHealthEvent(this);
+                healEventListener.CallPostHealEvent(this);
             }
         }
 

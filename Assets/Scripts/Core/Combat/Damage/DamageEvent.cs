@@ -193,7 +193,7 @@ namespace Zeke.DamageSystem
 
             if (isDamageEventListener)
             {
-                damageEventListener.CallPreDealDamageEvent(this);
+                damageEventListener.CallPreDamageEvent(this);
             }
 
             if (Damage <= 0f) return;
@@ -207,7 +207,7 @@ namespace Zeke.DamageSystem
 
             if (isDamageEventListener)
             {
-                damageEventListener.CallPostDealDamageEvent(this);
+                damageEventListener.CallPostDamageEvent(this);
             }
         }
 
