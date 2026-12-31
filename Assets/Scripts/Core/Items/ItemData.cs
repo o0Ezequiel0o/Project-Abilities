@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Search;
 
 namespace Zeke.Items
 {
@@ -8,6 +9,8 @@ namespace Zeke.Items
         [Space]
 
         [SerializeField] private ItemSettings settings;
+
+        [SearchContext($"p: t:{nameof(ItemDrop)}", "asset", SearchViewFlags.GridView)]
         [SerializeField] private ItemDrop worldPrefab;
 
         [field: Space]
