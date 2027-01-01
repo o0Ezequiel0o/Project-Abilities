@@ -23,10 +23,5 @@ namespace Zeke.Items
         {
             return new GreenCrystalItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">+{ExtraHealth.GetValue(stacks):0.##}</style> max health.";
-        }
     }
 }

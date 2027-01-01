@@ -25,10 +25,5 @@ namespace Zeke.Items
         {
             return new BreachingChargeItem(source, this);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return string.Empty;
-        }
     }
 }

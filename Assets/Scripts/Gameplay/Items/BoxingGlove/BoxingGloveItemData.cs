@@ -23,10 +23,5 @@ namespace Zeke.Items
         {
             return new BoxingGloveItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"+<style=\"Scaled Stat\">{Knockback.GetValue(stacks):0.##}</style> knockback.";
-        }
     }
 }

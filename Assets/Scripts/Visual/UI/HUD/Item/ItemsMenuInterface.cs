@@ -81,7 +81,7 @@ namespace Zeke.Items.UI
         {
             window.TryGetElement<TextMeshProUGUI>("Selected Item Name").text = itemData.Name;
             window.TryGetElement<TextMeshProUGUI>("Selected Item Description").text = itemData.Description;
-            window.TryGetElement<TextMeshProUGUI>("Selected Item Stat Description").text = itemData.GetDetailedStatDescription(stacks);
+            window.TryGetElement<TextMeshProUGUI>("Selected Item Stat Description").text = string.Empty;
 
             window.TryGetElement<Image>("Selected Item Icon").sprite = itemData.Icon;
             window.TryGetElement<Image>("Selected Item Outline").sprite = itemData.Outline;

@@ -23,10 +23,5 @@ namespace Zeke.Items
         {
             return new LayeredArmorItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{FlatDamageReduction.GetValue(stacks):0.##}</style> flat damage reduction.";
-        }
     }
 }

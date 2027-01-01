@@ -39,10 +39,5 @@ namespace Zeke.Items
         {
             return new HitlistItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{DamageMultiplier.GetValue(stacks)*100f:0.##}%</style> damage multiplier.";
-        }
     }
 }

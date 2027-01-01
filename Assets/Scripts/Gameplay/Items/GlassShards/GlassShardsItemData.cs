@@ -28,10 +28,5 @@ namespace Zeke.Items
         {
             return new GlassShardsItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{ProcChance.GetValue(stacks) * 100f:0.##}%</style> proc chance.";
-        }
     }
 }

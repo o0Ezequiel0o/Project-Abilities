@@ -45,10 +45,5 @@ namespace Zeke.Items
         {
             return new MagneticBootsItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{OrbDamage.GetValue(stacks):0.##}</style> orb damage.";
-        }
     }
 }

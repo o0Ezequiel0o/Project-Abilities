@@ -26,10 +26,5 @@ namespace Zeke.Items
         {
             return new LeechItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{DamageHealRatio.GetValue(stacks) * 100:0.##}%</style> healing.";
-        }
     }
 }

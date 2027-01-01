@@ -30,7 +30,7 @@ namespace Zeke.Items
 
         public override void OnRemoved()
         {
-            if (source.TryGetComponent(out damageable))
+            if (damageable != null)
             {
                 damageable.onPostTakeDamage.Unsubscribe(OnTakenDamage);
             }

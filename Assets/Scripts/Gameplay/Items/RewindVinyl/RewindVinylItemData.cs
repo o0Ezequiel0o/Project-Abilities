@@ -28,10 +28,5 @@ namespace Zeke.Items
         {
             return new RewindVinylItem(source, this);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return string.Empty;
-        }
     }
 }

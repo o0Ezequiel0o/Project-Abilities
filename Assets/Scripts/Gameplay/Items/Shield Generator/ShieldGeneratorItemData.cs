@@ -25,10 +25,5 @@ namespace Zeke.Items
         {
             return new ShieldGeneratorItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">+{ExtraShieldRegen.GetValue(stacks):0.##}</style> shield regen.";
-        }
     }
 }

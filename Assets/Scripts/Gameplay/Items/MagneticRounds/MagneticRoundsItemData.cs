@@ -25,10 +25,5 @@ namespace Zeke.Items
         {
             return new MagneticRoundsItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{DamageMultiplier.GetValue(stacks) * 100f:0.##}%</style> damage multiplier.";
-        }
     }
 }

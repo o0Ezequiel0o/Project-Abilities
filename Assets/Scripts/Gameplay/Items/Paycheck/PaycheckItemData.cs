@@ -29,11 +29,5 @@ namespace Zeke.Items
         {
             return new PaycheckItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{DamageMultPerStack.GetValue(stacks) * 100f:0.##}%</style> damage multiplier per stack / " +
-                $"<style=\"Scaled Stat\">{DamageMultCap.GetValue(stacks) * 100f:0.##}%</style> cap.";
-        }
     }
 }

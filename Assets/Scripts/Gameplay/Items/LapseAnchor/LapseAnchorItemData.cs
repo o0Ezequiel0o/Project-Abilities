@@ -29,10 +29,5 @@ namespace Zeke.Items
         {
             return new LapseAnchorItem(source, this);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return string.Empty;
-        }
     }
 }

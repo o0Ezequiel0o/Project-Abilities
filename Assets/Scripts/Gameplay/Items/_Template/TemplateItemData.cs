@@ -22,10 +22,5 @@ namespace Zeke.Items
         {
             return new TemplateItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return string.Empty;
-        }
     }
 }

@@ -23,10 +23,5 @@ namespace Zeke.Items
         {
             return new ReinforcedPlatingItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">+{ExtraArmor.GetValue(stacks):0.##}</style> armor.";
-        }
     }
 }

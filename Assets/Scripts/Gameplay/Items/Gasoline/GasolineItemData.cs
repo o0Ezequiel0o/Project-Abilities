@@ -27,10 +27,5 @@ namespace Zeke.Items
         {
             return new GasolineItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{Radius.GetValue(stacks):0.##}</style> radius.";
-        }
     }
 }

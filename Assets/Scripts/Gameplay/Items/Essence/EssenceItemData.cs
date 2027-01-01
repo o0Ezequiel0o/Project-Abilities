@@ -11,10 +11,5 @@ namespace Zeke.Items
         {
             return new EssenceItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return string.Empty;
-        }
     }
 }

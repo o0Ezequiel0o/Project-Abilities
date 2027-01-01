@@ -25,10 +25,5 @@ namespace Zeke.Items
         {
             return new HeartbeatScannerItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{DamageMultPerStack.GetValue(stacks) * 100f:0.##}%</style> damage multiplier per stack.";
-        }
     }
 }

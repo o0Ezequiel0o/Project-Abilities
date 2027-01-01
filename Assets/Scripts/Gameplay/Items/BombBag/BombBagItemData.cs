@@ -42,10 +42,5 @@ namespace Zeke.Items
         {
             return new BombBagItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{Damage.GetValue(stacks):0.##}</style> damage.";
-        }
     }
 }

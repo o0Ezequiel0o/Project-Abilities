@@ -23,10 +23,5 @@ namespace Zeke.Items
         {
             return new SneakersItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">+{ExtraMoveSpeed.GetValue(stacks):0.##}</style> move speed.";
-        }
     }
 }

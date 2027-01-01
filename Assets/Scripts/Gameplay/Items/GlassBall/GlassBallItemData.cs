@@ -33,10 +33,5 @@ namespace Zeke.Items
         {
             return new GlassBallItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{Armor.GetValue(stacks):0.##}</style> armor.";
-        }
     }
 }

@@ -44,10 +44,5 @@ namespace Zeke.Items
         {
             return new BiomassExtractorItem(source, this);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return string.Empty;
-        }
     }
 }

@@ -23,10 +23,5 @@ namespace Zeke.Items
         {
             return new WreckingBallItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{ArmorPerMeter.GetValue(stacks):0.##}</style> armor per meter.";
-        }
     }
 }

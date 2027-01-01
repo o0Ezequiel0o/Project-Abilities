@@ -18,10 +18,5 @@ namespace Zeke.Items
         {
             return new CursedSkullItem(this, source);
         }
-
-        protected override string GenerateDetailedStatDescription(int stacks)
-        {
-            return $"<style=\"Scaled Stat\">{ExtraLevels.GetValue(stacks):0.##}</style> extra levels.";
-        }
     }
 }
