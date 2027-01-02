@@ -1,0 +1,11 @@
+E:\Github\Project-Abilities\Analyzers\bin\Release\netstandard2.0\TransientEscapeAnalyzer.deps.json
+E:\Github\Project-Abilities\Analyzers\bin\Release\netstandard2.0\TransientEscapeAnalyzer.dll
+E:\Github\Project-Abilities\Analyzers\bin\Release\netstandard2.0\TransientEscapeAnalyzer.pdb
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.csproj.AssemblyReference.cache
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.GeneratedMSBuildEditorConfig.editorconfig
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.AssemblyInfoInputs.cache
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.AssemblyInfo.cs
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.csproj.CoreCompileInputs.cache
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.sourcelink.json
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.dll
+E:\Github\Project-Abilities\Analyzers\obj\Release\netstandard2.0\TransientEscapeAnalyzer.pdb

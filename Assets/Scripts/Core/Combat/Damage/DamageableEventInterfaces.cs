@@ -4,6 +4,7 @@ using Zeke.Stats;
 
 namespace Zeke.DamageSystem
 {
+    [TransientOnly]
     public interface IDamageableEvent
     {
         public Damageable Receiver { get; }

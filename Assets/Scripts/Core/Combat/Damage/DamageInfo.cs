@@ -13,18 +13,6 @@ namespace Zeke.DamageSystem
 
         public Vector3 direction;
 
-        public DamageInfo(DamageEvent damageEvent)
-        {
-            baseDamage = damageEvent.BaseDamage;
-            procCoefficient = damageEvent.ProcCoefficient;
-            armorPenetration = damageEvent.ArmorPenetration;
-
-            lethal = damageEvent.IsLethal;
-            hit = damageEvent.IsHit;
-
-            direction = damageEvent.Direction;
-        }
-
         public DamageInfo(float baseDamage, float armorPenetration, float procCoefficient)
         {
             this.baseDamage = baseDamage;

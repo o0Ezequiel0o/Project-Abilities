@@ -1,0 +1,6 @@
+E:\Github\Project-Abilities\Analyzers\obj\Debug\netstandard2.0\PoolEscapeAnalyzer.csproj.AssemblyReference.cache
+E:\Github\Project-Abilities\Analyzers\obj\Debug\netstandard2.0\PoolEscapeAnalyzer.GeneratedMSBuildEditorConfig.editorconfig
+E:\Github\Project-Abilities\Analyzers\obj\Debug\netstandard2.0\PoolEscapeAnalyzer.AssemblyInfoInputs.cache
+E:\Github\Project-Abilities\Analyzers\obj\Debug\netstandard2.0\PoolEscapeAnalyzer.AssemblyInfo.cs
+E:\Github\Project-Abilities\Analyzers\obj\Debug\netstandard2.0\PoolEscapeAnalyzer.csproj.CoreCompileInputs.cache
+E:\Github\Project-Abilities\Analyzers\obj\Debug\netstandard2.0\PoolEscapeAnalyzer.sourcelink.json

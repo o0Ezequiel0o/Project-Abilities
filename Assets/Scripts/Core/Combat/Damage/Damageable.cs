@@ -73,20 +73,15 @@ namespace Zeke.DamageSystem
         public bool IsAlive { get; internal set; }
         public bool MarkedForDeath { get; internal set; }
 
-        /// <summary> Called when hit, before any condition. </summary>
-        public readonly OrderedAction<DamageEvent> onDamageEvent = new OrderedAction<DamageEvent>();
-        /// <summary> Called when healed, before any condition. </summary>
-        public readonly OrderedAction<HealEvent> onHealEvent = new OrderedAction<HealEvent>();
-
-        public readonly OrderedAction<IPreDamageEvent> onPreTakeDamage = new OrderedAction<IPreDamageEvent>();
-        public readonly OrderedAction<IPostDamageEvent> onPostTakeDamage = new OrderedAction<IPostDamageEvent>();
-        public readonly OrderedAction<IPreHealEvent> onPreReceiveHealth = new OrderedAction<IPreHealEvent>();
-        public readonly OrderedAction<IPostHealEvent> onPostReceiveHealth = new OrderedAction<IPostHealEvent>();
-
-        public readonly OrderedAction<IHitDamageEvent> onHitTaken = new OrderedAction<IHitDamageEvent>();
-        public readonly OrderedAction<IHitHealEvent> onHealHitTaken = new OrderedAction<IHitHealEvent>();
-
-        public readonly OrderedAction<IKillEvent> onDeath = new OrderedAction<IKillEvent>();
+        [AllowTransient] public readonly OrderedAction<IDamageEvent> onDamageEvent = new OrderedAction<IDamageEvent>();
+        [AllowTransient] public readonly OrderedAction<IHealEvent> onHealEvent = new OrderedAction<IHealEvent>();
+        [AllowTransient] public readonly OrderedAction<IPreDamageEvent> onPreTakeDamage = new OrderedAction<IPreDamageEvent>();
+        [AllowTransient] public readonly OrderedAction<IPostDamageEvent> onPostTakeDamage = new OrderedAction<IPostDamageEvent>();
+        [AllowTransient] public readonly OrderedAction<IPreHealEvent> onPreReceiveHealth = new OrderedAction<IPreHealEvent>();
+        [AllowTransient] public readonly OrderedAction<IPostHealEvent> onPostReceiveHealth = new OrderedAction<IPostHealEvent>();
+        [AllowTransient] public readonly OrderedAction<IHitDamageEvent> onHitTaken = new OrderedAction<IHitDamageEvent>();
+        [AllowTransient] public readonly OrderedAction<IHitHealEvent> onHealHitTaken = new OrderedAction<IHitHealEvent>();
+        [AllowTransient] public readonly OrderedAction<IKillEvent> onDeath = new OrderedAction<IKillEvent>();
 
         public event Action<Damageable> OnDespawn;
         public event Action<HealthLayer> OnHealthAdded;

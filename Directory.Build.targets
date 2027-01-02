@@ -1,0 +1,5 @@
+<Project>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'TransientOnlyAnalyzer'">
+    <Analyzer Include="$(MSBuildThisFileDirectory)Assets\Plugins\Analyzers\TransientEscapeAnalyzer.dll" />
+  </ItemGroup>
+</Project>

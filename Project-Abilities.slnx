@@ -1,4 +1,4 @@
-﻿<Solution>
+<Solution>
   <Project Path="Zeke.Gameplay.csproj" />
   <Project Path="AK.Wwise.Unity.MonoBehaviour.csproj" />
   <Project Path="Zeke.Presentation.csproj" />
